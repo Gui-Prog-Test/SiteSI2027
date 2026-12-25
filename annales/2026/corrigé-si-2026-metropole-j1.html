@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Catamaran électrique à foils (Métropole 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Catamaran électrique à foils, Métropole 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel</div>
+<h1>Catamaran électrique à foils</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2026-metropole-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Capacité de vol et stabilité</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Vitesse de déjaugeage et masse</h3><div class="dem"><p>Relever la vitesse de déjaugeage en m·s<sup>−1</sup> et la masse totale.</p></div><div class="corr"><p>Vitesse de déjaugeage : 8 nd. <span class="res"><span class="fx">V = 8 × 1,852 / 3,6</span></span> <span class="nw">→ <span class="fx">V = 14,82 / 3,6 ≈ 4,12 m·s<sup>−1</sup></span></span></p>
+<p><span class="fx">m = m<sub>B</sub> + m<sub>P</sub> = 100 + 90 = 190 kg</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Actions mécaniques et vitesse de déjaugeage (DR1)</h3><div class="dem"><p>Tracer les actions, établir V<sub>déj</sub>, la calculer et conclure.</p></div><div class="corr"><p>Actions sur E :</p>
+<ul><li>le poids P⃗ en G, vertical vers le bas ;</li>
+<li>les portances des deux foils avant en A, verticales vers le haut ;</li>
+<li>la portance du foil arrière en B, verticale vers le haut ;</li>
+<li>la poussée de l'hélice F⃗<sub>eau→bateau</sub> en C, suivant x⃗ ;</li>
+<li>les traînées des foils, suivant −x⃗.</li></ul>
+<p>Le mouvement est uniforme, donc la résultante sur z⃗ est nulle : <span class="fx">2·F<sub>z,av</sub> + F<sub>z,ar</sub> − (m<sub>B</sub> + m<sub>P</sub>)·g = 0</span>.</p>
+<p><span class="fx">½·γ·C<sub>z</sub>·V²·(2·S<sub>av</sub> + S<sub>ar</sub>) = (m<sub>B</sub> + m<sub>P</sub>)·g</span></p>
+<p><span class="res"><span class="fx">V<sub>déj</sub> = √[ (m<sub>B</sub> + m<sub>P</sub>)·g / (γ·C<sub>z</sub>·(S<sub>av</sub> + ½·S<sub>ar</sub>)) ]</span></span></p>
+<p>Avec γ = 1 000 kg·m<sup>−3</sup> : <span class="fx">V<sub>déj</sub> = √[ 190 × 9,81 / (1 000 × 0,8 × (0,08 + 0,06)) ] = √(1 863,9 / 112) = √16,6 ≈ 4,08 m·s<sup>−1</sup></span></p>
+<p><span class="fx">4,08 × 3,6 / 1,852 ≈ 7,9 nd ≈ 8 nd</span> : <span class="res">la vitesse annoncée par le constructeur est confirmée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Choix du correcteur</h3><div class="dem"><p>Choisir le meilleur correcteur et justifier.</p></div><div class="corr"><ul><li>Correcteur 1 : il se stabilise vers 0 m, donc foil en surface (phase 3, instable), et dépasse même au-dessus de la surface. Refusé.</li>
+<li>Correcteur 2 : il se stabilise vers −0,35 m, avec des oscillations importantes.</li>
+<li>Correcteur 3 : il se stabilise à environ −0,30 m, c'est-à-dire 300 mm, avec peu de dépassement.</li></ul>
+<p><span class="res">Il faut choisir le correcteur 3</span> : il est précis (300 mm d'immersion), stable et peu oscillant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Basculement et immersion (DR1)</h3><div class="dem"><p>Compléter le tableau.</p></div><div class="corr"><table><tr><th>Portance arrière</th><th>Portance avant</th><th>Profondeur d'immersion</th><th>Basculement</th></tr>
+<tr><td>−</td><td>−</td><td>− (le bateau descend)</td><td>(sans objet)</td></tr>
+<tr><td>−</td><td>+</td><td>(sans objet)</td><td>− (l'avant se lève)</td></tr>
+<tr><td>+</td><td>−</td><td>(sans objet)</td><td>+ (l'avant pique)</td></tr>
+<tr><td>+</td><td>+</td><td>+ (le bateau monte)</td><td>(sans objet)</td></tr></table>
+<p>Le sens + est la rotation autour de y⃗ qui amène z⃗ vers x⃗. L'avant du bateau est du côté de x⃗, donc le sens + fait piquer l'avant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Conclusion sur le vol</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>Le bateau déjauge à environ 8 nd. Le correcteur 3 stabilise la hauteur de vol à 300 mm sous la surface. L'orientation différentielle des foils corrige l'assiette. <span class="res">Le catamaran est capable de voler et de rester stable.</span></p></div></section>
+
+<h2>Sous-partie 2 – Autonomie</h2>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Autonomie attendue</h3><div class="dem"><p>Extraire l'autonomie et l'énergie de la batterie.</p></div><div class="corr"><p>Autonomie : <span class="res">2 h à 10 nd</span>. Énergie stockée : <span class="res">5,7 kWh</span> (batterie de 48 V).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Chute de consommation à 8 nd</h3><div class="dem"><p>Expliquer et relever la consommation à 10 nd.</p></div><div class="corr"><p>À 8 nd, le bateau <span class="res">déjauge</span> : la coque sort de l'eau et sa traînée devient très faible. La puissance nécessaire chute brutalement, d'environ 4 kW à 1,3 kW.</p>
+<p>Figure 8 : <span class="res"><span class="fx">P(10 nd) ≈ 2 kW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Autonomie à 10 nd</h3><div class="dem"><p>Calculer l'autonomie avec une profondeur de décharge de 80 %.</p></div><div class="corr"><p><span class="fx">E<sub>utile</sub> = 0,8 × 5,7 = 4,56 kWh</span></p>
+<p><span class="res"><span class="fx">t = E<sub>utile</sub> / P</span></span> <span class="nw">→ <span class="fx">t = 4,56 / 2 ≈ 2,3 h</span></span></p>
+<p><span class="fx">2,3 h ≥ 2 h</span> : <span class="res">l'exigence 1.5 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Pont diviseur</h3><div class="dem"><p>Montrer que U<sub>CAN</sub> = 0,083·U<sub>BAT</sub> et justifier R<sub>1</sub> et R<sub>2</sub>.</p></div><div class="corr"><p>Le courant de sortie est nul (I = 0) : c'est un diviseur de tension. <span class="res"><span class="fx">U<sub>CAN</sub> = R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>) × U<sub>BAT</sub></span></span></p>
+<p><span class="fx">U<sub>CAN</sub> = 2 / (22 + 2) × U<sub>BAT</sub> = U<sub>BAT</sub> / 12 ≈ 0,083 × U<sub>BAT</sub></span></p>
+<p>La tension maximale de la batterie (charge 100 %) est de 56 V : <span class="fx">U<sub>CAN max</sub> = 0,083 3 × 56 ≈ 4,67 V &lt; 5 V</span> ✓.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Quantum et seuils (DR2)</h3><div class="dem"><p>Calculer q et compléter le tableau.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>ref</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 1 024 ≈ 4,88·10<sup>−3</sup> V</span></span></p>
+<p><span class="res"><span class="fx">N = U<sub>CAN</sub> / q</span></span> (partie entière)</p>
+<table><tr><th>Charge</th><th>U<sub>BAT</sub></th><th>U<sub>CAN</sub></th><th>N<sub>CAN</sub></th></tr>
+<tr><td>100 %</td><td>56 V</td><td>4,66 V</td><td>953</td></tr>
+<tr><td>50 %</td><td>50 V</td><td>4,17 V</td><td>853</td></tr>
+<tr><td>30 %</td><td>49 V</td><td>4,08 V</td><td>836</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Programme d'alerte (DR2)</h3><div class="dem"><p>Compléter et conclure.</p></div><div class="corr"><pre>Ncan = can.read()
+if Ncan &lt;= N30 :                       # N30 = 836
+    afficherMessage("Charge inférieure à 30 %")
+elif Ncan &lt;= N50 :                     # N50 = 853
+    afficherMessage("Charge inférieure à 50 %")
+else:
+    afficherMessage("Batterie suffisamment chargée")</pre>
+<p>Entre 50 % et 30 %, la tension ne varie que d'environ 1 V, soit <span class="fx">853 − 836 = 17</span> pas du CAN. Un pas correspond à <span class="fx">q / 0,083 3 ≈ 0,059 V</span> de batterie. <span class="res">Les deux seuils sont bien distincts, et l'alerte est possible.</span> En revanche, la courbe plate rend la mesure sensible au courant débité, ce qui donne une estimation approximative de la charge.</p></div></section>
+
+<h2>Sous-partie 3 – Contrôle de la direction</h2>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Nombre d'impulsions</h3><div class="dem"><p>Montrer que N = 250 pour une course du volant de −45° à +45°, et justifier les 8 bits.</p></div><div class="corr"><p><span class="res"><span class="fx">α<sub>codeur</sub> = r × α<sub>volant</sub></span></span> <span class="nw">→ <span class="fx">α<sub>codeur</sub> = 10 × 90 = 900° = 2,5 tr</span></span></p>
+<p><span class="fx">N = 2,5 × 100 = 250 impulsions</span></p>
+<p><span class="fx">2<sup>8</sup> − 1 = 255 ≥ 250</span> : <span class="res">un compteur de 8 bits suffit</span>, alors que 7 bits (127) seraient insuffisants.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Précision de l'angle</h3><div class="dem"><p>Vérifier la précision de 1°.</p></div><div class="corr"><p>Exigence 2.1.1 : précision de 1°.</p>
+<p><span class="res"><span class="fx">résolution = course du volant / N</span></span> <span class="nw">→ <span class="fx">résolution = 90 / 250 = 0,36°</span></span></p>
+<p><span class="fx">0,36° &lt; 1°</span> ✓.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Comptage et décomptage (DR3)</h3><div class="dem"><p>Valeurs de B et programme.</p></div><div class="corr"><p>Au front montant de A : en sens anti-horaire (comptage), <span class="res">B = 1</span> ; en sens horaire (décomptage), <span class="res">B = 0</span>.</p>
+<pre>def comptage_decomptage(N):
+    B = pinB.value()
+    if B == 0:
+        N = N - 1      # décomptage (horaire)
+    else:
+        N = N + 1      # comptage (anti-horaire)
+    return N</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Trame FSK (DR3)</h3><div class="dem"><p>Décoder la donnée.</p></div><div class="corr"><p>Une fréquence élevée code 1, une fréquence basse code 0. On lit dans l'ordre de transmission (LSB en premier) : 1 0 1 1 0 1 0 1.</p>
+<p>On réécrit du MSB au LSB : <span class="res">1010 1101<sub>2</sub> = 0xAD</span> (173).</p>
+<p>La donnée contient cinq bits à 1, un nombre impair : le bit de parité vaut <span class="res">1</span>, pour que le total de bits à 1 soit pair.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Durée d'une salve</h3><div class="dem"><p>Calculer la durée d'une salve de 4 informations et la fréquence.</p></div><div class="corr"><p><span class="fx">t<sub>info</sub> = 9 / 8 000 = 1,125 ms</span></p>
+<p>La transmission est continue, avec une pause de 10 ms après chaque information : <span class="res"><span class="fx">T = 4 × (t<sub>info</sub> + 10 ms)</span></span>, soit <span class="fx">T = 4 × 11,125 = 44,5 ms</span>.</p>
+<p><span class="res"><span class="fx">f = 1 / T</span></span> <span class="nw">→ <span class="fx">f = 1 / 0,044 5 ≈ 22,5 transmissions par seconde</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Exigence 2.2.1</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>L'exigence demande au moins 20 envois par seconde. <span class="fx">22,5 > 20</span> : <span class="res">la transmission est suffisante</span>.</p></div></section>
+
+</main>
+</body>
+</html>

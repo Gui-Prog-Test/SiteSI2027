@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 39 – Grand Éléphant des Machines de l'île</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 39 de Première sciences de l'ingénieur (Grand Éléphant des Machines de l'île) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 39 – Grand Éléphant des Machines de l'île</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03661-sujet39.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-39">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : déplacement sous les Nefs</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Pourquoi l'énergie électrique sous les Nefs ?</h3><div class="dem"><p>Indiquer deux critères qui justifient l'usage de l'énergie électrique sous les Nefs.</p></div><div class="corr"><ul>
+<li><span class="res">Aucun gaz d'échappement</span> dans un espace couvert où circule beaucoup de public : pas de pollution concentrée sous la toiture.</li>
+<li><span class="res">Fonctionnement silencieux</span> et sans vibrations, ce qui rend l'attraction plus agréable et facilite la sécurité (on entend les consignes).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Grandeurs effort / flux</h3><div class="dem"><p>Indiquer, sur chaque lien de puissance du DR1, les grandeurs effort et flux avec leur unité.</p></div><div class="corr"><table>
+<tr><th>Lien</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>Batteries → variateur</td><td>U (V), continue</td><td>I (A)</td></tr>
+<tr><td>Variateur → moteur</td><td>U (V), alternative triphasée de fréquence f</td><td>I (A)</td></tr>
+<tr><td>Moteur → réducteur</td><td>C<sub>m</sub> (N·m)</td><td>ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Réducteur → roue</td><td>C<sub>r</sub> (N·m)</td><td>ω<sub>r</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Roue → sol / châssis</td><td>F (N)</td><td>V (m·s<sup>−1</sup>)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Ligne droite</h3><div class="dem"><p>Indiquer si les deux roues arrière tournent à la même vitesse en ligne droite, puis calculer V<sub>I,2/1</sub>, Ω<sub>2/1</sub> et N<sub>d</sub>.</p></div><div class="corr"><p>En ligne droite, <span class="res">les deux roues arrière tournent à la même vitesse</span>.</p>
+<p><span class="fx">V<sub>I,2/1</sub> = V<sub>C,1/0</sub> = 3 km·h<sup>−1</sup> = 3 / 3,6 ≈ 0,833 m·s<sup>−1</sup></span> → <span class="res">V<sub>I,2/1</sub> ≈ 0,83 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">Ω<sub>2/1</sub> = V<sub>I,2/1</sub> / R<sub>roue</sub></span></span></p>
+<p><span class="fx">Ω<sub>2/1</sub> = 0,833 / 0,7 ≈ 1,19 rad·s<sup>−1</sup></span> → <span class="res">Ω<sub>2/1</sub> ≈ 1,19 rad·s<sup>−1</sup></span>, soit <span class="fx">N<sub>roue</sub> = 1,19 × 60 / (2π) ≈ 11,4 tr·min<sup>−1</sup></span>.</p>
+<p><span class="res"><span class="fx">N<sub>d</sub> = N<sub>roue</sub> / r</span></span></p>
+<p><span class="fx">N<sub>d</sub> = 11,37 × 115 ≈ 1 307 tr·min<sup>−1</sup></span> → <span class="res">N<sub>d</sub> ≈ 1 310 tr·min<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Virage : trajectoire de B</h3><div class="dem"><p>Indiquer si les deux roues arrière tournent à la même vitesse en virage, puis tracer la trajectoire de B sur le DR2.</p></div><div class="corr"><p><span class="res">Non</span> : en virage, la roue intérieure (gauche, B) parcourt un cercle plus petit que la roue extérieure (droite, C). Elle tourne donc moins vite.</p>
+<p>Le châssis tourne autour de O. On a OA = 20 m et AB = AC = 3 m, d'où :</p>
+<p><span class="fx">OB = 20 − 3 = 17 m</span> ; <span class="fx">OC = 20 + 3 = 23 m</span>.</p>
+<p>Trajectoire de B : <span class="res">arc de cercle de centre O et de rayon 17 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Vitesses de la roue gauche</h3><div class="dem"><p>Déterminer la vitesse du point B, puis calculer V<sub>J,3/1</sub>, Ω<sub>3/1</sub> et N<sub>g</sub>.</p></div><div class="corr"><p>Le châssis est en rotation autour de O : la vitesse d'un point est proportionnelle à sa distance à O.</p>
+<p><span class="res"><span class="fx">V<sub>B</sub> = V<sub>C</sub> · OB / OC</span></span></p>
+<p><span class="fx">V<sub>B</sub> = 3 × 17 / 23 ≈ 2,22 km·h<sup>−1</sup> ≈ 0,616 m·s<sup>−1</sup></span></p>
+<p>Sur le DR2 : <span class="fx">2,22 × 5 ≈ 11,1 cm</span>, perpendiculaire à OB, et le même sens que V<sub>C</sub>.</p>
+<p><span class="fx">V<sub>J,3/1</sub> = V<sub>B</sub> ≈ 0,616 m·s<sup>−1</sup></span> → <span class="res">V<sub>J,3/1</sub> ≈ 0,62 m·s<sup>−1</sup></span></p>
+<p><span class="fx">Ω<sub>3/1</sub> = 0,616 / 0,7 ≈ 0,880 rad·s<sup>−1</sup></span> → <span class="res">Ω<sub>3/1</sub> ≈ 0,88 rad·s<sup>−1</sup></span>, soit <span class="fx">N<sub>roue,g</sub> ≈ 8,40 tr·min<sup>−1</sup></span>.</p>
+<p><span class="fx">N<sub>g</sub> = 8,40 × 115 ≈ 966 tr·min<sup>−1</sup></span> → <span class="res">N<sub>g</sub> ≈ 970 tr·min<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Fréquences des variateurs</h3><div class="dem"><p>Compléter le tableau du DR3 avec les fréquences à programmer pour la ligne droite et le virage, puis indiquer si le variateur convient.</p></div><div class="corr"><p>La figure 7 donne la vitesse de la roue en fonction de la fréquence. On interpole linéairement entre les points relevés.</p>
+<ul>
+<li>11,37 tr·min<sup>−1</sup>, entre (33 Hz ; 8,6) et (50 Hz ; 13) : <span class="fx">f = 33 + (11,37 − 8,6) / 0,259 ≈ 43,7 Hz</span>.</li>
+<li>8,40 tr·min<sup>−1</sup>, entre (25 Hz ; 6,2) et (33 Hz ; 8,6) : <span class="fx">f = 25 + (8,40 − 6,2) / 0,30 ≈ 32,3 Hz</span>.</li>
+</ul>
+<table>
+<tr><th></th><th>Ligne droite – roue droite</th><th>Ligne droite – roue gauche</th><th>Virage – roue droite</th><th>Virage – roue gauche</th></tr>
+<tr><td>Vitesse moteur (tr·min<sup>−1</sup>)</td><td>1 307</td><td>1 307</td><td>1 307</td><td>966</td></tr>
+<tr><td>Fréquence (Hz)</td><td>≈ 44</td><td>≈ 44</td><td>≈ 44</td><td>≈ 32</td></tr>
+</table>
+<p>Les deux fréquences sont dans la plage 0 – 100 Hz : <span class="res">le variateur permet ces déplacements</span>.</p></div></section>
+
+<h2>Partie II – Commande : mouvement des yeux au réveil</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Analyse de la figure 8</h3><div class="dem"><p>Expliquer comment la paupière et l'iris simulent l'expression de l'éléphant, puis relever les durées et les angles extrêmes.</p></div><div class="corr"><p>Au réveil, la paupière cligne plusieurs fois et l'iris fait des allers-retours rapides de gauche à droite, ce qui évoque la méfiance. Ensuite, l'œil grand ouvert balaie lentement le décor, ce qui évoque la crainte.</p>
+<ul>
+<li>Ouverture : 0 → 50° en ≈ 0,5 s (0 à 500 ms), puis ≈ 0,8 à 0,9 s pour les ouvertures suivantes (2 000 à 2 900 ms, 4 200 à 5 000 ms).</li>
+<li>Fermeture : 50° → 0 en ≈ 0,5 s (500 à 1 000 ms, 3 700 à 4 200 ms).</li>
+<li>Fermée ≈ 1 s (1 000 à 2 000 ms), ouverte ≈ 0,8 s (2 900 à 3 700 ms), puis ouverte en continu à partir de 5 s.</li>
+<li>Angles extrêmes : <span class="res">paupière de 0 à 50°</span> ; <span class="res">iris de −72° à +72°</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Résolution du moteur pas à pas</h3><div class="dem"><p>Déterminer la résolution angulaire du moteur, c'est-à-dire l'angle parcouru à chaque pas.</p></div><div class="corr"><p><span class="res"><span class="fx">α<sub>pas</sub> = 360° / N<sub>pas/tour</sub></span></span></p>
+<p><span class="fx">α<sub>pas</sub> = 360 / 200 = 1,8°</span> → <span class="res">α = 1,8° par pas</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Nombre de pas et durée d'un pas</h3><div class="dem"><p>Calculer le nombre de pas de la position médiane à l'extrême gauche, puis de l'extrême gauche à l'extrême droite, et la durée d'un pas.</p></div><div class="corr"><p>Médiane → extrême gauche : <span class="fx">N<sub>1</sub> = 72 / 1,8 = 40 pas</span> → <span class="res">40 pas</span></p>
+<p>Extrême gauche → extrême droite : <span class="fx">N<sub>2</sub> = 144 / 1,8 = 80 pas</span> → <span class="res">80 pas</span></p>
+<p><span class="res"><span class="fx">t<sub>pas</sub> = Δt / N<sub>2</sub></span></span></p>
+<p><span class="fx">t<sub>pas</sub> = 2 / 80 = 0,025 s = 25 ms</span> → <span class="res">t = 25 ms par pas</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Algorithme de l'iris</h3><div class="dem"><p>Compléter les trois parties de l'algorithme du DR4, de 5 s après le réveil jusqu'à l'arrêt en position médiane.</p></div><div class="corr"><pre>Début
+# initialisation – iris en position médiane
+Compteur ← 0
+t ← 25                       # ms par pas
+Attendre 5 000 ms            # partie 1 : à t = 5 s après le réveil
+# rotation vers l'extrême gauche (1 s)
+Pour Compteur de 0 à NbMin (−40)
+    rotationAntiHoraire(t)
+FinPour
+# rotation de la gauche vers la droite (2 s)   partie 2 : à t = 6 s
+Pour Compteur de NbMin à NbMax                 # 80 pas
+    rotationHoraire(t)
+FinPour
+# retour au milieu (1 s)                        partie 3 : à t = 8 s
+Pour Compteur de NbMax à 0                      # 40 pas
+    rotationAntiHoraire(t)
+FinPour
+Fin                                             # iris médian à t = 9 s</pre>
+<p><em>Le commentaire du DR4 « de la gauche au milieu » désigne en fait le retour de l'extrême droite vers le milieu.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Écarts de performance</h3><div class="dem"><p>Quantifier les écarts d'amplitude et de durée entre le déplacement attendu et le déplacement mesuré de l'iris, puis proposer une correction de l'algorithme.</p></div><div class="corr"><p>Amplitudes : ±72° dans les deux cas, donc <span class="res">aucun écart d'amplitude</span>.</p>
+<p>Durées pour le mouvement lent :</p>
+<table>
+<tr><th>Phase</th><th>Attendu</th><th>Mesuré</th><th>Écart</th></tr>
+<tr><td>0 → −72°</td><td>1,0 s (5 000 → 6 000 ms)</td><td>1,4 s (5 000 → 6 400 ms)</td><td>+0,4 s (+40 %)</td></tr>
+<tr><td>−72° → +72°</td><td>2,0 s (6 000 → 8 000 ms)</td><td>2,1 s (6 400 → 8 500 ms)</td><td>+0,1 s (+5 %)</td></tr>
+<tr><td>+72° → 0</td><td>1,0 s</td><td>1,0 s (8 500 → 9 500 ms)</td><td>0</td></tr>
+<tr><td>Total</td><td>4,0 s</td><td>4,5 s</td><td><span class="res">+0,5 s (+12,5 %)</span></td></tr>
+</table>
+<p>Les mouvements rapides vers 3 000 ms sont eux aussi décalés d'environ 100 à 150 ms.</p>
+<p>Le mouvement réel est en retard : la durée réelle d'un pas dépasse la valeur programmée, à cause du temps d'exécution des instructions et de l'inertie de l'œil.</p>
+<p>Corrections possibles :</p>
+<ul>
+<li>réduire t pour compenser, par exemple ≈ 22 ms au lieu de 25 ms ;</li>
+<li>cadencer les pas avec une base de temps matérielle (timer) plutôt qu'une temporisation logicielle ;</li>
+<li>ajouter une rampe d'accélération pour éviter les pertes de pas au démarrage.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

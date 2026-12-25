@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Bateau amorceur Feed'O (Mayotte – Liban 2022 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Bateau amorceur Feed'O, Mayotte – Liban 2022 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Mayotte – Liban 2022 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Bateau amorceur Feed'O</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-mayotte-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Maniabilité du bateau (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Volume d'eau déplacé</h3><div class="dem"><p>À partir de la poussée d'Archimède, calculer le volume d'eau déplacé par le bateau à vide, puis le volume par flotteur.</p></div><div class="corr"><p>À l'équilibre : <span class="fx">P<sub>arch</sub> = M<sub>vide</sub>·g</span>, soit <span class="fx">V<sub>im</sub>·ρ<sub>eau</sub>·g = M<sub>vide</sub>·g</span>.</p>
+<p><span class="res"><span class="fx">V<sub>im</sub> = M<sub>vide</sub> / ρ<sub>eau</sub></span></span> <span class="nw">→ <span class="fx">V<sub>im</sub> = 5,5 / 999,5 ≈ 5,50·10<sup>−3</sup> m³ = 5,50 dm³</span></span></p>
+<p><span class="fx">V<sub>flotteur</sub> = V<sub>im</sub> / 4 = 5,50 / 4 ≈ 1,38 dm³</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Tirant d'eau à vide</h3><div class="dem"><p>Déterminer le tirant d'eau du bateau à vide (figure 4).</p></div><div class="corr"><p>Lecture sur la figure 4 pour 1,38 dm³ par flotteur : <span class="res">h<sub>vide</sub> ≈ 67 mm</span>. C'est bien supérieur à 60 mm : les hélices restent immergées.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Charge utile maximale</h3><div class="dem"><p>Relever le volume limite d'eau déplacée, puis vérifier l'exigence Id 1.2.1 (charge utile de 3,5 kg).</p></div><div class="corr"><p>Tirant d'eau maximal 130 mm : figure 4, <span class="fx">V<sub>flotteur</sub> ≈ 3,05 dm³</span>, d'où <span class="fx">V<sub>max</sub> = 4 × 3,05 = 12,2 dm³</span>.</p>
+<p><span class="res"><span class="fx">M<sub>charge</sub> = V<sub>max</sub>·ρ<sub>eau</sub> − M<sub>vide</sub></span></span> <span class="nw">→ <span class="fx">M<sub>charge</sub> = 12,2·10<sup>−3</sup> × 999,5 − 5,5 ≈ 6,7 kg</span></span></p>
+<p><span class="fx">6,7 kg ≥ 3,5 kg</span> : <span class="res">l'exigence Id 1.2.1 est satisfaite</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Traînée et régime moteur</h3><div class="dem"><p>Déterminer la traînée totale des 4 flotteurs dans le cas le plus défavorable (2 m·s<sup>−1</sup>, 130 mm), puis le régime des moteurs, et conclure.</p></div><div class="corr"><p>Figure 7, v = 2 m·s<sup>−1</sup> et h = 130 mm : ≈ 6 N par flotteur. <span class="res"><span class="fx">T<sub>hydro</sub> = 4 × 6 ≈ 24 N</span></span> (le corrigé officiel lit 5,9 N, soit 23,6 N).</p>
+<p>À vitesse constante, la poussée compense la traînée. Pour 2 moteurs : <span class="fx">F<sub>mot</sub> = 23,6 / 2 ≈ 11,8 N</span>.</p>
+<p>Figure 6 : 11,8 N correspond à <span class="res">N<sub>mot</sub> ≈ 8 700 tr·min<sup>−1</sup></span>. Le corrigé officiel donne 9 700 tr·min<sup>−1</sup>.</p>
+<p>Dans les deux cas, <span class="fx">N<sub>mot</sub> &lt; 10 560 tr·min<sup>−1</sup></span> : <span class="res">la propulsion convient</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Poussées bâbord et tribord</h3><div class="dem"><p>Appliquer le principe fondamental de la statique en O pour calculer F<sub>bâb</sub> et F<sub>tri</sub>.</p></div><div class="corr"><p>Le mouvement est rectiligne uniforme, donc on applique le PFS.</p>
+<p>Résultante sur x⃗ : <span class="res"><span class="fx">F<sub>bâb</sub> + F<sub>tri</sub> − T<sub>bâb</sub> − T<sub>tri</sub> = 0</span></span>, d'où <span class="fx">F<sub>bâb</sub> + F<sub>tri</sub> = 5,3 + 4,2 = 9,5 N</span>.</p>
+<p>Moment en O sur z⃗ (bras de levier : 544/2 = 272 mm pour les moteurs, 420/2 = 210 mm pour les traînées) :</p>
+<p><span class="res"><span class="fx">0,272·(F<sub>tri</sub> − F<sub>bâb</sub>) + 0,210·(T<sub>bâb</sub> − T<sub>tri</sub>) = 0</span></span>, d'où <span class="fx">F<sub>bâb</sub> − F<sub>tri</sub> = 0,210 × 1,1 / 0,272 ≈ 0,85 N</span>.</p>
+<p>On en déduit <span class="res"><span class="fx">F<sub>bâb</sub> ≈ 5,17 N</span></span> et <span class="res"><span class="fx">F<sub>tri</sub> ≈ 4,33 N</span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Régimes des moteurs</h3><div class="dem"><p>Déterminer avec la figure 6 la vitesse de rotation de chaque moteur pour F<sub>bâb</sub> = 5,5 N et F<sub>tri</sub> = 4,5 N.</p></div><div class="corr"><p>Lecture sur la figure 6 : <span class="res">N<sub>bâb</sub> ≈ 5 800 tr·min<sup>−1</sup></span> et <span class="res">N<sub>tri</sub> ≈ 5 300 tr·min<sup>−1</sup></span>. Le moteur du côté le plus enfoncé tourne plus vite.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Choix du réglage PI</h3><div class="dem"><p>Choisir le meilleur des trois réglages du correcteur (figure 12), en justifiant.</p></div><div class="corr"><p>Consigne : 10°. Erreur statique &lt; 2°, donc valeur finale entre 8° et 12°. Dépassement d &lt; 35 % de 10°, donc pic &lt; 13,5°.</p>
+<ul>
+<li>Réglage 1 : valeur finale ≈ 4,5°, erreur ≈ 5,5° ✗</li>
+<li>Réglage 2 : valeur finale ≈ 9,5° ✓ ; pic ≈ 13,1°, soit d ≈ 31 % ✓</li>
+<li>Réglage 3 : pic ≈ 14,4°, soit d ≈ 44 % ✗</li>
+</ul>
+<p><span class="res">Le réglage 2 convient.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Bilan de la sous-partie 1</h3><div class="dem"><p>Conclure sur les capacités du bateau en flottabilité, propulsion et pilotage.</p></div><div class="corr"><p>Flottabilité : jusqu'à ≈ 6,7 kg de charge, contre 3,5 kg exigés. Propulsion : régime inférieur au maximum dans le cas le plus défavorable. Pilotage : un réglage du PI respecte précision et dépassement. <span class="res">Le bateau est manœuvrable sur le plan d'eau.</span></p></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Reconnaissance du fond</h2>
+
+<section class="q"><h3><span class="num">Question 9</span>Durée du sondage manuel</h3><div class="dem"><p>Estimer le temps nécessaire au pêcheur pour avoir une vue d'ensemble de sa zone en sondant à la main.</p></div><div class="corr"><p><span class="res"><span class="fx">t = n<sub>lancers</sub> × t<sub>lancer</sub></span></span> <span class="nw">→ <span class="fx">t = 14 × 5 = 70 min</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Champ de détection de l'échosondeur</h3><div class="dem"><p>Donner la profondeur maximale (figure 16), puis calculer le rayon R du faisceau large et la surface du champ de détection, et vérifier les exigences.</p></div><div class="corr"><p>Profondeur maximale lue : <span class="res">P ≈ 8 m</span>. Demi-angle du faisceau large : 30°.</p>
+<p><span class="res"><span class="fx">R = P·tan α</span></span> <span class="nw">→ <span class="fx">R = 8 × tan 30° ≈ 4,62 m</span></span></p>
+<p><span class="res"><span class="fx">S = π·R²</span></span> <span class="nw">→ <span class="fx">S = π × 4,62² ≈ 67 m²</span></span></p>
+<p><span class="fx">8 m &lt; 10 m</span> (Id 1.6.1) et <span class="fx">67 m² &lt; 100 m²</span> (Id 1.6.2) : <span class="res">les exigences sont respectées</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Nombre de points</h3><div class="dem"><p>Calculer le nombre total de points GPS à atteindre pour balayer la zone.</p></div><div class="corr"><p>Les allers-retours sont espacés de 10 m (environ le diamètre du champ, 2R ≈ 9,2 m). Sur BC = 107 m : <span class="fx">107 / 10 = 10,7</span>, soit 10 points intermédiaires de chaque côté (B1 à B10 et A1 à A10).</p>
+<p><span class="res"><span class="fx">N = 2 × 10 + 4 = 24 points</span></span> (A, B, C et D compris).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Algorigramme de balayage (DR1)</h3><div class="dem"><p>Compléter l'algorigramme du DR1 avec les actions (avancer, pivoter à droite, pivoter à gauche) et le test manquant.</p></div><div class="corr"><ul>
+<li>Si cap_actuel = cap_à_suivre : <span class="res">Avancer</span>.</li>
+<li>Sinon, test <span class="res">cap_actuel > cap_à_suivre ?</span> Oui : <span class="res">pivoter à gauche</span> (le cap diminue). Non : <span class="res">pivoter à droite</span> (le cap augmente).</li>
+</ul>
+<p>Le cap est compté dans le sens horaire depuis le nord. Le corrigé officiel inverse les deux branches ; une copie cohérente avec le test choisi doit être acceptée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Distance et durée du balayage</h3><div class="dem"><p>Calculer la distance totale parcourue (balayage puis retour au départ), la comparer à l'exigence, puis en déduire la durée de la cartographie.</p></div><div class="corr"><p>Il y a 12 longueurs de 94 m : A→B, 10 allers-retours intermédiaires, puis C→D. Les déplacements transversaux cumulés valent BC = 107 m. Le retour D→A fait 107 m.</p>
+<p><span class="res"><span class="fx">d = 12·AB + BC + DA</span></span> <span class="nw">→ <span class="fx">d = 12 × 94 + 107 + 107 = 1 342 m</span></span></p>
+<p><span class="fx">1 342 m &lt; 3 600 m</span> (Id 1.5.2) ✓</p>
+<p><span class="res"><span class="fx">t = d / v<sub>moy</sub></span></span> <span class="nw">→ <span class="fx">t = 1 342 / 1,5 ≈ 895 s ≈ 15 min</span></span></p>
+<p>Le corrigé officiel (1 054 m, 11,7 min) oublie une partie des longueurs. La conclusion reste la même.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Intérêt du bateau sondeur</h3><div class="dem"><p>Quantifier et conclure sur les avantages du bateau sondeur par rapport au sondage manuel, en temps et en connaissance du fond.</p></div><div class="corr"><p>Temps : <span class="fx">70 / 15 ≈ 4,7</span> : <span class="res">environ 5 fois plus rapide</span>.</p>
+<p>Connaissance du fond : la cartographie est continue et complète (relief, nature du fond, obstacles, poissons), au lieu de 14 profils ponctuels.</p></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Autonomie du bateau</h2>
+
+<section class="q"><h3><span class="num">Question 15</span>Diagramme de blocs internes (DR2)</h3><div class="dem"><p>Compléter le DR2 avec les types d'énergie, les efforts et les flux de la chaîne de puissance.</p></div><div class="corr"><ul>
+<li>Batteries → variateur : électrique, effort U (V), flux I (A).</li>
+<li>Variateur → moteur : électrique modulée, U (V), I (A).</li>
+<li>Moteur → arbre → hélices : mécanique de rotation, effort C (N·m), flux ω (rad·s<sup>−1</sup>).</li>
+<li>Hélices → eau : mécanique de translation, effort F (N), flux V (m·s<sup>−1</sup>).</li>
+<li>Télécommande → récepteur : information, signal radio 2,4 GHz (modulation GFSK) issu du joystick.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 16</span>Puissance électrique globale</h3><div class="dem"><p>Calculer la puissance électrique globale du bateau à partir de la figure 20.</p></div><div class="corr"><p>On utilise <span class="fx">P = U·I</span> pour chaque élément embarqué en mode automatique :</p>
+<ul>
+<li>GPS : <span class="fx">3,3 × 0,032 ≈ 0,11 W</span> ; carte électronique : <span class="fx">5 × 0,05 = 0,25 W</span></li>
+<li>Sondeur : <span class="fx">12 × 0,25 = 3 W</span> ; récepteur : <span class="fx">3,3 × 0,012 ≈ 0,04 W</span></li>
+<li>Variateurs : <span class="fx">2 × 5 = 10 W</span> ; moteurs : <span class="fx">2 × 12 × 8 = 192 W</span></li>
+</ul>
+<p><span class="res"><span class="fx">P<sub>tot</sub> ≈ 205,4 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Poids des moteurs</h3><div class="dem"><p>Montrer que la puissance des moteurs brushless est prépondérante.</p></div><div class="corr"><p><span class="res"><span class="fx">192 / 205,4 ≈ 93,5 %</span></span> de la puissance totale pour les moteurs seuls (≈ 98 % avec les variateurs). Les autres éléments sont négligeables.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 18</span>Énergie embarquée</h3><div class="dem"><p>Déterminer la quantité d'énergie électrique disponible dans le bateau.</p></div><div class="corr"><p>Deux batteries LiPo de 12 V – 6 A·h :</p>
+<p><span class="res"><span class="fx">E = n·U·Q</span></span> <span class="nw">→ <span class="fx">E = 2 × 12 × 6 = 144 W·h = 144 × 3 600 ≈ 518 kJ</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 19</span>Autonomie théorique</h3><div class="dem"><p>Calculer le temps de fonctionnement théorique, puis justifier l'usage de deux batteries.</p></div><div class="corr"><p><span class="res"><span class="fx">t = E / P<sub>tot</sub></span></span> <span class="nw">→ <span class="fx">t = 144 / 205,4 ≈ 0,70 h ≈ 42 min</span></span></p>
+<p>Les deux batteries sont <span class="res">en parallèle</span> : la tension reste de 12 V et la capacité double. Avec une seule batterie, on n'aurait que ≈ 21 min, moins que les 40 min exigées (Id 1.4.1).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 20</span>Distance possible et conclusion</h3><div class="dem"><p>Déterminer la distance parcourue à vitesse moyenne dans ces conditions, puis conclure sur les exigences d'autonomie.</p></div><div class="corr"><p><span class="res"><span class="fx">d = v<sub>moy</sub>·t</span></span> <span class="nw">→ <span class="fx">d = 1,5 × 0,70 × 3 600 ≈ 3 790 m</span></span></p>
+<p>Autonomie : 42 min > 40 min (Id 1.4.1) ✓. Le bateau peut parcourir plus que les 3 600 m de mission maximale (Id 1.5.2), et largement les ≈ 1 342 m de la cartographie. <span class="res">Les exigences d'autonomie sont satisfaites</span>, avec une marge réduite.</p></div></section>
+
+</main>
+</body>
+</html>

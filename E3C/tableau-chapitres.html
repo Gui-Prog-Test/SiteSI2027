@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sujets E3C – chapitres traités</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1c2033; --mute:#5b6275; --line:#e3e6ef;
+    --p1:#2f6fdf; --p1-soft:#e8f0fd; --t:#8a4fd8; --t-soft:#f2ebfc; --hl:#fff6d6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:28px 32px 8px;max-width:1500px;margin:auto}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--mute);margin:0 0 18px;max-width:900px}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+  .bar input{padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:260px;background:#fff}
+  .bar button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;cursor:pointer}
+  .bar button:hover{border-color:var(--p1)}
+  .legend{display:flex;gap:16px;color:var(--mute);font-size:14px;align-items:center;flex-wrap:wrap}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+  .d2{background:var(--p1)} .d1{border:2px solid var(--p1);background:#fff}
+  .filtre{font-size:14px;color:var(--ink);background:var(--hl);padding:4px 10px;border-radius:6px;display:none}
+  main{max-width:1500px;margin:auto;padding:0 32px 40px}
+  .wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;max-height:80vh}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+  thead th{position:sticky;background:#fff;z-index:2}
+  thead tr:first-child th{top:0;height:32px}
+  thead tr:nth-child(2) th{top:32px}
+  th.grp{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+  th.g1{background:var(--p1)} th.gt{background:var(--t)}
+  th.chap{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;font-weight:600;cursor:pointer;vertical-align:bottom;padding:8px 4px}
+  th.chap:hover{background:var(--hl)}
+  th.chap.actif{background:var(--hl);color:#9a6b00}
+  th.chap.term{color:var(--t)}
+  th.left,td.left{text-align:left}
+  td.sys{font-weight:600;background:#fbfcfe;white-space:normal;min-width:190px;max-width:240px;border-right:1px solid var(--line)}
+  td.num a{color:var(--p1);text-decoration:none;font-weight:600}
+  td.num a:hover{text-decoration:underline}
+  td.c{width:34px}
+  td.c.v2::after{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--p1)}
+  td.c.v1::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--p1)}
+  td.c.term.v2::after{background:var(--t)} td.c.term.v1::after{border-color:var(--t)}
+  td.c.colact{background:var(--hl)}
+  td.nb{color:var(--mute);font-size:13px}
+  tbody tr:hover td{background:#f3f6fd}
+  tbody tr:hover td.sys{background:#f3f6fd}
+  tfoot td{position:sticky;bottom:0;background:#fff;font-weight:700;border-top:2px solid var(--line)}
+  .sep td{border-top:2px solid #cfd5e4}
+  .note{color:var(--mute);font-size:13px;margin-top:14px;max-width:1000px}
+  @media print{.bar{display:none} .wrap{max-height:none;overflow:visible} thead th,tfoot td{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sujets E3C de Première – chapitres traités</h1>
+  <p class="sub">Les 79 sujets du répertoire <strong>E3C</strong>, regroupés par produit étudié. Chaque colonne correspond à un chapitre du site. Cliquer sur un nom de chapitre filtre les sujets qui le traitent ; cliquer sur un numéro ouvre le sujet.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Rechercher un produit ou un n° de sujet…">
+    <button id="raz" type="button">Tout afficher</button>
+    <span class="filtre" id="filtre"></span>
+  </div>
+  <div class="legend">
+    <span><span class="dot d2"></span>chapitre au cœur d'une partie du sujet</span>
+    <span><span class="dot d1"></span>chapitre abordé (une ou deux questions)</span>
+    <span style="color:var(--t)">■ colonnes violettes : chapitres de Terminale qui apparaissent déjà en Première</span>
+  </div>
+</header>
+<main>
+  <div class="wrap"><table id="tab"></table></div>
+  <p class="note">Classement établi d'après les questions des deux exercices de chaque sujet (étude d'une performance, puis commande du fonctionnement). Les sujets d'un même produit partagent souvent un exercice : leur différence apparaît dans les colonnes. La colonne « Écarts de performances » est cochée quand une question demande de quantifier ou d'interpréter un écart entre performances attendue, mesurée et simulée.</p>
+</main>
+<script>
+const CHAPS = [
+  ["sysml","Analyse fonctionnelle et SysML",0,"SysML"],
+  ["chaines","Chaînes de puissance et d'information",0,"Chaînes puiss./info"],
+  ["energie","Énergie, puissance, rendement",0,"Énergie, rendement"],
+  ["statique","Statique du solide",0,"Statique"],
+  ["liaisons","Liaisons et schéma cinématique",0,"Liaisons"],
+  ["cinematique","Cinématique",0,"Cinématique"],
+  ["transmetteurs","Transmetteurs de puissance",0,"Transmetteurs"],
+  ["mcc","Moteur à courant continu et hacheur",0,"Moteur CC, hacheur"],
+  ["numerisation","Numérisation de l'information",0,"Numérisation"],
+  ["programmation","Programmation et algorithmique",0,"Programmation"],
+  ["reseaux","Réseaux et transmission",0,"Réseaux"],
+  ["asservissements","Asservissements",1,"Asservissements"],
+  ["ecarts","Écarts de performances",1,"Écarts de perf."]
+];
+// [n° de sujet, code du fichier, codes par chapitre dans l'ordre de CHAPS (0 absent, 1 abordé, 2 au cœur)]
+const PRODUITS = [
+  ["Télescope Stellina", [[1,"03203","0102002012200"],[2,"03204","0102002021200"],[3,"03205","0000012012201"],[4,"03206","0000012021201"]]],
+  ["Monture équatoriale motorisée de télescope", [[5,"03207","1020021012000"],[6,"03208","0001212002000"],[7,"03209","0000021002000"],[8,"03210","1021212012000"]]],
+  ["Lanceur de balles de tennis de table RoboPro", [[9,"03211","1010220102001"]]],
+  ["Robot de manutention Effibot", [[10,"03212","1112020012000"],[11,"03213","0101020022000"],[12,"03634","0002020022000"],[13,"03635","1111020012000"]]],
+  ["Robot tondeuse", [[14,"03636","1000021012001"],[15,"03637","0022000122101"]]],
+  ["Moto électrique (suspension arrière)", [[16,"03638","1001220021000"]]],
+  ["Catamaran électro-solaire", [[17,"03639","0012010002200"],[18,"03640","1220000002000"]]],
+  ["Trottinette électrique", [[19,"03641","0221010020000"],[20,"03642","1020000002201"]]],
+  ["Voiture électrique pour enfants", [[21,"03643","0100020012001"],[22,"03644","0120000102001"]]],
+  ["Diffuseur de parfum automatique", [[23,"03645","0120000002001"],[24,"03646","2020212012000"]]],
+  ["Stepper (appareil de fitness)", [[25,"03647","1010220021100"],[26,"03648","0021020022001"]]],
+  ["Pergola bioclimatique", [[27,"03649","0122000012000"],[28,"03650","0111000222000"]]],
+  ["Distributeur de nourriture Surefeed", [[29,"03651","1100212011101"],[30,"03652","0010000222000"]]],
+  ["Nettoyeur de lunettes Boboptic", [[31,"03653","1010202012200"],[32,"03654","1100212020000"]]],
+  ["Phare d'appoint de moto iZ-Night", [[33,"03655","1000000022000"],[34,"03656","0120000021000"]]],
+  ["Collecteur de gobelets réutilisables", [[35,"03657","1100022021100"],[36,"03658","0001021102000"]]],
+  ["Dérailleur électronique de vélo", [[37,"03659","1000021002001"]]],
+  ["Frein de VTT à commande électronique", [[38,"03660","0100000022000"]]],
+  ["Grand Éléphant des Machines de l'île", [[39,"03661","0210021002001"],[40,"03662","0020111112000"]]],
+  ["Robot motorisé pour prise de vues", [[41,"03663","0000221201001"],[42,"03665","1102000212000"]]],
+  ["Gyropode (hoverboard)", [[43,"03666","2020020002001"],[44,"03668","2020010002001"],[45,"03669","2100020012010"],[46,"03672","2110010012000"]]],
+  ["Trottinette électrique M365", [[47,"03734","0022010012000"],[48,"03735","0020010012001"]]],
+  ["Bras robotisé d'assistance", [[49,"03736","1100221021001"],[50,"03737","1010221022000"],[51,"03738","0121000021001"],[52,"03739","1021000022001"]]],
+  ["Portail coulissant solaire", [[53,"03753","0220000020000"],[54,"03760","2000020001001"],[55,"03768","2220010001000"],[56,"03791","1000020020001"]]],
+  ["Skateboard électrique", [[57,"03797","1002001222001"],[58,"03800","1102001200002"],[59,"03813","0100020200001"],[60,"03824","0000020222000"]]],
+  ["Roue électrique Rool'in (VAE)", [[61,"03826","0120010012010"],[62,"03831","2120010002000"],[63,"03835","1200110012010"],[64,"03836","2200110002000"]]],
+  ["Trains autonomes d'Île-de-France", [[65,"03837","0001100021201"],[66,"03838","1001100012101"],[67,"03839","1120020011201"],[68,"03840","2120020002101"]]],
+  ["Planche e-surf (foil électrique)", [[69,"03842","0012010112000"],[70,"03843","0012010022000"],[71,"03844","0012010022000"],[72,"03845","0012010112000"]]],
+  ["Distributeur de savon automatique", [[73,"03863","1110201002000"],[74,"03873","1020201002000"],[75,"03880","0102002102000"],[76,"03887","0022002102000"]]],
+  ["Imprimante 3D", [[77,"03895","0100021002001"],[78,"03901","0111011022000"],[79,"03906","0110021022000"]]]
+];
+
+const tab = document.getElementById("tab");
+let filtreChap = -1;
+
+function construire(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let h = "<thead><tr><th class='left' rowspan='2'>Produit</th><th rowspan='2'>Sujet</th>";
+  const nP = CHAPS.filter(c=>!c[2]).length, nT = CHAPS.length - nP;
+  h += `<th class='grp g1' colspan='${nP}'>Première</th><th class='grp gt' colspan='${nT}'>Terminale</th><th rowspan='2'>Nb</th></tr><tr>`;
+  CHAPS.forEach((c,i)=>{ h += `<th class="chap${c[2]?' term':''}${i===filtreChap?' actif':''}" data-i="${i}" title="Filtrer : ${c[1]}">${c[3]}</th>`; });
+  h += "</tr></thead><tbody>";
+  const totaux = CHAPS.map(()=>0); let nSujets = 0;
+  PRODUITS.forEach(([nom, sujets])=>{
+    const vis = sujets.filter(([n,,code])=>{
+      if (filtreChap>=0 && code[filtreChap]==="0") return false;
+      if (q && !(nom.toLowerCase().includes(q) || String(n)===q.replace(/\D/g,""))) return false;
+      return true;
+    });
+    vis.forEach(([n,f,code],k)=>{
+      if (code.length!==CHAPS.length) console.warn("Code invalide pour le sujet", n);
+      nSujets++;
+      h += `<tr${k===0?' class="sep"':''}>`;
+      if (k===0) h += `<td class="sys left" rowspan="${vis.length}">${nom}</td>`;
+      h += `<td class="num"><a href="G1SSCIN${f}-sujet${n}.pdf" target="_blank" title="Ouvrir le sujet ${n}">${n}</a></td>`;
+      let nb = 0;
+      CHAPS.forEach((c,i)=>{
+        const v = code[i];
+        if (v!=="0"){ nb++; totaux[i]++; }
+        h += `<td class="c${c[2]?' term':''}${v!=="0"?' v'+v:''}${i===filtreChap?' colact':''}" title="${v==="2"?"Au cœur : ":v==="1"?"Abordé : ":""}${v!=="0"?c[1]:""}"></td>`;
+      });
+      h += `<td class="nb">${nb}</td></tr>`;
+    });
+  });
+  h += `</tbody><tfoot><tr><td class="left">Nombre de sujets</td><td>${nSujets}</td>`;
+  totaux.forEach((t,i)=>{ h += `<td${i===filtreChap?' class="colact"':''}>${t}</td>`; });
+  h += "<td></td></tr></tfoot>";
+  tab.innerHTML = h;
+  tab.querySelectorAll("th.chap").forEach(th=>th.addEventListener("click",()=>{
+    const i = +th.dataset.i; filtreChap = (filtreChap===i) ? -1 : i; majFiltre(); construire();
+  }));
+}
+function majFiltre(){
+  const el = document.getElementById("filtre");
+  if (filtreChap<0){ el.style.display="none"; return; }
+  el.style.display="inline-block";
+  el.textContent = "Filtre : " + CHAPS[filtreChap][1] + " (cliquer à nouveau sur la colonne pour l'enlever)";
+}
+document.getElementById("q").addEventListener("input",construire);
+document.getElementById("raz").addEventListener("click",()=>{ filtreChap=-1; document.getElementById("q").value=""; majFiltre(); construire(); });
+construire();
+</script>
+</body>
+</html>

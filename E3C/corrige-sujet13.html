@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 13 – Robot de manutention Effibot</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 13 de Première sciences de l'ingénieur (Robot de manutention Effibot) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 13 – Robot de manutention Effibot</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03635-sujet13.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-13">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : suivi du piéton en virage</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Grandeurs de puissance et rôle du réducteur</h3><div class="dem"><p>Compléter le DR1 avec les grandeurs effort (bleu) et flux (rouge) et leurs unités, puis définir la fonction du réducteur.</p></div><div class="corr"><table>
+<tr><th>Liaison entre blocs</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>Batterie → moteur de traction</td><td>tension U (V)</td><td>courant I (A)</td></tr>
+<tr><td>Moteur → réducteur</td><td>couple C<sub>m</sub> (N·m)</td><td>vitesse angulaire ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Réducteur → roue</td><td>couple C<sub>r</sub> (N·m)</td><td>vitesse angulaire ω<sub>r</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Roue → Effibot en mouvement</td><td>force F (N)</td><td>vitesse V (m·s<sup>−1</sup>)</td></tr>
+</table>
+<p>Le réducteur (r = 1/40) <span class="res">adapte l'énergie mécanique : il réduit la vitesse angulaire et augmente le couple</span> transmis à la roue.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Mouvements et vitesse maximale</h3><div class="dem"><p>Définir le mouvement du robot et la trajectoire de G<sub>e</sub> pour les trois phases, puis calculer la vitesse maximale en phase 1.</p></div><div class="corr"><ul>
+<li>Phase 1 : <span class="res">translation rectiligne</span> ; trajectoire de G<sub>e</sub> : segment de droite.</li>
+<li>Phase 2 : <span class="res">rotation d'axe (O<sub>1</sub>, y)</span> ; trajectoire de G<sub>e</sub> : arc de cercle de centre O<sub>1</sub>, de rayon R.</li>
+<li>Phase 3 : <span class="res">translation rectiligne</span> (sens opposé) ; trajectoire de G<sub>e</sub> : segment de droite.</li>
+</ul>
+<p>Vitesse de la roue : <span class="fx">N<sub>roue</sub> = r · N<sub>mot</sub> = 3 500 / 40 = 87,5 tr·min<sup>−1</sup></span>, soit <span class="fx">ω<sub>roue</sub> = 2π · N<sub>roue</sub> / 60 = 2π × 87,5 / 60 ≈ 9,16 rad·s<sup>−1</sup></span>.</p>
+<p>Sans patinage : <span class="fx">V = ω<sub>roue</sub> · D/2 = 9,16 × 0,365 / 2 ≈ 1,67 m·s<sup>−1</sup></span>, soit <span class="fx">1,67 × 3,6 ≈ 6,0 km·h<sup>−1</sup></span> → <span class="res">V<sub>max</sub> ≈ 1,67 m·s<sup>−1</sup> ≈ 6 km·h<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Rayons et vitesses des roues</h3><div class="dem"><p>Exprimer R<sub>A</sub> et R<sub>B</sub> en fonction de R et e, puis les vitesses de A et B en fonction de θ̇<sub>10</sub>, R et e.</p></div><div class="corr"><p>A est à l'extérieur du virage, B à l'intérieur, à e/2 de part et d'autre de G<sub>e</sub> :</p>
+<p><span class="res"><span class="fx">R<sub>A</sub> = R + e/2</span></span> et <span class="res"><span class="fx">R<sub>B</sub> = R − e/2</span></span></p>
+<p>En rotation autour de O<sub>1</sub> : <span class="res"><span class="fx">‖V<sub>A∈1/R0</sub>‖ = θ̇<sub>10</sub> · (R + e/2)</span></span> et <span class="res"><span class="fx">‖V<sub>B∈1/R0</sub>‖ = θ̇<sub>10</sub> · (R − e/2)</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Vitesse de rotation de la roue droite</h3><div class="dem"><p>Établir l'hypothèse qui permet d'écrire θ̇<sub>21</sub> = ‖V<sub>A∈1/R0</sub>‖ / (D/2), puis montrer que θ̇<sub>21</sub> = θ̇<sub>10</sub>·(2R + e)/D.</p></div><div class="corr"><p>Hypothèse : <span class="res">roulement sans glissement en A</span>, donc <span class="fx">V<sub>A∈2/R0</sub> = 0</span>.</p>
+<p>Composition des vitesses : <span class="fx">V<sub>A∈1/R0</sub> = V<sub>A∈1/2</sub> + V<sub>A∈2/R0</sub> = V<sub>A∈1/2</sub> = −V<sub>A∈2/1</sub></span>, d'où <span class="fx">‖V<sub>A∈1/R0</sub>‖ = ‖V<sub>A∈2/1</sub>‖ = θ̇<sub>21</sub> · D/2</span>.</p>
+<p>Avec I-3 : <span class="fx">θ̇<sub>21</sub> = θ̇<sub>10</sub> · (R + e/2) / (D/2) = θ̇<sub>10</sub> · 2(R + e/2) / D</span>, donc <span class="res"><span class="fx">θ̇<sub>21</sub> = θ̇<sub>10</sub> · (2R + e) / D</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Vérification de la relation 1</h3><div class="dem"><p>Pour R = 1 200 mm, vérifier la cohérence des mesures de la figure 7 avec k.</p></div><div class="corr"><p>Valeur théorique : <span class="fx">k = (R − e/2) / (R + e/2) = (1,2 − 0,33) / (1,2 + 0,33) = 0,87 / 1,53 ≈ 0,569</span>.</p>
+<p>Lecture sur la figure 7 à R = 1,2 m : <span class="fx">θ̇<sub>21</sub> ≈ 11,6 rad·s<sup>−1</sup></span> et <span class="fx">θ̇<sub>31</sub> ≈ 6,6 rad·s<sup>−1</sup></span>, donc <span class="fx">k<sub>mes</sub> = 6,6 / 11,6 ≈ 0,569</span>.</p>
+<p><span class="res">k<sub>mes</sub> ≈ k<sub>th</sub> ≈ 0,57</span> : les mesures sont cohérentes avec la relation 1.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Intérêt de k et virage à 6 km/h</h3><div class="dem"><p>Justifier la nécessité de connaître k, puis vérifier si le robot peut prendre à 6 km·h<sup>−1</sup> un virage de rayon 1 200 mm.</p></div><div class="corr"><p>En virage, les deux roues parcourent des arcs de longueurs différentes. Si on ne leur impose pas le rapport k, une roue patine ou dérape : la trajectoire réelle s'écarte de la trajectoire voulue et <span class="res">le robot peut perdre le piéton de vue</span>.</p>
+<p>À 6 km·h<sup>−1</sup> : <span class="fx">θ̇<sub>10</sub> = V / R = 1,667 / 1,2 ≈ 1,39 rad·s<sup>−1</sup></span>.</p>
+<p>Roue extérieure : <span class="fx">θ̇<sub>21</sub> = θ̇<sub>10</sub> · (2R + e) / D = 1,39 × (2,4 + 0,66) / 0,365 ≈ 11,6 rad·s<sup>−1</sup></span> (valeur lue sur la figure 7).</p>
+<p>Or la vitesse maximale d'une roue est de 9,16 rad·s<sup>−1</sup> (moteur à 3 500 tr·min<sup>−1</sup>, ligne verte de la figure 7). <span class="fx">11,6 > 9,16</span> : <span class="res">impossible à 6 km·h<sup>−1</sup></span>.</p>
+<p>Il faut ralentir dans le virage : <span class="fx">V<sub>max virage</sub> = 1,667 × 9,16 / 11,6 ≈ 1,31 m·s<sup>−1</sup> ≈ 4,7 km·h<sup>−1</sup></span>.</p></div></section>
+
+<h2>Partie II – Commande : information sur l'état de charge de la batterie</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Seuils et énergie utilisable</h3><div class="dem"><p>Relever les pourcentages des seuils sur la figure 9, puis caractériser en W·h l'énergie utilisable jusqu'au seuil d'arrêt (batterie 17 A·h).</p></div><div class="corr"><p>Mesure sur la figure 9 (proportion de la hauteur de la jauge) : <span class="res">niveau bas ≈ 30 %, niveau critique ≈ 20 %, seuil d'arrêt ≈ 10 %</span> (le DR2 confirme 00011110<sub>2</sub> = 30 pour le niveau bas).</p>
+<p>Capacité utilisable : <span class="fx">Q<sub>u</sub> = (100 % − 10 %) × 17 = 0,9 × 17 = 15,3 A·h</span>.</p>
+<p>Énergie (tension nominale 57 V) : <span class="fx">E = U · Q<sub>u</sub> = 57 × 15,3 ≈ 872 W·h</span> → <span class="res">E ≈ 870 W·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Algorithmes « Etat batterie » et « 3_Bips »</h3><div class="dem"><p>Compléter DR2 et DR3.</p></div><div class="corr"><p>DR2 :</p>
+<pre>Initialisation
+  Bip = 0
+  Voyant_Rouge = 0
+  M = 01100100
+répéter
+  lire Taux
+  si Taux =< 00011110 et Taux > 00010100 alors      # entre 20 % et 30 %
+     3_Bips(Taux)
+  sinon si Taux =< 00010100 et Taux > 00001010 alors # entre 10 % et 20 %
+     1_Bip()
+     Tempo(1000)                                    # un bip par seconde
+  sinon                                             # sous le seuil d'arrêt
+     Voyant_Rouge = 1</pre>
+<p>(On peut aussi allumer le voyant rouge dès le niveau critique, comme l'indique le descriptif de voyant_Rouge.)</p>
+<p>DR3 (fonction 3_Bips(T)) :</p>
+<pre>si M ≠ T :            # un pourcentage de plus a été perdu
+   1_Bip() ; Tempo(1000)
+   1_Bip() ; Tempo(1000)
+   1_Bip()
+   M = T
+fin si</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Types d'informations</h3><div class="dem"><p>Caractériser les informations n°1 à n°4 de la figure 8 et du DR4.</p></div><div class="corr"><ul>
+<li>n°1 (Com buz, vers le buzzer) : <span class="res">logique</span> (marche / arrêt) ;</li>
+<li>n°2 (tension batterie) : <span class="res">analogique</span> ;</li>
+<li>n°3 (V<sub>E</sub>, entrée du CAN) : <span class="res">analogique</span> (0 à 5 V) ;</li>
+<li>n°4 (Com voy, vers le voyant) : <span class="res">logique</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Tensions de seuil et codes du CAN</h3><div class="dem"><p>Déterminer les tensions batterie des seuils (batterie Li-ion 57 V), puis construire le tableau tension CAN / code binaire / code hexadécimal.</p></div><div class="corr"><p>Profondeur de décharge = 100 % − niveau de charge. Lecture sur la courbe Lithium-Ion :</p>
+<ul>
+<li>100 % de charge (0 % de décharge) : U ≈ 58 V ;</li>
+<li>niveau bas (30 %, décharge 70 %) : U ≈ 56,2 V ;</li>
+<li>niveau critique (20 %, décharge 80 %) : U ≈ 56 V ;</li>
+<li>seuil d'arrêt (10 %, décharge 90 %) : U ≈ 53 V.</li>
+</ul>
+<p>Tension en entrée du CAN : <span class="fx">V<sub>E</sub> = U / 11,6</span>. Code du CAN 10 bits (pleine échelle 5 V) : <span class="fx">N = V<sub>E</sub> · 2<sup>10</sup> / 5 = V<sub>E</sub> × 204,8</span> (partie entière).</p>
+<table>
+<tr><th>Seuil</th><th>U (V)</th><th>V<sub>E</sub> = U/11,6 (V)</th><th>N décimal</th><th>Binaire</th><th>Hexa</th></tr>
+<tr><td>Niveau bas</td><td>56,2</td><td>4,845</td><td>992</td><td>11 1110 0000</td><td>3E0</td></tr>
+<tr><td>Niveau critique</td><td>56</td><td>4,828</td><td>988</td><td>11 1101 1100</td><td>3DC</td></tr>
+<tr><td>Seuil d'arrêt</td><td>53</td><td>4,569</td><td>935</td><td>11 1010 0111</td><td>3A7</td></tr>
+</table>
+<p>La courbe Li-ion est très plate : les codes sont proches, d'où l'intérêt du programme de calcul qui tient compte du courant et de la température.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Fonction Mesure_Cycle_Charge</h3><div class="dem"><p>Compléter le programme du DR5.</p></div><div class="corr"><pre>fonction: Mesure_Cycle_Charge(Code_Batterie):
+  Batterie_En_Service[Code_Batterie] = Batterie_En_Service[Code_Batterie] + 1
+  Si Batterie_En_Service[Code_Batterie] > 300 et Batterie_En_Service[Code_Batterie] <= 600 Alors
+      Afficher ("la batterie a atteint 50% de sa durée de vie")
+      Retourner 'batterie OK'
+  Sinon si Batterie_En_Service[Code_Batterie] > 600 :
+      Afficher ("la batterie doit être recyclée")
+      Retourner 'Batterie HS'
+  Sinon
+      Retourner 'Batterie OK'</pre>
+<p>Le premier test doit borner l'intervalle (≤ 600), sinon toute batterie de plus de 600 cycles serait déclarée « OK ».</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Message retourné et information de l'utilisateur</h3><div class="dem"><p>Avec U = 55 V et Batterie_En_Service('2017_SP23') = 601, indiquer le message retourné et comment l'utilisateur est informé.</p></div><div class="corr"><p>Le compteur passe à 601 + 1 = 602 > 600 : affichage « la batterie doit être recyclée » et <span class="res">retour 'Batterie HS'</span>.</p>
+<p>À 55 V, la courbe Li-ion donne une décharge d'environ 87 %, soit une charge d'environ 13 % : on est entre le seuil d'arrêt (10 %) et le niveau critique (20 %). <span class="res">Un bip sonore retentit chaque seconde</span> (et le voyant rouge s'allume).</p>
+<p>L'utilisateur est donc informé à la fois de l'état de charge (alertes sonores et visuelles) et de l'état d'usure de la batterie (message de recyclage).</p></div></section>
+
+</main>
+</body>
+</html>

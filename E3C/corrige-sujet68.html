@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 68 – Trains autonomes NExTEO (RER E)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 68 de Première sciences de l'ingénieur (Trains autonomes NExTEO (RER E)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 68 – Trains autonomes NExTEO (RER E)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03840-sujet68.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-68">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : marche sur l'erre et récupération d'énergie</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Intérêt de NExTEO</h3><div class="dem"><p>Analyser et justifier la mise en place du système NExTEO à l'aide de la présentation et du diagramme des exigences.</p></div><div class="corr"><p>L'exigence de base est d'assurer un plus gros débit de trains : <span class="res">28 trains par heure</span>, avec un intervalle de 108 s, sur la section centrale Nanterre – Rosa Parks.</p>
+<p><span class="fx">T<sub>moyen</sub> = 3 600 / 28 ≈ 129 s</span> entre deux trains. Un intervalle de 108 s laisse donc une marge pour les arrêts en gare.</p>
+<p>Avec des cantons fixes, l'espacement est figé. Le <span class="res">canton mobile</span> (exigence 1.1.1) ajuste l'espacement à la vitesse réelle. Le pilotage automatique (1.1.3) et la régulation des stationnements (1.1.2) rendent alors ce débit possible en toute sécurité.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Phases dynamiques</h3><div class="dem"><p>Repérer sur le DR1 les phases dynamiques numérotées 1 à 4.</p></div><div class="corr"><ul>
+<li>Phase 1 (0 → t<sub>1</sub>) : <span class="res">accélération</span>.</li>
+<li>Phase 2 (t<sub>1</sub> → t<sub>2</sub>) : <span class="res">croisière</span>.</li>
+<li>Phase 3 (t<sub>2</sub> → t<sub>3</sub>) : <span class="res">marche sur l'erre</span>, avec une légère baisse de vitesse sans traction.</li>
+<li>Phase 4 (t<sub>3</sub> → arrêt) : <span class="res">freinage</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Temps de trajet</h3><div class="dem"><p>Déterminer le temps de trajet entre les deux gares à partir du profil de vitesse, puis quantifier l'écart avec le temps estimé de 4 minutes.</p></div><div class="corr"><p><span class="fx">V = 120 / 3,6 = 33,3 m·s<sup>−1</sup></span></p>
+<p>Accélération : <span class="res"><span class="fx">t<sub>1</sub> = V / a</span></span> → <span class="fx">t<sub>1</sub> = 33,3 / 0,842 ≈ 39,6 s</span>, sur une distance <span class="fx">d<sub>1</sub> = V² / (2a) ≈ 660 m</span>.</p>
+<p>Croisière : <span class="res"><span class="fx">t<sub>c</sub> = d<sub>c</sub> / V</span></span> → <span class="fx">t<sub>c</sub> = 906 / 33,3 ≈ 27,2 s</span>.</p>
+<p>Marche sur l'erre et freinage : 59 s.</p>
+<p><span class="fx">t<sub>trajet</sub> = 39,6 + 27,2 + 59 ≈ 126 s</span> → <span class="res">t ≈ 2 min 6 s</span></p>
+<p>Écart avec les 4 min annoncées : <span class="fx">240 − 126 = 114 s</span>, soit environ 48 %. Les 4 min comprennent le temps de stationnement en gare et des marges de régulation.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Motoréducteur</h3><div class="dem"><p>Caractériser sur le DR1 les grandeurs de flux et d'effort en entrée et en sortie du motoréducteur.</p></div><div class="corr"><ul>
+<li>Entrée : énergie électrique, avec la tension U (V) comme effort et le courant I (A) comme flux.</li>
+<li>Sortie : énergie mécanique de rotation, avec le couple C (N·m) comme effort et la vitesse angulaire ω (rad·s<sup>−1</sup>) comme flux.</li>
+<li>Après la roue : force F (N) et vitesse V (m·s<sup>−1</sup>).</li>
+</ul>
+<p>Le rendement global vaut η = 75 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Signes et récupération</h3><div class="dem"><p>Indiquer, dans le tableau du DR1, le signe (+, −, 0) de F, V et P pour chaque phase, puis si la récupération d'énergie sur le réseau est possible.</p></div><div class="corr"><table>
+<tr><th>Phase</th><th>1 accél.</th><th>2 croisière</th><th>3 erre</th><th>4 freinage</th></tr>
+<tr><td>F (N)</td><td>+</td><td>+ (faible)</td><td>0</td><td>−</td></tr>
+<tr><td>V (m·s<sup>−1</sup>)</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+<tr><td>P = F·V (W)</td><td>+</td><td>+</td><td>0</td><td>−</td></tr>
+<tr><td>Récupération</td><td>Non</td><td>Non</td><td>Non</td><td><span class="res">Oui</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Énergie récupérable</h3><div class="dem"><p>Quantifier en kWh l'énergie restituable sur le réseau pendant la décélération, puis conclure sur l'intérêt d'une telle gestion des flux de trains.</p></div><div class="corr"><p><span class="res"><span class="fx">F = m · |γ|</span></span> → <span class="fx">F = 675 000 × 0,842 ≈ 5,68·10<sup>5</sup> N</span></p>
+<p><span class="res"><span class="fx">E = F · D</span></span> → <span class="fx">E = 5,68·10<sup>5</sup> × 960 ≈ 5,46·10<sup>8</sup> J</span></p>
+<p><span class="fx">5,46·10<sup>8</sup> / 3,6·10<sup>6</sup> ≈ 152 kW·h</span></p>
+<p>En tenant compte du rendement de la chaîne (75 %) : <span class="fx">E<sub>restituée</sub> = 0,75 × 152 ≈ 114 kW·h</span> par freinage.</p>
+<p><em>Remarque : l'énergie cinétique à 120 km·h<sup>−1</sup> n'est que <span class="fx">½·m·V² ≈ 104 kW·h</span>. La distance de 960 m de l'énoncé surestime l'énergie : à 0,842 m·s<sup>−2</sup>, l'arrêt se fait en environ 660 m. L'ordre de grandeur reste d'environ 100 kW·h.</em></p>
+<p>Avec 28 trains par heure et un freinage à chaque gare, l'énergie récupérable est considérable. <span class="res">La gestion des flux, qui coordonne les freinages et les accélérations de trains voisins, est donc très intéressante sur le plan énergétique.</span></p></div></section>
+
+<h2>Partie II – Commande : régulation du flux des trains par l'intelligence centrale</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Moyen de communication</h3><div class="dem"><p>Analyser le moyen de communication entre l'intelligence centrale et les trains : sens (unidirectionnelle ou bidirectionnelle) et type (filaire ou non). Justifier le choix de bandes de fréquences différentes de celles des opérateurs publics.</p></div><div class="corr"><p>La communication se fait par radio GSM-R : elle est <span class="res">non filaire</span> et <span class="res">bidirectionnelle</span>. Les trains envoient leur vitesse et leur position, et l'intelligence centrale renvoie des consignes.</p>
+<p>Le GSM-R utilise des bandes dédiées : 876 – 880 MHz en montée (UL) et 921 – 925 MHz en descente (DL). Elles sont <span class="res">séparées de celles des opérateurs publics</span> pour éviter les interférences et la saturation par les usagers, et pour garantir la disponibilité et la sécurité des transmissions ferroviaires.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Distance minimale de sécurité</h3><div class="dem"><p>Calculer, pour les 3 cas de vitesses du DR2, la distance minimale de sécurité entre les deux trains, avec une marge de 50 m.</p></div><div class="corr"><p><span class="res"><span class="fx">d<sub>sécu</sub> = d<sub>freinage</sub>(ΔV) + 50 m</span></span>, avec <span class="fx">ΔV = V<sub>train2</sub> − V<sub>train1</sub></span> en m·s<sup>−1</sup>.</p>
+<table>
+<tr><th>V<sub>1</sub></th><th>V<sub>2</sub></th><th>ΔV</th><th>d<sub>freinage</sub> (fig. II-4)</th><th>d<sub>sécu</sub></th></tr>
+<tr><td>70 km·h<sup>−1</sup></td><td>140 km·h<sup>−1</sup></td><td><span class="fx">70/3,6 ≈ 19,4 m·s<sup>−1</sup></span></td><td>≈ 285 m</td><td><span class="res">≈ 335 m</span></td></tr>
+<tr><td>70 km·h<sup>−1</sup></td><td>100 km·h<sup>−1</sup></td><td><span class="fx">30/3,6 ≈ 8,3 m·s<sup>−1</sup></span></td><td>≈ 105 m</td><td><span class="res">≈ 155 m</span></td></tr>
+<tr><td>70 km·h<sup>−1</sup></td><td>70 km·h<sup>−1</sup></td><td>0</td><td>0 m</td><td><span class="res">50 m</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Comportement du train 2</h3><div class="dem"><p>Indiquer le comportement attendu du train 2 (ralentir, maintenir la vitesse, accélérer) si l'écart réel entre les deux trains est de 150 m.</p></div><div class="corr"><p>On compare l'écart réel de 150 m à d<sub>sécu</sub> :</p>
+<ul>
+<li>cas 1 : <span class="fx">150 &lt; 335 m</span> → <span class="res">Ralentir</span> ;</li>
+<li>cas 2 : <span class="fx">150 &lt; 155 m</span> → <span class="res">Ralentir</span>, à la limite ;</li>
+<li>cas 3 : <span class="fx">150 &gt; 50 m</span>, à vitesses égales → <span class="res">Maintenir la vitesse</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Condition de ralentissement</h3><div class="dem"><p>Compléter l'algorithme du DR2 avec la condition qui adapte la vitesse du train en fonction de x<sub>1</sub>, x<sub>2</sub> et d<sub>sécu</sub>.</p></div><div class="corr"><pre>Début
+   Si Abs(x1 − x2) &lt; dsécu
+       Alors ralentir le train 2
+   Fin Si
+Fin</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Diagramme d'états du stationnement</h3><div class="dem"><p>Compléter les trois transitions du diagramme d'états du DR2.</p></div><div class="corr"><p>Dans l'état Train_arret1, on calcule <span class="fx">Attente = 128 − temps_ecart</span>. Un train à l'heure (temps_ecart = 108 s) attend donc 20 s.</p>
+<ul>
+<li>Train_arret1 → Attente_minimum1 : <span class="res">[Attente &lt; 20]</span>. Le train est en retard, donc on impose le minimum de 20 s.</li>
+<li>Train_arret1 → Train_attente1 : <span class="res">[Attente &gt;= 20]</span>. Le train est à l'heure ou en avance, donc il attend plus longtemps.</li>
+<li>Marche_lente → Marche_rapide : <span class="res">[temps_ecart &gt; 108]</span>. Un train parti en retard accélère plus vite.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

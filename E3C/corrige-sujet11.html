@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 11 – Robot de manutention Effibot</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 11 de Première sciences de l'ingénieur (Robot de manutention Effibot) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 11 – Robot de manutention Effibot</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03213-sujet11.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-11">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : suivi du piéton en virage</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Grandeurs de puissance et rôle du réducteur</h3><div class="dem"><p>Compléter le DR1 avec les grandeurs effort (bleu) et flux (rouge) et leurs unités, puis définir la fonction du réducteur.</p></div><div class="corr"><table>
+<tr><th>Liaison entre blocs</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>Batterie → moteur de traction</td><td>tension U (V)</td><td>courant I (A)</td></tr>
+<tr><td>Moteur → réducteur</td><td>couple C<sub>m</sub> (N·m)</td><td>vitesse angulaire ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Réducteur → roue</td><td>couple C<sub>r</sub> (N·m)</td><td>vitesse angulaire ω<sub>r</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Roue → Effibot en mouvement</td><td>force F (N)</td><td>vitesse V (m·s<sup>−1</sup>)</td></tr>
+</table>
+<p>Le réducteur (r = 1/40) <span class="res">adapte l'énergie mécanique : il réduit la vitesse angulaire et augmente le couple</span> transmis à la roue.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Mouvements et vitesse maximale</h3><div class="dem"><p>Définir le mouvement du robot et la trajectoire de G<sub>e</sub> pour les trois phases, puis calculer la vitesse maximale en phase 1.</p></div><div class="corr"><ul>
+<li>Phase 1 : <span class="res">translation rectiligne</span> ; trajectoire de G<sub>e</sub> : segment de droite.</li>
+<li>Phase 2 : <span class="res">rotation d'axe (O<sub>1</sub>, y)</span> ; trajectoire de G<sub>e</sub> : arc de cercle de centre O<sub>1</sub>, de rayon R.</li>
+<li>Phase 3 : <span class="res">translation rectiligne</span> (sens opposé) ; trajectoire de G<sub>e</sub> : segment de droite.</li>
+</ul>
+<p>Vitesse de la roue : <span class="fx">N<sub>roue</sub> = r · N<sub>mot</sub> = 3 500 / 40 = 87,5 tr·min<sup>−1</sup></span>, soit <span class="fx">ω<sub>roue</sub> = 2π · N<sub>roue</sub> / 60 = 2π × 87,5 / 60 ≈ 9,16 rad·s<sup>−1</sup></span>.</p>
+<p>Sans patinage : <span class="fx">V = ω<sub>roue</sub> · D/2 = 9,16 × 0,365 / 2 ≈ 1,67 m·s<sup>−1</sup></span>, soit <span class="fx">1,67 × 3,6 ≈ 6,0 km·h<sup>−1</sup></span> → <span class="res">V<sub>max</sub> ≈ 1,67 m·s<sup>−1</sup> ≈ 6 km·h<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Rayons et vitesses des roues</h3><div class="dem"><p>Exprimer R<sub>A</sub> et R<sub>B</sub> en fonction de R et e, puis les vitesses de A et B en fonction de θ̇<sub>10</sub>, R et e.</p></div><div class="corr"><p>A est à l'extérieur du virage, B à l'intérieur, à e/2 de part et d'autre de G<sub>e</sub> :</p>
+<p><span class="res"><span class="fx">R<sub>A</sub> = R + e/2</span></span> et <span class="res"><span class="fx">R<sub>B</sub> = R − e/2</span></span></p>
+<p>En rotation autour de O<sub>1</sub> : <span class="res"><span class="fx">‖V<sub>A∈1/R0</sub>‖ = θ̇<sub>10</sub> · (R + e/2)</span></span> et <span class="res"><span class="fx">‖V<sub>B∈1/R0</sub>‖ = θ̇<sub>10</sub> · (R − e/2)</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Vitesse de rotation de la roue droite</h3><div class="dem"><p>Établir l'hypothèse qui permet d'écrire θ̇<sub>21</sub> = ‖V<sub>A∈1/R0</sub>‖ / (D/2), puis montrer que θ̇<sub>21</sub> = θ̇<sub>10</sub>·(2R + e)/D.</p></div><div class="corr"><p>Hypothèse : <span class="res">roulement sans glissement en A</span>, donc <span class="fx">V<sub>A∈2/R0</sub> = 0</span>.</p>
+<p>Composition des vitesses : <span class="fx">V<sub>A∈1/R0</sub> = V<sub>A∈1/2</sub> + V<sub>A∈2/R0</sub> = V<sub>A∈1/2</sub> = −V<sub>A∈2/1</sub></span>, d'où <span class="fx">‖V<sub>A∈1/R0</sub>‖ = ‖V<sub>A∈2/1</sub>‖ = θ̇<sub>21</sub> · D/2</span>.</p>
+<p>Avec I-3 : <span class="fx">θ̇<sub>21</sub> = θ̇<sub>10</sub> · (R + e/2) / (D/2) = θ̇<sub>10</sub> · 2(R + e/2) / D</span>, donc <span class="res"><span class="fx">θ̇<sub>21</sub> = θ̇<sub>10</sub> · (2R + e) / D</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Vérification de la relation 1</h3><div class="dem"><p>Pour R = 1 200 mm, vérifier la cohérence des mesures de la figure 7 avec k.</p></div><div class="corr"><p>Valeur théorique : <span class="fx">k = (R − e/2) / (R + e/2) = (1,2 − 0,33) / (1,2 + 0,33) = 0,87 / 1,53 ≈ 0,569</span>.</p>
+<p>Lecture sur la figure 7 à R = 1,2 m : <span class="fx">θ̇<sub>21</sub> ≈ 11,6 rad·s<sup>−1</sup></span> et <span class="fx">θ̇<sub>31</sub> ≈ 6,6 rad·s<sup>−1</sup></span>, donc <span class="fx">k<sub>mes</sub> = 6,6 / 11,6 ≈ 0,569</span>.</p>
+<p><span class="res">k<sub>mes</sub> ≈ k<sub>th</sub> ≈ 0,57</span> : les mesures sont cohérentes avec la relation 1.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Intérêt de k et virage à 6 km/h</h3><div class="dem"><p>Justifier la nécessité de connaître k, puis vérifier si le robot peut prendre à 6 km·h<sup>−1</sup> un virage de rayon 1 200 mm.</p></div><div class="corr"><p>En virage, les deux roues parcourent des arcs de longueurs différentes. Si on ne leur impose pas le rapport k, une roue patine ou dérape : la trajectoire réelle s'écarte de la trajectoire voulue et <span class="res">le robot peut perdre le piéton de vue</span>.</p>
+<p>À 6 km·h<sup>−1</sup> : <span class="fx">θ̇<sub>10</sub> = V / R = 1,667 / 1,2 ≈ 1,39 rad·s<sup>−1</sup></span>.</p>
+<p>Roue extérieure : <span class="fx">θ̇<sub>21</sub> = θ̇<sub>10</sub> · (2R + e) / D = 1,39 × (2,4 + 0,66) / 0,365 ≈ 11,6 rad·s<sup>−1</sup></span> (valeur lue sur la figure 7).</p>
+<p>Or la vitesse maximale d'une roue est de 9,16 rad·s<sup>−1</sup> (moteur à 3 500 tr·min<sup>−1</sup>, ligne verte de la figure 7). <span class="fx">11,6 > 9,16</span> : <span class="res">impossible à 6 km·h<sup>−1</sup></span>.</p>
+<p>Il faut ralentir dans le virage : <span class="fx">V<sub>max virage</sub> = 1,667 × 9,16 / 11,6 ≈ 1,31 m·s<sup>−1</sup> ≈ 4,7 km·h<sup>−1</sup></span>.</p></div></section>
+
+<h2>Partie II – Commande : détection du patinage</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Périodes et nombres d'impulsions</h3><div class="dem"><p>Mesurer les périodes des signaux (1 ms/div), puis en déduire Ng et Nd sur 2 s.</p></div><div class="corr"><p>Roue droite : <span class="fx">T<sub>d</sub> ≈ 8 div × 1 ms = 8 ms</span> → <span class="fx">f<sub>d</sub> = 1 / T<sub>d</sub> = 1 / 0,008 = 125 Hz</span>.</p>
+<p>Roue gauche : <span class="fx">T<sub>g</sub> ≈ 7,25 div × 1 ms ≈ 7,25 ms</span> → <span class="fx">f<sub>g</sub> = 1 / 0,00725 ≈ 138 Hz</span>.</p>
+<p>Sur une fenêtre Δt = 2 s : <span class="fx">N = f · Δt</span>.</p>
+<ul>
+<li><span class="fx">N<sub>d</sub> = 125 × 2 = 250</span> → <span class="res">N<sub>d</sub> = 250 impulsions</span> (une roue dentée de 250 dents : exactement un tour) ;</li>
+<li><span class="fx">N<sub>g</sub> = 138 × 2 ≈ 276</span> → <span class="res">N<sub>g</sub> ≈ 276 impulsions</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Contexte de déplacement</h3><div class="dem"><p>Déterminer le contexte de déplacement (ligne droite, virage à droite, à gauche).</p></div><div class="corr"><p>Les deux périodes sont différentes : ce n'est <strong>pas une ligne droite</strong>. La roue gauche tourne plus vite (<span class="fx">T<sub>g</sub> < T<sub>d</sub></span>) : elle est à l'extérieur du virage, le robot tourne donc du côté de la roue droite → <span class="res">virage à droite</span>.</p>
+<p>Attention : dans les relations de la page 8 de l'énoncé (« virage à droite »), c'est la roue droite qui a le plus grand rayon. Avec cette convention, le relevé correspondrait à un virage à gauche. L'essentiel est d'argumenter à partir de la roue la plus rapide, qui est la roue extérieure.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Amplitude du signal et pont diviseur</h3><div class="dem"><p>Déterminer l'amplitude du signal du capteur, puis calculer R<sub>2</sub> pour obtenir 5 V en entrée du microcontrôleur.</p></div><div class="corr"><p>Le niveau haut est à 2 divisions de 0 V : <span class="fx">U<sub>capteur</sub> = 2 × 5 = 10 V</span> → <span class="res">amplitude 10 V</span>.</p>
+<p>Pont diviseur (courant d'entrée nul) : <span class="fx">U<sub>µC</sub> = U<sub>capteur</sub> · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span>.</p>
+<p>On isole R<sub>2</sub> : <span class="fx">R<sub>2</sub> = R<sub>1</sub> · U<sub>µC</sub> / (U<sub>capteur</sub> − U<sub>µC</sub>) = 10 × 5 / (10 − 5) = 10 kΩ</span> → <span class="res">R<sub>2</sub> = 10 kΩ</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Fonctions Verif_Rapp_Reel et Mesure_Vit_Rg_Rd</h3><div class="dem"><p>Compléter DR2 et DR3.</p></div><div class="corr"><p>Une impulsion = 1/250 de tour ; les impulsions sont comptées pendant 2 s : <span class="fx">ω = 2π · (N / 250) / 2 = π · N / 250</span> (rad·s<sup>−1</sup>).</p>
+<pre>Fonction Verif_Rapp_Reel(Nd,Ng):
+    Vit_rd = pi*Nd/250
+    Vit_rg = pi*Ng/250
+    Rapp_Vit_Reel = Vit_rd/Vit_rg
+    Retourner (Rapp_Vit_Reel)</pre>
+<p>Rapport théorique droite / gauche, avec e = 0,66 m et les relations de la page 8 :</p>
+<pre>Fonction Mesure_Vit_Rg_Rd(Cons_Vit,Sens_Rot,Ray_courb):
+    Si Sens_Rot est égal à "D" : Alors
+        Rapp_Vit_Th = (2*Ray_courb + 0.66)/(2*Ray_courb - 0.66)
+    Sinon :
+        Rapp_Vit_Th = (2*Ray_courb - 0.66)/(2*Ray_courb + 0.66)
+    Retourner Rapp_Vit_Th</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Fonction Detect_gliss</h3><div class="dem"><p>Compléter l'algorithme, puis déterminer le message retourné pour Rapp_Vit_Th = 1,055 et Rapp_Vit_Reel = 1,078.</p></div><div class="corr"><pre>SI abs((Rapp_Vit_Th - Rapp_Vit_Reel)/Rapp_Vit_Th) > 0.05 ALORS
+    Etat_Gliss = "Attention, risque de patinage"
+SINON
+    Etat_Gliss = "pas de patinage"
+FIN SI</pre>
+<p><span class="fx">écart = (valeur théorique − valeur mesurée) / valeur théorique = (1,055 − 1,078) / 1,055 ≈ −0,022</span>, soit <span class="fx">|écart| ≈ 2,2 % < 5 %</span> → <span class="res">« pas de patinage »</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Conclusion</h3><div class="dem"><p>Conclure sur la capacité de la gestion informatique à éviter le patinage et à mettre en place une boucle de rétroaction.</p></div><div class="corr"><p>Les capteurs inductifs (250 impulsions par tour) mesurent la vitesse réelle de chaque roue. Le programme compare le rapport réel au rapport théorique imposé par le rayon de courbure. <span class="res">Le système sait donc détecter un patinage</span>.</p>
+<p>Cette mesure peut servir de retour dans une <strong>boucle de rétroaction</strong> : en cas d'écart de plus de 5 %, on corrige la consigne des moteurs (ou on réduit la vitesse). Limite : une mesure toutes les 2 s est lente ; une fenêtre plus courte rendrait la correction plus réactive.</p></div></section>
+
+</main>
+</body>
+</html>

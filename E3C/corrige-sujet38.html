@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 38 – Frein avant asservi de VTT (Handibike)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 38 de Première sciences de l'ingénieur (Frein avant asservi de VTT (Handibike)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 38 – Frein avant asservi de VTT (Handibike)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03660-sujet38.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-38">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : capteur d'effort et temps de freinage</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Résistance du capteur à 60 N</h3><div class="dem"><p>Déterminer, sur la figure 4, la résistance du capteur pour 60 N.</p></div><div class="corr"><p>L'échelle est logarithmique. On lit environ 0,4 kΩ à 50 N et 0,25 kΩ à 100 N, ce qui donne à 60 N :</p>
+<p><span class="res">R<sub>capteur</sub>(60 N) ≈ 0,35 kΩ = 350 Ω</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Résistance R du pont diviseur</h3><div class="dem"><p>Calculer la résistance R pour que U<sub>t</sub> atteigne 4,5 V à l'effort maximal.</p></div><div class="corr"><p>Diviseur de tension (i = 0) :</p>
+<p><span class="res"><span class="fx">U<sub>t</sub> = U<sub>alim</sub> · R / (R + R<sub>capteur</sub>)</span></span></p>
+<p><span class="fx">4,5 = 5 · R / (R + 350)</span> ⇔ <span class="fx">4,5 R + 4,5 × 350 = 5 R</span> ⇔ <span class="fx">R = 9 × 350</span></p>
+<p><span class="fx">R = 3 150 Ω</span> → <span class="res">R ≈ 3,2 kΩ</span></p>
+<p>À effort nul, R<sub>capteur</sub> est très grande (plus de 100 kΩ), donc U<sub>t</sub> ≈ 0 V.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Plage de tension U<sub>t</sub></h3><div class="dem"><p>Déterminer, à partir des simulations, la plage de U<sub>t</sub> pour les deux efforts extrêmes, puis conclure sur l'exigence 1.</p></div><div class="corr"><p>À t = 0 : F = 0 N et U<sub>t</sub> = 0 V. À t = 0,5 s : F = 60 N et U<sub>t</sub> ≈ 4,5 V.</p>
+<p><span class="res">U<sub>t</sub> varie de 0 à 4,5 V</span> pour un effort de 0 à 60 N.</p>
+<p>U<sub>t</sub> ne dépasse jamais 5 V, donc <span class="res">l'exigence 1 est respectée</span>. La relation n'est pas linéaire : la sensibilité est forte pour les faibles efforts.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Durée d'un freinage d'urgence</h3><div class="dem"><p>Déterminer la durée d'un freinage d'urgence, puis conclure sur l'exigence de 100 ms.</p></div><div class="corr"><p>Figure 9 : un débattement de 15° du levier demande environ 55 à 58° de rotation du palonnier.</p>
+<p>Vitesse du servomoteur : <span class="fx">ω = 50° / 0,07 s ≈ 714 °·s<sup>−1</sup></span>.</p>
+<p><span class="res"><span class="fx">t = Δθ<sub>palonnier</sub> / ω</span></span></p>
+<p><span class="fx">t ≈ 58 / 714 ≈ 0,081 s</span> → <span class="res">t ≈ 81 ms</span></p>
+<p>Avec 55°, on obtient 77 ms. Dans les deux cas, <span class="fx">t < 100 ms</span> : <span class="res">l'exigence 2 est respectée</span>.</p></div></section>
+
+<h2>Partie II – Commande du frein avant</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Valeur numérique de l'effort</h3><div class="dem"><p>Expliquer la valeur 1 023, puis montrer que ValEffort vaut 818 pour un effort de 25 N.</p></div><div class="corr"><p>Le CAN code sur 10 bits, soit <span class="fx">2<sup>10</sup> = 1 024</span> valeurs, de 0 à <span class="res">1 023</span>. La pleine échelle (5 V) correspond donc à N = 1 023.</p>
+<p>La force croît linéairement : 60 N à 0,5 s, donc 25 N à <span class="fx">t = 25 / 60 × 0,5 ≈ 0,21 s</span>. On y lit U<sub>t</sub> ≈ 4,0 V.</p>
+<p><span class="res"><span class="fx">N = U<sub>t</sub> / 5 × 1 023</span></span></p>
+<p><span class="fx">N = 4,0 / 5 × 1 023 ≈ 818</span> → <span class="res">ValEffort ≈ 818</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Fonction CalculerAngle</h3><div class="dem"><p>Calculer les valeurs données par CalculerAngle pour le frein relâché, 5 N et 25 N, puis conclure.</p></div><div class="corr"><p><span class="fx">Angle = 219 − ValEffort / 3,73</span>, borné entre 0 et 55.</p>
+<table>
+<tr><th>Cas</th><th>ValEffort</th><th>Calcul</th><th>Angle retenu</th></tr>
+<tr><td>Frein relâché (0 N)</td><td>0</td><td>219</td><td>55° (borné)</td></tr>
+<tr><td>5 N (U<sub>t</sub> ≈ 3,0 V)</td><td>≈ 614</td><td><span class="fx">219 − 614/3,73 ≈ 54,4</span></td><td>≈ 55°</td></tr>
+<tr><td>25 N</td><td>818</td><td><span class="fx">219 − 818/3,73 ≈ −0,3</span></td><td>0° (borné)</td></tr>
+</table>
+<p>On retrouve le cahier des charges : 55° (pas de freinage) jusqu'à 5 N, et 0° (freinage maximal sans blocage) à partir de 25 N. <span class="res">La fonction est correcte</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Équation de T<sub>h</sub></h3><div class="dem"><p>Établir l'équation qui donne T<sub>h</sub> en fonction de l'angle souhaité.</p></div><div class="corr"><p>La relation est affine et passe par deux points : (0° ; 1 800 µs) et (55° ; 2 500 µs).</p>
+<p><span class="fx">a = (2 500 − 1 800) / (55 − 0) ≈ 12,73 µs/°</span></p>
+<p><span class="res"><span class="fx">T<sub>h</sub> = 1 800 + 12,73 · Angle</span></span> (T<sub>h</sub> en µs, Angle en °)</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Algorithme ImpulsionServo</h3><div class="dem"><p>Recopier et compléter l'algorithme de la fonction ImpulsionServo.</p></div><div class="corr"><pre>Th = 1800 + 12,73 × Angle
+Servo = 1
+Attendre Th µs
+Servo = 0</pre>
+<p>La fonction Temporiser complète ensuite la période d'environ 20 ms.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Sécurité du vététiste</h3><div class="dem"><p>Conclure sur la prise en compte de la sécurité du vététiste dans l'algorithme.</p></div><div class="corr"><p>La sécurité est assurée de plusieurs façons :</p>
+<ul>
+<li>l'angle est borné à 0°, palonnier horizontal, quel que soit l'effort au-delà de 25 N : <span class="res">la roue avant ne peut pas se bloquer</span> ;</li>
+<li>en dessous de 5 N, le palonnier reste à 55° : un effleurement du levier ne déclenche pas de freinage intempestif ;</li>
+<li>la boucle s'exécute en continu, avec un rafraîchissement toutes les ≈ 20 ms, et le servomoteur répond en moins de 100 ms, ce qui permet une réaction rapide.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

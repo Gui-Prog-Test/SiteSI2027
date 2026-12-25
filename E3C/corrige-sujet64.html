@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 64 – Roue électrique Rool'in</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 64 de Première sciences de l'ingénieur (Roue électrique Rool'in) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 64 – Roue électrique Rool'in</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03836-sujet64.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-64">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : fonctionnement de l'assistance électrique</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Diagramme des cas d'utilisation</h3><div class="dem"><p>Compléter le diagramme des cas d'utilisation du DR1 avec la nature des liens (« include » ou « extend ») et les acteurs secondaires « smartphone », « réseau électrique » et « réglementation européenne ».</p></div><div class="corr"><ul>
+<li>« Se déplacer avec assistance » → « choisir le niveau d'assistance » : <span class="res">«include»</span>, car c'est obligatoire.</li>
+<li>« Se déplacer avec assistance » → « couper l'assistance lorsque V &gt; 25 km/h » : <span class="res">«include»</span>, car c'est toujours actif.</li>
+<li>« Enregistrer son parcours » → « Se déplacer avec assistance » : <span class="res">«extend»</span>, car c'est optionnel.</li>
+<li>Acteurs secondaires :
+<ul>
+<li>« couper l'assistance… » ↔ <span class="res">réglementation européenne</span> ;</li>
+<li>« Enregistrer son parcours » ↔ <span class="res">smartphone</span> ;</li>
+<li>« Recharger la batterie » ↔ <span class="res">réseau électrique</span>.</li>
+</ul></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Chaîne d'énergie</h3><div class="dem"><p>Compléter la chaîne d'énergie du DR1 : composants qui réalisent alimenter, distribuer et convertir, puis grandeurs de flux (f) et d'effort (e) avec leurs unités aux points (1), (2) et (3).</p></div><div class="corr"><table>
+<tr><th>Fonction</th><th>Composant</th></tr>
+<tr><td>Alimenter</td><td><span class="res">7 blocs d'accumulateurs Li-ion (batterie)</span></td></tr>
+<tr><td>Distribuer</td><td><span class="res">carte électronique (variateur / onduleur)</span></td></tr>
+<tr><td>Convertir</td><td><span class="res">moteur brushless LMC 24 V</span></td></tr>
+</table>
+<table>
+<tr><th>Point</th><th>e (effort)</th><th>f (flux)</th></tr>
+<tr><td>(1)</td><td>tension U (V)</td><td>courant I (A)</td></tr>
+<tr><td>(2)</td><td>tension U<sub>m</sub> (V)</td><td>courant I<sub>m</sub> (A)</td></tr>
+<tr><td>(3)</td><td>couple C (N·m)</td><td>vitesse angulaire ω (rad·s<sup>−1</sup>)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Tolérance sur le diamètre</h3><div class="dem"><p>Exprimer la variation tolérée Δ<sub>D</sub> sur le diamètre en fonction de V<sub>nom</sub>, D<sub>nom</sub> et Δ<sub>V</sub>, puis calculer sa valeur.</p></div><div class="corr"><p>La vitesse affichée se calcule à partir de la rotation mesurée : <span class="fx">V = ω · D / 2</span>. À ω fixé, V est proportionnelle à D, donc :</p>
+<p><span class="fx">Δ<sub>V</sub> / V<sub>nom</sub> = Δ<sub>D</sub> / D<sub>nom</sub></span></p>
+<p><span class="res"><span class="fx">Δ<sub>D</sub> = D<sub>nom</sub> · Δ<sub>V</sub> / V<sub>nom</sub></span></span></p>
+<p><span class="fx">Δ<sub>D</sub> = 700 × 0,2 / 25 = 5,6 mm</span> → <span class="res">Δ<sub>D</sub> = 5,6 mm</span>, soit environ ±2,8 mm autour de 700 mm.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Pourquoi une tolérance</h3><div class="dem"><p>Justifier pourquoi l'utilisation d'un pneu impose une tolérance sur la vitesse.</p></div><div class="corr"><p>Le diamètre réel d'un pneu n'est pas constant. Il dépend :</p>
+<ul>
+<li>de la pression de gonflage ;</li>
+<li>de l'écrasement sous la charge (masse du cycliste) ;</li>
+<li>de l'usure ;</li>
+<li>du modèle de pneu.</li>
+</ul>
+<p>La vitesse calculée à partir de la rotation de la roue est donc entachée d'une erreur proportionnelle : <span class="res">il faut tolérer un écart sur V</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Roue libre</h3><div class="dem"><p>Compléter le tableau du DR1 avec A (fixe par rapport à l'axe) ou B (mobile) pour chaque élément, avec et sans assistance.</p></div><div class="corr"><table>
+<tr><th></th><th>Axe central</th><th>Sous-ens. 1</th><th>Sous-ens. 2</th><th>Aimants</th><th>Bobines</th><th>Partie tournante</th></tr>
+<tr><td>Assistance active</td><td>A</td><td><span class="res">A</span></td><td><span class="res">A</span></td><td><span class="res">A</span></td><td><span class="res">B</span></td><td>B</td></tr>
+<tr><td>Assistance inactive</td><td>A</td><td><span class="res">B</span></td><td><span class="res">A</span></td><td><span class="res">B</span></td><td><span class="res">B</span></td><td>B</td></tr>
+</table>
+<p>Avec assistance, les billes coincent le sous-ensemble 1 sur le 2. Les aimants restent alors immobiles et les bobines, liées à la roue, tournent.</p>
+<p>Sans assistance, les billes sont libérées. Les aimants et le sous-ensemble 1 sont entraînés avec la roue : il n'y a pas de couple résistant.</p></div></section>
+
+<h2>Partie II – Commande : grandeurs affichées sur la console</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Diagramme de séquence</h3><div class="dem"><p>Associer, dans le tableau du DR2, chaque message à son numéro dans le diagramme de séquence.</p></div><div class="corr"><table>
+<tr><th>Message</th><th>N°</th></tr>
+<tr><td>Niveau d'assistance voulu par le cycliste</td><td><span class="res">1</span></td></tr>
+<tr><td>Affichage du niveau d'assistance configuré</td><td><span class="res">2</span></td></tr>
+<tr><td>Information de pédalage « on »/« off »</td><td><span class="res">3</span></td></tr>
+<tr><td>Information de freinage « on »/« off »</td><td><span class="res">4</span></td></tr>
+<tr><td>Information impulsions rotation roue</td><td><span class="res">5</span></td></tr>
+<tr><td>Calcul de la vitesse (message réflexif de la carte de commande)</td><td><span class="res">6</span></td></tr>
+<tr><td>Ordre de fonctionnement (vers la carte de puissance)</td><td><span class="res">7</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Diagramme d'états</h3><div class="dem"><p>Faire correspondre les repères a, b, c et d aux transitions proposées du diagramme d'états du DR2.</p></div><div class="corr"><table>
+<tr><th>Transition</th><th>Repère</th></tr>
+<tr><td>(Power On) ET (Wifi On) ET (Niveau d'assistance validé)</td><td><span class="res">a</span> (hors énergie → connecté sans assistance)</td></tr>
+<tr><td>Power Off</td><td><span class="res">b</span> (sans assistance → hors énergie)</td></tr>
+<tr><td>Détection pédalage</td><td><span class="res">c</span> (sans → avec assistance)</td></tr>
+<tr><td>(Vitesse &gt; 25 km/h) OU Freinage OU (absence de pédalage pendant 5 s)</td><td><span class="res">d</span> (avec → sans assistance)</td></tr>
+<tr><td>Power Off</td><td>e (donné)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Vitesse constante</h3><div class="dem"><p>Expliquer, d'après la figure 2-1, pourquoi la vitesse du vélo est constante sur les 5 périodes représentées.</p></div><div class="corr"><p>Les 5 périodes du signal Capt_H sont <span class="res">toutes égales (T = 17 ms)</span>. Les aimants défilent donc à fréquence constante : la vitesse de rotation de la roue est constante, et la vitesse du vélo aussi, car <span class="fx">V = π·D<sub>r</sub>·n</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Distance par impulsion</h3><div class="dem"><p>Calculer la distance parcourue par le vélo sur ces 5 périodes, puis en déduire la distance D<sub>imp</sub> en m par impulsion.</p></div><div class="corr"><p>Une impulsion correspond à 1/16 de tour de roue :</p>
+<p><span class="res"><span class="fx">D<sub>imp</sub> = π · D<sub>r</sub> / 16</span></span> → <span class="fx">D<sub>imp</sub> = π × 0,7 / 16 ≈ 0,137 m·impulsion<sup>−1</sup></span></p>
+<p>Sur 5 périodes : <span class="fx">d = 5 × 0,1374 ≈ 0,687 m</span> → <span class="res">d ≈ 0,69 m</span></p>
+<p>Pour vérification, la vitesse vaut <span class="fx">0,687 / (5 × 0,017) ≈ 8,1 m·s<sup>−1</sup> ≈ 29 km·h<sup>−1</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Programme de calcul</h3><div class="dem"><p>Compléter, dans les cases en trait fort du DR2, le sous-programme d'interruption et la tâche de fond.</p></div><div class="corr"><pre>Interruption (front montant de Capt_H) :
+   N ← (N) + (1)
+
+Tâche de fond (toutes les secondes) :
+   Vinst ← ((N) − (N0)) · Dimp · 3,6     (impulsions de la dernière seconde)
+   N0    ← (N)
+   tps   ← (tps) + (1)                   (durée du trajet en s)
+   Dt_km ← (N) · Dimp / (1000)           (distance totale en km)
+   Vmoy  ← Dt_km · (3600) / (tps)        (km·h⁻¹)
+   Affichage de Vinst, Dt_km, Vmoy</pre>
+<p>Contrôle des unités : <span class="fx">D<sub>t,km</sub>·3 600/tps</span> donne des km par heure, et <span class="fx">ΔN·D<sub>imp</sub>·3,6</span> des m·s<sup>−1</sup> convertis en km·h<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Autonomie kilométrique</h3><div class="dem"><p>Exprimer A<sub>km</sub>(tps) en fonction de tps et des constantes E<sub>0</sub>, U, I<sub>moy</sub> et V<sub>moy</sub>, puis justifier pourquoi l'autonomie kilométrique est une grandeur estimée.</p></div><div class="corr"><p>La batterie est vide quand <span class="fx">E(tps<sub>f</sub>) = 0</span>, c'est-à-dire :</p>
+<p><span class="fx">tps<sub>f</sub> = E<sub>0</sub> / (U · I<sub>moy</sub>)</span> (en s)</p>
+<p>Distance restante, avec V<sub>moy</sub> en km·h<sup>−1</sup> et des temps en s :</p>
+<p><span class="res"><span class="fx">A<sub>km</sub>(tps) = V<sub>moy</sub> · (E<sub>0</sub> / (U·I<sub>moy</sub>) − tps) / 3 600</span></span></p>
+<p>C'est une <span class="res">estimation</span>, car elle suppose que I<sub>moy</sub> et V<sub>moy</sub> resteront égaux aux valeurs moyennes passées. Or le relief, le vent, le niveau d'assistance et le style de conduite changent. De plus, la tension U de la batterie n'est pas réellement constante.</p></div></section>
+
+</main>
+</body>
+</html>

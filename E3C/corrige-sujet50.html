@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 50 – Bras robotisé d'assistance</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 50 de Première sciences de l'ingénieur (Bras robotisé d'assistance) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 50 – Bras robotisé d'assistance</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03737-sujet50.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-50">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : ouvrir une bouteille</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Pas du filet</h3><div class="dem"><p>Déterminer le pas p de la bague, puis la translation suivant y obtenue avec deux tours de bouchon.</p></div><div class="corr"><p>Avec <span class="fx">tan α = p / (π·d)</span> :</p>
+<p><span class="res"><span class="fx">p = π · d · tan α</span></span></p>
+<p><span class="fx">p = π × 31,8 × tan 3° = 99,9 × 0,0524 ≈ 5,24 mm</span> → <span class="res">p ≈ 5,2 mm</span></p>
+<p><span class="res"><span class="fx">Δy = 2 · p</span></span></p>
+<p><span class="fx">Δy = 2 × 5,24 ≈ 10,5 mm</span> → <span class="res">Δy ≈ 10 mm</span> pour deux tours.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Schéma plan</h3><div class="dem"><p>Justifier que J1, J3, J5 et J7 ne figurent plus sur le schéma de la figure 1-6, puis compléter le schéma plan du DR1 avec le nom, le point et la direction de chaque liaison.</p></div><div class="corr"><p>Les axes de J1, J3, J5 et J7 ne sont pas perpendiculaires au plan (x, y). Leurs rotations feraient sortir le bras du plan d'étude, donc elles restent bloquées pendant le mouvement plan. On les supprime du modèle.</p>
+<table>
+<tr><th>Articulation</th><th>Nom</th><th>Point</th><th>Direction</th></tr>
+<tr><td>J2</td><td>Pivot</td><td>A</td><td>z</td></tr>
+<tr><td>J4</td><td>Pivot</td><td>B</td><td>z</td></tr>
+<tr><td>J6</td><td>Pivot</td><td>C</td><td>z</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Nouvelle position C', B' et θ<sub>2</sub></h3><div class="dem"><p>Déterminer les nouvelles positions C' et B', puis la valeur de θ<sub>2</sub> correspondant à la nouvelle position de la pince.</p></div><div class="corr"><p>La pince se translate de 100 mm suivant y : P → P', donc <span class="res">C' = C + 100 mm suivant y</span> (translation de la pince).</p>
+<p>B' est l'intersection de deux cercles :</p>
+<ul>
+<li>le cercle de centre A et de rayon AB = L<sub>1</sub>, trajectoire de B ∈ segment 1 par rapport à la base ;</li>
+<li>le cercle de centre C' et de rayon BC = L<sub>2</sub>.</li>
+</ul>
+<p>On mesure ensuite au rapporteur l'angle entre y et AB' : <span class="res">θ<sub>2</sub> ≈ 49°</span>, contre 60° au départ.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Vérification par le calcul</h3><div class="dem"><p>Relever θ<sub>2</sub> et θ<sub>4</sub> au début de la simulation et pour une élévation de 100 mm, puis vérifier avec les coordonnées de AP que l'élévation obtenue est cohérente.</p></div><div class="corr"><p>Figure 1-7 : 100 mm d'élévation correspond à la position 50.</p>
+<ul>
+<li>Début : <span class="res">θ<sub>2</sub> = 60°</span>, <span class="res">θ<sub>4</sub> = 95°</span>.</li>
+<li>Élévation de 100 mm : <span class="res">θ<sub>2</sub> ≈ 49°</span>, <span class="res">θ<sub>4</sub> ≈ 96°</span>.</li>
+</ul>
+<p><span class="res"><span class="fx">y<sub>P</sub> = cos θ<sub>2</sub> · L<sub>1</sub> + cos(θ<sub>2</sub> + θ<sub>4</sub>) · L<sub>2</sub> − h<sub>0</sub></span></span></p>
+<p>Début : <span class="fx">y<sub>P</sub> = 0,500 × 420,8 + cos 155° × 314,3 − 50 = 210,4 − 284,9 − 50 ≈ −124,5 mm</span></p>
+<p>Après : <span class="fx">y<sub>P</sub> = cos 49° × 420,8 + cos 145° × 314,3 − 50 = 276,1 − 257,5 − 50 ≈ −31,4 mm</span></p>
+<p><span class="fx">Δy = −31,4 − (−124,5) ≈ 93 mm</span></p>
+<p>On obtient ≈ 93 mm pour 100 mm visés. L'écart d'environ 7 % vient de la lecture des angles : un degré de plus sur θ<sub>2</sub> change Δy de plusieurs millimètres. <span class="res">Le résultat est cohérent.</span></p>
+<p>En x : <span class="fx">x<sub>P</sub> = sin 60° × 420,8 + sin 155° × 314,3 ≈ 497 mm</span>, puis <span class="fx">sin 49° × 420,8 + sin 145° × 314,3 ≈ 498 mm</span>. La position horizontale reste constante : la trajectoire est bien verticale.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Non-basculement</h3><div class="dem"><p>Relever la tolérance liée au non-basculement de la bouteille pendant l'ouverture, puis justifier avec la figure 1-8 si ce critère est respecté.</p></div><div class="corr"><p>Exigence 1.3.1.2 : déplacement uniquement vertical, avec une <span class="res">tolérance horizontale de ± 5 mm</span>.</p>
+<p>La figure 1-8 montre un écart horizontal d'environ −2,8 mm, à peu près constant entre 0 et 10 mm d'élévation.</p>
+<p><span class="fx">|−2,8| mm < 5 mm</span> → <span class="res">critère respecté</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Conclusion cinématique</h3><div class="dem"><p>Conclure sur la capacité cinématique du bras à ouvrir un bouchon vissé : dévisser, dégager le bouchon, éviter le basculement de la bouteille.</p></div><div class="corr"><ul>
+<li>Dévissage : 2 tours combinés à une translation de 10 mm, conforme au pas calculé (≈ 10,5 mm).</li>
+<li>Dégagement : translation verticale de 100 mm, réalisable par une combinaison de θ<sub>2</sub>, θ<sub>4</sub> et θ<sub>6</sub> (vérifié en I-4).</li>
+<li>Basculement : écart horizontal de 2,8 mm, inférieur à 5 mm.</li>
+</ul>
+<p><span class="res">Le bras est cinématiquement capable d'ouvrir la bouteille.</span></p></div></section>
+
+<h2>Partie II – Commande : indiquer l'état de charge par une DEL RVB</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Pont diviseur</h3><div class="dem"><p>Exprimer U<sub>micro</sub> en fonction de R<sub>1</sub>, R<sub>2</sub> et U<sub>bat</sub>, puis valider le choix des résistances pour que U<sub>micro</sub> ne dépasse pas 5 V avec U<sub>bat_max</sub> = 25,7 V.</p></div><div class="corr"><p>I<sub>2</sub> est négligeable : R<sub>1</sub> et R<sub>2</sub> sont parcourues par le même courant I<sub>1</sub>.</p>
+<p><span class="res"><span class="fx">U<sub>micro</sub> = U<sub>bat</sub> · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span></span></p>
+<p><span class="fx">U<sub>micro,max</sub> = 25,7 × 10 / (47 + 10) = 25,7 × 0,1754 ≈ 4,51 V</span></p>
+<p><span class="fx">4,51 V < 5 V</span> : <span class="res">les résistances conviennent</span>. On garde une petite marge et on utilise environ 90 % de la plage du CAN.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Nature des informations et fonctions</h3><div class="dem"><p>Préciser la nature de U<sub>bat</sub>, U<sub>micro</sub> et N, puis la fonction de chaque bloc (acquérir, convertir, traiter).</p></div><div class="corr"><ul>
+<li>U<sub>bat</sub> : <span class="res">analogique</span> ; U<sub>micro</sub> : <span class="res">analogique</span> ; N : <span class="res">numérique</span>, sur 12 bits.</li>
+<li>Pont diviseur : <span class="res">acquérir</span>, il adapte la grandeur ; CAN : <span class="res">convertir</span> ; processeur : <span class="res">traiter</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Quantum et seuils numériques</h3><div class="dem"><p>Calculer la résolution (quantum) du CAN, puis compléter le tableau du DR2 avec U<sub>micro</sub> et N pour chaque seuil.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>max</sub> / 2<sup>n</sup></span></span></p>
+<p><span class="fx">q = 5 / 4 096 ≈ 1,22 mV</span> → <span class="res">q ≈ 1,22 mV</span></p>
+<p>Pour chaque seuil : <span class="fx">U<sub>micro</sub> = 0,1754 · U<sub>bat</sub></span> puis <span class="fx">N = U<sub>micro</sub> / q</span>, valeur tronquée.</p>
+<table>
+<tr><th>Charge</th><th>100 %</th><th>60 %</th><th>40 %</th><th>10 %</th></tr>
+<tr><td>U<sub>bat</sub> (V)</td><td>25,7</td><td>25,3</td><td>24,9</td><td>24,1</td></tr>
+<tr><td>U<sub>micro</sub> (V)</td><td>4,509</td><td>4,439</td><td>4,368</td><td>4,228</td></tr>
+<tr><td>N</td><td>3 693</td><td>3 636</td><td>3 578</td><td>3 463</td></tr>
+</table>
+<p>Exemple pour 60 % : <span class="fx">U<sub>micro</sub> = 25,3 × 10/57 ≈ 4,439 V</span> ; <span class="fx">N = 4,439 / 1,2207·10<sup>−3</sup> ≈ 3 636</span>.</p>
+<p><em>Le DR2 donne le seuil de 40 % alors que le cahier des charges parle de 30 % pour le passage jaune/magenta. On utilise la valeur du tableau.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Algorithme de la DEL</h3><div class="dem"><p>Compléter l'algorithme de choix de la couleur à partir des seuils trouvés.</p></div><div class="corr"><pre>SI N > 3636
+    ALORS DEL_RVB = Vert
+SINON SI N > 3578
+    ALORS DEL_RVB = Jaune
+SINON SI N > 3463
+    ALORS DEL_RVB = Magenta
+SINON
+    ALORS DEL_RVB = Rouge</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Diagramme état-transition</h3><div class="dem"><p>Compléter le diagramme état-transition du DR2 pour les états JAUNE, MAGENTA, ROUGE et leurs transitions.</p></div><div class="corr"><p>D'après le cercle chromatique : jaune = rouge + vert ; magenta = rouge + bleu.</p>
+<table>
+<tr><th>État</th><th>DEL_VERT</th><th>DEL_BLEU</th><th>DEL_ROUGE</th></tr>
+<tr><td>JAUNE</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>MAGENTA</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>ROUGE</td><td>0</td><td>0</td><td>1</td></tr>
+</table>
+<p>Transitions :</p>
+<ul>
+<li>JAUNE → MAGENTA : <span class="res">[Charge &lt; 0.3]</span> ; MAGENTA → JAUNE : <span class="res">[Charge > 0.3]</span>.</li>
+<li>MAGENTA → ROUGE : <span class="res">[Charge &lt; 0.1]</span> ; ROUGE → MAGENTA : <span class="res">[Charge > 0.1]</span>, après une recharge.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Mode veille</h3><div class="dem"><p>Avec une puissance au repos de 25 W et une DEL d'environ 1 W, analyser le mode veille du diagramme et conclure sur la pertinence de la solution programmée.</p></div><div class="corr"><p>Après 30 s sans action sur le joystick, le système passe en VEILLE et éteint les trois DEL. Au moindre mouvement du joystick, il revient en Mode_MARCHE et la couleur réapparaît.</p>
+<p>Gain : <span class="fx">1 W / (25 + 1) W ≈ 3,8 %</span> de la consommation au repos.</p>
+<p>Autonomie au repos : <span class="fx">W = 24 × 100 = 2 400 W·h</span>, soit <span class="fx">2 400 / 26 ≈ 92 h</span> avec la DEL allumée et <span class="fx">2 400 / 25 = 96 h</span> sans elle. <span class="res">On gagne environ 4 h.</span></p>
+<p>Le gain est modeste mais gratuit, puisqu'il est purement logiciel. L'information reste disponible dès que l'utilisateur reprend le joystick. <span class="res">La solution est pertinente.</span></p></div></section>
+
+</main>
+</body>
+</html>

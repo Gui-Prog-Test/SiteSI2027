@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot nettoyeur de piscine Zodiac RV 5600 (Polynésie 2024 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot nettoyeur de piscine Zodiac RV 5600, Polynésie 2024 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie 2024 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Robot nettoyeur de piscine Zodiac RV 5600</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2024-polynesie.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Informer l'utilisateur</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Seuil de courant filtre plein</h3><div class="dem"><p>Relever I<sub>seuil</sub> sur la figure 6.</p></div><div class="corr"><p>La LED « filtre plein » s'allume vers t ≈ 2 500 s. À cet instant : <span class="res">I<sub>seuil</sub> ≈ 2,7 A</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Relation Ue(I) et résistance shunt</h3><div class="dem"><p>Déterminer la relation entre U<sub>e</sub> et I<sub>moteur_pompe</sub>, puis R<sub>shunt</sub>.</p></div><div class="corr"><p>La figure 8 est une droite passant par l'origine. C'est la loi d'Ohm : <span class="res"><span class="fx">U<sub>e</sub> = R<sub>shunt</sub> × I<sub>moteur_pompe</sub></span></span>.</p>
+<p>Lecture : 3 V pour 9,2 A. Donc <span class="fx">R<sub>shunt</sub> = 3 / 9,2 ≈ 0,326 Ω</span>, soit <span class="fx">U<sub>e</sub> = 0,326·I</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Relation N(I)</h3><div class="dem"><p>Établir N<sub>(10)</sub> en fonction de U<sub>e</sub>, puis de I.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>ref</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 3 / 1 024 ≈ 2,93·10<sup>−3</sup> V</span></span></p>
+<p><span class="res"><span class="fx">N<sub>(10)</sub> = U<sub>e</sub> / q = 0,326·I / 2,93·10<sup>−3</sup></span></span></p>
+<p>Au seuil : <span class="fx">N<sub>seuil</sub> = 0,326 × 2,7 / 2,93·10<sup>−3</sup> ≈ 300</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Diagramme d'états (DR1)</h3><div class="dem"><p>Compléter le diagramme d'états « filtre plein ».</p></div><div class="corr"><p>Dans l'état « Mesure », on lit N toutes les <b>5 s</b>, avec la transition <span class="fx">after(5 s)</span>.</p>
+<p>La garde <span class="fx">[N ≥ N<sub>seuil</sub>]</span> mène à l'état « Filtre plein », dont les actions sont <b>Allumer LED</b> et <b>Désactiver mode paroi</b>. Sinon, <span class="fx">[N &lt; N<sub>seuil</sub>]</span> fait revenir à la mesure.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Choix du Zigbee</h3><div class="dem"><p>Justifier le choix de Zigbee (tableau 1, figure 4).</p></div><div class="corr"><ul><li>Portée d'environ 12 m, supérieure aux 10 m exigés (Id 2.1).</li>
+<li>Autonomie sur pile de plusieurs années (Id 2.2) : protocole très économe.</li>
+<li>Coût d'environ 1 €, inférieur aux 2 € exigés (Id 2.3).</li></ul>
+<p><span class="res">Zigbee est le seul protocole qui respecte les trois exigences.</span> BLE et Bluetooth coûtent 4 € et n'ont qu'environ 10 m de portée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Décodage de la trame ASK</h3><div class="dem"><p>Déterminer la commande envoyée.</p></div><div class="corr"><p>Il y a un bit toutes les 150 ns, du poids faible au poids fort :</p>
+<p>b0 = 0, b1 = 1, b2 = 0, b3 = 0, b4 = 1, b5 = 1, b6 = 0, b7 = 0.</p>
+<p>Écrit du poids fort au poids faible : <span class="fx">0011 0010<sub>2</sub> = 0x32</span> → <span class="res">commande « marche avant »</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Script Python (DR2)</h3><div class="dem"><p>Commenter les lignes 18 à 21 et compléter les lignes 22 à 26.</p></div><div class="corr"><pre>if xbee_msg == 0x33 :                       # si commande « marche arrière »
+    RV5600.Left_traction_motor (60,-1)      # moteur gauche à 60 %, sens anti-horaire
+    RV5600.Right_traction_motor (60,-1)     # moteur droit à 60 %, sens anti-horaire
+elif xbee_msg == 0x32 :                     # si commande « marche avant »
+    RV5600.Left_traction_motor (80,1)       # moteur gauche à 80 %, sens horaire
+    RV5600.Right_traction_motor (80,1)      # moteur droit à 80 %, sens horaire</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Bilan des exigences (DR3)</h3><div class="dem"><p>Conclure sur les exigences.</p></div><div class="corr"><table><tr><th>Exigence</th><th>Attendu</th><th>Trouvé</th><th>Validité</th></tr>
+<tr><td>Portée</td><td>≥ 10 m</td><td>≈ 12 m</td><td>validé</td></tr>
+<tr><td>Autonomie pile</td><td>plusieurs années</td><td>plusieurs années</td><td>validé</td></tr>
+<tr><td>Coût module</td><td>&lt; 2 €</td><td>1 €</td><td>validé</td></tr>
+<tr><td>Filtre plein</td><td>détecter et prévenir</td><td>shunt + CAN + LED</td><td>validé</td></tr></table></div></section>
+
+<h2>Sous-partie 2 – Déplacement sur paroi verticale</h2>
+
+<section class="q"><h3><span class="num">Question 9</span>Grandeurs de flux et d'effort (DR4)</h3><div class="dem"><p>Compléter le diagramme de blocs internes.</p></div><div class="corr"><p>Batterie : U<sub>bat</sub> (V) et I<sub>bat</sub> (A). Motoréducteur : U<sub>motd</sub> (V) et I<sub>motd</sub> (A) en entrée, ω<sub>md</sub> (rad·s<sup>−1</sup>) et C<sub>md</sub> (N·m) en sortie.</p>
+<p>Transmissions : ω<sub>roue</sub> (rad·s<sup>−1</sup>) et C<sub>roue</sub> (N·m). Roues : V<sub>roue</sub> (m·s<sup>−1</sup>) et F<sub>m</sub> (N).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Théorème de la résultante</h3><div class="dem"><p>Établir les équations 1 et 2.</p></div><div class="corr"><p>Le robot monte à vitesse constante, donc son accélération est nulle : <span class="res"><span class="fx">ΣF⃗<sub>ext</sub> = 0⃗</span></span>.</p>
+<p><span class="fx">F⃗<sub>m1</sub> + F⃗<sub>m2</sub> + F⃗<sub>ej</sub> + F⃗<sub>arch</sub> + F⃗<sub>brosse</sub> + F⃗<sub>dep</sub> + F⃗<sub>traînée</sub> + P⃗ = 0⃗</span></p>
+<p>Sur z⃗ : <span class="fx">F<sub>m1</sub>·sin α + F<sub>m2</sub>·sin β − M<sub>r</sub>·g − F<sub>traînée</sub> + F<sub>ej</sub>·sin 30° + F<sub>arch</sub> − F<sub>brosse</sub> = 0</span></p>
+<p>Sur x⃗ : <span class="fx">F<sub>m1</sub>·cos α + F<sub>m2</sub>·cos β − F<sub>ej</sub>·cos 30° − F<sub>dep</sub> = 0</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Théorème du moment en B</h3><div class="dem"><p>Établir l'équation 3 (distances en mm).</p></div><div class="corr"><p><span class="res"><span class="fx">ΣM⃗<sub>B</sub>(F⃗<sub>ext</sub>) = 0⃗</span></span>. On projette sur y⃗ et on calcule chaque moment comme force × bras de levier, avec les cotes de la figure 12 :</p>
+<p><span class="fx">115·P + 100·F<sub>dep</sub> + 115·F<sub>traînée</sub> − 115·F<sub>arch</sub> − 280·F<sub>m1</sub>·cos α + 326·F<sub>ej</sub>·cos 30° − 234·F<sub>ej</sub>·sin 30° = 0</span></p>
+<p>F⃗<sub>m2</sub> et F⃗<sub>brosse</sub> passent par B : leur moment est nul.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Couple du motoréducteur droit</h3><div class="dem"><p>Vérifier que C<sub>m</sub> ≈ 0,2 N·m.</p></div><div class="corr"><p>Chaque flanc reprend la moitié des efforts tangentiels.</p>
+<p>Roue arrière : <span class="fx">C<sub>roue,ar</sub> = R × F<sub>m1z</sub>/2 = 0,105 × 8,5 ≈ 0,893 N·m</span></p>
+<p>Roue avant : <span class="fx">C<sub>roue,av</sub> = R × F<sub>m2z</sub>/2 = 0,105 × 4,5 ≈ 0,473 N·m</span></p>
+<p><span class="res"><span class="fx">C<sub>m</sub> = (C<sub>roue,ar</sub> + C<sub>roue,av</sub>) × r / η</span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 1,365 × 0,119 / 0,8 ≈ 0,203 N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Validation du modèle</h3><div class="dem"><p>Relever I<sub>exp</sub> et I<sub>simulé</sub>, puis conclure (seuil de 10 %).</p></div><div class="corr"><p>Figure 15 : <span class="fx">I<sub>simulé</sub> ≈ 130 mA</span> et <span class="fx">I<sub>exp</sub> ≈ 135 mA</span> en moyenne.</p>
+<p><span class="res"><span class="fx">ε = (I<sub>exp</sub> − I<sub>sim</sub>) / I<sub>exp</sub></span></span> <span class="nw">→ <span class="fx">ε = 5 / 135 ≈ 3,7 % &lt; 10 %</span></span> : <span class="res">le modèle est valide</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Couple simulé</h3><div class="dem"><p>Retrouver C<sub>m_simu</sub> et comparer.</p></div><div class="corr"><p><span class="res"><span class="fx">C = K<sub>c</sub> × I</span></span> <span class="nw">→ <span class="fx">C<sub>m_simu</sub> = 1,55 × 0,130 ≈ 0,201 N·m</span></span>. Cela correspond à C<sub>m</sub> ≈ 0,202 N·m trouvé en Q12.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Vitesse du robot</h3><div class="dem"><p>Calculer V<sub>robot</sub> en m·min<sup>−1</sup> et conclure sur l'exigence 1.1.</p></div><div class="corr"><p>Figure 17 : <span class="fx">ω<sub>md</sub> ≈ 11,2 rad·s<sup>−1</sup></span>.</p>
+<p><span class="res"><span class="fx">ω<sub>roue</sub> = r·ω<sub>md</sub></span></span> <span class="nw">→ <span class="fx">ω<sub>roue</sub> = 0,119 × 11,2 ≈ 1,33 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">V = R·ω<sub>roue</sub></span></span> <span class="nw">→ <span class="fx">V = 0,105 × 1,33 ≈ 0,140 m·s<sup>−1</sup> = 0,140 × 60 ≈ 8,4 m·min<sup>−1</sup></span></span></p>
+<p>L'exigence en paroi est de 9 ± 1 m·min<sup>−1</sup>, soit l'intervalle [8 ; 10]. 8,4 est dans cet intervalle : <span class="res">l'exigence est respectée</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Autonomie énergétique</h2>
+
+<section class="q"><h3><span class="num">Question 16</span>Énergie des moteurs sur un parcours</h3><div class="dem"><p>Calculer W<sub>moteurs</sub> en J puis en Wh.</p></div><div class="corr"><p><span class="res"><span class="fx">W = Σ P<sub>i</sub>·Δt<sub>i</sub></span></span> <span class="nw">→ <span class="fx">W = 92 × 40 + 97 × 10 + 19 × 10 + 30 × 4 + 55 × 4 + 92 × 52</span></span></p>
+<p><span class="fx">W = 3 680 + 970 + 190 + 120 + 220 + 4 784 = 9 964 J = 9 964 / 3 600 ≈ 2,77 Wh</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Énergie de l'électronique et d'un parcours</h3><div class="dem"><p>Calculer W<sub>électronique</sub> et W<sub>cycle</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">W = U·I·t</span></span> <span class="nw">→ <span class="fx">W<sub>élec</sub> = 5 × 0,5 × 120 = 300 J ≈ 0,083 Wh</span></span></p>
+<p><span class="fx">W<sub>cycle</sub> = 2,77 + 0,083 ≈ 2,85 Wh</span> par parcours de 2 min</p></div></section>
+
+<section class="q"><h3><span class="num">Question 18</span>Capacité minimale de la batterie</h3><div class="dem"><p>Énergie pour 3 h (Id 4.1) et capacité avec une décharge de 80 %.</p></div><div class="corr"><p><span class="fx">N<sub>parcours</sub> = 3 × 60 / 2 = 90</span> parcours</p>
+<p><span class="fx">W<sub>3h</sub> = 90 × 2,853 ≈ 256,8 Wh</span></p>
+<p><span class="res"><span class="fx">Q = W / (U × DOD)</span></span> <span class="nw">→ <span class="fx">Q = 256,8 / (24 × 0,8) ≈ 13,4 Ah</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 19</span>Association de modules</h3><div class="dem"><p>Proposer une association et montrer que l'on stocke 343 Wh.</p></div><div class="corr"><p>En série : <span class="fx">n<sub>s</sub> = 24 / 3,6 ≈ 6,7</span>, donc <span class="res">7 modules en série</span> (25,2 V).</p>
+<p>En parallèle : <span class="fx">n<sub>p</sub> = 13,5 / 3,4 ≈ 3,97</span>, donc <span class="res">4 branches</span> (13,6 Ah).</p>
+<p>Total : <span class="fx">7 × 4 = 28 modules</span>. <span class="fx">W = 28 × 3,6 × 3,4 ≈ 343 Wh</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 20</span>Masse et volume</h3><div class="dem"><p>Calculer la masse et le volume, puis conclure sur Id 4.2 et 4.3.</p></div><div class="corr"><p><span class="res"><span class="fx">m = W / e<sub>m</sub></span></span> <span class="nw">→ <span class="fx">m = 343 / 120 ≈ 2,86 kg &lt; 3 kg</span></span> (Id 4.3 validée)</p>
+<p><span class="res"><span class="fx">V = W / e<sub>v</sub></span></span> <span class="nw">→ <span class="fx">V = 343 / 300 ≈ 1,14 L &lt; 1,2 L</span></span> (Id 4.2 validée)</p></div></section>
+
+</main>
+</body>
+</html>

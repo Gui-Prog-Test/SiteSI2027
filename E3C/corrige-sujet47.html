@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 47 – Trottinette électrique M365</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 47 de Première sciences de l'ingénieur (Trottinette électrique M365) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 47 – Trottinette électrique M365</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03734-sujet47.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-47">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : gravir la pente maximale</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Pente maximale</h3><div class="dem"><p>Relever la pente maximale de montée prévue par le constructeur, puis en déduire la hauteur gravie pour 100 m à l'horizontale et l'angle α en radians.</p></div><div class="corr"><p>Constructeur (exigence 1.1) : <span class="res">pente maximale de 14 %</span>.</p>
+<p>Soit <span class="res">h = 14 m</span> pour 100 m à l'horizontale.</p>
+<p><span class="res"><span class="fx">α = arctan(h / 100)</span></span></p>
+<p><span class="fx">α = arctan(0,14) ≈ 0,139 rad</span> → <span class="res">α ≈ 0,139 rad ≈ 7,97°</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Actions mécaniques sur le DR1</h3><div class="dem"><p>Placer sur le DR1 le nom de chaque action mécanique : poids, réactions des roues avant et arrière, traction, résistance au roulement.</p></div><div class="corr"><ul>
+<li>Vecteur vertical en G, vers le bas : <span class="res">P<sub>poids→t</sub></span>.</li>
+<li>Vecteur en A, suivant v, normal au sol : <span class="res">R<sub>av sol→t</sub></span>.</li>
+<li>Vecteur en A, suivant +u, dans le sens de la montée : <span class="res">F<sub>tract sol→t</sub></span>.</li>
+<li>Vecteur en B, suivant v : <span class="res">R<sub>ar sol→t</sub></span>.</li>
+<li>Vecteur en B, suivant −u : <span class="res">F<sub>rrar sol→t</sub></span>, la résistance au roulement.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Effort de traction et couple moteur</h3><div class="dem"><p>Déterminer, sous forme littérale puis numérique, l'effort de traction F<sub>tract</sub> nécessaire pour gravir la pente maximale, puis le couple moteur C<sub>mot</sub>.</p></div><div class="corr"><p>Masse de l'ensemble : <span class="fx">m = 75 + 12,5 = 87,5 kg</span>.</p>
+<p>D'après l'équation d'équilibre :</p>
+<p><span class="res"><span class="fx">F<sub>tract</sub> = m·g·(sin α + C<sub>rr</sub>/2)</span></span></p>
+<p><span class="fx">F<sub>tract</sub> = 87,5 × 9,81 × (0,1387 + 0,002) = 858,4 × 0,1407 ≈ 120,8 N</span> → <span class="res">F<sub>tract</sub> ≈ 121 N</span></p>
+<p><span class="res"><span class="fx">C<sub>mot</sub> = F<sub>tract</sub> · OA = F<sub>tract</sub> · D/2</span></span></p>
+<p><span class="fx">C<sub>mot</sub> = 120,8 × 0,108 ≈ 13,0 N·m</span> → <span class="res">C<sub>mot</sub> ≈ 13 N·m</span></p>
+<p>C'est inférieur au couple de serrage de 16 N·m.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Puissances et rendement</h3><div class="dem"><p>Pour C<sub>mot</sub> = 13 N·m, relever sur la figure 4 la puissance électrique absorbée et le rendement, puis en déduire la puissance mécanique utile.</p></div><div class="corr"><p>Lecture sur la figure 4 : <span class="res">P<sub>élect</sub> ≈ 310 W</span> et <span class="res">η ≈ 0,20</span>.</p>
+<p><span class="res"><span class="fx">P<sub>méca</sub> = η · P<sub>élect</sub></span></span></p>
+<p><span class="fx">P<sub>méca</sub> = 0,20 × 310 ≈ 62 W</span> → <span class="res">P<sub>méca</sub> ≈ 62 W</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Vitesse en montée</h3><div class="dem"><p>Exprimer P<sub>méca</sub> en fonction de la vitesse et de la force de traction, puis calculer la vitesse en m·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>méca</sub> = F<sub>tract</sub> · V<sub>G,t/s</sub></span></span>, donc <span class="fx">V = P<sub>méca</sub> / F<sub>tract</sub></span>.</p>
+<p><span class="fx">V = 62 / 120 ≈ 0,517 m·s<sup>−1</sup></span> → <span class="res">V ≈ 0,52 m·s<sup>−1</sup> ≈ 1,86 km·h<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Assistance en forte pente</h3><div class="dem"><p>Comparer cette vitesse à la vitesse minimale avant mise en roue libre, puis conclure sur l'assistance électrique en pente élevée.</p></div><div class="corr"><p>Exigence 1.1.2.1 : la trottinette passe en roue libre en dessous de 2 km·h<sup>−1</sup>, et le moteur ne démarre qu'au-dessus de 5 km·h<sup>−1</sup>.</p>
+<p><span class="fx">1,86 km·h<sup>−1</sup> < 2 km·h<sup>−1</sup></span></p>
+<p><span class="res">Sur la pente de 14 %, la vitesse obtenue entraîne la mise en roue libre : l'assistance électrique ne fonctionne pas</span>. L'usager doit pousser, ou aborder la pente avec de l'élan pour garder une vitesse supérieure à 2 km·h<sup>−1</sup>.</p></div></section>
+
+<h2>Partie II – Commande : adoucir l'accélération</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Nombre de valeurs</h3><div class="dem"><p>Déterminer le nombre de valeurs possibles de pot_acc (10 bits) et de var_mot (8 bits).</p></div><div class="corr"><p>pot_acc sur 10 bits : <span class="fx">2<sup>10</sup> = 1 024</span> valeurs → <span class="res">1 024 valeurs (0 à 1 023)</span></p>
+<p>var_mot sur 8 bits : <span class="fx">2<sup>8</sup> = 256</span> valeurs → <span class="res">256 valeurs (0 à 255)</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Mise à l'échelle</h3><div class="dem"><p>Justifier l'instruction var_mot = pot_acc / 4.</p></div><div class="corr"><p><span class="fx">1 024 / 256 = 4</span>. Diviser par 4 ramène la plage 0 – 1 023 sur la plage 0 – 255, ce qui revient à ignorer les 2 bits de poids faible.</p>
+<p>Exemple : <span class="fx">1 023 / 4 = 255</span> (division entière). <span class="res">C'est une mise à l'échelle du convertisseur 10 bits vers la commande 8 bits.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Accélération actuelle</h3><div class="dem"><p>Calculer l'accélération pour pot_acc = 1 023 avant stabilisation de la vitesse, puis en déduire s'il y a patinage.</p></div><div class="corr"><p>D'après la figure 6, la vitesse passe de 0 à 25 km·h<sup>−1</sup> en environ 6 s.</p>
+<p><span class="res"><span class="fx">a = ΔV / Δt</span></span></p>
+<p><span class="fx">a = (25 / 3,6) / 6 = 6,94 / 6 ≈ 1,16 m·s<sup>−2</sup></span> → <span class="res">a ≈ 1,16 m·s<sup>−2</sup></span></p>
+<p><span class="fx">1,16 m·s<sup>−2</sup> > 1 m·s<sup>−2</sup></span> : <span class="res">la roue avant patine</span>.</p>
+<p><em>Le repère « 6 » de la figure 6 est un peu décalé par rapport à la ligne pointillée. L'énoncé indique bien que pot_acc > 850 correspond à plus de 1 m·s<sup>−2</sup>.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Valeurs de var_mot (DR2)</h3><div class="dem"><p>Compléter, à l'aide de la nouvelle fin de programme, les valeurs de var_mot et le nombre d'itérations pour chaque valeur de pot_acc du DR2.</p></div><div class="corr"><p>var_mot initial = pot_acc / 8 (i = 0) ; var_mot final = pot_acc / 4 ; nombre d'itérations = final − initial.</p>
+<table>
+<tr><th>pot_acc</th><th>var_mot initial</th><th>var_mot final</th><th>Itérations</th></tr>
+<tr><td>851</td><td>106</td><td>212</td><td>106</td></tr>
+<tr><td>1 023</td><td><span class="fx">1 023/8 = 127</span></td><td><span class="fx">1 023/4 = 255</span></td><td><span class="res">128</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Durée de la nouvelle fin de programme</h3><div class="dem"><p>Chaque instruction dure environ 1 µs : compléter les durées du DR2 et comparer le délai obtenu au délai attendu.</p></div><div class="corr"><p>Il y a 5 instructions par tour de boucle, soit 5 µs par itération.</p>
+<p><span class="res"><span class="fx">t = N<sub>itérations</sub> × 5 µs</span></span></p>
+<table>
+<tr><th>pot_acc</th><th>Itérations</th><th>Durée des 5 instructions</th><th>Durée totale</th></tr>
+<tr><td>851</td><td>106</td><td>5 µs</td><td>530 µs</td></tr>
+<tr><td>1 023</td><td>128</td><td>5 µs</td><td><span class="res">640 µs</span></td></tr>
+</table>
+<p><span class="fx">640 µs = 0,00064 s ≪ 0,3 s</span> : <span class="res">le délai ajouté est environ 470 fois trop court</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion et solution</h3><div class="dem"><p>Conclure sur l'effet de la modification au regard du cahier des charges, puis proposer une solution.</p></div><div class="corr"><p>La montée progressive de var_mot est quasi instantanée (moins de 1 ms). <span class="res">L'accélération n'est pas réduite</span> et la nouvelle programmation ne répond pas au cahier des charges.</p>
+<p>Solution : ajouter une temporisation dans la boucle « tant que » :</p>
+<p><span class="fx">t<sub>attente</sub> = 0,3 s / 128 ≈ 2,3 ms</span></p>
+<pre>Tant que pot_acc > 850 et var_mot &lt; pot_acc/4
+    var_mot ← pot_acc/8 + i
+    i ← i + 1
+    Ecrire var_mot
+    Attendre 2,3 ms
+FinTantQue</pre>
+<p>La vitesse maximale est alors atteinte environ <span class="fx">128 × 2,3 ms ≈ 0,3 s</span> plus tard, comme demandé, avec une montée en vitesse plus douce.</p></div></section>
+
+</main>
+</body>
+</html>

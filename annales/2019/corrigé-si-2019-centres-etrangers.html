@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Maison flottante « Boathome » (Centres étrangers — 12 juin 2019)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Maison flottante « Boathome », Centres étrangers — 12 juin 2019. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers — 12 juin 2019</div>
+<h1>Maison flottante « Boathome »</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2019-centres-etrangers.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie 2 – Homologation du navire</h2>
+
+<section class="q"><h3><span class="num">Question Q1</span>Hauteur d'envahissement à l'équilibre</h3><div class="dem"><p>Déterminer h<sub>D</sub> à l'équilibre horizontal et conclure sur la norme ISO 12217-1.</p></div><div class="corr"><p>D'après la figure 2, la coque se partage entre la partie immergée et la partie émergée : <span class="fx">H<sub>C</sub> = T<sub>e</sub> + h<sub>D</sub></span>.</p>
+<p><span class="res"><span class="fx">h<sub>D</sub> = H<sub>C</sub> − T<sub>e</sub></span></span> <span class="nw">→ <span class="fx">h<sub>D</sub> = 1,600 − 1,09 = 0,51 m</span></span></p>
+<p>Figure 3, pour une coque de 18 m : <span class="fx">h<sub>DR</sub> ≈ 0,40 m</span>.</p>
+<p><span class="fx">0,51 m > 0,40 m</span> : <span class="res">la norme est respectée</span> à l'équilibre horizontal, avec une réserve de 0,11 m.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q2</span>Angle de gîte maximal</h3><div class="dem"><p>Relever sur le DR1 l'angle de gîte maximal pour h<sub>D</sub> à la limite de la norme.</p></div><div class="corr"><p>On cherche l'angle pour lequel <span class="fx">h<sub>D</sub> = h<sub>DR</sub> = 0,40 m</span>. Sur la courbe du DR1 : <span class="res">φ<sub>maxi</sub> ≈ 4,35°</span> (gîte sur tribord).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q3</span>Théorème du moment dynamique en O</h3><div class="dem"><p>Écrire l'équation issue du théorème du moment dynamique en O, en projection sur (O, x⃗<sub>0</sub>), pour S = {bateau + passagers} à l'équilibre incliné d'un angle φ.</p></div><div class="corr"><p>S est à l'équilibre statique, donc <span class="fx">δ⃗<sub>O</sub>(S/R<sub>0</sub>) = 0⃗</span> et <span class="fx">ΣM⃗<sub>O</sub>(ext → S) = 0⃗</span>.</p>
+<p>Actions extérieures : le poids du bateau P⃗<sub>B</sub> en G<sub>B</sub>, le poids des passagers P⃗<sub>P</sub> en G<sub>P</sub>, la poussée F⃗<sub>H</sub> en C<sub>1</sub>.</p>
+<ul>
+<li>F⃗<sub>H</sub> est verticale et C<sub>1</sub> est sur l'axe (O, z⃗<sub>0</sub>) : <span class="fx">M⃗<sub>O</sub>(F⃗<sub>H</sub>) = 0⃗</span>.</li>
+<li>Passagers : <span class="fx">M<sub>O,x</sub>(P⃗<sub>P</sub>) = y<sub>GP</sub>·(−m<sub>P</sub>·g) = m<sub>P</sub>·g·(d·cos φ − h·sin φ)</span>.</li>
+<li>Bateau : G<sub>B</sub> est à la distance a de O sur l'axe incliné du bateau, son bras de levier est a·sin φ, du côté opposé : <span class="fx">M<sub>O,x</sub>(P⃗<sub>B</sub>) = −m<sub>B</sub>·g·a·sin φ</span>.</li>
+</ul>
+<p><span class="res"><span class="fx">−m<sub>B</sub>·g·a·sin φ + m<sub>P</sub>·g·(d·cos φ − h·sin φ) = 0</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q4</span>Angle de gîte</h3><div class="dem"><p>En déduire φ = arctan(m<sub>P</sub>·d / (m<sub>B</sub>·a + m<sub>P</sub>·h)) et le calculer.</p></div><div class="corr"><p>On regroupe les termes en sin φ : <span class="fx">(m<sub>B</sub>·a + m<sub>P</sub>·h)·g·sin φ = m<sub>P</sub>·g·d·cos φ</span>.</p>
+<p>On divise par cos φ et par g : <span class="res"><span class="fx">tan φ = m<sub>P</sub>·d / (m<sub>B</sub>·a + m<sub>P</sub>·h)</span></span></p>
+<p><span class="fx">tan φ = 900 × 1,8 / (33 043 × 1,33 + 900 × 0,93) = 1 620 / (43 947 + 837) = 1 620 / 44 784 ≈ 0,0362</span></p>
+<p><span class="res">φ = arctan(0,0362) ≈ 2,07°</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q5</span>Hauteur d'envahissement dans ce cas de charge</h3><div class="dem"><p>Relever h<sub>D</sub> sur le DR1 pour ce cas de charge et conclure.</p></div><div class="corr"><p>On trace une verticale à φ = 2,07° jusqu'à la courbe, puis on lit l'ordonnée : <span class="res">h<sub>D</sub> ≈ 0,47 m</span>.</p>
+<p><span class="fx">0,47 m ≥ 0,40 m</span> : <span class="res">le navire respecte la norme</span> dans le cas de charge le plus critique.</p></div></section>
+
+<h2>Partie 3 – Confort des passagers</h2>
+
+<section class="q"><h3><span class="num">Question Q6</span>Masse d'eau pour annuler la gîte</h3><div class="dem"><p>Déterminer m<sub>2</sub> − m<sub>1</sub> pour maintenir l'équilibre à φ = 0°.</p></div><div class="corr"><p>À φ = 0°, les bras de levier sont horizontaux (figure 5). P⃗<sub>B</sub> et F⃗<sub>H</sub> passent par l'axe central et ont un moment nul. Les passagers sont à 1,8 m du côté du réservoir 1, et chaque réservoir est à 1,425 m de l'axe.</p>
+<p>Moments en O sur x⃗<sub>0</sub> : <span class="fx">m<sub>P</sub>·g·1,8 + m<sub>1</sub>·g·1,425 − m<sub>2</sub>·g·1,425 = 0</span></p>
+<p><span class="res"><span class="fx">m<sub>2</sub> − m<sub>1</sub> = m<sub>P</sub>·d / 1,425</span></span> <span class="nw">→ <span class="fx">m<sub>2</sub> − m<sub>1</sub> = 900 × 1,8 / 1,425 ≈ 1 137 kg</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q7</span>Litres transférés</h3><div class="dem"><p>Montrer que n<sub>L</sub> = ½·(V<sub>2</sub> − V<sub>1</sub>).</p></div><div class="corr"><p>Au départ, chaque réservoir contient le même volume V<sub>0</sub> (1 000 l). On transfère n<sub>L</sub> litres de 1 vers 2 :</p>
+<p><span class="fx">V<sub>1</sub> = V<sub>0</sub> − n<sub>L</sub></span> et <span class="fx">V<sub>2</sub> = V<sub>0</sub> + n<sub>L</sub></span>, donc <span class="fx">V<sub>2</sub> − V<sub>1</sub> = 2·n<sub>L</sub></span>.</p>
+<p><span class="res"><span class="fx">n<sub>L</sub> = ½·(V<sub>2</sub> − V<sub>1</sub>)</span></span> : chaque litre transféré allège un côté et alourdit l'autre, il compte donc double.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q8</span>Volume à transférer</h3><div class="dem"><p>Déterminer sur le DR1 le nombre de litres à transférer pour annuler une gîte de 2,5°.</p></div><div class="corr"><p>À φ = 2,5° on lit sur le DR1 : <span class="fx">V<sub>2</sub> ≈ 1 700 l</span> et <span class="fx">V<sub>1</sub> ≈ 300 l</span>.</p>
+<p><span class="fx">n<sub>L</sub> = ½ × (1 700 − 300) = 700 l</span> → <span class="res">n<sub>L</sub> ≈ 700 l</span></p>
+<p>On retrouve le même résultat en lisant directement l'écart sur le réservoir 2 : 1 700 − 1 000 = 700 l.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q9</span>Enfoncement dû aux réservoirs</h3><div class="dem"><p>Déterminer l'enfoncement dû aux deux réservoirs avec le principe d'Archimède, puis conclure.</p></div><div class="corr"><p>Masse ajoutée : 2 × 1 000 l d'eau, soit <span class="fx">Δm = 2 000 kg</span>.</p>
+<p>À l'équilibre, la poussée supplémentaire compense le poids ajouté : <span class="fx">ρ<sub>eau</sub>·ΔV·g = Δm·g</span>, d'où <span class="fx">ΔV = Δm / ρ<sub>eau</sub> = 2 000 / 1 000 = 2 m³</span>.</p>
+<p>La surface de flottaison S reste constante : <span class="res"><span class="fx">Δh = ΔV / S</span></span> <span class="nw">→ <span class="fx">Δh = 2 / 43 ≈ 0,047 m</span></span> (environ 4,7 cm).</p>
+<p>Nouvelle hauteur à φ = 0° : <span class="fx">0,51 − 0,047 ≈ 0,46 m > 0,40 m</span>. Avec la compensation, le bateau reste presque horizontal.</p>
+<p><span class="res">Les ballasts améliorent le confort tout en respectant la norme.</span></p></div></section>
+
+<h2>Partie 4 – Sécurité des passagers</h2>
+
+<section class="q"><h3><span class="num">Question Q10</span>Chaîne d'information</h3><div class="dem"><p>Placer les repères 1 à 9 dans la chaîne d'information du DR2.</p></div><div class="corr"><ul>
+<li><span class="res">Acquérir : 1, 2, 3, 4, 8, 9</span> (capteurs et consignes de pilotage). La tablette 7 peut aussi servir à saisir des consignes.</li>
+<li><span class="res">Traiter : 5</span> (ordinateur portable).</li>
+<li><span class="res">Communiquer : 6, 7</span> (écran de contrôle, tablette).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q11</span>Plage de mesure et nombre de bits</h3><div class="dem"><p>Vérifier la plage de mesure du capteur et déterminer le nombre minimal de bits pour coder [−180° ; +180°] avec une résolution de 0,1°.</p></div><div class="corr"><p>Gamme du capteur : −180° à +180°, qui contient ±4,3° : <span class="res">la plage convient</span>.</p>
+<p>Nombre de valeurs : <span class="res"><span class="fx">N = (180 − (−180)) / 0,1 + 1</span></span> <span class="nw">→ <span class="fx">N = 3 600 + 1 = 3 601 valeurs</span></span></p>
+<p><span class="fx">2<sup>11</sup> = 2 048 &lt; 3 601 ≤ 2<sup>12</sup> = 4 096</span>, donc <span class="res">12 bits au minimum</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q12</span>Valeur mesurée pour −4,3°</h3><div class="dem"><p>Comparer la valeur mesurée 1111 1111 1101 0111 à la valeur prévue pour −4,3° et justifier l'écart avec le DT2.</p></div><div class="corr"><p>Valeur prévue : −4,3° correspond à −43.</p>
+<ul>
+<li>43 = 0000 0000 0010 1011</li>
+<li>complément à 1 : 1111 1111 1101 0100</li>
+<li>+1 : <span class="res">1111 1111 1101 0101</span></li>
+</ul>
+<p>Valeur mesurée : 1111 1111 1101 0111. Le bit de poids fort vaut 1, le nombre est négatif. Pour trouver sa valeur absolue, on inverse les bits (0000 0000 0010 1000) puis on ajoute 1 : 0000 0000 0010 1001 = 41. La valeur mesurée est donc −41, soit <span class="res">−4,1°</span>.</p>
+<p>Écart : <span class="fx">|−4,1 − (−4,3)| = 0,2°</span>. C'est exactement la <span class="res">précision du capteur (0,2°)</span> donnée par le DT2 : l'écart est normal.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q13</span>Variables de l'algorithme</h3><div class="dem"><p>Compléter le tableau du DR2 pour Alarme, BpArrêt et ValeurCapteur.</p></div><div class="corr"><table><tr><th>Variable</th><th>Nature</th><th>Type</th></tr>
+<tr><td>Durée</td><td>interne</td><td>entier</td></tr>
+<tr><td>Alarme</td><td><span class="res">sortie</span></td><td><span class="res">booléen</span></td></tr>
+<tr><td>BpArrêt</td><td><span class="res">entrée</span></td><td><span class="res">booléen</span></td></tr>
+<tr><td>ValeurCapteur</td><td><span class="res">entrée</span></td><td><span class="res">flottant</span></td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question Q14</span>Algorithme de l'alarme</h3><div class="dem"><p>Compléter l'algorithme du DR3.</p></div><div class="corr"><pre>Initialisation
+Alarme ← 0 ;
+BpArrêt ← 0 ;
+Répéter
+    Durée ← 0 ;
+    Lire ValeurCapteur ;
+    Lire BpArrêt ;
+    // Test gîte sur la valeur absolue
+    Si |ValeurCapteur| > 4,3 Alors
+        Lire Durée ;
+        Si Durée ≥ 2 Alors
+            Alarme ← 1 ;
+        Fin si ;
+    Fin si ;
+    // Arrêt de l'alarme
+    Si BpArrêt = 1 Alors
+        Alarme ← 0 ;
+    Fin si ;</pre></div></section>
+
+<section class="q"><h3><span class="num">Question Q15</span>Trame NMEA</h3><div class="dem"><p>Écrire la trame complète pour φ = 4,3° avec un checksum de FF.</p></div><div class="corr"><p>Le capteur est relié au réseau par la passerelle NMEA (identifiant « II »), le type est « A » (angle), l'unité « D » (degrés) et le nom « gîte » :</p>
+<p><span class="res">$IIXDR,A,4.3,D,gîte*FF&lt;CR&gt;&lt;LF&gt;</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q16</span>Checksum</h3><div class="dem"><p>Déterminer le checksum de la trame pour φ = 4,3°.</p></div><div class="corr"><p>Le XOR est associatif : le checksum total est le XOR des deux résultats partiels de la figure 8.</p>
+<p><span class="fx">checksum = 0000 1110 ⊕ 0010 1001 = 0010 0111</span></p>
+<p><span class="res">checksum = (0010 0111)<sub>2</sub> = 27<sub>16</sub></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q17</span>Inversion de deux caractères</h3><div class="dem"><p>Expliquer pourquoi le checksum reste identique si « 3.4 » est reçu au lieu de « 4.3 », et conclure sur la fiabilité.</p></div><div class="corr"><p>Le XOR est <span class="res">commutatif et associatif</span> : l'ordre des caractères n'a aucune influence sur le résultat.</p>
+<p><span class="fx">'4' ⊕ '.' ⊕ '3' = 34<sub>16</sub> ⊕ 2E<sub>16</sub> ⊕ 33<sub>16</sub> = 29<sub>16</sub></span> et <span class="fx">'3' ⊕ '.' ⊕ '4' = 29<sub>16</sub></span>.</p>
+<p><span class="res">Ce contrôle ne détecte pas les permutations</span> : il n'est pas fiable à 100 %. Il détecte en revanche toute erreur portant sur un nombre impair de bits d'une même colonne.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q18</span>Choix du capteur</h3><div class="dem"><p>Expliquer, avec le DT2 et l'analyse précédente, pourquoi le constructeur choisit ce capteur.</p></div><div class="corr"><ul>
+<li>Gamme −180° à +180° : elle couvre largement ±4,3°.</li>
+<li>Résolution 0,1° et précision 0,2° : c'est inférieur au critère de confort (0,5° avec compensation) et petit devant 4,3°.</li>
+<li>Transmission NMEA 0183, 5 fois par seconde : compatible avec le réseau du bateau grâce à la passerelle. Le checksum détecte la plupart des erreurs, et une permutation de caractères est très improbable (6 bits sur 24 à modifier).</li>
+</ul>
+<p><span class="res">Le capteur répond aux besoins de l'alarme et de la compensation de gîte.</span></p></div></section>
+
+<h2>Partie 5 – Vérification de l'autonomie</h2>
+
+<section class="q"><h3><span class="num">Question Q19</span>Grandeurs nominales du moteur</h3><div class="dem"><p>Calculer la puissance absorbée P<sub>a</sub>, le couple nominal C<sub>MN</sub> et le rendement η<sub>N</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>a</sub> = U<sub>N</sub>·I<sub>N</sub></span></span> <span class="nw">→ <span class="fx">P<sub>a</sub> = 48 × 225 = 10 800 W</span></span></p>
+<p><span class="fx">ω<sub>N</sub> = 2π·N<sub>N</sub> / 60 = 2π × 600 / 60 ≈ 62,8 rad·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">C<sub>MN</sub> = P<sub>U</sub> / ω<sub>N</sub></span></span> <span class="nw">→ <span class="fx">C<sub>MN</sub> = 10 000 / 62,8 ≈ 159 N·m</span></span></p>
+<p><span class="res"><span class="fx">η<sub>N</sub> = P<sub>U</sub> / P<sub>a</sub></span></span> <span class="nw">→ <span class="fx">η<sub>N</sub> = 10 000 / 10 800 ≈ 0,93</span></span> (93 %)</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q20</span>Constante de couple</h3><div class="dem"><p>Déterminer la constante de couple k en N·m·A<sup>−1</sup>.</p></div><div class="corr"><p><span class="fx">C<sub>M</sub> = k·I</span>, donc <span class="res"><span class="fx">k = C<sub>MN</sub> / I<sub>N</sub></span></span> <span class="nw">→ <span class="fx">k = 159,2 / 225 ≈ 0,71 N·m·A<sup>−1</sup></span></span></p>
+<p>Ce calcul confond couple électromagnétique et couple utile, puisque les pertes mécaniques sont négligées.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q21</span>Résistance d'induit</h3><div class="dem"><p>Déterminer R à partir de l'essai à rotor bloqué et compléter le paramétrage du DR3.</p></div><div class="corr"><p>Loi des mailles : <span class="fx">U = R·I + L·dI/dt + E</span>. Le rotor est bloqué, donc <span class="fx">E = k·ω<sub>M</sub> = 0</span>. En régime établi, <span class="fx">L·dI/dt = 0</span>. Il reste <span class="fx">U = R·I</span>.</p>
+<p><span class="res"><span class="fx">R = U / I</span></span> <span class="nw">→ <span class="fx">R = 5 / 100 = 0,05 Ω</span></span></p>
+<table><tr><th>Paramètre</th><th>Valeur</th></tr>
+<tr><td>Résistance d'induit</td><td><span class="res">0,05 Ω</span></td></tr>
+<tr><td>Inductance d'induit</td><td><span class="res">1 mH</span></td></tr>
+<tr><td>Constante de couple</td><td><span class="res">0,71 N·m·A<sup>−1</sup></span></td></tr>
+<tr><td>Inertie du rotor</td><td><span class="res">0,05 kg·m²</span></td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question Q22</span>Résistances à l'avancement</h3><div class="dem"><p>Calculer R<sub>hydro</sub> aux vitesses de croisière et maximale, et R<sub>aéro</sub> pour le vent moyen. Justifier qu'on peut négliger la résistance aérodynamique.</p></div><div class="corr"><p><span class="res"><span class="fx">R<sub>hydro</sub> = ½·ρ<sub>eau</sub>·S<sub>c</sub>·Cx<sub>c</sub>·v<sub>b</sub>²</span></span>, soit <span class="fx">R<sub>hydro</sub> = ½ × 1 000 × 2 × 0,5 × v<sub>b</sub>² = 500·v<sub>b</sub>²</span>.</p>
+<ul>
+<li>Croisière : <span class="fx">v<sub>b</sub> = 6 / 3,6 = 1,667 m·s<sup>−1</sup></span> <span class="nw">→ <span class="fx">R<sub>hydro</sub> = 500 × 1,667² ≈ 1 389 N</span></span></li>
+<li>Maximale : <span class="fx">v<sub>b</sub> = 11 / 3,6 = 3,056 m·s<sup>−1</sup></span> <span class="nw">→ <span class="fx">R<sub>hydro</sub> = 500 × 3,056² ≈ 4 668 N</span></span></li>
+</ul>
+<p><span class="res"><span class="fx">R<sub>aéro</sub> = ½·ρ<sub>air</sub>·S<sub>S</sub>·Cx<sub>S</sub>·v<sub>a</sub>²</span></span>, avec <span class="fx">v<sub>a</sub> = 4 / 3,6 = 1,111 m·s<sup>−1</sup></span>.</p>
+<p><span class="fx">R<sub>aéro</sub> = ½ × 1,225 × 15 × 1 × 1,111² ≈ 11,3 N</span></p>
+<p><span class="fx">11,3 / 1 389 ≈ 0,8 %</span> et <span class="fx">11,3 / 4 668 ≈ 0,24 %</span> : <span class="res">la résistance aérodynamique est négligeable</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q23</span>Validation du modèle</h3><div class="dem"><p>Relever l'énergie simulée à 5,5 km·h<sup>−1</sup>, la convertir en W·h, calculer l'écart relatif avec la mesure, puis proposer des origines de l'écart et un moyen de le réduire.</p></div><div class="corr"><p>Figure 12, à t = 3 600 s : <span class="fx">E<sub>abs</sub> ≈ 1,03·10<sup>7</sup> J</span>.</p>
+<p><span class="res"><span class="fx">E(W·h) = E(J) / 3 600</span></span> <span class="nw">→ <span class="fx">E = 1,03·10<sup>7</sup> / 3 600 ≈ 2 861 W·h</span></span></p>
+<p><span class="res"><span class="fx">écart = (E<sub>sim</sub> − E<sub>mes</sub>) / E<sub>mes</sub></span></span> <span class="nw">→ <span class="fx">écart = (2 861 − 3 000) / 3 000 ≈ −4,6 %</span></span></p>
+<p>Origines possibles :</p>
+<ul>
+<li>la simulation se fait à vitesse constante, alors que les essais comportent une centaine d'écluses, donc des arrêts et des relances ;</li>
+<li>la résistance de l'air et le courant de la rivière sont négligés ;</li>
+<li>les paramètres du modèle sont imprécis (rendement des hélices, pertes).</li>
+</ul>
+<p>Pour réduire l'écart, on peut simuler un cycle de navigation réaliste, avec des accélérations, des arrêts et du vent, puis recaler les paramètres sur des essais.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q24</span>Autonomie sur batterie</h3><div class="dem"><p>Déterminer le temps de navigation possible et conclure sur une navigation de 8 h sans dépasser 50 % de décharge.</p></div><div class="corr"><p>Figure 13 : en 1 h, la capacité passe de 780 à 720 A·h, soit une consommation de <span class="fx">60 A·h·h<sup>−1</sup></span>.</p>
+<p>Capacité utilisable : <span class="fx">50 % × 780 = 390 A·h</span>.</p>
+<p><span class="res"><span class="fx">t = Q<sub>utile</sub> / (ΔQ/Δt)</span></span> <span class="nw">→ <span class="fx">t = 390 / 60 = 6,5 h</span></span>, soit 6 h 30 min.</p>
+<p><span class="fx">6,5 h &lt; 8 h</span> : <span class="res">l'autonomie exigée n'est pas atteinte</span> sur batterie seule.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q25</span>Nombre de panneaux</h3><div class="dem"><p>Déterminer le nombre de panneaux solaires qu'on peut installer sur les zones réservées.</p></div><div class="corr"><p>Panneau : 1 649 mm × 991 mm. On place le côté de 991 mm dans la largeur de 3 000 mm : <span class="fx">⌊3 000 / 991⌋ = 3</span>.</p>
+<ul>
+<li>Zone 3 000 × 5 500 : <span class="fx">⌊5 500 / 1 649⌋ = 3</span>, soit 3 × 3 = 9 panneaux.</li>
+<li>Zone 3 000 × 3 500 : <span class="fx">⌊3 500 / 1 649⌋ = 2</span>, soit 3 × 2 = 6 panneaux.</li>
+</ul>
+<p><span class="res">15 panneaux</span>, soit une puissance crête de <span class="fx">15 × 270 = 4 050 W</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q26</span>Apport des panneaux solaires</h3><div class="dem"><p>Calculer les taux de décharge en juin et en décembre pour 8 h de navigation, puis conclure sur l'apport des panneaux.</p></div><div class="corr"><p>Figure 16, consommation en 1 h :</p>
+<ul>
+<li>Décembre : <span class="fx">780 − 740 = 40 A·h</span>. Sur 8 h : <span class="fx">40 × 8 = 320 A·h</span>. <span class="res"><span class="fx">taux = 320 / 780 ≈ 41 %</span></span></li>
+<li>Juin : <span class="fx">780 − 775 = 5 A·h</span>. Sur 8 h : <span class="fx">5 × 8 = 40 A·h</span>. <span class="res"><span class="fx">taux = 40 / 780 ≈ 5 %</span></span></li>
+</ul>
+<p>Dans les deux cas, on reste sous 50 % : <span class="res">les 8 h sont assurées toute l'année</span>. En juin, les panneaux couvrent presque toute la consommation. Sur une croisière de plusieurs jours, ils prolongent fortement l'autonomie et limitent l'usage du groupe électrogène.</p></div></section>
+
+<h2>Partie 6 – Synthèse</h2>
+
+<section class="q"><h3><span class="num">Question Q27</span>Synthèse</h3><div class="dem"><p>Expliquer en 5 à 6 lignes comment les évolutions proposées répondent au cahier des charges (mobilité, confort, sécurité).</p></div><div class="corr"><ul>
+<li><b>Sécurité</b> : h<sub>D</sub> reste au-dessus de 0,40 m, même avec la charge désaxée (0,47 m) et les ballasts (0,46 m). Le capteur de gîte précis à 0,2° déclenche une alarme au-delà de ±4,3° pendant 2 s.</li>
+<li><b>Confort</b> : les ballasts, avec environ 700 l transférés, ramènent la gîte de 2,5° à 0°.</li>
+<li><b>Mobilité</b> : la batterie seule donne 6,5 h à vitesse de croisière. Les 15 panneaux solaires permettent de dépasser 8 h toute l'année.</li>
+<li>Le modèle multiphysique, validé à 5 % près, permet d'améliorer le produit sans construire de nouveau prototype.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Urbanloop — transport urbain par capsules autonomes (Centres étrangers 2024 — jour 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Urbanloop — transport urbain par capsules autonomes, Centres étrangers 2024 — jour 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2024 — jour 1 (partie sciences de l'ingénieur)</div>
+<h1>Urbanloop — transport urbain par capsules autonomes</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2024-centres-etrangers-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Système de changement de voie</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Chaîne de puissance du guidage (DR1)</h3><div class="dem"><p>Compléter les éléments et les grandeurs effort/flux.</p></div><div class="corr"><ul>
+<li>Convertir : <span class="res">moteur électrique</span>. Entrée : effort U (V), flux I (A).</li>
+<li>Transmettre : <span class="res">réducteur roue et vis sans fin</span>, puis <span class="res">réducteur poulies-courroie</span>, puis manivelle-biellettes. Entre ces blocs : effort C (N·m), flux ω (rad·s<sup>−1</sup>).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Position basse et irréversibilité (DR1)</h3><div class="dem"><p>Compléter le schéma en position basse et identifier un élément qui rend le mécanisme irréversible.</p></div><div class="corr"><p>En position basse, la manivelle a tourné de 180° : la biellette pousse le levier et la roulette escamotable descend contre la face verticale du rail.</p>
+<p>L'irréversibilité vient du <span class="res">réducteur roue et vis sans fin</span>, car la roue ne peut pas entraîner la vis. Elle peut aussi venir de la position « point mort », quand manivelle et biellette sont alignées.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Rapport poulies-courroie</h3><div class="dem"><p>Calculer r = N<sub>2</sub>/N<sub>1</sub> et N<sub>2</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">r = Z<sub>1</sub> / Z<sub>2</sub></span></span> <span class="nw">→ <span class="fx">r = 15 / 28 ≈ 0,536</span></span></p>
+<p><span class="res"><span class="fx">N<sub>2</sub> = r × N<sub>1</sub></span></span> <span class="nw">→ <span class="fx">N<sub>2</sub> = 0,536 × 40 ≈ 21,4 tr·min<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Temps de descente et distance d1</h3><div class="dem"><p>Vérifier que t<sub>d</sub> &lt; 1,5 s, puis calculer d<sub>1</sub> à 60 km·h<sup>−1</sup> pendant 1,5 s.</p></div><div class="corr"><p><span class="fx">N<sub>2</sub> = 21,4 / 60 ≈ 0,357 tr·s<sup>−1</sup></span>. Un demi-tour (180°) prend : <span class="res"><span class="fx">t<sub>d</sub> = 0,5 / N<sub>2</sub></span></span> <span class="nw">→ <span class="fx">t<sub>d</sub> = 0,5 / 0,357 = 1,4 s &lt; 1,5 s</span></span>. <span class="res">La sécurité est respectée.</span></p>
+<p><span class="res"><span class="fx">d<sub>1</sub> = V × t</span></span> <span class="nw">→ <span class="fx">d<sub>1</sub> = (60/3,6) × 1,5 = 16,67 × 1,5 = 25 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Effort de freinage XA</h3><div class="dem"><p>Déterminer X<sub>A</sub> par le TRD sur x⃗ et le calculer pour a<sub>G</sub> = −2 m·s<sup>−2</sup>.</p></div><div class="corr"><p>Seule X<sub>A</sub> a une composante sur x⃗ : <span class="res"><span class="fx">X<sub>A</sub> = m·a<sub>G</sub></span></span>, avec <span class="fx">m = 300 + 160 = 460 kg</span>.</p>
+<p><span class="fx">X<sub>A</sub> = 460 × (−2) = −920 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Adhérence pendant le freinage</h3><div class="dem"><p>Calculer |tan α| et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">|tan α| = |X<sub>A</sub>| / Z<sub>A</sub></span></span> <span class="nw">→ <span class="fx">|tan α| = 920 / 2 300 = 0,4</span></span></p>
+<p>Pneu sur acier : f = 0,5 à sec et 0,4 sur sol humide. <span class="fx">0,4 &lt; 0,5</span> : <span class="res">l'arrêt est possible à sec</span>. Sur sol humide, on est juste à la limite du glissement.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Distance totale d'arrêt</h3><div class="dem"><p>Calculer d<sub>2</sub> (a = −2 m·s<sup>−2</sup>, t = 8,33 s, V<sub>0</sub> = 16,67 m·s<sup>−1</sup>), puis d<sub>t</sub>, et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">d<sub>2</sub> = ½·a·t² + V<sub>0</sub>·t</span></span> <span class="nw">→ <span class="fx">d<sub>2</sub> = −0,5 × 2 × 8,33² + 16,67 × 8,33 ≈ −69,4 + 138,9 ≈ 69,4 m</span></span></p>
+<p>Vérification : <span class="fx">V<sub>0</sub>² / (2|a|) = 16,67² / 4 ≈ 69,4 m</span>.</p>
+<p><span class="fx">d<sub>t</sub> = 25 + 69,4 ≈ 94,4 m &lt; 100 m</span> : <span class="res">le cahier des charges est respecté</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Consommation énergétique</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Diagramme ibd (DR2)</h3><div class="dem"><p>Indiquer la nature des puissances et les composants.</p></div><div class="corr"><p>Alimentation, puis <span class="res">moteur</span> (puissance électrique), puis <span class="res">roue</span> (puissance mécanique de rotation, puis de translation). Le <span class="res">capteur tachymétrique</span> mesure la vitesse sur l'arbre moteur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Puissance en régime établi</h3><div class="dem"><p>Relever l'instant où la vitesse devient constante et la puissance P<sub>m</sub>, puis calculer P<sub>a</sub> (η = 0,92).</p></div><div class="corr"><p>Figures 9 et 10 : <span class="res">t ≈ 18 s</span> et <span class="res">P<sub>m</sub> ≈ 2 580 W</span>.</p>
+<p><span class="res"><span class="fx">P<sub>a</sub> = P<sub>m</sub> / η</span></span> <span class="nw">→ <span class="fx">P<sub>a</sub> = 2 580 / 0,92 ≈ 2 804 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Énergie simulée pour 1 km</h3><div class="dem"><p>Calculer t<sub>1km</sub> et W<sub>csim</sub> (P<sub>a</sub> = 2 800 W).</p></div><div class="corr"><p><span class="res"><span class="fx">t = d / V</span></span> <span class="nw">→ <span class="fx">t = 1 000 / 16,67 = 60 s</span></span></p>
+<p><span class="res"><span class="fx">W = P<sub>a</sub> × t</span></span> <span class="nw">→ <span class="fx">W = 2 800 × 60 / 3 600 ≈ 46,7 Wh</span></span></p>
+<p><span class="fx">46,7 &lt; 50 Wh/km</span> : <span class="res">l'objectif du record est atteint en simulation</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Énergie mesurée</h3><div class="dem"><p>Relever I<sub>moy</sub> et calculer W<sub>cexp</sub> (U = 72 V).</p></div><div class="corr"><p>Figure 11 : <span class="res">I<sub>moy</sub> ≈ 38,5 A</span> sur une durée de parcours d'environ 64 s.</p>
+<p><span class="res"><span class="fx">W = U × I<sub>moy</sub> × t</span></span> <span class="nw">→ <span class="fx">W = 72 × 38,5 × 64 / 3 600 ≈ 49,3 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Comparaison simulation / expérience</h3><div class="dem"><p>Comparer les deux valeurs.</p></div><div class="corr"><p><span class="fx">49,3 − 46,7 ≈ 2,6 Wh</span>, soit <span class="res">≈ 5,6 %</span> d'écart. La mesure est un peu plus élevée : le parcours réel dure un peu plus longtemps, et il y a des pertes non modélisées. Le modèle reste fidèle.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Objectif de consommation</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>Simulation (46,7 Wh) et mesure (49,3 Wh) sont toutes deux inférieures à 50 Wh/km : <span class="res">l'objectif est atteint</span>, avec une marge faible en réel.</p></div></section>
+
+<h2>Sous-partie 3 – Géolocalisation</h2>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Lecture de la trame (DR3)</h3><div class="dem"><p>Compléter le tableau à partir de la trame $GPGGA,134435.205,48.689839,N,006.174564,E,1,05,1.9,212.5,M,…</p></div><div class="corr"><table><tr><td>Heure d'envoi</td><td>13 h 44 min 35,205 s</td></tr>
+<tr><td>Latitude</td><td>48,689839° N</td></tr>
+<tr><td>Longitude</td><td>6,174564° E</td></tr>
+<tr><td>Altitude</td><td>212,5 m</td></tr>
+<tr><td>Nombre de satellites</td><td>5</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Algorigramme DD vers DMS (DR3)</h3><div class="dem"><p>Compléter l'algorigramme.</p></div><div class="corr"><ol>
+<li>Lire la latitude en degrés décimaux.</li>
+<li>Degrés = partie entière ; reste × 60.</li>
+<li><span class="res">Minutes = partie entière du nombre trouvé</span>.</li>
+<li><span class="res">Secondes = (reste) × 60</span>.</li>
+<li>Afficher D° M′ S″.</li>
+</ol></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Programme de conversion (DR3)</h3><div class="dem"><p>Compléter les lignes minutes et secondes.</p></div><div class="corr"><pre>minutes = int(templat)
+secondes = (templat - minutes) * 60</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Coordonnées DMS des stations</h3><div class="dem"><p>Convertir les latitudes de la gare et du stade en DMS.</p></div><div class="corr"><p>Gare : 48,689839°. <span class="fx">0,689839 × 60 = 41,390 34′</span> ; <span class="fx">0,390 34 × 60 ≈ 23,42″</span>. <span class="res">48° 41′ 23,42″ N</span></p>
+<p>Stade : 48,695099°. <span class="fx">0,695099 × 60 = 41,705 94′</span> ; <span class="fx">0,705 94 × 60 ≈ 42,36″</span>. <span class="res">48° 41′ 42,36″ N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Durée du trajet</h3><div class="dem"><p>Calculer la durée entre les deux trames.</p></div><div class="corr"><p><span class="fx">13:50:48,628 − 13:44:35,205</span> = <span class="res">6 min 13,42 s ≈ 373,4 s</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Vitesse moyenne</h3><div class="dem"><p>Avec d = 4,652 km (figure 13), calculer la vitesse moyenne et conclure.</p></div><div class="corr"><p><span class="fx">t = 373,4 / 3 600 ≈ 0,103 7 h</span></p>
+<p><span class="res"><span class="fx">V<sub>moy</sub> = d / t</span></span> <span class="nw">→ <span class="fx">V<sub>moy</sub> = 4,652 / 0,103 7 ≈ 44,9 km·h<sup>−1</sup></span></span></p>
+<p>C'est inférieur aux 60 km·h<sup>−1</sup> de croisière : il faut compter les phases d'accélération et de freinage, les virages et les interconnexions. À 60 km·h<sup>−1</sup> constants, le trajet aurait duré <span class="fx">4,652 / 60 × 60 ≈ 4 min 39 s</span>.</p>
+<p>Le corrigé officiel divise par 0,083 3 h (5 min) et trouve 55,8 km·h<sup>−1</sup>. Or le trajet dure 6 min 13 s.</p></div></section>
+
+</main>
+</body>
+</html>

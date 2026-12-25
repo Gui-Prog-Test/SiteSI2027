@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Contrôle automatique de suspension de VTT (Centres étrangers 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Contrôle automatique de suspension de VTT, Centres étrangers 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel</div>
+<h1>Contrôle automatique de suspension de VTT</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2026-centres-etrangers-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Réglage de la suspension</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Course et débattement</h3><div class="dem"><p>Relever L<sub>0</sub> et le débattement, puis montrer qu'une course de 51 mm convient.</p></div><div class="corr"><p>Cahier des charges : <span class="fx">L<sub>0</sub> = 190 mm</span> et débattement de <span class="fx">150 mm ± 2 mm</span>.</p>
+<p><span class="res"><span class="fx">L<sub>mini</sub> = L<sub>0</sub> − course</span></span> <span class="nw">→ <span class="fx">L<sub>mini</sub> = 190 − 51 = 139 mm</span></span></p>
+<p>Figure 5, pour L = 139 mm : <span class="fx">d ≈ 150 mm</span>. C'est compris entre 148 et 152 mm : <span class="res">l'exigence est satisfaite</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Masses et force sur la roue arrière</h3><div class="dem"><p>Déterminer les masses, la pression de réglage et F<sub>R</sub>.</p></div><div class="corr"><p><span class="fx">m<sub>VTT</sub> = 6,5 + 6,3 = 12,8 kg</span></p>
+<p><span class="fx">m<sub>total</sub> = 52,7 + 29,8 = 82,5 kg</span>, donc <span class="fx">m<sub>cycliste</sub> = 82,5 − 12,8 = 69,7 kg</span>.</p>
+<p>69,7 kg est dans la plage 64 – 72 kg : <span class="res">p = 11,4 bar</span>.</p>
+<p>Le cycliste assis charge surtout l'arrière, donc la roue arrière porte 52,7 kg.</p>
+<p><span class="res"><span class="fx">F<sub>R</sub> = m<sub>AR</sub> × g</span></span> <span class="nw">→ <span class="fx">F<sub>R</sub> = 52,7 × 9,81 ≈ 517 N</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Équilibre de la tige principale</h3><div class="dem"><p>Montrer que F<sub>P</sub> − F<sub>N</sub> = F<sub>S</sub>, puis exprimer F<sub>P</sub> et F<sub>N</sub>.</p></div><div class="corr"><p>Théorème de la résultante statique sur x⃗ : <span class="fx">F<sub>S</sub> − F<sub>P</sub> + F<sub>N</sub> = 0</span>, donc <span class="res"><span class="fx">F<sub>P</sub> − F<sub>N</sub> = F<sub>S</sub></span></span>.</p>
+<p><span class="res"><span class="fx">F<sub>P</sub> = p<sub>P</sub> × S<sub>P</sub></span></span> et <span class="res"><span class="fx">F<sub>N</sub> = p<sub>N</sub> × S<sub>N</sub></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Surfaces et paramètres du modèle (DR1)</h3><div class="dem"><p>Calculer S<sub>P</sub> et S<sub>N</sub>, puis compléter le DR1.</p></div><div class="corr"><p>Les deux surfaces sont des couronnes : <span class="res"><span class="fx">S = π/4 × (D² − d²)</span></span>.</p>
+<p>Chambre P (piston Ø 42, tige interne Ø 9) : <span class="fx">S<sub>P</sub> = π/4 × (42² − 9²) = π/4 × 1 683 ≈ 1 322 mm²</span></p>
+<p>Chambre N (piston Ø 42, tige principale Ø 28) : <span class="fx">S<sub>N</sub> = π/4 × (42² − 28²) = π/4 × 980 ≈ 770 mm²</span></p>
+<p>DR1 : S<sub>N</sub> = 770 mm², S<sub>P</sub> = 1 322 mm², course = 51 mm, pression de la chambre P = 11,4 bar.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Affaissement initial (DR1)</h3><div class="dem"><p>Placer F<sub>S</sub> = 1 550 N et conclure.</p></div><div class="corr"><p>Sur la courbe, 1 550 N correspond à un affaissement d'environ <span class="res">36 %</span>. On lit 1 350 N à 30 % et 1 700 N à 40 %.</p>
+<p>36 % est compris entre 33 % et 37 % : <span class="res">l'affaissement initial est conforme</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Déblocage rapide de la suspension</h2>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Temps de réaction et vitesse</h3><div class="dem"><p>Relever le temps de réaction et vérifier la vitesse de 35 km·h<sup>−1</sup>.</p></div><div class="corr"><p><span class="fx">t<sub>r</sub> = 120 ms</span></p>
+<p>Le choc doit être traité avant que la roue arrière parcoure l'empattement : <span class="res"><span class="fx">v<sub>max</sub> = e / t<sub>r</sub></span></span>.</p>
+<p><span class="fx">v<sub>max</sub> = 1,162 / 0,120 ≈ 9,68 m·s<sup>−1</sup> = 9,68 × 3,6 ≈ 34,9 km·h<sup>−1</sup> ≈ 35 km·h<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Rapports et rendement</h3><div class="dem"><p>Déterminer r<sub>2</sub>, r<sub>g</sub> et η<sub>g</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">r<sub>2</sub> = Z<sub>V</sub> / Z<sub>R</sub></span></span> <span class="nw">→ <span class="fx">r<sub>2</sub> = 2 / 15 ≈ 0,133</span></span></p>
+<p><span class="res"><span class="fx">r<sub>g</sub> = r<sub>1</sub> × r<sub>2</sub></span></span> <span class="nw">→ <span class="fx">r<sub>g</sub> = 9/41 × 2/15 = 18/615 ≈ 0,029 3</span></span></p>
+<p><span class="res"><span class="fx">η<sub>g</sub> = η<sub>1</sub> × η<sub>2</sub></span></span> <span class="nw">→ <span class="fx">η<sub>g</sub> = 0,94 × 0,64 ≈ 0,602</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Couple moteur</h3><div class="dem"><p>Exprimer C<sub>M</sub> et montrer que C<sub>M</sub> ≈ 0,083 mN·m.</p></div><div class="corr"><p>On écrit <span class="fx">P<sub>R</sub> = η<sub>g</sub> × P<sub>M</sub></span>, soit <span class="fx">C<sub>R</sub>·ω<sub>R</sub> = η<sub>g</sub>·C<sub>M</sub>·ω<sub>M</sub></span>, avec <span class="fx">ω<sub>R</sub> = r<sub>g</sub>·ω<sub>M</sub></span>.</p>
+<p><span class="res"><span class="fx">C<sub>M</sub> = C<sub>R</sub> × r<sub>g</sub> / η<sub>g</sub></span></span> <span class="nw">→ <span class="fx">C<sub>M</sub> = 1,7 × 0,029 3 / 0,602 ≈ 0,083 mN·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Vitesses du moteur et de la roue</h3><div class="dem"><p>Relever N<sub>M</sub>, exprimer N<sub>R</sub>, puis calculer ω<sub>R</sub> en °·s<sup>−1</sup>.</p></div><div class="corr"><p>Figure 13 : la droite va de 8 500 tr·min<sup>−1</sup> (à couple nul) à 0 (pour 0,545 mN·m).</p>
+<p><span class="fx">N<sub>M</sub> ≈ 8 500 × (1 − 0,083/0,545) ≈ 7 200 tr·min<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">N<sub>R</sub> = r<sub>g</sub> × N<sub>M</sub></span></span> <span class="nw">→ <span class="fx">N<sub>R</sub> = 0,029 3 × 7 200 ≈ 211 tr·min<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">ω<sub>R</sub> = N<sub>R</sub> × 360 / 60</span></span> <span class="nw">→ <span class="fx">ω<sub>R</sub> = 211 × 6 ≈ 1 265 °·s<sup>−1</sup> ≈ 1 270 °·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Instant de déblocage théorique</h3><div class="dem"><p>Déterminer l'instant où la roue atteint la position O.</p></div><div class="corr"><p>Il faut passer de F (0°) à O (120°), donc <span class="fx">θ<sub>R</sub> = 120°</span>.</p>
+<p><span class="res"><span class="fx">t = (θ<sub>R</sub> − θ<sub>R initiale</sub>) / ω<sub>R</sub></span></span> <span class="nw">→ <span class="fx">t = 120 / 1 270 ≈ 0,094 s = 94 ms</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Relevé expérimental</h3><div class="dem"><p>Relever le temps réel, expliquer l'écart et conclure.</p></div><div class="corr"><p>Figure 14 : θ<sub>R</sub> atteint 120° vers <span class="res">t ≈ 0,11 s = 110 ms</span>.</p>
+<p>Entre les deux points repérés, la vitesse vaut <span class="fx">ω = (100 − 50)/(0,09 − 0,049) ≈ 1 220 °·s<sup>−1</sup></span>, un peu moins que 1 270 °·s<sup>−1</sup>. Il faut ajouter les phases d'accélération (inertie, démarrage du moteur) et de décélération : le mouvement n'est pas uniforme sur toute sa durée, et le couple résistant n'est pas parfaitement constant.</p>
+<p><span class="fx">110 ms &lt; 120 ms</span> : <span class="res">le déblocage se fait dans le temps imparti</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Détection de choc et algorithme</h2>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Axe de mesure</h3><div class="dem"><p>Sur quel axe récupérer les informations ?</p></div><div class="corr"><p>Il faut prendre l'axe parallèle à la translation de la fourche, c'est-à-dire l'axe <span class="res">y⃗</span> du capteur. Le programme du DR2 lit d'ailleurs <span class="fx">lecture_acc_lineaireY()</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Mode de fonctionnement</h3><div class="dem"><p>Identifier la valeur écrite dans le registre 0x3d et vérifier le mode NDOF.</p></div><div class="corr"><p>La trame est <span class="fx">[50 3d 0c]</span> : identifiant 0x50, adresse 0x3d, valeur <span class="res">0x0C = 12</span>, ce qui correspond au mode NDOF.</p>
+<ul><li>Il mesure bien l'accélération linéaire ✓.</li>
+<li>Sa plage de ±4 g couvre l'amplitude maximale de 3,5 g ✓.</li>
+<li>Sa fréquence de 100 Hz donne une période <span class="fx">T = 1/100 = 10 ms</span>, qui respecte la durée maximale de détection de 10 ms ✓.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Résolution de l'accélération</h3><div class="dem"><p>Calculer la résolution et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">q = étendue / (2<sup>n</sup> − 1)</span></span> <span class="nw">→ <span class="fx">q = 8 / 1 023 ≈ 0,007 8 g</span></span> (ou <span class="fx">8/1 024 ≈ 0,007 8 g</span>)</p>
+<p><span class="fx">0,007 8 g &lt; 0,01 g</span> : <span class="res">le critère de résolution est respecté</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Gestion des compteurs (DR2)</h3><div class="dem"><p>Compléter les lignes 113 à 119.</p></div><div class="corr"><pre>if acc &lt; acc_seuil1:
+     acc_cpt1 = acc_cpt1 + 1      # incrémentation compteur 1
+else:
+     acc_cpt1 = 0                 # mise à 0 compteur 1
+if acc &lt; acc_seuil2:
+     acc_cpt2 = acc_cpt2 + 1      # incrémentation compteur 2
+else:
+     acc_cpt2 = 0                 # mise à 0 compteur 2</pre>
+<p><i>Dans le DR2, le test sur acc_seuil2 est indenté dans le « else » du premier test. Avec cette structure, acc_cpt2 ne serait plus incrémenté quand acc &lt; 1,5 g. Il faut placer les deux tests au même niveau, comme ci-dessus.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Valeur des compteurs</h3><div class="dem"><p>Déterminer la valeur correspondant à 5 s.</p></div><div class="corr"><p><span class="res"><span class="fx">N = Δt / T<sub>boucle</sub></span></span> <span class="nw">→ <span class="fx">N = 5 / 0,010 = 500</span></span></p>
+<p>Lignes 124, 127 et 135 : <span class="fx">acc_cpt > 500</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Transition F → I (DR2)</h3><div class="dem"><p>Compléter les lignes 143 à 145.</p></div><div class="corr"><pre>elif acc > acc_seuil1:          # choc moyen détecté (> 1,5 g)
+     rotation_moteur(-120)      # 0° → −120° = 240° (position I)
+     etat = 'I'</pre>
+<p>Les positions sont F = 0°, O = 120° et I = 240°. On a déjà F → O : +120 et O → I : +120. Pour aller de F à I, on tourne donc de −120°.</p></div></section>
+
+</main>
+</body>
+</html>

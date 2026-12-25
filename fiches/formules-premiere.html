@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de formules – Première SI</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--ink:#1c2033}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1060px;margin:0 auto;padding:24px 18px 60px}
+h1{margin:0 0 4px;font-size:1.65rem;color:var(--enc)}
+.meta{margin:0;color:var(--mu);font-size:.95rem}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;margin:16px 0;padding:10px 12px;background:var(--ink);border-radius:10px}
+.barre input{flex:1;min-width:0;font:inherit;padding:7px 11px;border:0;border-radius:7px;background:#fff;color:var(--ink)}
+.barre button,.barre a{text-decoration:none;white-space:nowrap;font:inherit;padding:7px 14px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover,.barre a:hover{background:#4a5690}
+:focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}
+nav ol{columns:3 240px;margin:0 0 20px;padding-left:1.6em}
+nav li{padding:2px 0}
+nav a{color:var(--enc)}
+section{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:14px 22px 8px;margin:0 0 16px}
+h2{margin:0 0 6px;font-size:1.2rem;color:var(--enc)}
+h3{margin:14px 0 0;font-size:.95rem;color:var(--acc)}
+.l{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:4px 18px;align-items:center;padding:7px 0;border-top:1px solid var(--bord)}
+h2+.l,h3+.l{border-top:0}
+.n{font-weight:600;font-size:.95rem}
+.f{font:1.14rem/1.35 "Cambria Math",Cambria,Georgia,serif}
+.f>span.alt{display:block;margin-top:3px}
+.s{font-size:.87rem;color:var(--mu);line-height:1.4}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.94em;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.3px solid;padding:0 .3em .1em}
+.frac>span:last-child{padding:.1em .3em 0}
+.vec{position:relative;display:inline-block;padding-top:.16em;line-height:1.1}
+.vec::before{content:"";position:absolute;left:0;right:.1em;top:.04em;border-top:1.3px solid}
+.vec::after{content:"";position:absolute;right:0;top:calc(.04em - .13em);border:solid transparent;border-width:.17em 0 .17em .28em;border-left-color:currentColor}
+.rac{display:inline-block;line-height:1.05;border-top:1.3px solid;padding:0 .12em}
+.nb{display:inline-block;line-height:1.05;border-top:1.3px solid;padding:0 .06em}
+sub,sup{line-height:0;font-size:.72em}
+.tor{display:inline-flex;margin-bottom:.45em;align-items:center;vertical-align:middle}
+.tor>i{font:300 2.5em/1 Georgia,serif;margin-top:-.12em}
+.tor>span{display:grid;grid-auto-flow:column;gap:0 .8em;text-align:center}
+.tor>sub{align-self:flex-end}
+[hidden]{display:none!important}
+#rien{padding:20px 0;color:var(--mu)}
+@media(max-width:720px){.barre{flex-wrap:wrap}.barre input{flex-basis:100%}.l{grid-template-columns:1fr;gap:2px;padding:10px 0}section{padding:14px 16px 8px}}
+@page{size:A4;margin:7mm 8mm}
+@media print{
+ body{background:#fff;font-size:8.3pt;line-height:1.3}
+ main{max-width:none;padding:0;zoom:.92}
+ .barre,nav{display:none}
+ h1{font-size:14pt}.meta{font-size:8pt;margin-bottom:6px}
+ #fiche{columns:2;column-gap:7mm}
+ section{border:0;border-radius:0;padding:0;margin:0 0 6px}
+ h2{font-size:10.5pt;border-bottom:1.5px solid var(--enc);margin-bottom:2px;break-after:avoid}
+ h3{font-size:8.5pt;margin-top:3px;break-after:avoid}
+ .l{grid-template-columns:2fr 4fr;gap:0 8px;padding:1.2px 0;break-inside:avoid}
+ .n{font-size:8pt}.f{font-size:9.4pt;line-height:1.15}.frac{line-height:1.08}
+ .s{grid-column:1/-1;font-size:7.2pt;line-height:1.25;color:#444}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Toutes les formules de Première, par chapitre</h1>
+ <p class="meta">Spécialité Sciences de l'ingénieur. Pour chaque formule : son nom, son écriture, puis les grandeurs et leurs unités.</p>
+</header>
+<div class="barre">
+ <input id="q" type="search" placeholder="Chercher : rendement, couple, débit…" aria-label="Chercher une formule">
+ <button type="button" id="imp">Imprimer</button>
+ <a href="formules-premiere.pdf" download>Télécharger le PDF</a>
+</div>
+<nav aria-label="Chapitres"><ol id="som"></ol></nav>
+<div id="fiche"></div>
+<p id="rien" hidden>Aucune formule ne correspond à cette recherche.</p>
+<noscript>Cette fiche a besoin de JavaScript pour s'afficher.</noscript>
+</main>
+<script>
+/* Pour modifier la fiche : chaque ligne est ["Nom", "Formule", "Grandeurs et unités"].
+   Une chaîne seule est un sous-titre. Notation : [[a::b]] = fraction ; {->F} = vecteur F ; {√x} = racine de x ; || = nouvelle ligne. */
+const tor=(pt,...cols)=>`<span class="tor"><i>{</i><span>${cols.map(c=>`<span>${c.join("<br>")}</span>`).join("")}</span><i>}</i><sub>${pt}</sub></span>`;
+const FICHE=[
+["sysml","Analyse fonctionnelle et SysML",[
+ ["Puissance d'un flux d'énergie","P = effort × flux","P en W. Les quatre cas à connaître sont ci-dessous"],
+ ["Puissance électrique","P = U · I","U : tension en V ; I : intensité en A"],
+ ["Puissance mécanique de rotation","P = C · ω","C : couple en N·m ; ω : vitesse angulaire en rad/s"],
+ ["Puissance mécanique de translation","P = F · v","F : force en N ; v : vitesse en m/s"],
+ ["Puissance hydraulique ou pneumatique","P = p · q<sub>v</sub>","p : pression en Pa ; q<sub>v</sub> : débit volumique en m³/s. 1 bar = 10<sup>5</sup> Pa"],
+ ["Énergie consommée","E = P · t","E en Wh, P en W, t en h. 1 kWh = 3,6 MJ"],
+ "Écoconception et exigences chiffrées",
+ ["Énergie grise d'une pièce", "E<sub>grise</sub> = m · e", "E<sub>grise</sub> en MJ ; m : masse en kg ; e : énergie grise massique du matériau en MJ/kg"],
+ ["Largeur utile avec recouvrement", "l = l<sub>coupe</sub> · (1 − r)", "l et l<sub>coupe</sub> en m ; r : recouvrement entre deux passages (30 % donne r = 0,30)"],
+ ["Durée pour couvrir une surface", "t = [[S::l · v]]", "t en s, S en m², l : largeur utile en m, v en m/s. Exemple : robot tondeuse"]]],
+["chaines","Chaînes de puissance et d'information",[
+ "Chaîne d'information",
+ ["Sensibilité d'un capteur","s = [[Δ(sortie)::Δ(grandeur mesurée)]]","Exemple : s = ΔU / ΔT en V/°C. C'est la pente de la caractéristique"],
+ ["Pas d'un CAN et valeur lue","q = [[U<sub>ref</sub>::2<sup>n</sup> − 1]]   et   N = [[U::q]]","q en V, n : nombre de bits. Voir la remarque du chapitre 9 sur 2<sup>n</sup> et 2<sup>n</sup> − 1"],
+ ["Résolution de la mesure","résolution = [[q::s]]","q en V, s en V par unité de la grandeur mesurée"],
+ ["Codeur incrémental","θ = [[n<sub>imp</sub>::N]] × 360°||N<sub>rot</sub> = [[n<sub>imp</sub>::N · Δt]] × 60","N : impulsions par tour ; n<sub>imp</sub> : impulsions comptées pendant Δt (s) ; N<sub>rot</sub> en tr/min"],
+ "Chaîne de puissance",
+ ["Rendement","η = [[P<sub>sortie</sub>::P<sub>entrée</sub>]]||η<sub>global</sub> = η<sub>1</sub> × η<sub>2</sub> × η<sub>3</sub> × …","η sans unité, entre 0 et 1"],
+ ["Hacheur (MLI)","U<sub>moy</sub> = α · U   avec   α = [[t<sub>on</sub>::T]]","t<sub>on</sub> : durée pendant laquelle le hacheur alimente le moteur à chaque période T (« on » : interrupteur fermé). t<sub>on</sub> et T en s, U en V, α sans unité"],
+ ["Vérin : force","F = p · S","F en N, p en Pa, S en m²"],
+ ["Vérin : surface utile", "S = [[π · D²::4]]||S<sub>rentrée</sub> = [[π · (D² − d²)::4]]", "D : diamètre du piston, d : diamètre de la tige, en m. En rentrée, la tige réduit la surface"],
+ ["Vérin : vitesse","v = [[q<sub>v</sub>::S]]","v en m/s, q<sub>v</sub> en m³/s, S en m²"],
+ ["Réducteur","r = [[ω<sub>sortie</sub>::ω<sub>entrée</sub>]]   et   C<sub>sortie</sub> = [[η · C<sub>entrée</sub>::r]]","C en N·m, ω en rad/s"]]],
+["energie","Énergie, puissance, rendement",[
+ "Énergies",
+ ["Énergie et puissance","E = P · t","E en J, P en W, t en s (ou Wh, W, h)"],
+ ["Énergie cinétique","E<sub>c</sub> = [[1::2]] · m · v²","E<sub>c</sub> en J, m en kg, v en m/s"],
+ ["Énergie potentielle de pesanteur","E<sub>p</sub> = m · g · h","h en m, g = 9,81 m/s²"],
+ ["Énergie d'une batterie","E = U · Q","E en Wh, U en V, Q en Ah"],
+ "Puissances",
+ ["Électrique, en continu","P = U · I","P en W, U en V, I en A"],
+ ["Alternatif monophasé","P = U · I · cos φ","cos φ : facteur de puissance, sans unité"],
+ ["Alternatif triphasé","P = {√3} · U · I · cos φ","U : tension entre deux phases ; I : courant de ligne"],
+ ["Pertes par effet Joule","P<sub>J</sub> = R · I²","R en Ω, I en A"],
+ ["Mécanique, en translation","P = F · v","F en N, v en m/s. Avec un angle α entre force et vitesse : P = F · v · cos α"],
+ ["Mécanique, en rotation","P = C · ω","C en N·m, ω en rad/s"],
+ ["Vitesse angulaire","ω = [[2π · N::60]]","ω en rad/s, N en tr/min. Raccourci : ω ≈ N / 9,55"],
+ ["Hydraulique et pneumatique","P = p · q<sub>v</sub>","p en Pa, q<sub>v</sub> en m³/s. 1 L/min ≈ 1,67 × 10<sup>−5</sup> m³/s"],
+ ["Puissance pour chauffer","P<sub>th</sub> = [[m · c · ΔT::t]]","m en kg, c en J/(kg·K), ΔT en K ou °C, t en s"],
+ ["Flux thermique à travers une paroi","Φ = [[ΔT::R<sub>th</sub>]]","Φ en W, R<sub>th</sub> en K/W"],
+ "Rendement",
+ ["Rendement","η = [[P<sub>utile</sub>::P<sub>absorbée</sub>]]","sans unité, entre 0 et 1"],
+ ["Pertes","P<sub>pertes</sub> = P<sub>absorbée</sub> − P<sub>utile</sub>","en W"],
+ ["Rendement global d'une chaîne","η<sub>global</sub> = η<sub>1</sub> · η<sub>2</sub> · η<sub>3</sub> · …","On multiplie les rendements, on ne les additionne jamais"]]],
+["statique","Statique du solide",[
+ "Forces et moments",
+ ["Poids","P = m · g","P en N, m en kg, g = 9,81 m/s². Vertical, vers le bas, appliqué en G"],
+ ["Moment avec le bras de levier","M<sub>A</sub>({->F}) = ± F · d","M en N·m, d : distance de A à la droite d'action, en m. + dans le sens trigonométrique"],
+ ["Moment avec les composantes","M<sub>A</sub>({->F}) = x · F<sub>y</sub> − y · F<sub>x</sub>","(x ; y) : coordonnées de {->AB} en m, B étant le point d'application"],
+ ["Moment, forme vectorielle","{->M}<sub>A</sub>({->F}) = {->AB} ∧ {->F}","{->M}<sub>A</sub> est perpendiculaire au plan de {->AB} et {->F}"],
+ ["Actions réciproques","{->F}<sub>A→B</sub> = − {->F}<sub>B→A</sub>","Même droite, même intensité, sens opposés"],
+ "Principe fondamental de la statique (PFS)",
+ ["Théorème de la résultante","Σ {->F}<sub>ext</sub> = {->0}","Le solide ne se met pas en translation"],
+ ["Théorème du moment","Σ {->M}<sub>A</sub>({->F}<sub>ext</sub>) = {->0}","Tous les moments au même point A, choisi librement"],
+ ["Problème plan : 3 équations","Σ F<sub>x</sub> = 0 ;   Σ F<sub>y</sub> = 0 ;   Σ M<sub>A</sub> = 0","Donc 3 inconnues au maximum"],
+ ["Dans l'espace : 6 équations","Σ F<sub>x</sub> = Σ F<sub>y</sub> = Σ F<sub>z</sub> = 0||Σ M<sub>Ax</sub> = Σ M<sub>Ay</sub> = Σ M<sub>Az</sub> = 0","Donc 6 inconnues au maximum"],
+ "Torseurs",
+ ["Torseur d'une action en A","{𝒯(1→2)} = "+tor("A",["{->R}","{->M}<sub>A</sub>"])+" = "+tor("A",["X","Y","Z"],["L","M","N"]),"X, Y, Z en N ; L, M, N en N·m"],
+ ["Changement de point","{->M}<sub>B</sub> = {->M}<sub>A</sub> + {->BA} ∧ {->R}","De A (connu) vers B"],
+ ["Force seule, couple seul",tor("P",["{->R}","{->0}"])+"   et   "+tor("∀ point",["{->0}","{->C}"]),"Force seule appliquée en P ; couple identique en tout point"],
+ ["PFS avec les torseurs","Σ {𝒯(ext→S)} = {0}","Tous les torseurs écrits au même point"],
+ "Frottement",
+ ["Loi de Coulomb (adhérence)","T ≤ f · N","T : effort tangentiel, N : effort normal, en N ; f sans unité. Limite de glissement : T = f · N"],
+ ["Angle et coefficient de frottement","tan φ = f = [[T::N]]","À la limite du glissement. φ : angle du cône de frottement ; T : effort tangentiel et N : effort normal, en N"]]],
+["liaisons","Liaisons et schéma cinématique",[
+ ["Bilan des mouvements","degrés de liberté + degrés de liaison = 6","Dans le plan, un solide libre n'a que 3 mouvements : T<sub>x</sub>, T<sub>y</sub>, R<sub>z</sub>"],
+ ["Liaison hélicoïdale : déplacement","Δx = p · n","p : pas en mm, n : nombre de tours, Δx en mm"],
+ ["Liaison hélicoïdale : vitesse","v = [[p · N::60]]","v en mm/s si p en mm ; N en tr/min"],
+ ["Vis à plusieurs filets","p<sub>hélice</sub> = p<sub>filet</sub> × nombre de filets","Avance de l'écrou par tour, en mm"],
+ ["Course d'une bielle-manivelle","course = 2 · OA","OA : longueur de la manivelle. La course ne dépend pas de la bielle"]]],
+["cinematique","Cinématique",[
+ "Translation",
+ ["Vitesse moyenne","v<sub>moy</sub> = [[Δx::Δt]]","v en m/s. 1 m/s = 3,6 km/h"],
+ ["Accélération moyenne","a = [[Δv::Δt]]","a en m/s²"],
+ ["Valeurs instantanées","v = [[dx::dt]]   et   a = [[dv::dt]] = [[d²x::dt²]]","Dérivées par rapport au temps"],
+ ["Mouvement uniforme","a = 0   et   x = v · t + x<sub>0</sub>","x<sub>0</sub> : position à t = 0, en m"],
+ ["Uniformément varié : vitesse","v = a · t + v<sub>0</sub>","a constante ; v<sub>0</sub> : vitesse à t = 0"],
+ ["Uniformément varié : position","x = [[1::2]] · a · t² + v<sub>0</sub> · t + x<sub>0</sub>","t compté depuis le début de la phase"],
+ ["Relation sans le temps","v² − v<sub>0</sub>² = 2 · a · Δx","Pratique pour une distance de freinage (a &lt; 0)"],
+ "Rotation",
+ ["Conversion de vitesse","ω = [[2π · N::60]]","ω en rad/s, N en tr/min"],
+ ["Nombre de tours","n = [[θ::2π]]","θ en rad"],
+ ["Valeurs instantanées","ω = [[dθ::dt]]   et   α = [[dω::dt]]","ω en rad/s, α en rad/s²"],
+ ["Rotation uniforme","θ = ω · t + θ<sub>0</sub>","α = 0"],
+ ["Uniformément variée : vitesse","ω = α · t + ω<sub>0</sub>","α constante"],
+ ["Uniformément variée : angle","θ = [[1::2]] · α · t² + ω<sub>0</sub> · t + θ<sub>0</sub>","θ en rad"],
+ ["De la rotation à la translation","x = R · θ ;   v = R · ω ;   a = R · α","R en m ; θ, ω et α en rad, rad/s, rad/s²"],
+ "Profils de vitesse",
+ ["Trapèze : durée d'accélération","t<sub>a</sub> = [[V::a]]","V : vitesse du palier en m/s"],
+ ["Trapèze : distance","d = V · (T − t<sub>a</sub>)","Profil symétrique ; T : durée totale en s"],
+ ["Triangle (pas de palier)","V<sub>atteinte</sub> = {√a · d}   et   T = 2 · {√d / a}","Profil symétrique, quand la distance d est trop courte"]]],
+["transmetteurs","Transmetteurs de puissance",[
+ "Rapport, couple et puissance",
+ ["Rapport de transmission","r = [[ω<sub>s</sub>::ω<sub>e</sub>]] = [[N<sub>s</sub>::N<sub>e</sub>]]","s : sortie, e : entrée. Réducteur si r &lt; 1"],
+ ["Puissance de sortie","P<sub>s</sub> = η · P<sub>e</sub>   avec   P = C · ω","P en W"],
+ ["Couple de sortie","C<sub>s</sub> = [[η · C<sub>e</sub>::r]]","Un réducteur divise la vitesse et augmente le couple"],
+ ["Rendement de plusieurs étages","η<sub>global</sub> = η<sub>1</sub> · η<sub>2</sub> · … · η<sub>k</sub>","sans unité"],
+ "Engrenages",
+ ["Pas","p = π · m","m : module en mm, identique pour deux roues qui engrènent"],
+ ["Diamètre primitif","d = m · Z","d et m en mm, Z : nombre de dents"],
+ ["Entraxe","a = [[m · (Z<sub>1</sub> + Z<sub>2</sub>)::2]]","a en mm, contact extérieur"],
+ ["Rapport d'un engrenage","r = [[ω<sub>2</sub>::ω<sub>1</sub>]] = [[R<sub>1</sub>::R<sub>2</sub>]] = [[Z<sub>1</sub>::Z<sub>2</sub>]]","1 : roue menante, 2 : roue menée"],
+ ["Train d'engrenages","r = (−1)<sup>n</sup> · [[produit des Z<sub>menantes</sub>::produit des Z<sub>menées</sub>]]","n : nombre de contacts extérieurs. Signe − : sens inverse"],
+ "Autres transmetteurs",
+ ["Poulies et courroie","r = [[ω<sub>menée</sub>::ω<sub>menante</sub>]] = [[d<sub>menante</sub>::d<sub>menée</sub>]]","Même sens de rotation. Pour une chaîne : nombres de dents à la place des diamètres"],
+ ["Roue et vis sans fin","r = [[Z<sub>vis</sub>::Z<sub>roue</sub>]]","Z<sub>vis</sub> : nombre de filets. Souvent irréversible"],
+ ["Pignon-crémaillère","v = R · ω   avec   R = [[m · Z::2]]","v en m/s, R et m en m, ω en rad/s"],
+ ["Vis-écrou","v = [[p · N::60]]","v en m/s, p en m, N en tr/min"]]],
+["mcc","Moteur à courant continu et hacheur",[
+ "Modèle du moteur",
+ ["Force de Laplace", "F = B · I · L", "F en N ; B : champ magnétique en T ; I en A ; L : longueur du conducteur en m, perpendiculaire à B"],
+ ["Force électromotrice","E = k · ω","E en V, k en V·s/rad, ω en rad/s"],
+ ["Couple électromagnétique","C<sub>em</sub> = k · I","C en N·m, I en A ; même constante k, en N·m/A"],
+ ["Loi des mailles","U = E + R · I","U en V, R en Ω. En régime permanent"],
+ ["Courant de démarrage","I<sub>d</sub> = [[U::R]]","Car E = 0 quand ω = 0"],
+ ["Couple en fonction de la vitesse","C<sub>em</sub> = [[k · (U − k · ω)::R]]","Droite décroissante, maximale au démarrage"],
+ "Puissances et rendement",
+ ["Puissance absorbée","P<sub>a</sub> = U · I","en W"],
+ ["Pertes par effet Joule","P<sub>J</sub> = R · I²","en W"],
+ ["Puissance électromagnétique","P<sub>em</sub> = E · I = C<sub>em</sub> · ω","en W"],
+ ["Pertes collectives et puissance utile", "P<sub>c</sub> = C<sub>p</sub> · ω   et   P<sub>u</sub> = P<sub>em</sub> − P<sub>c</sub>", "C<sub>p</sub> : couple de pertes (frottements, fer) en N·m ; P en W"],
+ ["Rendement","η = [[P<sub>u</sub>::P<sub>a</sub>]] = [[C<sub>u</sub> · ω::U · I]]","C<sub>u</sub> : couple utile sur l'arbre"],
+ "Commande",
+ ["Rapport cyclique","α = [[t<sub>on</sub>::T]]","t<sub>on</sub> : durée d'alimentation du moteur à chaque période T, en s. α entre 0 et 1 ; T = 1 / f"],
+ ["Tension moyenne du hacheur","⟨U⟩ = α · V<sub>alim</sub>","en V"],
+ ["Angle d'un servomoteur","θ = 180 × (t<sub>imp</sub> − 1)","θ en °, t<sub>imp</sub> en ms. Modèle standard : 1 ms → 0°, 2 ms → 180°"],
+ "Autres moteurs",
+ ["Moteur brushless : vitesse", "N = [[60 · f::p]]", "N en tr/min ; f : fréquence des courants en Hz ; p : nombre de paires de pôles"],
+ ["Moteur pas à pas : angle", "θ = n · θ<sub>pas</sub>", "n : nombre d'impulsions ; θ<sub>pas</sub> : angle d'un pas en °"],
+ ["Moteur pas à pas : vitesse", "N = [[60 · f::N<sub>pas</sub>]]", "N en tr/min ; f : fréquence des impulsions en Hz ; N<sub>pas</sub> : nombre de pas par tour"]]],
+["numerisation","Numérisation de l'information",[
+ "Codage des nombres",
+ ["Valeur d'un nombre en base b","N = a<sub>n−1</sub> · b<sup>n−1</sup> + … + a<sub>1</sub> · b<sup>1</sup> + a<sub>0</sub> · b<sup>0</sup>","a<sub>i</sub> : chiffre de rang i. b = 2 en binaire, 16 en hexadécimal"],
+ ["Nombre de valeurs sur n bits","2<sup>n</sup> valeurs, de 0 à 2<sup>n</sup> − 1","Entiers non signés"],
+ ["Nombre de bits nécessaire", "plus petit n tel que 2<sup>n</sup> ≥ N", "N : nombre de valeurs différentes à coder. Exemple : 100 valeurs demandent 7 bits"],
+ ["Entiers signés sur n bits","de −2<sup>n−1</sup> à 2<sup>n−1</sup> − 1","8 bits : de −128 à +127"],
+ ["Complément à 2","−x = (inverser tous les bits de x) + 1","5 = 0000 0101 ; −5 = 1111 1011"],
+ ["Flottant simple précision","x = (−1)<sup>S</sup> × 1,M × 2<sup>E − 127</sup>","S : signe, E : exposant décalé, M : mantisse"],
+ ["Code Gray","Gray = binaire ⊕ (binaire décalé d'un rang à droite)","⊕ : OU exclusif bit à bit"],
+ "Conversion analogique-numérique",
+ ["Quantum","q = [[V<sub>ref</sub>::2<sup>n</sup>]]","q en V, n : nombre de bits. Certains énoncés prennent 2<sup>n</sup> − 1 : utilisez la formule donnée"],
+ ["Valeur lue","N = partie entière de [[V<sub>e</sub>::q]]","N entier, de 0 à 2<sup>n</sup> − 1"],
+ ["Tension reconstituée","V ≈ N · q","en V"],
+ ["Condition de Shannon","F<sub>e</sub> &gt; 2 · f<sub>max</sub>","en Hz ; f<sub>max</sub> : plus haute fréquence du signal"],
+ "Tailles et débits",
+ ["Taille d'une image","taille = L × H × p","en bits ; L et H en pixels, p en bits par pixel. ÷ 8 pour des octets"],
+ ["Débit d'un signal numérisé","D = F<sub>e</sub> · n · nombre de voies","D en bit/s, F<sub>e</sub> en Hz. Volume = D · t"],
+ ["Débit et durée","D = [[N::t]]   et   t = [[N::D]]","N en bits, t en s, D en bit/s"],
+ ["Débit et rapidité de modulation","D = R · log<sub>2</sub>(M)","R en bauds, M : nombre d'états d'un symbole. 2 états : D = R"],
+ ["Débit utile","D<sub>utile</sub> = D · [[N<sub>utile</sub>::N<sub>total</sub>]]","N<sub>utile</sub> : bits de données de la trame"],
+ ["Efficacité d'une trame", "η = [[N<sub>utile</sub>::N<sub>total</sub>]]", "sans unité, entre 0 et 1. Donc D<sub>utile</sub> = η · D"],
+ "Liaisons série",
+ ["UART","t<sub>bit</sub> = [[1::R]]   et   t<sub>trame</sub> = [[nombre de bits::R]]","t en s, R en bauds. 8N1 : 10 bits par octet"],
+ ["SPI","t = [[8 · n::f<sub>SCK</sub>]]","n : nombre d'octets, f<sub>SCK</sub> en Hz"],
+ ["Trame CAN standard","N = 44 + 8 · n","en bits, n de 0 à 8 octets. + 3 bits d'intertrame et les bits de bourrage"]]],
+["logique","Logique combinatoire",[
+ "Portes logiques",
+ ["NON, ET, OU","S = {!a}   ;   S = a · b   ;   S = a + b","{!a} : non a. ET : toutes les entrées à 1. OU : au moins une entrée à 1"],
+ ["NON-ET, NON-OU","S = {!a · b}   ;   S = {!a + b}","NAND et NOR en anglais"],
+ ["OU exclusif","S = a ⊕ b = a · {!b} + {!a} · b","1 si les deux entrées sont différentes"],
+ ["Table de vérité","2<sup>n</sup> lignes","n : nombre d'entrées. Équation : un produit par ligne à 1, puis on additionne"],
+ "Simplification",
+ ["Règles de Boole","a + {!a} = 1   ;   a · {!a} = 0   ;   a + a = a","a + 1 = 1 ; a · 0 = 0 ; a + 0 = a ; a · 1 = a"],
+ ["Absorption","a + a · b = a   ;   a + {!a} · b = a + b","Priorité des calculs : NON, puis ET, puis OU"],
+ ["Lois de De Morgan","{!a · b} = {!a} + {!b}   ;   {!a + b} = {!a} · {!b}","On coupe la barre et on change l'opérateur"]]],
+["programmation","Programmation et algorithmique",[
+ ["Lire une tension avec le CAN","U = [[N · V<sub>ref</sub>::2<sup>n</sup> − 1]]","n = 10 bits sur Arduino Uno (÷ 1 023), 12 bits sur ESP32 (÷ 4 095)"],
+ ["Commander en MLI","α = [[duty::duty<sub>max</sub>]]   et   U<sub>moy</sub> = α · U<sub>alim</sub>","duty<sub>max</sub> = 255 sur Arduino Uno"],
+ ["Capteur à ultrasons","d = [[v<sub>son</sub> · Δt::2]]","d en m, v<sub>son</sub> ≈ 343 m/s, Δt en s. ÷ 2 pour l'aller-retour"],
+ ["Tri par sélection","[[n · (n − 1)::2]] comparaisons","n : taille de la liste"],
+ ["Recherche par dichotomie", "k ≈ log<sub>2</sub>(n) étapes", "n : taille de la liste, déjà triée. 1 000 éléments : environ 10 étapes"]]],
+["reseaux","Réseaux et communication",[
+ "Adressage IPv4",
+ ["Nombre d'hôtes","N<sub>hôtes</sub> = 2<sup>32 − n</sup> − 2","n : longueur du masque (/n). On retire l'adresse du réseau et celle de diffusion"],
+ ["Nombre de sous-réseaux","N<sub>sous-réseaux</sub> = 2<sup>k</sup>","k : bits empruntés à la partie hôte"],
+ ["Pas entre sous-réseaux","pas = 256 − octet du masque","Exemple : 255.255.255.192 donne un pas de 64"],
+ "Transmission",
+ ["Temps de transmission","t = [[taille::D]]","t en s, taille en bits (octets × 8), D en bit/s"],
+ ["Efficacité","η = [[bits utiles::bits transmis]]","sans unité. D<sub>utile</sub> = η · D"],
+ ["Débit utile d'une liaison UART", "D<sub>octets</sub> = [[R::10]]", "en octets/s ; R en bauds. Trame 8N1 : 10 bits pour un octet"],
+ ["Longueur d'onde","λ = [[c::f]]","λ en m, c = 3 × 10<sup>8</sup> m/s, f en Hz. Antenne quart d'onde : λ / 4"],
+ "Sécurité",
+ ["Durée d'une attaque par force brute", "t<sub>max</sub> = [[N<sup>L</sup>::v]]", "en s ; N : nombre de caractères possibles ; L : longueur du mot de passe ; v : essais par seconde"]]],
+["projet1","Projet en équipe",[
+ ["Score pondéré","score = Σ (coefficient × note)","Matrice de décision : une somme par solution"],
+ ["Durée minimale du projet", "durée = Σ durées du chemin critique", "Chemin critique : la suite de tâches la plus longue. Ses tâches ont une marge nulle"],
+ ["Marge d'une tâche", "marge = début au plus tard − début au plus tôt", "en jours ou en semaines. Retard possible sans retarder le projet"],
+ ["Écart relatif","écart = [[comparée − référence::référence]] × 100","en %. On compare une valeur à une référence : l'attendu pour une exigence, le mesuré pour un modèle"]]]
+];
+const fmtN=s=>{const re=/\{!([^{}]+)\}/;while(re.test(s))s=s.replace(re,'<span class="nb">$1</span>');return s};
+const fmt=s=>fmtN(s).replace(/\{->([^{}]+)\}/g,'<span class="vec">$1</span>')
+ .replace(/\{√([^{}]+)\}/g,'√<span class="rac">$1</span>')
+ .replace(/\[\[(.+?)::(.+?)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>')
+ .replace(/ {3}/g,"&emsp;");
+const $=s=>document.querySelector(s);
+$("#som").innerHTML=FICHE.map(c=>`<li><a href="#${c[0]}">${c[1]}</a></li>`).join("");
+$("#fiche").innerHTML=FICHE.map(([id,t,L],i)=>`<section id="${id}"><h2>${i+1}. ${t}</h2>`+L.map(x=>typeof x==="string"?`<h3>${x}</h3>`:
+ `<div class="l"><div class="n">${x[0]}</div><div class="f">${fmt(x[1]).split("||").map((p,j)=>j?`<span class="alt">${p}</span>`:p).join("")}</div><div class="s">${fmt(x[2])}</div></div>`).join("")+"</section>").join("");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+$("#q").addEventListener("input",e=>{const q=norm(e.target.value.trim());let tot=0;
+ document.querySelectorAll("section").forEach(sec=>{const tout=!q||norm(sec.querySelector("h2").textContent).includes(q);let n=0,h=null;
+  [...sec.children].slice(1).forEach(el=>{
+   if(el.tagName==="H3"){h=el;h.hidden=true;return}
+   const ok=tout||norm(el.textContent+" "+(h?h.textContent:"")).includes(q);el.hidden=!ok;if(ok){n++;if(h)h.hidden=false}});
+  sec.hidden=!n;tot+=n});
+ $("nav").hidden=!!q;$("#rien").hidden=!!tot});
+$("#imp").addEventListener("click",()=>print());
+</script>
+</body>
+</html>

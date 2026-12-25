@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Autoguidage GPS-RTK pour tracteur agricole (Centres étrangers 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Autoguidage GPS-RTK pour tracteur agricole, Centres étrangers 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel</div>
+<h1>Autoguidage GPS-RTK pour tracteur agricole</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2026-centres-etrangers-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Efficacité de l'autoguidage</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Rentabilité (Id.5)</h3><div class="dem"><p>Donner au moins deux arguments.</p></div><div class="corr"><ul><li>Il n'y a plus de chevauchement entre les passages (précision de 2,5 cm). On économise donc du carburant, des semences, des engrais et des produits phytosanitaires.</li>
+<li>Le kit s'installe sur un tracteur existant : pas besoin d'acheter un tracteur neuf équipé.</li>
+<li>Le conducteur, moins fatigué, travaille plus longtemps et mieux.</li></ul>
+<p>Ces gains permettent d'amortir le système en 13 ans.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Ligne droite et coefficient kα</h3><div class="dem"><p>Donner α pour une ligne droite et calculer k<sub>α</sub>.</p></div><div class="corr"><p>Pour aller en ligne droite : <span class="res">α = 0°</span>, ce qui correspond à θ = 0°.</p>
+<p>La droite passe par l'origine et par (810° ; 30°) : <span class="res"><span class="fx">k<sub>α</sub> = Δα / Δθ</span></span> <span class="nw">→ <span class="fx">k<sub>α</sub> = 30 / 810 ≈ 0,037</span></span>. Le texte donne aussi 3° de braquage pour 80° de volant, soit 0,037 5.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Nécessité de la boucle fermée</h3><div class="dem"><p>Justifier l'asservissement avec la figure 7 et l'exigence 3.3.</p></div><div class="corr"><p>Avec α = 0° en dévers, la trajectoire dérive de <span class="res">400 cm sur 30 m</span>. L'exigence 3.3 impose un écart de 7,5 cm au plus : une commande en boucle ouverte ne peut pas compenser cette perturbation (le dévers). Il faut mesurer la position réelle par GPS-RTK et corriger en continu : <span class="res">c'est un asservissement en boucle fermée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Résistance de l'induit</h3><div class="dem"><p>Exprimer U et calculer R.</p></div><div class="corr"><p>Rotor bloqué : E = 0, donc <span class="res"><span class="fx">U = R × I</span></span>.</p>
+<p><span class="fx">R = U / I = 4 / 19,13 ≈ 0,209 Ω</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Constante de vitesse (DR1)</h3><div class="dem"><p>Exprimer k<sub>v</sub> et la calculer.</p></div><div class="corr"><p>À vide : <span class="fx">U<sub>0</sub> = R·I<sub>0</sub> + k<sub>v</sub>·ω<sub>0</sub></span>, donc <span class="res"><span class="fx">k<sub>v</sub> = (U<sub>0</sub> − R·I<sub>0</sub>) / ω<sub>0</sub></span></span>.</p>
+<p><span class="fx">ω<sub>0</sub> = 970 × 2π / 60 ≈ 101,6 rad·s<sup>−1</sup></span></p>
+<p><span class="fx">k<sub>v</sub> = (12 − 0,209 × 3,83) / 101,6 = 11,20 / 101,6 ≈ 0,110 V·s·rad<sup>−1</sup></span></p>
+<p>DR1 : résistance de l'induit 0,209 Ω, constante de vitesse 0,110 V·s·rad<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Choix du réglage (DR1)</h3><div class="dem"><p>Choisir et justifier.</p></div><div class="corr"><p><span class="res"><span class="fx">ε<sub>s</sub> = (consigne − valeur finale) / consigne</span></span> et <span class="res"><span class="fx">d% = (α<sub>max</sub> − α<sub>∞</sub>) / α<sub>∞</sub></span></span></p>
+<ul><li>Réglage 1 : <span class="fx">d% ≈ (4,35 − 3) / 3 ≈ 45 % > 20 %</span>, refusé.</li>
+<li>Réglage 2 : <span class="fx">ε<sub>s</sub> = (3 − 2,75) / 3 ≈ 8,3 % > 5 %</span>, refusé.</li>
+<li>Réglage 3 : il atteint 3° sans dépassement, avec ε<sub>s</sub> ≈ 0 et d = 0 : <span class="res">c'est ce réglage qu'il faut retenir</span>.</li></ul>
+<p>Avec le réglage 3, la correction suit précisément la consigne : le tracteur tient sa trajectoire, même en dévers.</p></div></section>
+
+<h2>Sous-partie 2 – Choix du volant électrique</h2>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Couple résistant</h3><div class="dem"><p>Exprimer et calculer ‖C<sub>résistant</sub>‖.</p></div><div class="corr"><p>Moment en O sur z⃗ : <span class="fx">F × D/2 − C<sub>rés</sub> = 0</span>, donc <span class="res"><span class="fx">C<sub>rés</sub> = F × D / 2</span></span>.</p>
+<p><span class="fx">C<sub>rés</sub> = 6 × 0,400 / 2 = 1,2 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Modèle en 3 phases (DR2)</h3><div class="dem"><p>Tracer et caractériser les phases.</p></div><div class="corr"><ul><li><b>Ph1</b> (0 à 0,046 s) : mouvement de rotation uniformément accéléré, la vitesse passe de 0 à 75 tr·min<sup>−1</sup>.</li>
+<li><b>Ph2</b> (0,046 à environ 0,07 s) : mouvement de rotation uniforme à 75 tr·min<sup>−1</sup>.</li>
+<li><b>Ph3</b> (environ 0,07 à 0,2 s) : mouvement de rotation uniformément décéléré, jusqu'à l'arrêt.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Accélération angulaire</h3><div class="dem"><p>Montrer que θ̈<sub>max</sub> = 171 rad·s<sup>−2</sup>.</p></div><div class="corr"><p><span class="fx">ω = 75 × 2π / 60 ≈ 7,85 rad·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">θ̈ = Δω / Δt</span></span> <span class="nw">→ <span class="fx">θ̈ = 7,85 / 0,046 ≈ 171 rad·s<sup>−2</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Couple au démarrage</h3><div class="dem"><p>Écrire le théorème du moment dynamique et calculer C<sub>moteur_Ph1</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">C<sub>moteur</sub> − C<sub>rés</sub> = J<sub>zE</sub> × θ̈<sub>max</sub></span></span></p>
+<p><span class="fx">C<sub>moteur_Ph1</sub> = 1,2 + 19·10<sup>−3</sup> × 171 = 1,2 + 3,25 ≈ 4,45 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Vitesse et puissance en Ph2</h3><div class="dem"><p>Calculer ω<sub>moteur</sub> et P.</p></div><div class="corr"><p><span class="fx">ω = 75 × 2π / 60 ≈ 7,85 rad·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">P = C × ω</span></span> <span class="nw">→ <span class="fx">P = 1,2 × 7,85 ≈ 9,4 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Validation du moteur</h3><div class="dem"><p>Valider pour Ph1 et Ph2.</p></div><div class="corr"><ul><li>Ph1 : <span class="fx">4,45 N·m &lt; C<sub>max</sub> = 6,1 N·m</span>. Le régime est transitoire et court, et la valeur reste inférieure aux 5 N·m de l'exigence 3.2 ✓.</li>
+<li>Ph2 : <span class="fx">1,2 N·m &lt; C<sub>nom</sub> = 2 N·m</span>, <span class="fx">75 &lt; 630 tr·min<sup>−1</sup></span> et <span class="fx">9,4 W &lt; 135 W</span> ✓.</li></ul>
+<p><span class="res">Le moteur SAM 200 convient.</span></p></div></section>
+
+<h2>Sous-partie 3 – Correction du dévers et transmission</h2>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Erreur due au dévers</h3><div class="dem"><p>Montrer que ΔL = 50,3 cm et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">ΔL = H × tan β</span></span> <span class="nw">→ <span class="fx">ΔL = 2,85 × tan 10° = 2,85 × 0,176 3 ≈ 0,503 m = 50,3 cm</span></span></p>
+<p><span class="fx">50,3 cm ≫ 7,5 cm</span> (exigence 3.3) : <span class="res">il faut corriger la position GPS avec l'angle de roulis mesuré par la centrale inertielle</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Direction de la correction</h3><div class="dem"><p>Exprimer δ<sub>AAc</sub> en fonction de δ<sub>X0</sub>.</p></div><div class="corr"><p>Les angles sont comptés dans le sens horaire depuis le nord.</p>
+<ul><li>Pour β > 0, A<sub>c</sub> est à gauche de la direction d'avance (côté +y⃗<sub>0</sub>) : <span class="res"><span class="fx">δ<sub>AAc</sub> = δ<sub>X0</sub> − 90° ≡ δ<sub>X0</sub> + 270°</span></span>.</li>
+<li>Pour β &lt; 0, A<sub>c</sub> est à droite : <span class="res"><span class="fx">δ<sub>AAc</sub> = δ<sub>X0</sub> + 90°</span></span>.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Fonction correction_devers (DR3)</h3><div class="dem"><p>Compléter.</p></div><div class="corr"><pre>def correction_devers(latAt_Δt,lonAt_Δt,latAt,lonAt,beta,Hauteur):
+   delta_X0 = delta(latAt_Δt, lonAt_Δt, latAt, lonAt)
+   ΔL = abs(tan(radians(beta)))*Hauteur*100   # en cm
+   if beta>0:
+     delta_AAc = delta_X0 + 270
+   else:
+     delta_AAc = delta_X0 + 90
+   if delta_AAc>360:
+     delta_AAc = delta_AAc-360
+   Ac = nouvelle_position(latAt, lonAt, delta_AAc, ΔL)
+   return Ac</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Première trame CAN</h3><div class="dem"><p>Déterminer N<sub>angle</sub> et la trame de mise en marche.</p></div><div class="corr"><p>Pour θ = 0°, <span class="fx">N<sub>angle</sub> = 900</span>, soit <span class="fx">900 = 3 × 256 + 132 = 0x0384</span>.</p>
+<p>Le courant est codé en 10<sup>−1</sup> A : <span class="fx">60 A → 600 = 2 × 256 + 88 = 0x0258</span>.</p>
+<p>Identifiant : <span class="res">0x0A4</span>. Données : <span class="res">03 84 02 58 00 00 00 01</span> (consigne d'angle, courant maximal, trois octets à 0x00, puis Marche = 0x01).</p>
+<p><i>Le tableau du sujet affiche « 5 – 800 (en 10 A) ». Le « −1 » a glissé dans la colonne voisine : il faut lire « en 10<sup>−1</sup> A », comme pour la fonction d'état.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Fréquence limitante</h3><div class="dem"><p>Indiquer la fréquence limitante, la distance parcourue entre deux corrections, et conclure.</p></div><div class="corr"><p>La centrale inertielle (200 Hz) est plus lente que le bus (500 Hz) : <span class="res">c'est elle qui limite</span>.</p>
+<p><span class="fx">v = 25 / 3,6 ≈ 6,94 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">d = v / f</span></span> <span class="nw">→ <span class="fx">d = 6,94 / 200 ≈ 0,034 7 m ≈ 3,5 cm</span></span></p>
+<p><span class="fx">3,5 cm &lt; 7,5 cm</span> : <span class="res">une correction tous les 3,5 cm suffit pour rester dans la tolérance</span>.</p></div></section>
+
+</main>
+</body>
+</html>

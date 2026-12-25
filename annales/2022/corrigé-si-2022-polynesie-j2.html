@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Efoil (planche de surf électrique à hydrofoil) (Polynésie 2022 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Efoil (planche de surf électrique à hydrofoil), Polynésie 2022 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie 2022 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Efoil (planche de surf électrique à hydrofoil)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-polynesie-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Autonomie et retour sur la berge (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Distance maximale théorique</h3><div class="dem"><p>Relever la vitesse de croisière et l'autonomie, puis calculer la distance maximale théorique.</p></div><div class="corr"><p>Vitesse de croisière : V = 20 km·h<sup>−1</sup>. Autonomie : t = 1 h.</p>
+<p><span class="res"><span class="fx">d = V × t</span></span> <span class="nw">→ <span class="fx">d = 20 × 1 = 20 km</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Données de paramétrage</h3><div class="dem"><p>Relever la puissance nominale du moteur et les tensions minimale et maximale de la batterie.</p></div><div class="corr"><p>P<sub>nom</sub> = <span class="res">4 kW</span> ; U<sub>min</sub> = <span class="res">38,4 V</span> ; U<sub>max</sub> = <span class="res">50,4 V</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Profil de vitesse (DR1)</h3><div class="dem"><p>Tracer le profil de vitesse de la première minute du scénario et justifier.</p></div><div class="corr"><p>Pour un mouvement uniformément accéléré : <span class="res"><span class="fx">Δt = ΔV / a</span></span>, avec V en m·s<sup>−1</sup> (<span class="fx">V = V<sub>km/h</sub> / 3,6</span>).</p>
+<ol>
+<li>De 0 à 7 km·h<sup>−1</sup> (1,94 m·s<sup>−1</sup>) à 0,2 m·s<sup>−2</sup> : <span class="fx">Δt<sub>1</sub> = 1,94 / 0,2 ≈ 9,7 s</span>, jusqu'à t = 9,7 s.</li>
+<li>Palier à 1,94 m·s<sup>−1</sup> pendant 8 s, jusqu'à t = 17,7 s.</li>
+<li>De 7 à 14,5 km·h<sup>−1</sup> (ΔV = 2,08 m·s<sup>−1</sup>) à 0,3 m·s<sup>−2</sup> : <span class="fx">Δt<sub>3</sub> = 2,08 / 0,3 ≈ 6,9 s</span>, jusqu'à t = 24,6 s.</li>
+<li>De 14,5 à 20 km·h<sup>−1</sup> (ΔV = 1,53 m·s<sup>−1</sup>) à 0,2 m·s<sup>−2</sup> : <span class="fx">Δt<sub>4</sub> = 1,53 / 0,2 ≈ 7,6 s</span>, jusqu'à t = 32,2 s.</li>
+<li>Palier à 5,56 m·s<sup>−1</sup> (20 km·h<sup>−1</sup>) jusqu'à t = 60 s, puisque le vol dure 2 min.</li>
+</ol>
+<p>Le profil est une suite de rampes et de paliers.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Puissance et vitesse en mode dégradé</h3><div class="dem"><p>Calculer la puissance maximale en mode dégradé, puis relever la vitesse correspondante.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>dég</sub> = 30 % × P<sub>nom</sub></span></span> <span class="nw">→ <span class="fx">P = 0,30 × 4 000 = 1 200 W</span></span></p>
+<p>Figure 9 : le pratiquant redémarre de zéro et ne dépasse pas le pic de puissance d'avant le décollage. 1 200 W correspond à <span class="res">V<sub>max</sub> ≈ 3,3 m·s<sup>−1</sup></span>, sans décollage.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Distance parcourue en mode dégradé (DR1)</h3><div class="dem"><p>Tracer U<sub>min</sub> et U<sub>s</sub> puis déterminer la distance en mode dégradé.</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>s</sub> = 1,15 × U<sub>min</sub></span></span> <span class="nw">→ <span class="fx">U<sub>s</sub> = 1,15 × 38,4 ≈ 44,2 V</span></span></p>
+<p>Sur DR1, la tension passe de U<sub>s</sub> à U<sub>min</sub> en ≈ 700 s.</p>
+<p><span class="res"><span class="fx">d = V<sub>max</sub> × Δt</span></span> <span class="nw">→ <span class="fx">d = 3,3 × 700 ≈ 2 310 m ≈ 2,3 km</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Écarts essai / simulation / cahier des charges</h3><div class="dem"><p>Relever la distance réelle A→B et calculer les écarts relatifs.</p></div><div class="corr"><p>Figure 10 : <span class="res">d<sub>réel</sub> ≈ 2,76 km</span>.</p>
+<p>Par rapport à la simulation : <span class="fx">(2,76 − 2,31) / 2,31 ≈ +19,5 %</span></p>
+<p>Par rapport au cahier des charges (Id 40 : 2 km) : <span class="fx">(2,76 − 2) / 2 = +38 %</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Analyse des écarts</h3><div class="dem"><p>Analyser les écarts et conclure sur l'exigence Id 40.</p></div><div class="corr"><p>L'essai a eu lieu avec un vent de 6 nœuds et de petites vagues dans le sens du retour : ces conditions ont aidé l'Efoil. Le modèle, lui, ne tient pas compte de l'environnement.</p>
+<p>Simulation (2,3 km) et essai (2,76 km) dépassent tous deux les 2 km : <span class="res">l'exigence Id 40 semble satisfaite</span>. Il faudrait refaire des essais par vent contraire pour le confirmer avec certitude.</p></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Équilibre du pratiquant</h2>
+
+<section class="q"><h3><span class="num">Question 8</span>Actions et PFD (DR1)</h3><div class="dem"><p>Tracer les actions sur le pratiquant et écrire les équations du PFD au point G<sub>p</sub>.</p></div><div class="corr"><p>Actions : le poids <b>P⃗</b> (vertical vers le bas en G<sub>p</sub>) et l'action de la planche en A, <span class="fx">R⃗ = X<sub>A</sub>·x⃗ + Y<sub>A</sub>·y⃗</span>. Pendant la décélération, X<sub>A</sub> est vers l'arrière et Y<sub>A</sub> vers le haut. L'action en B est nulle à la limite du basculement.</p>
+<p>Résultante dynamique, <span class="fx">P⃗ + R⃗ = m<sub>p</sub>·a⃗</span> :</p>
+<p>Sur x⃗ : <span class="res"><span class="fx">X<sub>A</sub> = m<sub>p</sub>·a<sub>x</sub></span></span>. Sur y⃗ : <span class="res"><span class="fx">Y<sub>A</sub> − m<sub>p</sub>·g = 0</span></span></p>
+<p>Le mouvement est une translation, donc le moment dynamique en G<sub>p</sub> est nul. Avec les cotes du DR1 (A est 0,66 m sous G<sub>p</sub> et 0,089 m en avant) :</p>
+<p><span class="res"><span class="fx">0,66·X<sub>A</sub> + 0,089·Y<sub>A</sub> = 0</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Décélération critique</h3><div class="dem"><p>Exprimer Y<sub>A</sub> puis calculer a<sub>x</sub> critique.</p></div><div class="corr"><p><span class="res"><span class="fx">Y<sub>A</sub> = m<sub>p</sub>·g</span></span> <span class="nw">→ <span class="fx">Y<sub>A</sub> = 75 × 9,81 ≈ 736 N</span></span></p>
+<p><span class="fx">X<sub>A</sub> = −0,089 × 736 / 0,66 ≈ −99 N</span></p>
+<p><span class="res"><span class="fx">a<sub>x</sub> = X<sub>A</sub> / m<sub>p</sub></span></span> <span class="nw">→ <span class="fx">a<sub>x</sub> = −99 / 75 ≈ −1,32 m·s<sup>−2</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Décélération angulaire critique</h3><div class="dem"><p>Relever sur la figure 11 la décélération angulaire critique pour a<sub>x</sub> = −1,1 m·s<sup>−2</sup>.</p></div><div class="corr"><p>Lecture : <span class="res">≈ 270 rad·s<sup>−2</sup></span>, soit <span class="fx">270 × 60/(2π) ≈ 2 580 tr·min<sup>−1</sup></span> perdus par seconde.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Dépassements des trois réglages (DR2)</h3><div class="dem"><p>Déterminer graphiquement le premier dépassement de chaque réglage.</p></div><div class="corr"><p>Le premier dépassement est l'écart entre le premier maximum et la valeur finale de 400 mm. On trace l'asymptote à 400 mm et l'horizontale passant par le premier pic. Le réglage (b) donne <span class="res">≈ 320 mm</span>. Les réglages (a) et (c) donnent des dépassements nettement plus faibles, à lire sur le DR2.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Dépassement admissible</h3><div class="dem"><p>Calculer le dépassement maximal admissible pour que l'hélice reste 40 mm sous l'eau.</p></div><div class="corr"><p>Distance minimale entre l'axe moteur et la surface : <span class="fx">75 + 40 = 115 mm</span> (rayon de l'hélice + immersion).</p>
+<p>Altitude maximale de la planche : <span class="fx">h<sub>max</sub> = 685 − 115 = 570 mm</span>.</p>
+<p><span class="res"><span class="fx">D<sub>max</sub> = h<sub>max</sub> − h<sub>consigne</sub></span></span> <span class="nw">→ <span class="fx">D<sub>max</sub> = 570 − 400 = 170 mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Réglage incompatible</h3><div class="dem"><p>Identifier la courbe incompatible avec le système réel.</p></div><div class="corr"><p>Avec le réglage (b), <span class="fx">320 mm > 170 mm</span> : l'hélice sortirait de l'eau, aspirerait de l'air et la propulsion serait perdue. <span class="res">Le réglage (b) est incompatible</span>. Seuls (a) et (c) sont possibles.</p></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Commande de la propulsion en mode dégradé</h2>
+
+<section class="q"><h3><span class="num">Question 14</span>Condition d'activation du mode dégradé</h3><div class="dem"><p>Déterminer la condition sur U<sub>bat</sub>.</p></div><div class="corr"><p>Le mode dégradé s'active <span class="res">dès que U<sub>bat</sub> ≤ U<sub>s</sub> = 1,15·U<sub>min</sub> ≈ 44,2 V</span>. Dans l'algorigramme, le test dont la sortie « vrai » maintient le mode normal s'écrit <span class="fx">U<sub>bat</sub> > U<sub>s</sub></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Tension Ucan au seuil</h3><div class="dem"><p>Calculer U<sub>can</sub> pour U<sub>bat</sub> = U<sub>s</sub> et vérifier la compatibilité avec 0–5 V.</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>can</sub> = R<sub>1</sub> / (R<sub>1</sub> + R<sub>2</sub>) × U<sub>bat</sub></span></span> <span class="nw">→ <span class="fx">U<sub>can</sub> = 10 / 110 × 44,16 ≈ 4,01 V</span></span></p>
+<p>Même à U<sub>max</sub> = 50,4 V : <span class="fx">U<sub>can</sub> = 4,58 V &lt; 5 V</span>. <span class="res">Ces valeurs sont compatibles.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 16</span>Quantum et valeur Ns</h3><div class="dem"><p>Calculer le quantum (8 bits, 5 V), puis N<sub>s</sub> pour U<sub>can</sub> = 4 V, et traduire la condition.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>pe</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 256 ≈ 19,5 mV</span></span></p>
+<p><span class="res"><span class="fx">N<sub>s</sub> = U<sub>can</sub> / q</span></span> <span class="nw">→ <span class="fx">N<sub>s</sub> = 4 / 0,01953 ≈ 204,8</span></span>, soit 204 ou 205 selon l'arrondi.</p>
+<p>Condition : le mode normal se maintient tant que <span class="res">N<sub>can</sub> > 204</span>. Le mode dégradé s'active dès que N<sub>can</sub> ≤ 204.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Valeur de décrémentation</h3><div class="dem"><p>Justifier la décrémentation de la ligne 8 (temporisation de 10 ms, 2 600 tr·min<sup>−1</sup> par seconde).</p></div><div class="corr"><p>En 1 s, la boucle s'exécute <span class="fx">1 / 0,01 = 100</span> fois.</p>
+<p><span class="res"><span class="fx">ΔN = (dN/dt) × Δt</span></span> <span class="nw">→ <span class="fx">ΔN = 2 600 × 0,01 = 26 tr·min<sup>−1</sup></span></span> à chaque passage. La consigne NR est donc décrémentée de 26 toutes les 10 ms.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 18</span>Adaptation au comportement réel</h3><div class="dem"><p>Proposer la modification pour une décélération critique de 2 400 tr·min<sup>−1</sup> par seconde.</p></div><div class="corr"><p><span class="fx">ΔN = 2 400 × 0,01 = 24</span>. On modifie la ligne 8 : <span class="res"><span class="fx">NR = NR - 24</span></span>.</p>
+<p>On peut aussi garder −26 et allonger la temporisation : <span class="fx">26 / 2 400 ≈ 10,8 ms</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 19</span>Bilan sécurité</h3><div class="dem"><p>Expliquer comment la commande gère la sécurité du pratiquant.</p></div><div class="corr"><ul>
+<li>Coupure « Dead Man » par clé magnétique en cas de chute.</li>
+<li>Surveillance de U<sub>bat</sub> (CAN) et bascule automatique en mode dégradé à 44,2 V, pour garder assez d'énergie pour revenir (> 2 km).</li>
+<li>Rampe de décélération limitée à 26 ou 24 tr·min<sup>−1</sup> toutes les 10 ms, pour ne pas déséquilibrer le pratiquant. Ce paramètre se règle facilement.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

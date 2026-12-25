@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 51 – Bras robotisé d'assistance</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 51 de Première sciences de l'ingénieur (Bras robotisé d'assistance) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 51 – Bras robotisé d'assistance</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03738-sujet51.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-51">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : capacité de la batterie</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Couple de maintien</h3><div class="dem"><p>Déterminer le couple ‖C<sub>mot 2</sub>‖ nécessaire à l'actionneur 2 pour maintenir le bras dans la position horizontale étudiée.</p></div><div class="corr"><p><span class="res"><span class="fx">‖C<sub>mot2</sub>‖ = OG<sub>bras</sub> · m<sub>bras</sub> · g + OP · m<sub>charge</sub> · g</span></span></p>
+<p><span class="fx">‖C<sub>mot2</sub>‖ = 0,491 × 5,12 × 9,81 + 0,9025 × 4 × 9,81 = 24,7 + 35,4 ≈ 60,1 N·m</span> → <span class="res">C<sub>mot2</sub> ≈ 60 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Puissance maximale de l'actionneur 2</h3><div class="dem"><p>Relever sur la figure 1-4 le couple au repos et le couple maximal pendant l'accélération, puis en déduire la puissance maximale en sortie de l'actionneur 2.</p></div><div class="corr"><p>Figure 1-4 : <span class="res">C<sub>repos</sub> ≈ 58 N·m</span>, cohérent avec I-1 (environ 3 % d'écart) ; <span class="res">C<sub>maxi</sub> ≈ 103 N·m</span>, pendant l'accélération entre 0,5 et 0,57 s.</p>
+<p>La puissance est maximale à la fin de l'accélération, où ω = ω<sub>max</sub> ≈ 0,87 rad·s<sup>−1</sup> alors que le couple vaut encore C<sub>maxi</sub> :</p>
+<p><span class="res"><span class="fx">P<sub>max</sub> = C<sub>maxi</sub> · ω<sub>max</sub></span></span></p>
+<p><span class="fx">P<sub>max</sub> = 103 × 0,87 ≈ 90 W</span> → <span class="res">P<sub>actionneur max</sub> ≈ 90 W</span></p>
+<p>Cette valeur est inférieure aux 100 W retenus pour le moteur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Puissance demandée à la batterie</h3><div class="dem"><p>À partir de la figure 1-5, déterminer la puissance électrique P<sub>bat</sub> que la batterie doit délivrer pour fournir la puissance maximale en sortie du moteur.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>bat</sub> = P<sub>MCC</sub> / (η<sub>hach</sub> · η<sub>mot</sub>)</span></span></p>
+<p><span class="fx">P<sub>bat</sub> = 100 / (0,95 × 0,9) = 100 / 0,855 ≈ 117 W</span> → <span class="res">P<sub>bat</sub> ≈ 117 W</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Énergie journalière</h3><div class="dem"><p>Déterminer l'énergie nécessaire pour une journée d'utilisation de 8 h avec le cycle caractéristique de la figure 1-6, en joules puis en W·h.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>moy</sub> = Σ (part<sub>i</sub> · P<sub>i</sub>)</span></span></p>
+<p><span class="fx">P<sub>moy</sub> = 0,80 × 25 + 0,19 × 36 + 0,01 × 155 = 20 + 6,84 + 1,55 = 28,4 W</span></p>
+<p><span class="res"><span class="fx">W<sub>jour</sub> = P<sub>moy</sub> · Δt</span></span></p>
+<p><span class="fx">W<sub>jour</sub> = 28,39 × 8 ≈ 227 W·h</span> ; <span class="fx">W<sub>jour</sub> = 28,39 × 8 × 3 600 ≈ 8,18·10<sup>5</sup> J</span></p>
+<p><span class="res">W<sub>jour</sub> ≈ 818 kJ ≈ 227 W·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Capacité pour une recharge par semaine</h3><div class="dem"><p>Déterminer la capacité de batterie nécessaire, en A·h, pour une seule recharge par semaine.</p></div><div class="corr"><p><span class="fx">W<sub>semaine</sub> = 7 × 227,1 ≈ 1 590 W·h</span></p>
+<p><span class="res"><span class="fx">Q = W<sub>semaine</sub> / U<sub>batt</sub></span></span></p>
+<p><span class="fx">Q = 1 590 / 24 ≈ 66,3 A·h</span> → <span class="res">Q ≈ 66 A·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Choix de la batterie</h3><div class="dem"><p>Conclure sur l'utilisation d'une batterie Li-ion de 24 V – 100 A·h et quantifier l'écart avec la capacité nécessaire.</p></div><div class="corr"><p><span class="fx">100 A·h > 66,3 A·h</span> : <span class="res">la batterie convient</span>.</p>
+<p><span class="fx">Écart = 100 − 66,3 ≈ 33,7 A·h</span>, soit environ 34 % de la capacité en réserve. La batterie est surdimensionnée d'environ 50 % par rapport au besoin.</p>
+<p>Cette marge couvre le vieillissement, les décharges partielles (on évite de vider une batterie Li-ion à 0 %) et les journées plus intenses.</p></div></section>
+
+<h2>Partie II – Commande : mode d'approche pas à pas</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Actionneurs à piloter</h3><div class="dem"><p>Déterminer les actionneurs à piloter pour passer de la position 1 à la position 2 puis à la position 3, et justifier que la position 3 est la plus contraignante pour l'exigence.</p></div><div class="corr"><p>Les angles en A, B et C changent : il faut piloter <span class="res">les actionneurs 2 (épaule), 4 (coude) et 6 (poignet)</span>.</p>
+<p>En position 3, le bras est complètement tendu à l'horizontale : la distance entre l'axe de l'actionneur 2 et la pince est maximale. Pour un même angle de rotation, le déplacement de la pince vaut <span class="fx">s = r·θ</span> et il est alors le plus grand. <span class="res">C'est la situation la plus contraignante</span> pour limiter le pas à 5 mm.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Nature des informations</h3><div class="dem"><p>Préciser la nature du flux d'information (analogique, logique ou numérique) pour chaque flèche numérotée de la figure 2-4.</p></div><div class="corr"><ul>
+<li>Flèche 1, mouvement de l'actionneur : <span class="res">analogique</span>, c'est une grandeur physique continue.</li>
+<li>Flèche 2, sortie du codeur : <span class="res">logique</span>, un signal tout ou rien en créneaux.</li>
+<li>Flèche 3, sortie du compteur : <span class="res">numérique</span>, un nombre codé en binaire.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Résolution du codeur</h3><div class="dem"><p>Retrouver sur le bdd la résolution des codeurs incrémentaux, puis calculer leur précision angulaire en degrés.</p></div><div class="corr"><p>Le bdd indique pour le codeur : <span class="res">4 000 points par tour</span>.</p>
+<p><span class="res"><span class="fx">q = 360° / 4 000</span></span></p>
+<p><span class="fx">q = 0,09°</span> → <span class="res">précision = 0,09° par impulsion</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Pas de 5 mm</h3><div class="dem"><p>Calculer l'angle de rotation de l'actionneur 2 pour un déplacement de 5 mm sur [BC] et le nombre d'impulsions correspondant, sans dépasser 5 mm, puis compléter l'algorithme du DR2.</p></div><div class="corr"><p>On prend AB ≈ 900,6 mm, la portée maximale de la figure 2-6. Le triangle ABC est rectangle en B :</p>
+<p><span class="res"><span class="fx">tan θ = BC / AB</span></span></p>
+<p><span class="fx">θ = arctan(5 / 900,6) ≈ 0,318°</span> → <span class="res">θ ≈ 0,32°</span></p>
+<p><span class="fx">N = 0,318 / 0,09 ≈ 3,5</span>. On ne doit pas dépasser 5 mm, donc on arrondit à l'entier inférieur : <span class="res">N = 3 impulsions</span>.</p>
+<pre>DEBUT
+TANT QUE ROT+ = 1 OU ROT- = 1
+|   Cpas ← 0
+|   TANT QUE Cpas &lt; 3
+|   |   SI ↑S2 = 1 ALORS
+|   |   |   Cpas ← Cpas + 1
+|   |   FIN SI
+|   FIN TANT QUE
+|   ROT+ ← 0
+|   ROT- ← 0
+FIN TANT QUE
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Déplacement réel</h3><div class="dem"><p>Avec 3 impulsions correspondant à une rotation de 0,27°, déterminer l'amplitude réelle du déplacement de la pince, puis l'écart avec l'exigence de 5 mm ± 10 %.</p></div><div class="corr"><p>3 impulsions donnent <span class="fx">3 × 0,09° = 0,27°</span>.</p>
+<p><span class="res"><span class="fx">d = AB · tan θ</span></span></p>
+<p><span class="fx">d = 900,6 × tan 0,27° = 900,6 × 0,00471 ≈ 4,24 mm</span> → <span class="res">d ≈ 4,2 mm</span></p>
+<p>Exigence : 5 mm ± 10 %, soit une plage de 4,5 à 5,5 mm.</p>
+<p><span class="fx">Écart = 4,24 − 5 = −0,76 mm</span>, soit <span class="fx">−15 %</span>. On est sous la borne basse de <span class="fx">4,5 − 4,24 = 0,26 mm</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Conformité et amélioration</h3><div class="dem"><p>Conclure sur la conformité de l'amplitude du déplacement, puis proposer une évolution matérielle ou logicielle qui satisfasse l'exigence de précision.</p></div><div class="corr"><p><span class="res">L'exigence n'est pas respectée</span>, car l'écart de −15 % dépasse les ±10 % tolérés. La résolution du codeur (0,09°, soit environ 1,4 mm par impulsion en bout de bras) est trop grossière.</p>
+<p>Évolutions possibles :</p>
+<ul>
+<li><em>Logicielle</em> : compter les fronts montants et descendants des deux voies A et B (comptage ×4). On obtient <span class="fx">0,0225°</span> par impulsion, donc <span class="fx">N = 0,318 / 0,0225 ≈ 14</span> impulsions, soit <span class="fx">900,6 × tan(14 × 0,0225°) ≈ 4,95 mm</span> ✓.</li>
+<li><em>Matérielle</em> : prendre un codeur plus résolu, par exemple 10 000 pts/tr (0,036°) : 8 impulsions donnent ≈ 4,5 mm et 9 impulsions ≈ 5,1 mm ✓.</li>
+<li>Adapter le nombre d'impulsions à la configuration du bras (rayon réel), et non au seul cas le plus défavorable.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

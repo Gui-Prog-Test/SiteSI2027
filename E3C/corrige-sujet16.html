@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 16 – Moto électrique e-Raw</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 16 de Première sciences de l'ingénieur (Moto électrique e-Raw) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 16 – Moto électrique e-Raw</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03638-sujet16.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-16">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : talonnage de la suspension arrière</h2>
+
+<section class="q"><h3><span class="num">Question QI-1</span>Classes d'équivalence</h3><div class="dem"><p>Colorier les 4 classes d'équivalence sur le DR1 et indiquer la classe fixe.</p></div><div class="corr"><p>Les quatre classes : châssis <strong>1</strong> (avec la liaison en A et la chape en C), bras oscillant <strong>2</strong> (de D à A, avec la patte B), tige <strong>3</strong> de l'amortisseur, corps <strong>4</strong> de l'amortisseur.</p>
+<p>On étudie le mouvement de la roue par rapport au cadre : <span class="res">le châssis 1 est la classe fixe</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question QI-2</span>Mouvement du bras oscillant et trajectoires</h3><div class="dem"><p>Définir le mouvement de 2 par rapport à 1 et justifier les trajectoires T<sub>D∈2/1</sub> et T<sub>B∈2/1</sub>.</p></div><div class="corr"><p>Le bras 2 est relié au châssis 1 par une liaison pivot en A : <span class="res">Mvt 2/1 = rotation d'axe (A, z)</span>.</p>
+<p>Tous les points de 2 décrivent donc des cercles de centre A :</p>
+<ul>
+<li><span class="res">T<sub>D∈2/1</sub> : arc de cercle de centre A et de rayon AD</span> ;</li>
+<li><span class="res">T<sub>B∈2/1</sub> : arc de cercle de centre A et de rayon AB</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question QI-3</span>Positions extrêmes D′ et B′</h3><div class="dem"><p>Déterminer D′ (D monte de 160 mm), puis B′.</p></div><div class="corr"><p>Échelle du DR1 : 1/4, donc <span class="fx">160 mm réels ↔ 160 / 4 = 40 mm</span> sur le document.</p>
+<ol>
+<li>Tracer une droite horizontale 40 mm au-dessus de D : <strong>D′ est l'intersection de cette droite avec T<sub>D∈2/1</sub></strong>.</li>
+<li>Mesurer l'angle de rotation <span class="fx">θ = (AD, AD′)</span> du bras (environ 16°).</li>
+<li>B appartient au même solide 2 : il tourne du même angle autour de A. <strong>B′ est sur T<sub>B∈2/1</sub> tel que (AB, AB′) = θ</strong> (report au compas de la corde BB′ ou au rapporteur).</li>
+</ol></div></section>
+
+<section class="q"><h3><span class="num">Question QI-4</span>Mesure de B′C et talonnage</h3><div class="dem"><p>Mesurer B′C sur le DR1 et indiquer si la suspension talonne et si la marge de sécurité est respectée.</p></div><div class="corr"><p>Position initiale : <span class="fx">BC ≈ 75 mm</span> sur le DR1, soit <span class="fx">75 × 4 = 300 mm</span> réels (310 mm − 10 mm d'enfoncement statique : la mesure est cohérente).</p>
+<p>Position extrême : <span class="fx">B′C ≈ 61 mm</span> sur le DR1, soit <span class="fx">L′ = 61 × 4 ≈ 244 mm</span> réels.</p>
+<p>Enfoncement : <span class="fx">Δ = BC − B′C ≈ 300 − 244 ≈ 56 mm</span> → <span class="res">enfoncement ≈ 56 mm < 65 mm</span> (valeur approchée, à ±4 mm près selon la précision du tracé).</p>
+<p>Marge : <span class="fx">65 − 56 ≈ 9 mm > 5 mm</span> : d'après ce modèle cinématique, <span class="res">pas de talonnage et marge respectée</span>. Les essais réels (60,3 mm en moyenne, soit 4,7 mm de marge) montrent cependant que la marge n'est pas garantie : le modèle néglige notamment l'effet dynamique du choc.</p></div></section>
+
+<section class="q"><h3><span class="num">Question QI-5</span>Actions du ressort précontraint</h3><div class="dem"><p>Représenter F<sub>Ressort/Corps 4</sub> en C et F<sub>Ressort/Tige 3</sub> en B (échelle 10 mm ↔ 200 N).</p></div><div class="corr"><p>Loi du ressort : <span class="fx">F = k · Δl</span>. Dans la position du DR1, le ressort est comprimé de la précontrainte (8 mm) et de l'enfoncement statique (10 mm) : <span class="fx">Δl = 8 + 10 = 18 mm</span>.</p>
+<p><span class="fx">F = 100 × 18 = 1 800 N</span> → <span class="res">F = 1 800 N</span>, soit <span class="fx">1 800 / 200 × 10 = 90 mm</span> sur le DR1. (Si l'on ne compte que la précontrainte : <span class="fx">F = 100 × 8 = 800 N</span>, soit 40 mm.)</p>
+<p>Un ressort comprimé repousse ses deux appuis : les deux vecteurs sont portés par la droite (BC), de même norme et de sens opposés (équilibre du ressort) :</p>
+<ul>
+<li><strong>F<sub>Ressort/Corps 4</sub></strong> appliquée en C, dirigée de B vers C ;</li>
+<li><strong>F<sub>Ressort/Tige 3</sub></strong> appliquée en B, dirigée de C vers B.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question QI-6</span>Solutions contre le talonnage</h3><div class="dem"><p>Pour chaque solution, indiquer s'il faut augmenter ou diminuer la raideur ou la précontrainte (et le réglage correspondant), puis conclure.</p></div><div class="corr"><ul>
+<li><strong>Changer de ressort</strong> : il faut <span class="res">augmenter la raideur</span> (110 ou 120 N·mm<sup>−1</sup>). Pour un même effort, l'enfoncement varie comme 1/k : avec 110 N·mm<sup>−1</sup>, <span class="fx">60,3 × 100/110 ≈ 55 mm</span>, soit une marge de 10 mm.</li>
+<li><strong>Régler la précontrainte</strong> : il faut <span class="res">l'augmenter</span>, c'est-à-dire raccourcir la longueur comprimée B du ressort en vissant l'écrou de réglage 1B, puis bloquer avec le contre-écrou 1A.</li>
+</ul>
+<p>Préconisation : augmenter d'abord la précontrainte (réglage simple, sans changer de pièce) ; si cela ne suffit pas, monter un ressort de 110 N·mm<sup>−1</sup>. Sans excès, pour garder le contact de la roue avec le sol. Le combiné répond ainsi à l'exigence <span class="res">1-5 « Confort »</span> (confort non dégradé au niveau des suspensions).</p></div></section>
+
+<h2>Partie II – Commande : précision de la vitesse affichée</h2>
+
+<section class="q"><h3><span class="num">Question QII-1</span>Paramètres k et R ; vitesse de la moto</h3><div class="dem"><p>Compléter k et R dans le DR2, puis exprimer la relation entre ω<sub>roue/châssis</sub> et ‖V<sub>moto/sol</sub>‖.</p></div><div class="corr"><p>Rapport de transmission poulie-courroie : <span class="fx">k = 10 / 48 ≈ 0,208</span> → <span class="res">k ≈ 0,208</span></p>
+<p>Rayon extérieur du pneu : <span class="fx">R = Ø / 2 = 623,8 / 2 = 311,9 mm</span> → <span class="res">R = 0,3119 m</span></p>
+<p>Roulement sans glissement : <span class="res"><span class="fx">‖V<sub>moto/sol</sub>‖ = ω<sub>roue/châssis</sub> · R</span></span> (V en m·s<sup>−1</sup>, ω en rad·s<sup>−1</sup>, R en m).</p></div></section>
+
+<section class="q"><h3><span class="num">Question QII-2</span>Justification de la relation et vitesse à 17 tr/s</h3><div class="dem"><p>Justifier la relation ‖V‖ = (C<sub>imp</sub>/D<sub>a</sub>) × 2π × k × R × 3,6, puis calculer V pour 17 tr·s<sup>−1</sup>.</p></div><div class="corr"><ul>
+<li><span class="fx">C<sub>imp</sub> / D<sub>a</sub></span> = fréquence de rotation de la poulie motrice (tr·s<sup>−1</sup>), avec un seul insert ;</li>
+<li><span class="fx">× 2π</span> : conversion en vitesse angulaire ω<sub>poulie</sub> (rad·s<sup>−1</sup>) ;</li>
+<li><span class="fx">× k</span> : vitesse angulaire de la roue, <span class="fx">ω<sub>roue</sub> = k · ω<sub>poulie</sub></span> ;</li>
+<li><span class="fx">× R</span> : vitesse de la moto en m·s<sup>−1</sup> ;</li>
+<li><span class="fx">× 3,6</span> : conversion des m·s<sup>−1</sup> en km·h<sup>−1</sup> (1 m·s<sup>−1</sup> = 3,6 km·h<sup>−1</sup>).</li>
+</ul>
+<p><span class="fx">V = 17 × 2π × 0,2083 × 0,3119 × 3,6 ≈ 25,0 km·h<sup>−1</sup></span> → <span class="res">V ≈ 25 km·h<sup>−1</sup></span> (soit 6,94 m·s<sup>−1</sup>).</p></div></section>
+
+<section class="q"><h3><span class="num">Question QII-3</span>Précision exigée</h3><div class="dem"><p>Relever la précision exigée pour l'affichage, puis calculer l'écart toléré à 25 km·h<sup>−1</sup>.</p></div><div class="corr"><p>Exigence 1-2-1 : <span class="res">précision de ±2 %</span> à partir de 25 km·h<sup>−1</sup> (rafraîchissement en 3 s au maximum).</p>
+<p><span class="fx">Δ<sub>toléré</sub> = 0,02 × 25 = 0,5 km·h<sup>−1</sup></span> → <span class="res">affichage entre 24,5 et 25,5 km·h<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question QII-4</span>Vitesses affichées pour les trois fenêtres</h3><div class="dem"><p>Calculer la vitesse affichée pour chaque fenêtre d'acquisition et vérifier l'exigence (tableau et conclusion).</p></div><div class="corr"><p>Comptage des impulsions sur la figure 11 (vitesse réelle ≈ 25,1 km·h<sup>−1</sup>, plage tolérée ≈ 24,6 à 25,6 km·h<sup>−1</sup>) :</p>
+<table>
+<tr><th>Fenêtre</th><th>D<sub>a</sub> (s)</th><th>C<sub>imp</sub></th><th>C<sub>imp</sub>/D<sub>a</sub> (tr·s<sup>−1</sup>)</th><th>V affichée (km·h<sup>−1</sup>)</th><th>Exigence ±2 %</th></tr>
+<tr><td>N°1</td><td>0,5</td><td>9</td><td>18</td><td>26,46</td><td>non (+1,4 km·h<sup>−1</sup>)</td></tr>
+<tr><td>N°2</td><td>0,5</td><td>8</td><td>16</td><td>23,52</td><td>non (−1,6 km·h<sup>−1</sup>)</td></tr>
+<tr><td>N°3</td><td>1</td><td>17</td><td>17</td><td>24,99</td><td>oui (−0,1 km·h<sup>−1</sup>)</td></tr>
+</table>
+<p>Avec D<sub>a</sub> = 0,5 s, une impulsion de plus ou de moins change l'affichage de <span class="fx">2π × 0,2083 × 0,3119 × 3,6 / 0,5 ≈ 2,94 km·h<sup>−1</sup></span> : <span class="res">la précision n'est pas assurée</span> avec un seul insert et une fenêtre courte.</p></div></section>
+
+<section class="q"><h3><span class="num">Question QII-5</span>Choix de la combinaison et algorigramme</h3><div class="dem"><p>Proposer une combinaison durée d'acquisition / nombre d'inserts respectant l'exigence, puis finir de compléter le DR2.</p></div><div class="corr"><p>Il faut un écart maximal ≤ 0,5 km·h<sup>−1</sup> et un rafraîchissement ≤ 3 s. Conviennent : 1 insert / 3 s (0,49), 2 inserts / 1,5 s (0,49), 4 inserts / 1 s (0,3675). On retient <span class="res">4 inserts et D<sub>a</sub> = 1 s</span> : c'est la plus précise et la plus réactive.</p>
+<pre>Initialisation : Cimp = 0 ; Da = 1 ; k = 0.2083 ; N = 4 ; R = 0.3119
+Calcul : Vitesse = Cimp / (N × Da) × 2π × k × R × 3.6</pre></div></section>
+
+<section class="q"><h3><span class="num">Question QII-6</span>Conclusion</h3><div class="dem"><p>Conclure sur la façon de respecter l'exigence de précision de la vitesse affichée.</p></div><div class="corr"><p>L'erreur vient du comptage d'un nombre entier d'impulsions : l'erreur maximale vaut une impulsion, soit <span class="fx">ΔV = 2π · k · R · 3,6 / (N · D<sub>a</sub>)</span>. Pour la réduire, on augmente le produit N · D<sub>a</sub>. Allonger D<sub>a</sub> ralentit le rafraîchissement, alors qu'ajouter des inserts ne coûte rien en temps : 4 inserts et 1 s donnent 0,37 km·h<sup>−1</sup> < 0,5 km·h<sup>−1</sup> avec un affichage mis à jour chaque seconde (< 3 s). <span class="res">L'exigence 1-2-1 est respectée.</span></p></div></section>
+
+</main>
+</body>
+</html>

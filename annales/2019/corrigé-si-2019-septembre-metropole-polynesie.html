@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot de surveillance Visionaute (Métropole et Polynésie — septembre 2019)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot de surveillance Visionaute, Métropole et Polynésie — septembre 2019. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole et Polynésie — septembre 2019</div>
+<h1>Robot de surveillance Visionaute</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2019-septembre-metropole-polynesie.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie 1 – Analyse du besoin et du système</h2>
+
+<section class="q"><h3><span class="num">Question Q1</span>Solutions techniques</h3><div class="dem"><p>Indiquer, à partir des DT2 et DT3, les principales solutions techniques qui répondent aux deux fonctions de service.</p></div><div class="corr"><ul>
+<li><b>Couvrir une grande zone</b> : <span class="res">chariot motorisé sur rail</span>, <span class="res">tourelle orientable</span> en azimut (360°, sans butée) et en élévation (180°), <span class="res">zoom ×1 à ×26</span>, projecteur à LED longue portée.</li>
+<li><b>Transmettre sur une grande distance</b> : <span class="res">réseau Ethernet, câble, CPL ou Wi-Fi</span>, avec un pilotage depuis un ordinateur, une tablette ou un smartphone.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q2</span>Liaisons du schéma cinématique</h3><div class="dem"><p>Compléter le tableau du DR1 pour les liaisons 1 à 4 : nom, mouvement associé et axe.</p></div><div class="corr"><table><tr><th>Repère</th><th>Liaison</th><th>Axe ou direction</th><th>Mouvement</th></tr>
+<tr><td>1</td><td><span class="res">pivot</span></td><td>y⃗ (axe du galet)</td><td>déplacement sur rail</td></tr>
+<tr><td>2</td><td><span class="res">glissière</span></td><td>x⃗</td><td>déplacement sur rail</td></tr>
+<tr><td>3</td><td><span class="res">pivot</span></td><td>z⃗</td><td>azimut</td></tr>
+<tr><td>4</td><td><span class="res">pivot</span></td><td>x⃗<sub>1</sub></td><td>élévation</td></tr></table></div></section>
+
+<h2>Partie 2 – Performances de déplacement</h2>
+
+<section class="q"><h3><span class="num">Question Q3</span>Nature des mouvements</h3><div class="dem"><p>Caractériser la nature du mouvement dans chacune des trois phases.</p></div><div class="corr"><ul>
+<li>Phase 1 : <span class="res">rectiligne uniformément accéléré</span> (la vitesse croît linéairement).</li>
+<li>Phase 2 : <span class="res">rectiligne uniforme</span> (v = 0,65 m·s<sup>−1</sup>).</li>
+<li>Phase 3 : <span class="res">rectiligne uniformément décéléré</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q4</span>Durées et distances</h3><div class="dem"><p>Déterminer T<sub>1</sub> et T<sub>3</sub>, les distances d'accélération et de décélération, T<sub>2</sub>, puis la durée totale sur 10 m.</p></div><div class="corr"><p>Mouvement uniformément accéléré : <span class="fx">v = a·t</span>, donc <span class="res"><span class="fx">T<sub>1</sub> = v<sub>max</sub> / a</span></span> <span class="nw">→ <span class="fx">T<sub>1</sub> = 0,65 / 0,25 = 2,6 s</span></span>. Par symétrie, <span class="res">T<sub>3</sub> = 2,6 s</span>.</p>
+<p><span class="res"><span class="fx">d<sub>1</sub> = ½·a·T<sub>1</sub>²</span></span> <span class="nw">→ <span class="fx">d<sub>1</sub> = ½ × 0,25 × 2,6² = 0,845 m</span></span>, et de même <span class="fx">d<sub>3</sub> = 0,845 m</span>.</p>
+<p>Phase 2 : <span class="fx">d<sub>2</sub> = 10 − 2 × 0,845 = 8,31 m</span>, d'où <span class="res"><span class="fx">T<sub>2</sub> = d<sub>2</sub> / v<sub>max</sub></span></span> <span class="nw">→ <span class="fx">T<sub>2</sub> = 8,31 / 0,65 ≈ 12,8 s</span></span>.</p>
+<p><span class="res"><span class="fx">T = T<sub>1</sub> + T<sub>2</sub> + T<sub>3</sub></span></span> <span class="nw">→ <span class="fx">T = 2,6 + 12,8 + 2,6 ≈ 18,0 s</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q5</span>Respect de la durée</h3><div class="dem"><p>Justifier que ce profil de vitesse respecte la durée de déplacement du cahier des charges.</p></div><div class="corr"><p><span class="fx">18,0 s &lt; 20 s</span> : <span class="res">le cahier des charges est respecté</span>, avec 2 s de marge.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q6</span>Effort du câble</h3><div class="dem"><p>Relever sur le DT5 la valeur maximale de H dans la situation étudiée.</p></div><div class="corr"><p>Lecture sur la rampe : <span class="res">H<sub>max</sub> ≈ 13 N</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q7</span>Effort tangentiel sur le galet</h3><div class="dem"><p>Appliquer le théorème de la résultante dynamique à S sur x⃗<sub>4</sub>, puis en déduire la composante sur x⃗<sub>4</sub> de R⃗<sub>rail→galet</sub> pendant l'accélération.</p></div><div class="corr"><p><span class="fx">ΣF<sub>x4</sub> = M·a<sub>G</sub></span> : <span class="fx">T<sub>A</sub> − H − M·g·sin θ = M·a<sub>G</sub></span>. En montée, le poids et le câble freinent le chariot.</p>
+<p><span class="res"><span class="fx">T<sub>A</sub> = M·a<sub>G</sub> + H + M·g·sin θ</span></span></p>
+<p><span class="fx">T<sub>A</sub> = 17 × 0,25 + 13 + 17 × 9,81 × sin 15° = 4,25 + 13 + 43,2 ≈ 60,4 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q8</span>Effort normal nécessaire</h3><div class="dem"><p>Calculer l'effort normal N<sub>A</sub> à appliquer au galet.</p></div><div class="corr"><p>Limite d'adhérence : <span class="fx">T<sub>A</sub> = f·N<sub>A</sub></span>, donc <span class="res"><span class="fx">N<sub>A</sub> = T<sub>A</sub> / f</span></span> <span class="nw">→ <span class="fx">N<sub>A</sub> = 60,4 / 0,6 ≈ 101 N</span></span></p>
+<p>Avec le réglage retenu, N<sub>A</sub> = 120 N, il y a environ 20 % de marge.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q9</span>Effort des ressorts et course de serrage</h3><div class="dem"><p>Appliquer le théorème du moment statique à ST en C pour déterminer ‖E⃗<sub>ressorts</sub>‖, puis en déduire la course de serrage S<sub>n</sub>.</p></div><div class="corr"><p>Moment en C autour de y⃗, en N·mm : <span class="fx">(r⃗ ∧ F⃗)<sub>y</sub> = z·F<sub>x</sub> − x·F<sub>z</sub></span>.</p>
+<ul>
+<li>N⃗<sub>A</sub> = −120 z⃗ en A(−75 ; 88,5) : <span class="fx">−(−75)(−120) = −9 000 N·mm</span></li>
+<li>P⃗<sub>ST</sub> = −m·g·z⃗ en G<sub>ST</sub>(102 ; −22), avec <span class="fx">m·g = 3,5 × 9,81 = 34,3 N</span> : <span class="fx">−102 × (−34,3) = +3 500 N·mm</span></li>
+<li>E⃗ = X<sub>E</sub>·x⃗ en E(83 ; −55) : <span class="fx">−55·X<sub>E</sub></span></li>
+<li>R⃗<sub>SC→ST</sub> passe par C : moment nul.</li>
+</ul>
+<p><span class="fx">−9 000 + 3 500 − 55·X<sub>E</sub> = 0</span> → <span class="res"><span class="fx">X<sub>E</sub> = (−9 000 + m·g·102) / 55 ≈ −100 N</span></span>, soit ‖E‖ ≈ 100 N.</p>
+<p>Le corrigé officiel prend 3 kg, la masse du seul motoréducteur, et obtient ≈ 110 N. L'ordre de grandeur est le même.</p>
+<p>Chaque ressort reprend environ 50 à 55 N. Avec la raideur de la figure 5 (≈ 1,86 N/mm) : <span class="res"><span class="fx">S<sub>n</sub> = F<sub>ressort</sub> / k</span></span> <span class="nw">→ <span class="fx">S<sub>n</sub> ≈ 55 / 1,86 ≈ 30 mm</span></span>, en dessous de la course et de la charge maximales du ressort (43 mm et 80 N).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q10</span>Conclusion sur la traction</h3><div class="dem"><p>Conclure sur la capacité du système à répondre au cahier des charges.</p></div><div class="corr"><p>Les ressorts permettent d'obtenir N<sub>A</sub> = 120 N, plus que les 101 N nécessaires : <span class="res">le galet ne glisse pas, même au démarrage dans la rampe de 15°</span>. Le robot peut passer de la zone A à la zone B.</p></div></section>
+
+<h2>Partie 3 – Positionnement de la caméra</h2>
+
+<section class="q"><h3><span class="num">Question Q11</span>Énergies de la chaîne fonctionnelle</h3><div class="dem"><p>Indiquer, pour chaque repère 1 à 4 de la figure 6, la forme d'énergie et les variables d'effort et de flux.</p></div><div class="corr"><table><tr><th>Repère</th><th>Énergie</th><th>Effort / flux</th></tr>
+<tr><td>1</td><td>électrique</td><td>tension U (V) / courant I (A)</td></tr>
+<tr><td>2</td><td>électrique</td><td>tension U (V) / courant I (A)</td></tr>
+<tr><td>3</td><td>mécanique de rotation</td><td>couple C (N·m) / vitesse ω (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>4</td><td>mécanique de rotation</td><td>couple C (N·m) / vitesse ω (rad·s<sup>−1</sup>)</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question Q12</span>Rapport de réduction</h3><div class="dem"><p>Déterminer le rapport de réduction poulies-courroie, puis l'angle de rotation de la caméra pour un pas du moteur.</p></div><div class="corr"><p><span class="res"><span class="fx">r = Z<sub>pignon</sub> / Z<sub>roue</sub></span></span> <span class="nw">→ <span class="fx">r = 17 / 85 = 1/5</span></span></p>
+<p>Un pas du moteur vaut 1,8° (figure 7) : <span class="res"><span class="fx">α = r × 1,8°</span></span> <span class="nw">→ <span class="fx">α = 1,8 / 5 = 0,36°</span></span>, en azimut comme en élévation.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q13</span>Position sans capteur</h3><div class="dem"><p>Expliquer pourquoi des moteurs pas à pas permettent de connaître la position de la caméra sans capteur.</p></div><div class="corr"><p>Chaque impulsion de commande fait tourner l'arbre d'un pas, donc la caméra de 0,36°. <span class="res">En comptant les impulsions envoyées</span> depuis une position de référence, la carte connaît la position angulaire, à condition que le moteur ne perde pas de pas.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q14</span>Déviation à 20 m</h3><div class="dem"><p>Déterminer la distance d pour une rotation d'un pas, puis la comparer à la déviation maximale attendue.</p></div><div class="corr"><p>L'angle est petit, donc l'arc et la corde sont presque égaux : <span class="res"><span class="fx">d = L·α</span></span>, avec α en radians.</p>
+<p><span class="fx">α = 0,36 × π / 180 ≈ 6,28·10<sup>−3</sup> rad</span> <span class="nw">→ <span class="fx">d = 20 × 6,28·10<sup>−3</sup> ≈ 0,126 m = 126 mm</span></span></p>
+<p><span class="fx">126 mm &lt; 200 mm</span> : <span class="res">la finesse de rotation convient</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q15</span>Fréquences de pilotage</h3><div class="dem"><p>Calculer, en pas/s, les fréquences f<sub>1</sub> et f<sub>2</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">f = ω<sub>caméra</sub> / α</span></span>, avec α = 0,36° par pas.</p>
+<ul>
+<li>Zoom ×1 : <span class="fx">f<sub>1</sub> = 36 / 0,36 = 100 pas/s</span></li>
+<li>Zoom ×26 : <span class="fx">f<sub>2</sub> = 0,9 / 0,36 = 2,5 pas/s</span></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q16</span>Caractéristique de pilotage</h3><div class="dem"><p>Déterminer l'équation de la caractéristique de pilotage à programmer dans le module TRAITER.</p></div><div class="corr"><p>La caractéristique est une droite <span class="fx">Freq_pilot = a·Reg_zoom + b</span> passant par (1 ; 100) et (26 ; 2,5).</p>
+<p><span class="fx">a = (2,5 − 100) / (26 − 1) = −3,9</span> ; <span class="fx">b = 100 − a × 1 = 103,9</span></p>
+<p><span class="res"><span class="fx">Freq_pilot = −3,9 × Reg_zoom + 103,9</span></span> (en pas/s)</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q17</span>Vitesses simulées</h3><div class="dem"><p>Déterminer les vitesses moyennes de rotation de la caméra sur la figure 13, puis les comparer aux valeurs annoncées.</p></div><div class="corr"><p><span class="res"><span class="fx">ω<sub>moy</sub> = Δθ / Δt</span></span></p>
+<ul>
+<li>Zoom ×1 : 360° en 10 s, soit 36 °/s ;</li>
+<li>Zoom ×26 : 9° en 10 s, soit 0,9 °/s.</li>
+</ul>
+<p><span class="res">Les valeurs sont conformes</span> à celles du constructeur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q18</span>Précision sur le rail</h3><div class="dem"><p>Déterminer, en mm, la précision de positionnement sur le rail et la comparer au cahier des charges.</p></div><div class="corr"><p>Une impulsion du codeur correspond à 1/100 de tour du galet (Ø 90 mm) : <span class="res"><span class="fx">r = π·D / 100</span></span> <span class="nw">→ <span class="fx">r = π × 90 / 100 ≈ 2,83 mm</span></span></p>
+<p><span class="fx">2,83 mm &lt; 5 mm</span> : <span class="res">la précision est suffisante</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q19</span>Taille du compteur</h3><div class="dem"><p>Déterminer la valeur maximale du compteur après 25 m, la taille minimale de Nbrs_Imp, et justifier l'usage de 2 octets.</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>max</sub> = L / r</span></span> <span class="nw">→ <span class="fx">N<sub>max</sub> = 25 000 / 2,83 ≈ 8 842 impulsions</span></span></p>
+<p><span class="fx">2<sup>13</sup> = 8 192 &lt; 8 842 ≤ 2<sup>14</sup> = 16 384</span> : il faut <span class="res">14 bits</span>. Une variable se range en octets entiers, d'où <span class="res">2 octets (16 bits)</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q20</span>Impulsions en azimut et en élévation</h3><div class="dem"><p>Déterminer le nombre d'impulsions qui couvre les amplitudes maximales, puis le nombre d'octets par position.</p></div><div class="corr"><p><span class="res"><span class="fx">N = θ<sub>max</sub> / 0,36°</span></span></p>
+<ul>
+<li>Azimut : <span class="fx">360 / 0,36 = 1 000</span>, il faut 10 bits (2<sup>10</sup> = 1 024), donc 2 octets ;</li>
+<li>Élévation : <span class="fx">180 / 0,36 = 500</span>, il faut 9 bits (2<sup>9</sup> = 512), donc 2 octets.</li>
+</ul>
+<p>Avec la position sur le rail (2 octets), une position complète occupe <span class="res">6 octets</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q21</span>Mémoire disponible</h3><div class="dem"><p>Calculer le nombre d'octets disponibles et vérifier qu'il suffit pour 32 positions.</p></div><div class="corr"><p><span class="res"><span class="fx">n = adresse<sub>fin</sub> − adresse<sub>début</sub> + 1</span></span> <span class="nw">→ <span class="fx">n = 217F<sub>16</sub> − 2000<sub>16</sub> + 1 = 180<sub>16</sub> = 384 octets</span></span></p>
+<p>Besoin : <span class="fx">32 × 6 = 192 octets</span>, et <span class="fx">192 ≤ 384</span>. <span class="res">La mémoire suffit</span> (on pourrait même stocker 64 positions).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q22</span>Conclusion sur le positionnement</h3><div class="dem"><p>Conclure sur la capacité du robot à se positionner correctement et à bien observer.</p></div><div class="corr"><p>Déplacement sur rail précis à 2,83 mm près (pour 5 mm exigés). Orientation à 0,36° près, soit 126 mm à 20 m (pour 200 mm exigés). Vitesse de rotation adaptée au zoom. 32 positions mémorisables. <span class="res">Le robot se positionne et observe conformément au cahier des charges.</span></p></div></section>
+
+<h2>Partie 4 – Évolutions du produit</h2>
+
+<section class="q"><h3><span class="num">Question Q23</span>Consommation d'un cycle</h3><div class="dem"><p>Déterminer la consommation, en A·h, d'un cycle du scénario type.</p></div><div class="corr"><p>La charge est l'aire sous la courbe du courant : <span class="res"><span class="fx">Q = Σ I<sub>k</sub>·Δt<sub>k</sub></span></span>.</p>
+<p><span class="fx">Q = 3,8 × 10 + 1,6 × 8 + 1,2 × 8 + 0,9 × 4 = 38 + 12,8 + 9,6 + 3,6 = 64 A·s</span></p>
+<p><span class="fx">Q = 64 / 3 600 ≈ 0,0178 A·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q24</span>Capacité minimale</h3><div class="dem"><p>Déterminer, en A·h, la capacité minimale de la batterie.</p></div><div class="corr"><p>Consommation sur 7 jours : <span class="fx">Q<sub>7j</sub> = 7 × 10 × 0,0178 ≈ 1,24 A·h</span>.</p>
+<p>On ne doit utiliser que 80 % de la capacité : <span class="res"><span class="fx">C<sub>min</sub> = Q<sub>7j</sub> / 0,8</span></span> <span class="nw">→ <span class="fx">C<sub>min</sub> = 1,24 / 0,8 ≈ 1,56 A·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q25</span>Autonomie simulée</h3><div class="dem"><p>Déterminer l'autonomie du robot à partir de la simulation, puis la comparer aux attentes du client.</p></div><div class="corr"><p>Figure 16 : la charge atteint 20 % vers <span class="fx">t ≈ 8,2·10<sup>5</sup> s</span>.</p>
+<p><span class="fx">8,2·10<sup>5</sup> / 86 400 ≈ 9,5 jours > 7 jours</span> : <span class="res">la batterie de 2 A·h convient</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q26</span>Courant nominal du motoréducteur</h3><div class="dem"><p>Relever le courant nominal sur le DT7, puis justifier le choix du motoréducteur avec la simulation du DT8.</p></div><div class="corr"><p>DT7 : pour le couple nominal de 2,7 N·m, on lit <span class="res">I<sub>m</sub> ≈ 3 A</span>.</p>
+<p>DT8 : en dehors du court pic de démarrage, le courant reste inférieur à 3 A, même dans la rampe. Le couple demandé est donc inférieur au couple nominal : <span class="res">le moteur est bien dimensionné</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q27</span>Mesures de vitesse et de courant</h3><div class="dem"><p>Déterminer, pour chaque essai, la vitesse du chariot en m·s<sup>−1</sup> et l'intensité du courant. Les comparer à la simulation du DT8 et justifier les écarts.</p></div><div class="corr"><p>Une période du codeur correspond à 1/100 de tour du galet : <span class="res"><span class="fx">V = π·D / (100·T)</span></span>.</p>
+<ul>
+<li>Rail horizontal : T ≈ 3,6 ms <span class="nw">→ <span class="fx">V = π × 0,09 / (100 × 0,0036) ≈ 0,79 m·s<sup>−1</sup></span></span>. Courant : <span class="fx">5,2 div × 0,2 V/div = 1,04 V</span>, soit <span class="res">I ≈ 1,0 A</span> avec la sonde à 1 V/A.</li>
+<li>Rampe : T ≈ 4,2 ms <span class="nw">→ <span class="fx">V = π × 0,09 / (100 × 0,0042) ≈ 0,67 m·s<sup>−1</sup></span></span>. Courant : <span class="fx">5,9 × 0,5 ≈ 2,95 V</span>, soit <span class="res">I ≈ 3,0 A</span>.</li>
+</ul>
+<p>Les vitesses mesurées sont un peu plus faibles que la simulation, et les courants un peu plus forts. <span class="res">Le modèle néglige des frottements</span> (galet, guidage, réducteur) : il faut plus de couple, donc plus de courant, et la vitesse baisse.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q28</span>Pertinence de l'évolution</h3><div class="dem"><p>Conclure sur la pertinence de cette proposition d'amélioration.</p></div><div class="corr"><p>La batterie Li-ion de 24 V – 2 A·h tient 9,5 jours pour 7 demandés. Le motoréducteur à courant continu monte la rampe à environ 3 A, son courant nominal. <span class="res">L'évolution sans câble est pertinente</span> : elle supprime l'effort du câble et ouvre la voie aux rails coudés.</p></div></section>
+
+<h2>Partie 5 – Synthèse</h2>
+
+<section class="q"><h3><span class="num">Question Q29</span>Aptitude du robot</h3><div class="dem"><p>Synthétiser les performances étudiées et vérifier que le robot répond au cahier des charges.</p></div><div class="corr"><ul>
+<li>Déplacement : 10 m en 18 s (20 s exigés), montée de la rampe de 15° sans glissement.</li>
+<li>Orientation : 360° en azimut, 180° en élévation, 0,36° par pas, vitesse adaptée au zoom.</li>
+<li>Positions mémorisées : 32 positions sur 192 octets (384 disponibles), précision de 2,83 mm sur le rail.</li>
+<li>Évolution autonome : batterie de 2 A·h (9,5 jours) et motoréducteur à courant continu adapté.</li>
+</ul>
+<p><span class="res">Le robot répond aux spécifications du cahier des charges.</span></p></div></section>
+
+</main>
+</body>
+</html>

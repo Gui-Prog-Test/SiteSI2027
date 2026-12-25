@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot d'assistance à la mobilité (chaise transformée en fauteuil roulant) (Métropole 2025 — sujet 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot d'assistance à la mobilité (chaise transformée en fauteuil roulant), Métropole 2025 — sujet 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2025 — sujet 2 (partie sciences de l'ingénieur)</div>
+<h1>Robot d'assistance à la mobilité (chaise transformée en fauteuil roulant)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2025-metropole-sujet2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Aide à la verticalisation</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Produit modulable et pratique</h3><div class="dem"><p>Donner des arguments.</p></div><div class="corr"><ul><li>Il s'adapte à plus de 80 % des chaises à quatre pieds : l'utilisateur garde sa propre chaise.</li>
+<li>Il est fin et passe dans les endroits exigus.</li>
+<li>Le vérin aide à se lever, il y a un repose-pieds, et la télécommande propose 5 vitesses.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Mouvement du bras roulette (DR1)</h3><div class="dem"><p>Nature du mouvement 5/1 et de la trajectoire de C.</p></div><div class="corr"><p>Mouvement de 5/1 : <span class="res">rotation d'axe (O, z⃗)</span>. Trajectoire T<sub>C∈5/1</sub> : <span class="res">arc de cercle de centre O et de rayon OC</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Point C1 (DR1)</h3><div class="dem"><p>Placer C<sub>1</sub>.</p></div><div class="corr"><p>Les points C et E appartiennent au même solide 5 et l'angle COE reste constant. On reporte donc la position de C<sub>1</sub> à partir de E<sub>1</sub> (rotation d'un même angle autour de O), sur l'arc tracé en Q1.2.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Longueurs du vérin</h3><div class="dem"><p>Mesurer [C<sub>0</sub>D<sub>0</sub>] et [C<sub>1</sub>D<sub>1</sub>] et en déduire les longueurs réelles (échelle 1:5).</p></div><div class="corr"><p>Mesures sur le dessin : <span class="fx">C<sub>0</sub>D<sub>0</sub> ≈ 7,7 cm</span> et <span class="fx">C<sub>1</sub>D<sub>1</sub> ≈ 9,1 cm</span>.</p>
+<p><span class="res"><span class="fx">L<sub>réelle</sub> = L<sub>dessin</sub> × 5</span></span> <span class="nw">→ <span class="fx">38,5 cm</span></span> et <span class="fx">45,5 cm</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Course du vérin</h3><div class="dem"><p>Déterminer la course nécessaire et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">c = C<sub>1</sub>D<sub>1</sub> − C<sub>0</sub>D<sub>0</sub></span></span> <span class="nw">→ <span class="fx">c = 455 − 385 = 70 mm</span></span></p>
+<p>Le vérin offre une course de 0 à 150 mm, et <span class="fx">70 mm ≤ 150 mm</span> : <span class="res">le vérin convient</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Vitesse de déplacement</h2>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Vitesse maximale</h3><div class="dem"><p>Donner V<sub>max</sub> en m·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">V = 4,3 / 3,6 ≈ 1,19 m·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Diagramme de blocs internes (DR2)</h3><div class="dem"><p>Compléter les grandeurs de flux et d'effort.</p></div><div class="corr"><p>Batterie vers variateur, puis variateur vers moteur : puissance électrique (flux I en A, effort U en V).</p>
+<p>Moteur, réducteur et poulies : puissance mécanique de rotation (flux ω en rad·s<sup>−1</sup>, effort C en N·m).</p>
+<p>Roue vers sol : puissance mécanique de translation (flux V en m·s<sup>−1</sup>, effort F en N).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Vitesse du robot</h3><div class="dem"><p>Calculer r<sub>pc</sub> et montrer que V = 1,17 m·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">r<sub>pc</sub> = Z<sub>1</sub> / Z<sub>2</sub></span></span> <span class="nw">→ <span class="fx">r<sub>pc</sub> = 40 / 72 ≈ 0,556</span></span></p>
+<p><span class="fx">r<sub>global</sub> = (1 / 10,215) × 0,556 ≈ 0,054 4</span></p>
+<p><span class="fx">ω<sub>m</sub> = 3 300 × 2π / 60 ≈ 345,6 rad·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">V = ω<sub>m</sub> × r<sub>global</sub> × D/2</span></span> <span class="nw">→ <span class="fx">V = 345,6 × 0,054 4 × 0,062 5 ≈ 1,17 m·s<sup>−1</sup></span></span> (4,2 km·h<sup>−1</sup>)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Vitesse simulée</h3><div class="dem"><p>Relever V<sub>sim</sub> à t = 0,8 s (vitesse 5).</p></div><div class="corr"><p><span class="res">V<sub>sim</sub> ≈ 1,12 m·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Vitesse réelle</h3><div class="dem"><p>Calculer V<sub>réelle</sub> entre 0,7 et 0,8 s.</p></div><div class="corr"><p><span class="fx">Δx = 0,421 − 0,313 = 0,108 m</span></p>
+<p><span class="res"><span class="fx">V = Δx / Δt</span></span> <span class="nw">→ <span class="fx">V<sub>réelle</sub> = 0,108 / 0,1 = 1,08 m·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Écart et validité</h3><div class="dem"><p>Calculer l'écart relatif et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">ε = (V<sub>sim</sub> − V<sub>réelle</sub>) / V<sub>réelle</sub></span></span> <span class="nw">→ <span class="fx">ε = (1,12 − 1,08) / 1,08 ≈ 3,7 %</span></span></p>
+<p>L'écart est faible : <span class="res">le modèle peut servir pour les quatre autres vitesses</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Autonomie et affichage</h2>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Énergie sur 3 m</h3><div class="dem"><p>Relever A et B et montrer que E ≈ 0,092 Wh.</p></div><div class="corr"><p>A : (0,9 s ; 230 W). B : (1,8 s ; 60 W). Fin du palier vers 3,4 s.</p>
+<p>On calcule l'aire sous la courbe :</p>
+<p><span class="fx">E<sub>1</sub> = ½ × 230 × 0,9 = 103,5 J</span> (triangle de 0 à 0,9 s)</p>
+<p><span class="fx">E<sub>2</sub> = (230 + 60)/2 × 0,9 = 130,5 J</span> (trapèze de 0,9 à 1,8 s)</p>
+<p><span class="fx">E<sub>3</sub> = 60 × 1,6 = 96 J</span> (palier de 1,8 à 3,4 s)</p>
+<p><span class="fx">E = 330 J = 330 / 3 600 ≈ 0,092 Wh</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Distance parcourable</h3><div class="dem"><p>Calculer la distance possible et commenter l'autonomie annoncée (12 km).</p></div><div class="corr"><p><span class="res"><span class="fx">n = E<sub>batt</sub> / E<sub>3m</sub></span></span> <span class="nw">→ <span class="fx">n = 227 / 0,092 ≈ 2 467</span></span> tronçons, soit <span class="fx">d = 2 467 × 3 ≈ 7,4 km</span>.</p>
+<p><span class="fx">7,4 km &lt; 12 km</span> : le constructeur a compté un roulage continu, sans les accélérations répétées, qui consomment beaucoup. <span class="res">L'autonomie annoncée est optimiste pour un usage réel.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Tension batterie à 10 %</h3><div class="dem"><p>Déterminer U<sub>Batterie10%</sub> (6 cellules en série).</p></div><div class="corr"><p><span class="res"><span class="fx">U = 6 × U<sub>cellule</sub></span></span> <span class="nw">→ <span class="fx">U = 6 × 3,5 = 21 V</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Pont diviseur</h3><div class="dem"><p>Justifier le pont et montrer que U<sub>Pont10%</sub> = 2,65 V.</p></div><div class="corr"><p>L'entrée du CAN accepte au plus 5 V, alors que la batterie fournit plus de 20 V. Il faut donc réduire la tension.</p>
+<p><span class="res"><span class="fx">U<sub>Pont</sub> = U<sub>batt</sub> × R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span></span> <span class="nw">→ <span class="fx">U = 21 × 6 800 / (47 000 + 6 800) ≈ 2,65 V</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Quantum et seuil</h3><div class="dem"><p>Calculer q et N<sub>10%</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">q = V<sub>PE</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 1 024 ≈ 4,88 mV</span></span></p>
+<p><span class="res"><span class="fx">N = E(U / q)</span></span> <span class="nw">→ <span class="fx">N<sub>10%</sub> = E(2,65 / 4,883·10<sup>−3</sup>) = E(542,7) = 542</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Programme d'affichage (DR3)</h3><div class="dem"><p>Compléter les lignes 13, 14, 16 et 30 et conclure.</p></div><div class="corr"><pre>13  grovepi.ledBar_setLed(ledbar, 1, 1)   # LED rouge allumée
+14  time.sleep(0.5)
+16  time.sleep(0.5)                       # période de 1 s, donc 1 Hz
+30      SOC_Alerte_10()</pre>
+<p>L'autonomie réelle (environ 7,4 km) est bien inférieure à celle annoncée. Une jauge précise permet à l'utilisateur de <span class="res">prévoir la recharge d'après l'énergie réellement restante</span>, et pas d'après la distance parcourue.</p></div></section>
+
+</main>
+</body>
+</html>

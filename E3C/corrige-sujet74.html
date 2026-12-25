@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 74 – Distributeur de savon automatique</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 74 de Première sciences de l'ingénieur (Distributeur de savon automatique) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 74 – Distributeur de savon automatique</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03873-sujet74.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-74">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Exercice 1 – Étude d'une performance : dose délivrée sans contact</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Diagramme d'exigences</h3><div class="dem"><p>Compléter le diagramme d'exigences du DR1 avec les propositions fournies.</p></div><div class="corr"><table>
+<tr><th>Id</th><th>Exigence</th><th>Texte</th></tr>
+<tr><td>1.1</td><td>Détecter la présence d'une main</td><td><span class="res">« capter, sans contact, la présence d'une main sous l'orifice de distribution »</span></td></tr>
+<tr><td>1.3</td><td><span class="res">Alimenter en énergie</span></td><td>« le distributeur fonctionnera grâce à trois piles LR6 »</td></tr>
+<tr><td>1.4</td><td><span class="res">Utiliser des recharges spécifiques</span></td><td>« le rechargement… avec les recharges du fabricant »</td></tr>
+<tr><td>1.5</td><td>Résister aux infiltrations d'eau</td><td><span class="res">« le distributeur doit résister aux éclaboussures (contact avec l'eau) »</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Solution sans contact</h3><div class="dem"><p>Indiquer la solution technique retenue pour limiter la transmission des bactéries et expliquer en quoi elle répond au besoin.</p></div><div class="corr"><p>La solution est un <span class="res">capteur optique infrarouge</span> (émetteur J et récepteur K) qui détecte la main, associé à une pompe motorisée.</p>
+<p>La distribution se déclenche sans toucher le distributeur. Il n'y a donc <span class="res">aucun contact des mains</span> avec l'appareil, et les bactéries ne passent pas d'un utilisateur à l'autre.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Liaison piston / corps</h3><div class="dem"><p>Définir la liaison entre le piston et le corps (nom, axe et mobilités), puis compléter le schéma cinématique de la pompe sur le DR1.</p></div><div class="corr"><ul>
+<li>Nom : <span class="res">liaison glissière</span>, ou pivot glissant si le piston cylindrique peut tourner sur lui-même ; la coulisse empêche cette rotation.</li>
+<li>Axe : <span class="res">x</span>.</li>
+<li>Mobilité : <span class="res">1 translation selon x</span>.</li>
+</ul>
+<p>Sur le DR1, on dessine le symbole de la glissière d'axe x entre le piston 3 et le bâti 1, dans la zone à compléter.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Volume d'une dose</h3><div class="dem"><p>Calculer le volume de savon délivré pour un tour d'excentrique, puis conclure par rapport aux recommandations de l'OMS.</p></div><div class="corr"><p>La course du piston vaut deux fois l'excentricité :</p>
+<p><span class="res"><span class="fx">c = 2·e</span></span> → <span class="fx">c = 2 × 6 = 12 mm</span></p>
+<p><span class="res"><span class="fx">V = π · R² · c</span></span> → <span class="fx">V = π × 6² × 12 ≈ 1 357 mm³ ≈ 1,36 cm³</span></p>
+<p><span class="res">V ≈ 1,4 ml</span> : la dose est comprise entre 1 et 3 ml, <span class="res">la recommandation de l'OMS est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Rendement global</h3><div class="dem"><p>Calculer le rendement global de la chaîne de puissance.</p></div><div class="corr"><p><span class="res"><span class="fx">η<sub>g</sub> = η<sub>réducteur</sub> × η<sub>excentrique</sub></span></span> → <span class="fx">η<sub>g</sub> = 0,81 × 0,7 ≈ 0,567</span> → <span class="res">η<sub>g</sub> ≈ 57 %</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Capacité du moteur</h3><div class="dem"><p>Vérifier la capacité du moteur à fournir une dose de savon.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>moteur,nécessaire</sub> = P<sub>piston</sub> / η<sub>g</sub></span></span> → <span class="fx">P = 0,13 / 0,567 ≈ 0,229 W</span></p>
+<p><span class="fx">0,229 W ≤ 0,232 W</span> : <span class="res">le moteur est capable de délivrer la dose</span>, mais avec une marge très faible, d'environ 1 %.</p>
+<p>En complément, la vitesse de la roue excentrique vaut <span class="fx">N<sub>3</sub> = 3 517 × (1/32) × (8/48) ≈ 18,3 tr·min<sup>−1</sup></span>, soit environ 3,3 s par dose.</p></div></section>
+
+<h2>Exercice 2 – Modification du comportement : temporisation et batteries rechargeables</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Notation algorithmique</h3><div class="dem"><p>Compléter, à l'aide de l'algorigramme de la figure 7, la description du fonctionnement en notation algorithmique sur le DR2.</p></div><div class="corr"><pre>DÉBUT
+   RÉPÉTER
+      Lecture_Capteur
+      SI Présence_Main ALORS
+         Émission_Dose
+      FIN SI
+   FIN RÉPÉTER   (boucle infinie)
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Algorigramme avec temporisation</h3><div class="dem"><p>Compléter l'algorigramme du DR2 qui décrit le fonctionnement avec une attente de 2 s.</p></div><div class="corr"><p>Sur la sortie « Oui » du premier test Présence_Main, on ajoute :</p>
+<ol>
+<li>un bloc <span class="res">Temporisation 2 s</span> ;</li>
+<li>un bloc <span class="res">Lecture_Capteur</span> ;</li>
+<li>un nouveau test <span class="res">Présence_Main ?</span>, dont la sortie Oui mène à <span class="res">Émission_Dose</span> et la sortie Non rejoint la boucle.</li>
+</ol>
+<p>La sortie « Non » du premier test rejoint directement la fin de boucle.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Notation algorithmique avec temporisation</h3><div class="dem"><p>Proposer la description de ce fonctionnement en notation algorithmique.</p></div><div class="corr"><pre>DÉBUT
+   RÉPÉTER
+      Lecture_Capteur
+      SI Présence_Main ALORS
+         Attendre 2 s
+         Lecture_Capteur
+         SI Présence_Main ALORS
+            Émission_Dose
+         FIN SI
+      FIN SI
+   FIN RÉPÉTER
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Courant et quantité d'électricité</h3><div class="dem"><p>Calculer le courant total consommé par le distributeur pour un refoulement, puis la quantité d'électricité Q<sub>total</sub> en mAh.</p></div><div class="corr"><p><span class="res"><span class="fx">I<sub>m</sub> = C<sub>m</sub> / k</span></span> → <span class="fx">I<sub>m</sub> = 0,68·10<sup>−3</sup> / 0,002817 ≈ 0,241 A</span></p>
+<p><span class="res"><span class="fx">I<sub>total</sub> = I<sub>m</sub> + I<sub>commande</sub></span></span> → <span class="fx">I<sub>total</sub> = 0,241 + 0,025 ≈ 0,266 A</span></p>
+<p><span class="res"><span class="fx">Q<sub>total</sub> = I<sub>total</sub> · t</span></span> → <span class="fx">Q = 0,266 × 2,5 = 0,666 A·s</span></p>
+<p><span class="fx">0,666 / 3 600 ≈ 1,85·10<sup>−4</sup> A·h</span> → <span class="res">Q<sub>total</sub> ≈ 0,185 mAh</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Batterie</h3><div class="dem"><p>Donner la capacité totale Q<sub>bat</sub> et la tension U<sub>bat</sub> aux bornes des deux piles en série.</p></div><div class="corr"><p>En série, les tensions s'ajoutent et la capacité reste celle d'un élément :</p>
+<p><span class="res"><span class="fx">Q<sub>bat</sub> = 1 500 mAh</span></span> ; <span class="res"><span class="fx">U<sub>bat</sub> = 2 × 1,5 = 3 V</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Nombre de refoulements</h3><div class="dem"><p>Calculer le nombre total de refoulements avant la décharge des 2 piles, puis conclure sur la faisabilité du remplacement par des batteries rechargeables par USB.</p></div><div class="corr"><p><span class="res"><span class="fx">N = Q<sub>bat</sub> / Q<sub>total</sub></span></span> → <span class="fx">N = 1 500 / 0,185 ≈ 8 100 refoulements</span></p>
+<p><span class="fx">8 100 ≥ 8 000</span> : <span class="res">le remplacement est faisable</span>, mais avec une marge faible, d'environ 1 %.</p>
+<p><em>Le calcul néglige la consommation hors refoulement. Une commande qui consommerait 25 mA en permanence viderait la batterie en <span class="fx">1 500 / 25 = 60 h</span>. Il faut donc une mise en veille efficace de la carte.</em></p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 54 – Portail coulissant motorisé</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 54 de Première sciences de l'ingénieur (Portail coulissant motorisé) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 54 – Portail coulissant motorisé</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03760-sujet54.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-54">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : vitesse d'ouverture du portail</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Cas d'utilisation</h3><div class="dem"><p>Compléter le diagramme des cas d'utilisation du DR1 en tenant compte des différents fonctionnements possibles du portail.</p></div><div class="corr"><ul>
+<li>Utilisateur en voiture → <span class="res">« Ouvrir/fermer totalement le portail »</span> (touche 1).</li>
+<li>Piéton → <span class="res">« Ouvrir partiellement le portail (≈ 1 m) »</span> (touche 2).</li>
+<li>Ces deux cas incluent (« include ») le cas central <span class="res">« Motoriser / alimenter le portail »</span>, relié au soleil, c'est-à-dire à l'alimentation photovoltaïque.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Types de mouvements</h3><div class="dem"><p>Préciser le type de mouvement de chaque phase de l'ouverture.</p></div><div class="corr"><table>
+<tr><th>Phase</th><th>Mouvement (translation rectiligne)</th></tr>
+<tr><td>1 – accélération</td><td><span class="res">uniformément accéléré</span> (a = +187,5 mm·s<sup>−2</sup>)</td></tr>
+<tr><td>2 – déplacement rapide</td><td><span class="res">uniforme</span> (V constante)</td></tr>
+<tr><td>3 – décélération</td><td><span class="res">uniformément décéléré</span> (a = −72 mm·s<sup>−2</sup>)</td></tr>
+<tr><td>4 – zone de ralentissement</td><td><span class="res">uniforme</span> à 43 mm·s<sup>−1</sup>, puis arrêt</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Vitesse maximale</h3><div class="dem"><p>Relever l'accélération de la phase 1 sur la figure 2, puis en déduire la vitesse maximale si cette phase dure 1 s.</p></div><div class="corr"><p>Figure 2 : a<sub>1</sub> = 187,5 mm·s<sup>−2</sup>.</p>
+<p><span class="res"><span class="fx">V<sub>max</sub> = a<sub>1</sub> · t<sub>1</sub></span></span></p>
+<p><span class="fx">V<sub>max</sub> = 187,5 × 1 = 187,5 mm·s<sup>−1</sup></span> → <span class="res">V<sub>max</sub> ≈ 188 mm·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Fin des phases 2 et 3</h3><div class="dem"><p>Calculer les instants de fin des phases 2 et 3 avec les données de la figure 2, puis compléter le DR1.</p></div><div class="corr"><p>Durée de la phase 3 :</p>
+<p><span class="res"><span class="fx">t<sub>3</sub> = (V<sub>max</sub> − V<sub>lente</sub>) / |a<sub>3</sub>|</span></span></p>
+<p><span class="fx">t<sub>3</sub> = (187,5 − 43) / 72 ≈ 2,0 s</span></p>
+<p>Le cahier des charges annonce 16 s hors zone de ralentissement, ce qui donne la fin de la phase 3 :</p>
+<p><span class="res">t<sub>fin 3</sub> = 16 s</span> ; <span class="res">t<sub>fin 2</sub> = 16 − 2 = 14 s</span> ; t<sub>fin 1</sub> = 1 s.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Distances parcourues</h3><div class="dem"><p>Compléter le DR1 avec la distance parcourue à la fin de chaque phase, puis en déduire l'instant de fin de la phase 4.</p></div><div class="corr"><p>On utilise <span class="fx">d = ½·a·t² + v<sub>0</sub>·t</span> pour chaque phase.</p>
+<ul>
+<li>Phase 1 : <span class="fx">d<sub>1</sub> = ½ × 0,1875 × 1² ≈ 0,094 m</span>, cumul <span class="res">0,094 m</span>.</li>
+<li>Phase 2 : <span class="fx">d<sub>2</sub> = 0,1875 × 13 ≈ 2,438 m</span>, cumul <span class="res">2,53 m</span>.</li>
+<li>Phase 3 : <span class="fx">d<sub>3</sub> = ½ × (−0,072) × 2,007² + 0,1875 × 2,007 ≈ 0,231 m</span>, cumul <span class="res">2,76 m</span>.</li>
+<li>Phase 4 : <span class="fx">d<sub>4</sub> = 3 − 2,763 ≈ 0,237 m</span> à 0,043 m·s<sup>−1</sup>, donc <span class="fx">t<sub>4</sub> = 0,237 / 0,043 ≈ 5,5 s</span>.</li>
+</ul>
+<p><span class="fx">t<sub>fin 4</sub> = 16 + 5,5 ≈ 21,5 s</span> → <span class="res">ouverture complète en ≈ 21,5 s</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Portail de 8 m</h3><div class="dem"><p>Quantifier l'écart entre le temps réel et le temps théorique d'ouverture d'un portail de 8 m, puis analyser les causes probables de cet écart.</p></div><div class="corr"><p>Modèle théorique : mêmes accélérations, V<sub>max</sub> = 188 mm·s<sup>−1</sup> et même zone de ralentissement.</p>
+<p><span class="fx">d<sub>2</sub> = 8 − 0,094 − 0,231 − 0,237 = 7,438 m</span> ; <span class="fx">t<sub>2</sub> = 7,438 / 0,1875 ≈ 39,7 s</span></p>
+<table>
+<tr><th></th><th>Fin ph. 1</th><th>Fin ph. 2</th><th>Fin ph. 3</th><th>Fin ph. 4</th></tr>
+<tr><td>Théorique (s)</td><td>1,0</td><td>40,7</td><td>42,7</td><td>48,2</td></tr>
+<tr><td>Mesuré (s)</td><td>1,1</td><td>40,8</td><td>42,9</td><td>49,6</td></tr>
+</table>
+<p><span class="fx">Δt = 49,6 − 48,2 = 1,4 s</span> ; <span class="fx">ε = 1,4 / 48,2 ≈ 2,9 %</span> → <span class="res">écart ≈ 1,4 s, soit environ 3 %</span></p>
+<p>Causes probables :</p>
+<ul>
+<li>le portail de 8 m est plus lourd (jusqu'à 600 kg) : son inertie ralentit l'accélération (1,1 s au lieu de 1 s) ;</li>
+<li>il y a plus de frottements sur le rail ;</li>
+<li>la zone lente est un peu plus longue (environ 6,7 s mesurées au lieu de 5,5 s) ;</li>
+<li>la tension de la batterie baisse, et les mesures sont imprécises.</li>
+</ul>
+<p>L'écart reste faible : la motorisation unique convient.</p></div></section>
+
+<h2>Partie II – Commande : piloter le portail sans capteur de position</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Grandeurs mesurées pendant l'apprentissage</h3><div class="dem"><p>Identifier, avec le diagramme des exigences, les grandeurs physiques mesurées pendant l'apprentissage qui permettent de commander le portail sans capteurs.</p></div><div class="corr"><ul>
+<li>Le <span class="res">couple moteur</span>, mesuré par son image, le courant absorbé. On mémorise le couple normal, et une élévation du couple signale une butée (fin de course) ou un obstacle.</li>
+<li>Le <span class="res">temps</span> d'ouverture et de fermeture, à vitesse constante connue. On en déduit les <span class="res">courses</span> : <span class="fx">course = V · t</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Diagramme d'apprentissage</h3><div class="dem"><p>Compléter le diagramme états-transitions du DR2 pour qu'il corresponde à la séquence d'apprentissage.</p></div><div class="corr"><table>
+<tr><th>État</th><th>Entry</th><th>On</th><th>Transition de sortie</th></tr>
+<tr><td>1</td><td>Fermeture du portail</td><td>Mesure du couple moteur</td><td>Détection d'une élévation du couple moteur</td></tr>
+<tr><td>2</td><td>Arrêt de la motorisation du portail</td><td>–</td><td><span class="res">Appui sur le bouton de la télécommande</span></td></tr>
+<tr><td>3</td><td><span class="res">Ouverture du portail à vitesse constante</span></td><td>Mesure du temps d'ouverture</td><td><span class="res">Détection d'une élévation du couple moteur</span></td></tr>
+<tr><td>4</td><td><span class="res">Arrêt de la motorisation</span></td><td><span class="res">Mémorisation du temps d'ouverture et du couple</span></td><td><span class="res">Appui sur le bouton de la télécommande</span></td></tr>
+<tr><td>5</td><td><span class="res">Fermeture du portail à vitesse constante</span></td><td><span class="res">Mesure du temps de fermeture</span></td><td><span class="res">Détection d'une élévation du couple moteur</span></td></tr>
+<tr><td>6</td><td><span class="res">Arrêt de la motorisation</span></td><td><span class="res">Mémorisation du temps de fermeture et des courses</span></td><td>→ fin de l'apprentissage</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Course du portail</h3><div class="dem"><p>Préciser les deux paramètres du relevé de la figure 5 qui permettent de calculer la course du portail, puis calculer sa valeur.</p></div><div class="corr"><p>Les deux paramètres sont la <span class="res">vitesse constante V</span> et la <span class="res">durée du mouvement Δt</span>.</p>
+<p><span class="res"><span class="fx">course = V · Δt</span></span></p>
+<p><span class="fx">course = 83·10<sup>−3</sup> × (51,1 − 5) = 0,083 × 46,1 ≈ 3,83 m</span> → <span class="res">course ≈ 3,8 m</span></p>
+<p>L'énoncé retient ensuite 3,90 m.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Phase rapide</h3><div class="dem"><p>Déterminer la distance parcourue à vitesse rapide pendant l'ouverture, puis la durée de cette phase.</p></div><div class="corr"><p>La vitesse lente est utilisée sur les 20 derniers centimètres :</p>
+<p><span class="fx">d<sub>rapide</sub> = 3,90 − 0,20 = 3,70 m</span> → <span class="res">d<sub>rapide</sub> = 3,70 m</span></p>
+<p><span class="res"><span class="fx">t<sub>rapide</sub> = d<sub>rapide</sub> / V<sub>rapide</sub></span></span></p>
+<p><span class="fx">t<sub>rapide</sub> = 3,70 / 0,188 ≈ 19,7 s</span> → <span class="res">t<sub>rapide</sub> ≈ 19,7 s</span></p>
+<p>La phase lente dure ensuite <span class="fx">0,20 / 0,043 ≈ 4,7 s</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Diagramme de fonctionnement normal</h3><div class="dem"><p>Compléter le diagramme états-transitions du DR2 pour le fonctionnement normal du portail.</p></div><div class="corr"><ul>
+<li>« Ouverture à vitesse rapide » → « Ouverture à vitesse lente » : <span class="res">[temps d'ouverture rapide écoulé, soit 19,7 s]</span>.</li>
+<li>« Arrêt de la motorisation » après un passage de véhicule : On = <span class="res">détection du passage / temporisation</span>, puis « Attente de 5 s » vers la fermeture rapide.</li>
+<li>« Fermeture à vitesse rapide » → « Fermeture à vitesse lente » : <span class="res">[temps de fermeture rapide écoulé, soit 19,7 s]</span>.</li>
+<li>« Fermeture à vitesse lente » → « Arrêt en position fermée » : élévation du couple moteur, c'est-à-dire l'arrivée en butée.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure sur la possibilité de commander le portail sans capteur, puis préciser les conséquences de ce choix sur les constituants et sur l'algorithme.</p></div><div class="corr"><p><span class="res">On peut commander le portail sans capteur de position ni fin de course.</span> La position est estimée par le temps à vitesse connue, et les butées sont détectées par la surintensité, c'est-à-dire l'élévation du couple.</p>
+<p>Conséquences sur les constituants :</p>
+<ul>
+<li>moins de capteurs et de câblage, donc un coût et une maintenance réduits ;</li>
+<li>il faut en revanche une mesure du courant moteur et une base de temps dans la carte de commande.</li>
+</ul>
+<p>Conséquences sur l'algorithme :</p>
+<ul>
+<li>il faut une séquence d'apprentissage et la mémorisation des paramètres (couple de référence, temps) ;</li>
+<li>il faut surveiller le couple en permanence (détection d'obstacle) ;</li>
+<li>il faut recaler la position à chaque butée, car l'estimation par le temps dérive : glissement, vitesse variable selon la charge ou la batterie.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

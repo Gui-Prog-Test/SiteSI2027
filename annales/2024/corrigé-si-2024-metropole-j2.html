@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Attelle motorisée de rééducation d'épaule (Kinetec Centura) (Métropole 2024 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Attelle motorisée de rééducation d'épaule (Kinetec Centura), Métropole 2024 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2024 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Attelle motorisée de rééducation d'épaule (Kinetec Centura)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2024-metropole-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Mise en mouvement du bras du patient</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Liaison S1/S0</h3><div class="dem"><p>Préciser la liaison, son axe et le mouvement.</p></div><div class="corr"><p><span class="res">Liaison pivot d'axe (O, z⃗)</span>. Le mouvement de S1/S0 est une <span class="res">rotation</span> autour de cet axe.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Couple CMR1 par le moment statique en O</h3><div class="dem"><p>Montrer que C<sub>MR1</sub> = 37,7 N·m.</p></div><div class="corr"><p>Les trois forces sont verticales vers le bas. Leurs bras de levier sont leurs abscisses projetées sur x⃗ :</p>
+<p><span class="res"><span class="fx">C<sub>MR1</sub> − OA·‖A⃗‖ − OB·‖B⃗‖ − OG·m·g = 0</span></span></p>
+<p><span class="fx">C<sub>MR1</sub> = 0,400 × 40 + 0,410 × 20 + 0,435 × 3,1 × 10 = 16 + 8,2 + 13,49 ≈ 37,7 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Couple expérimental maximal</h3><div class="dem"><p>Relever le couple maximal et la position correspondante.</p></div><div class="corr"><p>Figure 6 : <span class="res">C<sub>MR1_Exp</sub> ≈ 39 N·m</span> pour <span class="res">α ≈ 95°</span>, bras presque horizontal.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Validité du modèle</h3><div class="dem"><p>Calculer l'écart relatif et conclure (seuil de 5 %).</p></div><div class="corr"><p><span class="res"><span class="fx">ε = (C<sub>exp</sub> − C<sub>mod</sub>) / C<sub>exp</sub></span></span> <span class="nw">→ <span class="fx">ε = (39 − 37,7) / 39 ≈ 3,3 %</span></span></p>
+<p><span class="fx">3,3 % &lt; 5 %</span> : <span class="res">le modèle est validé</span>. Les écarts viennent de g arrondi à 10, des points d'application approchés, des frottements dans les liaisons et des incertitudes de mesure.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Vitesses de sortie et du moteur</h3><div class="dem"><p>Calculer ω<sub>MR1</sub> (175°·min<sup>−1</sup>) et montrer que N<sub>M1</sub> = 2 916 tr·min<sup>−1</sup> (r = 1/6 000).</p></div><div class="corr"><p><span class="res"><span class="fx">ω<sub>MR1</sub> = 175 × (π/180) / 60</span></span> <span class="nw">→ <span class="fx">ω<sub>MR1</sub> ≈ 5,09·10<sup>−2</sup> rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">ω<sub>M1</sub> = ω<sub>MR1</sub> / r</span></span> <span class="nw">→ <span class="fx">ω<sub>M1</sub> = 5,09·10<sup>−2</sup> × 6 000 ≈ 305,4 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">N<sub>M1</sub> = 30·ω<sub>M1</sub> / π</span></span> <span class="nw">→ <span class="fx">N<sub>M1</sub> ≈ 2 916 tr·min<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Couple moteur</h3><div class="dem"><p>Montrer que C<sub>M1</sub> = 30,6·10<sup>−3</sup> N·m (C<sub>MR1</sub> = 44 N·m, η = 0,24).</p></div><div class="corr"><p><span class="res"><span class="fx">C<sub>M1</sub> = C<sub>MR1</sub> × r / η</span></span> <span class="nw">→ <span class="fx">C<sub>M1</sub> = 44 / (6 000 × 0,24) ≈ 3,06·10<sup>−2</sup> N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Choix du moteur</h3><div class="dem"><p>Comparer aux caractéristiques nominales et conclure.</p></div><div class="corr"><p>D'après le corrigé officiel, le couple nominal est environ 3 fois supérieur au couple nécessaire, et la vitesse nominale environ 2 fois supérieure. <span class="res">Le moteur convient largement</span>, même pour un patient de forte corpulence.</p></div></section>
+
+<h2>Sous-partie 2 – Correction de vitesse angulaire</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Paramètres du modèle</h3><div class="dem"><p>Calculer dec_angle en radians et le coefficient K de conversion rad·s<sup>−1</sup> → °·min<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">dec_angle = −70 × π / 180</span></span> <span class="nw">→ <span class="fx">dec_angle ≈ −1,22 rad</span></span></p>
+<p><span class="fx">1 rad·s<sup>−1</sup> = (180/π) °·s<sup>−1</sup> = (180/π) × 60 °·min<sup>−1</sup></span>, d'où <span class="res"><span class="fx">K = 10 800 / π ≈ 3 438</span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Chute de vitesse en boucle ouverte</h3><div class="dem"><p>Calculer la chute maximale et proposer une solution.</p></div><div class="corr"><p>Figure 10 : vitesse minimale ≈ 140,2 °·min<sup>−1</sup>.</p>
+<p><span class="res"><span class="fx">Δω% = (ω<sub>c</sub> − ω<sub>min</sub>) / ω<sub>c</sub></span></span> <span class="nw">→ <span class="fx">(175 − 140,2) / 175 ≈ 20 % > 5 %</span></span>. <span class="res">L'exigence n'est pas respectée.</span></p>
+<p>Solution : une <span class="res">régulation de vitesse</span>, c'est-à-dire une boucle fermée avec capteur, ou une compensation de la tension selon le courant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Bloc A (DR1)</h3><div class="dem"><p>Indiquer les signes du comparateur.</p></div><div class="corr"><p>La compensation s'ajoute à la consigne : <span class="res"><span class="fx">U<sub>corr</sub> = U<sub>V</sub> + U<sub>compens</sub></span></span>, avec deux signes « + ».</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Rapport cyclique</h3><div class="dem"><p>Déterminer δ<sub>90</sub> pour une tension moyenne de 6,9 V (alimentation de 12 V).</p></div><div class="corr"><p><span class="res"><span class="fx">δ = U<sub>moy</sub> / U<sub>alim</sub></span></span> <span class="nw">→ <span class="fx">δ<sub>90</sub> = 6,9 / 12 = 0,575 = 57,5 %</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Chute de vitesse avec compensation</h3><div class="dem"><p>Calculer la chute maximale.</p></div><div class="corr"><p>Figure 12 : vitesse minimale ≈ 172,7 °·min<sup>−1</sup>.</p>
+<p><span class="fx">(175 − 172,7) / 175 ≈ 1,3 %</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Conclusion</h3><div class="dem"><p>Conclure sur l'exigence de vitesse.</p></div><div class="corr"><p><span class="fx">1,3 % &lt; 5 %</span> : <span class="res">la compensation statique permet de respecter l'exigence</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Gestion et suivi des mouvements</h2>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Constante L_BASSE (DR2)</h3><div class="dem"><p>Compléter la ligne 8.</p></div><div class="corr"><p>Figure 14, flexion/extension : <span class="res">L_BASSE = 20</span> (°).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Lecture du clavier (DR2)</h3><div class="dem"><p>Compléter la ligne 15.</p></div><div class="corr"><p><span class="res"><span class="fx">clav ← acqClavier()</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Décrémentation (DR2)</h3><div class="dem"><p>Compléter la ligne 20.</p></div><div class="corr"><p><span class="res"><span class="fx">limiteInf ← limiteInf − 1</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Quantum et valeurs numériques</h3><div class="dem"><p>Montrer que q = 4,88 mV, puis calculer U et N à 20° et 180°.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>PE</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 1 024 ≈ 4,88·10<sup>−3</sup> V</span></span></p>
+<p>Loi du capteur : <span class="res"><span class="fx">U = 5·β / 200</span></span>. <span class="fx">U<sub>20°</sub> = 0,5 V</span> et <span class="fx">U<sub>180°</sub> = 4,5 V</span>.</p>
+<p><span class="res"><span class="fx">N = E(U / q)</span></span> : <span class="fx">N<sub>20°</sub> = E(0,5 / 0,004 883) = E(102,4) = 102</span> et <span class="fx">N<sub>180°</sub> = E(4,5 / 0,004 883) = E(921,6) = 921</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Volume de données</h3><div class="dem"><p>Calculer le nombre d'octets enregistrés pour un mois et conclure sur la clé de 2 Go.</p></div><div class="corr"><p><span class="fx">N<sub>enreg</sub> = 30 × 4 = 120</span> exercices.</p>
+<p><span class="res"><span class="fx">V = 152 + 64 × N<sub>enreg</sub></span></span> <span class="nw">→ <span class="fx">V = 152 + 64 × 120 = 7 832 octets ≈ 7,6 kio</span></span></p>
+<p><span class="fx">7 832 ≪ 2·10<sup>9</sup> octets</span> : <span class="res">la clé n'est pas un facteur limitant</span>, même pour des années de suivi.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Durée de transfert UART</h3><div class="dem"><p>Montrer que 64 octets sont transférés en 73 ms.</p></div><div class="corr"><p>Chaque caractère occupe <span class="fx">1 + 8 + 1 + 1 = 11 bits</span> (start, données, parité, stop).</p>
+<p><span class="res"><span class="fx">t = N<sub>bits</sub> / D</span></span> <span class="nw">→ <span class="fx">t = 11 × 64 / 9 600 ≈ 73,3·10<sup>−3</sup> s ≈ 73 ms</span></span></p>
+<p>C'est négligeable devant le temps qu'il faut pour retirer une clé (environ une seconde) : <span class="res">pas de risque de perte de données</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Suivi à long terme</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>Les limites angulaires se règlent au degré près et sont conservées pour chaque patient. Les fichiers CSV sont très légers et s'écrivent en quelques dizaines de millisecondes. <span class="res">L'attelle permet un suivi fiable sur le long terme.</span></p></div></section>
+
+</main>
+</body>
+</html>

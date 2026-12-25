@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Centre hospitalier universitaire de Guadeloupe (CHUG) (Antilles-Guyane 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Centre hospitalier universitaire de Guadeloupe (CHUG), Antilles-Guyane 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Antilles-Guyane 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel</div>
+<h1>Centre hospitalier universitaire de Guadeloupe (CHUG)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2026-antilles-guyane-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Sécurité en cas de cyclone</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Exigences liées au cyclone</h3><div class="dem"><p>Citer les exigences. À partir de quelle classe l'exigence 2.2.5 doit-elle être respectée ?</p></div><div class="corr"><p>Exigences 2.2.1 (résister à des vents de 250 km·h<sup>−1</sup>), 2.2.2 (vitrages protégés), 2.2.3 (circulation entre bâtiments), 2.2.4 (alimentation en eau) et 2.2.5 (alimentation électrique ininterrompue).</p>
+<p>Dès la <span class="res">classe 1</span> (118 à 153 km·h<sup>−1</sup>), le tableau annonce des lignes endommagées et des coupures de plusieurs jours. L'exigence 2.2.5 s'impose donc dès cette classe.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Opérateurs du diagramme d'état (DR1)</h3><div class="dem"><p>Compléter avec ET ou OU.</p></div><div class="corr"><ul><li>Réseau EDF → onduleurs : [absence principal <span class="res">ET</span> absence secours]. On ne quitte le réseau que si les deux réseaux manquent.</li>
+<li>Onduleurs → réseau EDF : [présence principal <span class="res">OU</span> présence secours]. Un seul réseau suffit.</li>
+<li>Onduleurs → démarrage des groupes : [absence principal <span class="res">ET</span> absence secours].</li>
+<li>Groupes → onduleurs : [présence principal <span class="res">OU</span> présence secours].</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Flux d'énergie (DR1)</h3><div class="dem"><p>Tracer le parcours de l'énergie pour les deux situations.</p></div><div class="corr"><p><b>Situation 1</b> (trait plein) : EDF principal ou secours (20 kV) → onduleurs 450 kVA → dispositif de commutation → armoires électriques. En parallèle, le réseau alimente le chargeur qui recharge les batteries.</p>
+<p><b>Situation 2</b> (pointillés) : fuel → groupes électrogènes 3 × 2 000 kVA → dispositif de commutation → armoires. Pendant les 5 minutes de démarrage des groupes, les batteries alimentent les onduleurs, qui alimentent les armoires.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Programme Python (DR2)</h3><div class="dem"><p>Compléter les lignes et les commentaires.</p></div><div class="corr"><pre>while True:
+    GE1 = 0; GE2 = 0; GE3 = 0     # arrêt des 3 groupes électrogènes
+    OND = 1                       # couplage des onduleurs
+    if RP == True or RS == True:  # SI présence réseau principal
+                                  # OU présence réseau de secours
+        while RP == True or RS == True:
+            gestionEDF()
+    elif RP == False and RS == False:
+        while RP == False and RS == False:
+            GE1 = 1; GE2 = 1; GE3 = 1   # démarrage des groupes électrogènes
+            time.sleep(300)             # attente de 300 s = 5 min
+            OND = 0                     # découplage des onduleurs
+            gestionGroupes()            # activation de la fonction de gestion
+                                        # des groupes électrogènes</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Exigence 2.2.5</h3><div class="dem"><p>Conclure et citer les solutions techniques.</p></div><div class="corr"><p>L'alimentation est multi-sources : EDF principal, EDF secours et 3 groupes électrogènes de 2 000 kVA. Les onduleurs de 450 kVA, avec leurs batteries, assurent la continuité pendant les commutations et les 5 minutes de démarrage des groupes. Un dispositif de commutation automatique gère le tout. <span class="res">L'exigence 2.2.5 est satisfaite.</span></p></div></section>
+
+<h2>Sous-partie 2 – Sécurité du plateau technique en cas de séisme</h2>
+
+<section class="q"><h3><span class="num">Question 6</span>Charges et pression sur le sol</h3><div class="dem"><p>Calculer F, F<sub>isol</sub> puis P<sub>bloc</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">G = m × g</span></span> <span class="nw">→ <span class="fx">G = 85 000·10<sup>3</sup> × 10 = 8,5·10<sup>8</sup> N = 850 000 kN</span></span></p>
+<p><span class="res"><span class="fx">F = 1,35 × G + 1,5 × Q</span></span> <span class="nw">→ <span class="fx">F = 1,35 × 850 000 + 1,5 × 87 780 = 1 147 500 + 131 670 = 1 279 170 kN</span></span></p>
+<p><span class="res"><span class="fx">F<sub>isol</sub> = F / 216</span></span> <span class="nw">→ <span class="fx">F<sub>isol</sub> = 1 279 170 / 216 ≈ 5 922 kN</span></span></p>
+<p>La surface d'appui du bloc sur le sol vaut <span class="fx">S = 2 × 1 = 2 m²</span>.</p>
+<p><span class="res"><span class="fx">P<sub>bloc</sub> = F<sub>isol</sub> / S</span></span> <span class="nw">→ <span class="fx">P<sub>bloc</sub> = 5 922·10<sup>3</sup> / 2 ≈ 2,96·10<sup>6</sup> Pa ≈ 2,96 MPa</span></span>. C'est cohérent avec les 2,95 MPa donnés.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Compatibilité avec le sol</h3><div class="dem"><p>Comparer P<sub>bloc</sub> à P<sub>adm</sub>.</p></div><div class="corr"><p>Pour une craie de classe C (compacte), <span class="fx">P<sub>adm</sub> = 3,0 MPa</span>.</p>
+<p><span class="fx">P<sub>bloc</sub> = 2,95 MPa ≤ 3,0 MPa</span> : <span class="res">les fondations sont compatibles avec le sol</span>, avec une marge faible (environ 1,7 %).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Charge supportée par un isolateur</h3><div class="dem"><p>Montrer que chaque isolateur supporte F<sub>isol</sub>.</p></div><div class="corr"><p><span class="fx">F<sub>isol</sub> ≈ 5 922 kN &lt; N<sub>max</sub> = 6 400 kN</span> : <span class="res">l'isolateur convient</span>. Il est chargé à <span class="fx">5 922 / 6 400 ≈ 93 %</span> de sa capacité.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Actions sur le bâtiment (DR2)</h3><div class="dem"><p>Représenter les actions.</p></div><div class="corr"><p>Il y a deux actions :</p>
+<ul><li>le poids P⃗ = −m·g·z⃗, appliqué en G et vertical vers le bas ;</li>
+<li>l'action R⃗<sub>1/2</sub> = T·x⃗ + N·z⃗, appliquée en O. N est vertical vers le haut. T est horizontal, dans le sens de l'accélération a⃗<sub>2/0</sub> (+x⃗). R⃗ est donc incliné de l'angle φ, avec tan φ = μ.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Accélération limite de glissement</h3><div class="dem"><p>Montrer que a<sub>2/0</sub> = μ·g et la calculer.</p></div><div class="corr"><p>Théorème de la résultante dynamique appliqué au bâtiment : <span class="res"><span class="fx">ΣF⃗<sub>ext</sub> = m·a⃗<sub>2/0</sub></span></span>, avec a⃗<sub>2/0</sub> = a<sub>2/0</sub>·x⃗.</p>
+<p>Sur z⃗ : <span class="fx">N − m·g = 0</span>, donc <span class="fx">N = m·g</span>. Sur x⃗ : <span class="fx">T = m·a<sub>2/0</sub></span>.</p>
+<p>À la limite du glissement, <span class="fx">T = μ·N = μ·m·g</span>. Donc <span class="res"><span class="fx">a<sub>2/0</sub> = μ·g</span></span>.</p>
+<p><span class="fx">a<sub>2/0</sub> = 0,06 × 10 = 0,6 m·s<sup>−2</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Simulation du séisme</h3><div class="dem"><p>Relever l'accélération maximale et le déplacement maximal, puis conclure.</p></div><div class="corr"><p>Figure 16 : <span class="fx">|a|<sub>max</sub> ≈ 5 m·s<sup>−2</sup></span>. C'est proche de a<sub>max</sub> = 4,83 m·s<sup>−2</sup> et bien supérieur à 0,6 m·s<sup>−2</sup> : les isolateurs glissent, et le bâtiment reste quasi fixe.</p>
+<p>Figure 17 : <span class="fx">d<sub>max</sub> ≈ 170 mm</span>.</p>
+<p><span class="fx">170 mm &lt; 400 mm</span> : <span class="res">le déplacement est compatible avec le glissement maximal de l'isolateur</span>, avec une marge d'environ 230 mm.</p></div></section>
+
+<h2>Sous-partie 3 – Qualité de l'air</h2>
+
+<section class="q"><h3><span class="num">Question 12</span>Blocs du modèle multiphysique (DR3)</h3><div class="dem"><p>Entourer et nommer les blocs.</p></div><div class="corr"><ul><li><b>Régulateur TOR</b> : le sommateur Σ (+ consigne, − mesure) et le bloc à hystérésis (comparateur à seuils).</li>
+<li><b>Batterie de refroidissement</b> : le bloc illustré par l'image de la CTA.</li>
+<li><b>Salle d'opération</b> : l'inertie thermique de la salle et la transmission thermique (murs, plafond, porte).</li>
+<li><b>Perturbations</b> : les apports internes de 3 000 W (source de flux de chaleur) et la température extérieure de 28 °C (source de température).</li>
+<li><b>Sonde de température</b> : le capteur dans la boucle de retour (déjà entouré).</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Signal de commande (DR3)</h3><div class="dem"><p>Températures extrêmes et chronogramme pour T<sub>cons</sub> = 22 °C.</p></div><div class="corr"><p><span class="res"><span class="fx">T<sub>max</sub> = T<sub>cons</sub> + 1 = 23 °C</span></span> et <span class="res"><span class="fx">T<sub>min</sub> = T<sub>cons</sub> − 1 = 21 °C</span></span>.</p>
+<p>La batterie est en MARCHE pendant que la température descend de 23 °C à 21 °C. Elle passe à l'ARRÊT quand la température atteint 21 °C, puis la température remonte sous l'effet des perturbations. Elle repasse en MARCHE quand la température atteint 23 °C, et ainsi de suite. Le signal est rectangulaire.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Analyse de la simulation (DR3)</h3><div class="dem"><p>Compléter le tableau.</p></div><div class="corr"><table><tr><th></th><th>Phase 1</th><th>Phase 2</th><th>Phase 3</th></tr>
+<tr><td>Régulation</td><td>en service</td><td>en service</td><td>hors service</td></tr>
+<tr><td>Consigne (°C)</td><td>25</td><td>20</td><td>20</td></tr>
+<tr><td>T maxi (°C)</td><td>26</td><td>21</td><td>≈ 28 (tend vers T<sub>ext</sub>)</td></tr>
+<tr><td>T mini (°C)</td><td>24</td><td>19</td><td>≈ 20 (au début)</td></tr></table>
+<p>Pendant la phase 3, le signal de commande reste à 0. La température monte exponentiellement vers environ 28 °C, à cause des apports intérieurs et extérieurs.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Plage de consigne et validation</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>La norme impose <span class="fx">19 °C ≤ T<sub>int</sub> ≤ 26 °C</span>. Or <span class="fx">T<sub>int</sub> ∈ [T<sub>cons</sub> − 1 ; T<sub>cons</sub> + 1]</span>.</p>
+<p>Il faut donc <span class="fx">T<sub>cons</sub> − 1 ≥ 19</span> et <span class="fx">T<sub>cons</sub> + 1 ≤ 26</span>, soit <span class="res"><span class="fx">20 °C ≤ T<sub>cons</sub> ≤ 25 °C</span></span>.</p>
+<p>Les phases 1 et 2 restent dans la plage [19 ; 26] °C. La phase 3 montre qu'en cas d'arrêt de la régulation, la salle dépasse 26 °C. <span class="res">La simulation valide la régulation TOR, qui est indispensable.</span></p></div></section>
+
+</main>
+</body>
+</html>

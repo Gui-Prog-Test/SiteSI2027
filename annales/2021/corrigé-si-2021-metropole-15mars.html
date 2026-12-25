@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot de télé-échographie Melody (Métropole — 15 mars 2021 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot de télé-échographie Melody, Métropole — 15 mars 2021 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole — 15 mars 2021 (partie sciences de l'ingénieur)</div>
+<h1>Robot de télé-échographie Melody</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2021-metropole-15mars.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Transmission sonde fictive / sonde réelle (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Avantages de Melody</h3><div class="dem"><p>Donner deux avantages argumentés de la solution d'échographie robotisée Melody.</p></div><div class="corr"><ul>
+<li><span class="res">Lutter contre les déserts médicaux</span> : un expert examine à distance un patient isolé, sans long trajet ni frais.</li>
+<li><span class="res">Protéger le praticien</span> en cas d'épidémie, car il n'est pas au contact du patient. On peut aussi mutualiser les diagnostics entre experts (télé-expertise).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Étalonnage initial</h3><div class="dem"><p>Justifier l'importance de l'exigence « contrainte d'étalonnage initiale » (id 1.4), puis désigner la grandeur de la centrale inertielle qui donne un repère absolu.</p></div><div class="corr"><p>L'étalonnage <span class="res">synchronise l'orientation de la sonde fictive avec celle du robot et du patient</span>. Sans lui, les angles transmis ne correspondraient pas aux mouvements réels.</p>
+<p>Le repère absolu vient du <span class="res">magnétomètre</span>, qui mesure le champ magnétique terrestre selon les trois axes. Les accéléromètres et les gyromètres ne donnent que des mesures relatives.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Sonde verticale</h3><div class="dem"><p>La sonde fictive est tenue parfaitement verticale. Préciser les axes qui subissent une accélération et donner leurs valeurs algébriques.</p></div><div class="corr"><p>Seule la pesanteur agit, selon Z<sub>n</sub> aligné sur Z<sub>0</sub> : <span class="res">Acc_Xn = 0 ; Acc_Yn = 0 ; Acc_Zn = −1 g = −9,81 m·s<sup>−2</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Mouvement de la sonde (DR1)</h3><div class="dem"><p>Compléter le DR1 : accélérations de chaque phase, positions de la sonde, description du mouvement complet et intérêt.</p></div><div class="corr"><table><tr><th>Phase</th><th>Position</th><th>Acc_Xn</th><th>Acc_Yn</th><th>Acc_Zn</th></tr>
+<tr><td>t = 19 s</td><td>inclinée à droite (rotation + autour de y⃗)</td><td>≈ −6,3</td><td>≈ +0,5</td><td>≈ −7,7</td></tr>
+<tr><td>t = 23 s</td><td>inclinée à gauche (rotation − autour de y⃗)</td><td>≈ +5,2</td><td>≈ −0,5</td><td>≈ −8,4</td></tr>
+<tr><td>t = 26 s</td><td>verticale</td><td>≈ 0,7</td><td>≈ −0,4</td><td>≈ −9,8 (−1 g)</td></tr></table>
+<p>Valeurs en m·s<sup>−2</sup>. Le praticien <span class="res">bascule la sonde à droite, revient à la verticale, la bascule à gauche puis revient</span>. Il balaie ainsi le faisceau d'ultrasons pour explorer toute la zone sous la peau.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Angle d'inclinaison</h3><div class="dem"><p>Écrire la relation entre Acc_Zn, g et θ, puis calculer θ à t = 17,600 s.</p></div><div class="corr"><p>La pesanteur se projette sur Z<sub>n</sub> incliné de θ : <span class="res"><span class="fx">Acc_Zn = −g·cos θ</span></span>, d'où <span class="fx">θ = arccos(−Acc_Zn / g)</span>.</p>
+<p>Figure 8 : Acc_Zn ≈ −8,84 m·s<sup>−2</sup> <span class="nw">→ <span class="fx">θ = arccos(8,84 / 9,81) ≈ 25,7°</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Compatibilité avec la sonde réelle</h3><div class="dem"><p>D'après le diagramme des exigences, dire si la sonde réelle peut suivre cette consigne angulaire, en justifiant par des valeurs.</p></div><div class="corr"><p>L'exigence autorise une inclinaison jusqu'à 60° : <span class="fx">25,7° &lt; 60°</span>. <span class="res">La sonde réelle peut suivre cette consigne.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Décodage des accélérations</h3><div class="dem"><p>Montrer, par un calcul pour chaque accélération, que les valeurs hexadécimales de la trame I²C correspondent en norme à celles de la figure 8.</p></div><div class="corr"><p>Quantum : <span class="fx">q = 0,0039 g ≈ 0,0383 m·s<sup>−2</sup></span> par unité. <span class="res"><span class="fx">a = N<sub>10</sub> × q</span></span></p>
+<ul>
+<li>Acc_Yn : <span class="fx">$6B = 6 × 16 + 11 = 107</span> <span class="nw">→ <span class="fx">107 × 0,0383 ≈ 4,10 m·s<sup>−2</sup></span></span></li>
+<li>Acc_Xn : <span class="fx">$01 = 1</span> <span class="nw">→ <span class="fx">0,04 m·s<sup>−2</sup></span></span> (quasi nulle)</li>
+<li>Acc_Zn : <span class="fx">$E7 = 14 × 16 + 7 = 231</span> <span class="nw">→ <span class="fx">231 × 0,0383 ≈ 8,85 m·s<sup>−2</sup></span></span></li>
+</ul>
+<p>On retrouve les normes de la figure 8 (≈ 4,1 ; 0 ; 8,84). Vérification : <span class="fx">√(4,1² + 8,85²) ≈ 9,75 ≈ g</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Consigne φ</h3><div class="dem"><p>Retrouver dans la trame UDP la valeur hexadécimale de la consigne φ, puis sa valeur réelle (codée en dixièmes de degré).</p></div><div class="corr"><p>φ occupe les octets 57 et 58 : <span class="res">$05CE</span>.</p>
+<p><span class="fx">$05CE = 5 × 256 + 12 × 16 + 14 = 1 486</span> <span class="nw">→ <span class="fx">φ = 1 486 / 10 = 148,6°</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Programme checksum.py (DR2)</h3><div class="dem"><p>Compléter le programme Python du DR2 qui calcule le code détecteur d'erreur.</p></div><div class="corr"><pre>while i &lt; n :                          # n = 16 octets
+    val = (liste[i] &lt;&lt; 8) | liste[i+1]   # octet fort puis octet faible
+    checksum = checksum + val
+    i = i + 2
+checksum = (~checksum &amp; 0x0ffff)</pre>
+<p>Vérification à la main : <span class="fx">$5443 + $0102 + $0244 + $0001 + $DA22 + $05FF + $003A + $05CE = $13DB3</span>. On garde 16 bits ($3DB3) et on inverse : <span class="fx">$FFFF − $3DB3 =</span> <span class="res">$C24C</span>, soit les deux derniers octets de la trame (C2 4C).</p></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Bras robotisé et pied porteur</h2>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Matériaux biocompatibles</h3><div class="dem"><p>Préciser les normes ISO exigées pour la base (pièce 1), puis proposer avec le tableau un matériau et sa couleur pour la base et pour la sonde réelle.</p></div><div class="corr"><p>Normes exigées : <span class="res">ISO 10993-5 (cytotoxicité) et ISO 10993-10 (irritation, sensibilisation)</span>.</p>
+<p>Matériaux qui ont réussi ces deux tests : base en <span class="res">Ketron Classix LSG PEEK blanc</span> ; sonde réelle en <span class="res">Ketron LSG PEEK gris ou noir</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Raideur du ressort</h3><div class="dem"><p>Extraire du diagramme des exigences la force maximale F<sub>S/C</sub> de la sonde sur le patient, puis en déduire la raideur k du ressort en N·cm<sup>−1</sup>.</p></div><div class="corr"><p>Exigence : <span class="res">F<sub>S/C max</sub> = 20 N</span>. Compression du ressort : <span class="fx">ΔL = 26 mm = 2,6 cm</span>.</p>
+<p><span class="res"><span class="fx">k = F / ΔL</span></span> <span class="nw">→ <span class="fx">k = 20 / 2,6 ≈ 7,7 N·cm<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Cas le plus défavorable</h3><div class="dem"><p>Justifier que le bras déployé soit le cas le plus défavorable.</p></div><div class="corr"><p>Bras déployé, le centre de gravité du robot est <span class="res">le plus loin de l'appui</span> : le bras de levier, et donc le moment de basculement, sont maximaux.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Bilan des actions (DR3)</h3><div class="dem"><p>Isoler le pied porteur et le robot, faire le bilan des actions mécaniques et les dessiner sur le DR3.</p></div><div class="corr"><table><tr><th>Action</th><th>Point</th><th>Direction / sens</th><th>Norme</th></tr>
+<tr><td>P⃗<sub>1</sub> (pied)</td><td>G<sub>1</sub></td><td>verticale, vers le bas</td><td><span class="fx">60 × 9,81 = 588,6 N</span></td></tr>
+<tr><td>P⃗<sub>2</sub> (robot)</td><td>G<sub>2</sub></td><td>verticale, vers le bas</td><td><span class="fx">4 × 9,81 = 39,2 N</span></td></tr>
+<tr><td>R⃗<sub>A</sub> (sol)</td><td>A</td><td>verticale, vers le haut</td><td>inconnue</td></tr>
+<tr><td>R⃗<sub>B</sub> (sol)</td><td>B</td><td>verticale, vers le haut</td><td>inconnue</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Point de basculement</h3><div class="dem"><p>Préciser le point de basculement du pied porteur au repos.</p></div><div class="corr"><p>Le robot est en porte-à-faux du côté de A : le basculement se ferait <span class="res">autour du point A</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Réaction en B et basculement</h3><div class="dem"><p>Appliquer le PFS en A pour calculer la réaction en B (robot de 4 kg), puis conclure sur le risque de basculement (limite : R<sub>B</sub> = 0).</p></div><div class="corr"><p>Moments en A, en mm (figure 21) : P<sub>2</sub> à 1 380 mm d'un côté, P<sub>1</sub> à 140 mm et R<sub>B</sub> à 480 mm de l'autre.</p>
+<p><span class="fx">P<sub>2</sub>·1 380 − P<sub>1</sub>·140 + R<sub>B</sub>·480 = 0</span> → <span class="res"><span class="fx">R<sub>B</sub> = (P<sub>1</sub>·140 − P<sub>2</sub>·1 380) / 480</span></span></p>
+<p><span class="fx">R<sub>B</sub> = (588,6 × 140 − 39,24 × 1 380) / 480 = (82 404 − 54 151) / 480 ≈ 58,9 N</span></p>
+<p><span class="fx">R<sub>B</sub> > 0</span> : <span class="res">il n'y a pas de basculement</span>.</p></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Bras robotisé dans l'espace articulaire</h2>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Chaîne de puissance (DR4)</h3><div class="dem"><p>Compléter le DR4 : nature des puissances, éléments qui réalisent Convertir et Transmettre, et valeur ajoutée en sortie.</p></div><div class="corr"><ul>
+<li>Puissance 1 : électrique continue (batterie ou alimentation). Puissance 2 : <span class="res">électrique modulée</span> (hacheur). Puissance 3 : mécanique de rotation.</li>
+<li>Convertir : <span class="res">moteur électrique à courant continu</span>. Transmettre : <span class="res">réducteur, engrenages et courroies</span>.</li>
+<li>Valeur ajoutée : <span class="res">sonde réelle orientée</span> dans la position voulue sur le patient.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Nature des mouvements</h3><div class="dem"><p>Caractériser les mouvements de la sonde réelle pendant les phases 1, 2 et 3.</p></div><div class="corr"><ul>
+<li>Phase 1 (0 – 0,334 s) : <span class="res">rotation uniformément accélérée</span>.</li>
+<li>Phase 2 (0,334 – 1,5 s) : <span class="res">rotation uniforme</span>.</li>
+<li>Phase 3 (1,5 – 2 s) : <span class="res">rotation uniformément décélérée</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Vitesse et accélération angulaires</h3><div class="dem"><p>Calculer ω<sub>max</sub> en degrés par seconde et N<sub>max</sub> en tr/min à partir de V<sub>P</sub> en phase 2, puis l'accélération angulaire maximale α<sub>s</sub> en phase 1.</p></div><div class="corr"><p>Figure 25 : <span class="fx">V<sub>P</sub> = 0,312 m·s<sup>−1</sup></span>, avec P à <span class="fx">r = 0,109 m</span> de l'axe.</p>
+<p><span class="res"><span class="fx">ω<sub>max</sub> = V<sub>P</sub> / r</span></span> <span class="nw">→ <span class="fx">ω<sub>max</sub> = 0,312 / 0,109 ≈ 2,86 rad·s<sup>−1</sup> = 2,86 × 180/π ≈ 164 °·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">N<sub>max</sub> = 30·ω / π</span></span> <span class="nw">→ <span class="fx">N<sub>max</sub> = 30 × 2,86 / π ≈ 27,3 tr·min<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">α<sub>s</sub> = Δω / Δt</span></span> <span class="nw">→ <span class="fx">α<sub>s</sub> = 2,86 / 0,334 ≈ 8,57 rad·s<sup>−2</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Couple et choix du motoréducteur</h3><div class="dem"><p>Déterminer le couple C<sub>m</sub> nécessaire en phase 1, puis choisir et justifier un motoréducteur parmi les trois de la figure 26.</p></div><div class="corr"><p><span class="res"><span class="fx">C<sub>m</sub> = J<sub>G</sub>·α<sub>s</sub></span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 0,356 × 8,57 ≈ 3,05 N·m</span></span></p>
+<p>Besoin : environ 3 N·m à 27 tr/min. Le MT-8A-50 manque de couple. Le MT-11A-50 convient mais il est surdimensionné. <span class="res">Le MT-8A-100 est le mieux adapté</span> en couple et en vitesse.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Résolution du codeur</h3><div class="dem"><p>Calculer le nombre de fronts par période et l'angle minimal β<sub>min</sub> détectable sur l'arbre moteur, puis β<sub>s min</sub> en sortie de mécanisme (r = 1/100), et comparer à l'exigence.</p></div><div class="corr"><p>Fronts montants et descendants de A et de B : <span class="res">4 fronts par période</span>, soit <span class="fx">4 × 1 024 = 4 096</span> fronts par tour moteur.</p>
+<p><span class="res"><span class="fx">β<sub>min</sub> = 360° / 4 096</span></span> <span class="nw">→ <span class="fx">β<sub>min</sub> ≈ 0,088°</span></span></p>
+<p><span class="res"><span class="fx">β<sub>s min</sub> = r·β<sub>min</sub></span></span> <span class="nw">→ <span class="fx">β<sub>s min</sub> = 0,088 / 100 ≈ 8,8·10<sup>−4</sup>°</span></span></p>
+<p><span class="fx">8,8·10<sup>−4</sup>° ≪ 0,1°</span> exigés : <span class="res">la précision est largement suffisante</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.21</span>PWM et pont en H</h3><div class="dem"><p>Justifier le rôle des blocs « PWM Generation » et « Four-Quadrant Chopper » dans le modèle.</p></div><div class="corr"><ul>
+<li><b>PWM Generation (MLI)</b> : produit un signal de fréquence fixe dont le <span class="res">rapport cyclique</span> dépend de la sortie du correcteur. Il règle ainsi la tension moyenne.</li>
+<li><b>Pont en H</b> : <span class="res">module l'énergie envoyée au moteur</span> selon la MLI. Il permet les deux sens de rotation et le freinage avec récupération (4 quadrants).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.22</span>Performances de l'asservissement</h3><div class="dem"><p>Relever deux critères de qualité de l'asservissement dans le diagramme des exigences, puis valider les performances simulées.</p></div><div class="corr"><ul>
+<li><b>Précision</b> : erreur statique <span class="fx">ε<sub>s</sub> = 3 − 3 = 0 rad·s<sup>−1</sup></span> (figure 30). <span class="res">Exigence respectée.</span></li>
+<li><b>Dépassement</b> : <span class="fx">D ≈ 4,25 − 3 = 1,25 rad·s<sup>−1</sup></span>, contre <span class="fx">0,45 × 3 = 1,35 rad·s<sup>−1</sup></span> au plus. <span class="res">Exigence respectée.</span></li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

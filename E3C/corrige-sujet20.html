@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 20 – Trottinette électrique de location</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 20 de Première sciences de l'ingénieur (Trottinette électrique de location) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 20 – Trottinette électrique de location</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03642-sujet20.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-20">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : accroître l'autonomie</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Énergie stockée</h3><div class="dem"><p>Relever la capacité et la tension nominale de la batterie, puis calculer E<sub>bat</sub>.</p></div><div class="corr"><p>Exigence Id 2 : <span class="res">U = 36 V</span> et <span class="res">Q = 8 800 mA·h = 8,8 A·h</span>.</p>
+<p><span class="fx">E<sub>bat</sub> = U · Q = 36 × 8,8 = 316,8 W·h</span> → <span class="res">E<sub>bat</sub> ≈ 317 W·h</span> (on prendra 320 W·h).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Puissances et distance</h3><div class="dem"><p>Calculer P<sub>u</sub>, puis P<sub>bat</sub>, puis la distance parcourue avec une batterie pleine (plat, 25 km·h<sup>−1</sup>, F = 30 N, η<sub>g</sub> = 78 %).</p></div><div class="corr"><p><span class="fx">V = 25 / 3,6 ≈ 6,94 m·s<sup>−1</sup></span></p>
+<p><span class="fx">P<sub>u</sub> = F · V = 30 × 6,94 ≈ 208 W</span> → <span class="res">P<sub>u</sub> ≈ 208 W</span></p>
+<p><span class="fx">P<sub>bat</sub> = P<sub>u</sub> / η<sub>g</sub> = 208 / 0,78 ≈ 267 W</span> → <span class="res">P<sub>bat</sub> ≈ 267 W</span></p>
+<p><span class="fx">t = E<sub>bat</sub> / P<sub>bat</sub> = 320 / 267 ≈ 1,20 h</span></p>
+<p><span class="fx">d = V · t = 25 × 1,20 ≈ 30 km</span> → <span class="res">d ≈ 30 km</span> : c'est juste la valeur demandée par l'exigence 1.1, sans aucune marge.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Intérêt de roues plus grandes</h3><div class="dem"><p>Justifier l'intérêt, pour l'autonomie, d'augmenter la taille des roues.</p></div><div class="corr"><p><span class="fx">μ<sub>R</sub> = a / R</span> : le facteur de roulement est inversement proportionnel au rayon.</p>
+<ul>
+<li>Roue 9″ : <span class="fx">R = 9 × 25,4 / 2 = 114,3 mm</span> → <span class="fx">μ<sub>R</sub> = 3,5 / 114,3 ≈ 0,0306</span>.</li>
+<li>Roue 10″ : <span class="fx">R = 10 × 25,4 / 2 = 127 mm</span> → <span class="fx">μ<sub>R</sub> = 3,5 / 127 ≈ 0,0276</span>.</li>
+</ul>
+<p><span class="fx">ΔF / F = 1 − 114,3 / 127 ≈ 0,10</span> → <span class="res">résistance au roulement réduite d'environ 10 %</span>. À énergie égale, la puissance consommée baisse, donc la distance parcourue augmente.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Cellules et accumulateur 10S5P</h3><div class="dem"><p>Déterminer la tension et la capacité d'une cellule, puis la capacité d'un accumulateur « 10S5P ».</p></div><div class="corr"><p>10 cellules en série : <span class="fx">U<sub>cell</sub> = 36 / 10 = 3,6 V</span> → <span class="res">U<sub>cellule</sub> = 3,6 V</span></p>
+<p>4 branches en parallèle : <span class="fx">Q<sub>cell</sub> = 8,8 / 4 = 2,2 A·h</span> → <span class="res">Q<sub>cellule</sub> = 2,2 A·h</span></p>
+<p>10S5P : <span class="fx">U = 10 × 3,6 = 36 V</span> et <span class="fx">Q = 5 × 2,2 = 11 A·h</span> → <span class="res">Q<sub>10S5P</sub> = 11 A·h</span>, soit <span class="fx">E = 36 × 11 = 396 W·h ≈ 400 W·h</span> (c'est la nouvelle batterie proposée).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Autonomies simulées</h3><div class="dem"><p>Relever l'autonomie simulée des deux batteries (tension ≥ 25 V), puis calculer l'augmentation relative.</p></div><div class="corr"><p>On lit l'instant où la tension atteint 25 V, puis la distance à cet instant (lectures approchées sur la figure 4) :</p>
+<ul>
+<li>Batterie actuelle : 25 V vers <span class="fx">t ≈ 3 750 s</span> → <span class="res">d<sub>1</sub> ≈ 23,5 km</span></li>
+<li>Nouvelle batterie : 25 V vers <span class="fx">t ≈ 4 780 s</span> → <span class="res">d<sub>2</sub> ≈ 30,5 km</span></li>
+</ul>
+<p><span class="fx">Δd / d<sub>1</sub> = (30,5 − 23,5) / 23,5 ≈ 0,30</span> → <span class="res">autonomie augmentée d'environ +30 %</span> (cohérent avec <span class="fx">396 / 317 ≈ 1,25</span>, plus le gain de la tension, qui baisse moins vite).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Conclusion et inconvénients</h3><div class="dem"><p>Conclure sur la problématique et préciser les inconvénients de roues plus grandes.</p></div><div class="corr"><p>Oui, l'autonomie peut être accrue : la batterie 10S5P apporte environ +30 % (plus de 30 km simulés), et les roues de 10″ réduisent encore le roulement d'environ 10 %. L'exigence 1.1 (30 km) est alors respectée avec une marge.</p>
+<p>Inconvénients des roues plus grandes : masse et inertie plus élevées ; couple moteur nécessaire plus grand (<span class="fx">C = F · R</span>), donc accélération et montée en pente plus difficiles ; vitesse de rotation différente (affichage et limitation de vitesse à recalibrer) ; encombrement et coût.</p></div></section>
+
+<h2>Partie II – Commande : détection de la zone piétonne</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Blocs du diagramme</h3><div class="dem"><p>Nommer les blocs 1 et 2 de la figure 5.</p></div><div class="corr"><p><span class="res">Bloc ❶ : microcontrôleur</span> (Qualcomm ARMv7, unité de traitement : il reçoit α<sub>num</sub>, le GPS et le Bluetooth, et calcule N<sub>v</sub>).</p>
+<p><span class="res">Bloc ❷ : récepteur / module GPS</span> (G70020-KT, il reçoit les signaux satellites).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Caractères reçus et débit</h3><div class="dem"><p>Indiquer les caractères reçus (figure 8) et calculer le débit d'information en bit·s<sup>−1</sup>.</p></div><div class="corr"><p>La figure 8 reproduit exactement la figure 6 : start 0, données (poids faible en tête) 1 0 0 1 1 0 1 0, parité, stop. Remis dans l'ordre : <span class="fx">0101 1001<sub>2</sub> = 0x59</span> → <span class="res">caractère « Y »</span>. Si l'on lit l'octet comme deux chiffres hexadécimaux, on obtient les caractères « 5 » et « 9 ».</p>
+<p><em>Remarque : l'énoncé parle de deux caractères mais n'en dessine qu'un ; une vraie trame NMEA commencerait par « $ » (0x24) puis « G » (0x47).</em></p>
+<p>Débit : un bit dure T, donc <span class="res"><span class="fx">D = 1 / T</span> (bit·s<sup>−1</sup>)</span>. Chaque caractère occupe 11 bits (start + 8 données + parité + stop), donc le débit utile vaut <span class="fx">D<sub>utile</sub> = 8 / (11 · T)</span>. La valeur de T n'est pas lisible sur la figure. Pour un GPS classique à 9 600 bauds : <span class="fx">T ≈ 104 µs</span> et <span class="fx">D<sub>utile</sub> = 9 600 × 8/11 ≈ 6 980 bit·s<sup>−1</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Position et heure</h3><div class="dem"><p>Déterminer les coordonnées géographiques de la trottinette et l'heure d'émission.</p></div><div class="corr"><p>Trame : $GNGGA,213405.051,4577.4215,N,00482.7913,E,…</p>
+<ul>
+<li>Heure : « 213405.051 » → <span class="res">21 h 34 min 05,051 s</span> (UTC).</li>
+<li>Latitude : « 4577.4215,N » → <span class="res">45° 77,4215′ Nord</span></li>
+<li>Longitude : « 00482.7913,E » → <span class="res">4° 82,7913′ Est</span></li>
+</ul>
+<p><em>Remarque : des minutes supérieures à 60 sont impossibles ; l'énoncé contient une erreur. Converties, ces valeurs donneraient 46° 17,42′ N et 5° 22,79′ E, loin de Lyon. On garde la lecture directe demandée.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Précision théorique</h3><div class="dem"><p>Calculer, en mètres, la précision théorique de positionnement.</p></div><div class="corr"><p>La dernière décimale vaut 0,0001 minute d'angle. Un tour complet compte <span class="fx">360 × 60 = 21 600</span> minutes.</p>
+<p>Latitude (le long d'un méridien) : <span class="fx">1′ = 40 007,8 / 21 600 ≈ 1,852 km</span>, donc <span class="fx">0,0001′ ≈ 0,185 m</span> → <span class="res">≈ 0,19 m</span></p>
+<p>Longitude (sur le 45<sup>e</sup> parallèle) : <span class="fx">1′ = 28 337,3 / 21 600 ≈ 1,312 km</span>, donc <span class="fx">0,0001′ ≈ 0,131 m</span> → <span class="res">≈ 0,13 m</span></p>
+<p>La précision théorique est donc d'environ 0,2 m (la précision réelle du GPS est bien moins bonne, de l'ordre de plusieurs mètres).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Algorigramme du nombre d'intersections</h3><div class="dem"><p>Compléter les cases 1, 2 et 3 du DR1.</p></div><div class="corr"><ul>
+<li><span class="res">❶ : « cpt impair ? »</span> (cpt mod 2 = 1) → OUI : M est à l'intérieur ; NON : M est à l'extérieur.</li>
+<li><span class="res">❷ : cpt ← cpt + 1</span> (J est sur [OM] et sur [S<sub>i</sub>S<sub>i+1</sub>] : une intersection de plus).</li>
+<li><span class="res">❸ : i ← i + 1</span> (côté suivant ; pour i = n, S<sub>n+1</sub> = S<sub>1</sub>).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure sur la problématique : comment déterminer la présence en zone piétonne pour adapter la vitesse maximale ?</p></div><div class="corr"><p>Le module GPS envoie au microcontrôleur, par liaison UART, des trames NMEA. On en extrait la latitude et la longitude, avec une précision théorique d'environ 0,2 m. Les zones piétonnes sont mémorisées sous forme de polygones. L'algorithme du nombre d'intersections dit si la trottinette est dans l'un d'eux : nombre impair → Z<sub>p</sub> = 1, et la consigne est limitée à 8 km·h<sup>−1</sup> ; sinon, 25 km·h<sup>−1</sup>. <span class="res">La présence en zone piétonne peut donc être déterminée.</span> Limite : la précision réelle du GPS en ville (plusieurs mètres) impose une marge en bordure de zone.</p></div></section>
+
+</main>
+</body>
+</html>

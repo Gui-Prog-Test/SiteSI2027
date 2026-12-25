@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 17 – Catamaran solaire SunSeaRider</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 17 de Première sciences de l'ingénieur (Catamaran solaire SunSeaRider) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 17 – Catamaran solaire SunSeaRider</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03639-sujet17.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-17">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : franc-bord avec huit passagers</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Poids du catamaran chargé</h3><div class="dem"><p>Représenter P<sub>catamaran</sub> en G sur le DR1, puis calculer sa norme avec huit passagers.</p></div><div class="corr"><p>Vecteur vertical, vers le bas, appliqué en G.</p>
+<p><span class="fx">P = (M + 8·m) · g = (1 030 + 8 × 90) × 9,81 = 1 750 × 9,81 ≈ 17 168 N</span> → <span class="res">P ≈ 17,2 kN</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Volume de carène</h3><div class="dem"><p>Justifier l'hypothèse sur le volume du flotteur, puis exprimer V<sub>carène</sub> en fonction de L<sub>f</sub>, a<sub>f</sub>, H<sub>f</sub> et H<sub>fb</sub>.</p></div><div class="corr"><p>La forme réelle du flotteur est complexe. En prenant une section rectangulaire constante, la carène devient un <strong>parallélépipède rectangle</strong> dont le volume se calcule simplement. C'est une approximation légèrement défavorable, donc sûre.</p>
+<p>Hauteur immergée : <span class="fx">H = H<sub>f</sub> − H<sub>fb</sub></span>, donc <span class="res"><span class="fx">V<sub>carène</sub> = L<sub>f</sub> · a<sub>f</sub> · (H<sub>f</sub> − H<sub>fb</sub>)</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Poussée d'Archimède</h3><div class="dem"><p>Représenter C<sub>eau→catamaran</sub> en C sur le DR1, puis exprimer sa norme pour les 2 flotteurs.</p></div><div class="corr"><p>Vecteur vertical, vers le haut, appliqué au centre de carène C.</p>
+<p>Deux flotteurs immergés : <span class="res"><span class="fx">‖C<sub>eau→catamaran</sub>‖ = ρ<sub>eau</sub> · 2·V<sub>carène</sub> · g</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Expression du franc-bord</h3><div class="dem"><p>Sachant que ‖P‖ = ‖C‖, montrer que H<sub>fb</sub> = H<sub>f</sub> − (M + 8m) / (2·ρ<sub>eau</sub>·a<sub>f</sub>·L<sub>f</sub>).</p></div><div class="corr"><p><span class="fx">(M + 8m) · g = ρ<sub>eau</sub> · 2 · L<sub>f</sub> · a<sub>f</sub> · (H<sub>f</sub> − H<sub>fb</sub>) · g</span></p>
+<p>On simplifie par g : <span class="fx">H<sub>f</sub> − H<sub>fb</sub> = (M + 8m) / (2 · ρ<sub>eau</sub> · a<sub>f</sub> · L<sub>f</sub>)</span>, d'où <span class="res"><span class="fx">H<sub>fb</sub> = H<sub>f</sub> − (M + 8m) / (2 · ρ<sub>eau</sub> · a<sub>f</sub> · L<sub>f</sub>)</span></span></p>
+<p>Application numérique : <span class="fx">H<sub>fb</sub> = 0,75 − 1 750 / (2 × 1 000 × 0,5 × 6) = 0,75 − 1 750 / 6 000 = 0,75 − 0,292 ≈ 0,458 m</span> → <span class="res">H<sub>fb</sub> ≈ 458 mm</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Nombre maximal de passagers</h3><div class="dem"><p>Calculer le nombre maximal de passagers respectant l'exigence de franc-bord, puis expliquer l'intérêt d'une marge de sécurité.</p></div><div class="corr"><p>Condition <span class="fx">H<sub>fb</sub> ≥ 0,200 m</span> avec n passagers : <span class="fx">M + n·m ≤ 2 · ρ<sub>eau</sub> · a<sub>f</sub> · L<sub>f</sub> · (H<sub>f</sub> − 0,200)</span>.</p>
+<p><span class="fx">M + n·m ≤ 2 × 1 000 × 0,5 × 6 × (0,75 − 0,20) = 6 000 × 0,55 = 3 300 kg</span></p>
+<p><span class="fx">n ≤ (3 300 − M) / m = (3 300 − 1 030) / 90 = 2 270 / 90 ≈ 25,2</span> → <span class="res">n<sub>max</sub> = 25 passagers</span></p>
+<p>La marge (8 passagers autorisés au lieu de 25) couvre ce que le modèle ignore : des passagers plus lourds que 90 kg, les bagages, une répartition non uniforme (gîte, un flotteur plus enfoncé), les vagues et le stockage d'eau dans les flotteurs. Elle garantit aussi la stabilité.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Validation de l'exigence</h3><div class="dem"><p>Conclure sur l'exigence « franc-bord ≥ 200 mm ».</p></div><div class="corr"><p>Avec huit passagers, <span class="fx">H<sub>fb</sub> ≈ 458 mm > 200 mm</span> : <span class="res">l'exigence est validée</span>, avec une large marge.</p></div></section>
+
+<h2>Partie II – Commande : énergie suffisante pour le retour au quai</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Temps d'utilisation restant</h3><div class="dem"><p>Exprimer T<sub>restant</sub> en fonction de C<sub>bat</sub> et I<sub>bat</sub>.</p></div><div class="corr"><p><span class="fx">C<sub>bat</sub> = I<sub>bat</sub> · T<sub>restant</sub></span>, donc <span class="res"><span class="fx">T<sub>restant</sub> = C<sub>bat</sub> / I<sub>bat</sub></span></span> (h = A·h / A).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Distance maximale</h3><div class="dem"><p>Exprimer d en fonction de V, puis d<sub>max</sub> en fonction de V, I<sub>bat</sub> et C<sub>bat</sub>.</p></div><div class="corr"><p>Mouvement rectiligne uniforme : <span class="fx">d = V · t</span> (km = km·h<sup>−1</sup> × h).</p>
+<p><span class="res"><span class="fx">d<sub>max</sub> = V · C<sub>bat</sub> / I<sub>bat</sub></span></span></p>
+<p>Vitesse du catamaran : <span class="fx">V = 1,5 × 1,8 = 2,7 km·h<sup>−1</sup></span>. Par exemple, avec C<sub>bat</sub> = 100 A·h et I<sub>bat</sub> = 40 A : <span class="fx">d<sub>max</sub> = 2,7 × 100 / 40 ≈ 6,75 km</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Algorigramme d'autonomie</h3><div class="dem"><p>Compléter l'algorigramme du DR2.</p></div><div class="corr"><pre>Calculer :
+   dmax = V × Cbat / Ibat
+   d    = √(x² + y²)
+Test : d < dmax ?
+   OUI → Afficher : « Autonomie suffisante pour rentrer au quai »
+   NON → Afficher : « Autonomie insuffisante : rentrer immédiatement au quai »</pre>
+<p>Pour plus de sécurité, on peut tester <span class="fx">d < 0,8 × d<sub>max</sub></span> (marge de 20 %).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Position géographique</h3><div class="dem"><p>Donner la latitude et la longitude contenues dans la trame $GPGGA reçue.</p></div><div class="corr"><p>Champ latitude « 4329.9067,N » : <span class="res">latitude 43° 29,9067′ Nord</span></p>
+<p>Champ longitude « 00534.6991,E » : <span class="res">longitude 5° 34,6991′ Est</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Extraction de la longitude</h3><div class="dem"><p>Proposer une suite à l'algorigramme de la figure 5 pour extraire et afficher la longitude.</p></div><div class="corr"><p>Après l'affichage de la latitude (point B), les 11 caractères lus étaient « 4329.9067,N ». Il reste à passer la virgule suivante, puis à lire les 12 caractères de la longitude :</p>
+<pre>B → Initialisation réception : réception ← ""
+    Lire 1 caractère                     # la virgule qui suit « N »
+    TANT QUE réception ≠ « , » : Lire 1 caractère
+    Initialisation longitude : longitude ← ""
+    Lire 12 caractères → longitude       # « 00534.6991,E »
+    Afficher : « Longitude : » + caractères 2-3 (degrés) + « ° »
+               + caractères 4 à 10 (minutes) + « ′ » + dernier caractère (E/O)
+    → Longitude : 5° 34,6991′ E
+Fin</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Synthèse</h3><div class="dem"><p>Expliquer comment s'assurer que le catamaran garde une réserve d'énergie suffisante, et indiquer un axe non traité.</p></div><div class="corr"><p>Le programme lit en continu la capacité restante C<sub>bat</sub> et le courant I<sub>bat</sub>. Il en déduit la distance encore possible, <span class="fx">d<sub>max</sub> = V · C<sub>bat</sub> / I<sub>bat</sub></span>. Il calcule aussi la distance au quai, <span class="fx">d = √(x² + y²)</span>, à partir des coordonnées GPS extraites de la trame NMEA. Si d se rapproche de d<sub>max</sub>, il alerte l'utilisateur.</p>
+<p>Axes non traités : la conversion de la latitude et de la longitude en coordonnées (x, y) en km ; le fait que d est une distance à vol d'oiseau (obstacles, courant, vent) ; la recharge solaire pendant le trajet ; la variation de I<sub>bat</sub> avec la vitesse ; une marge de sécurité sur d<sub>max</sub>.</p></div></section>
+
+</main>
+</body>
+</html>

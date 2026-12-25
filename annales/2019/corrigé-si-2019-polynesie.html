@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Machine à cosmétiques Emuage (Polynésie française — 20 juin 2019)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Machine à cosmétiques Emuage, Polynésie française — 20 juin 2019. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie française — 20 juin 2019</div>
+<h1>Machine à cosmétiques Emuage</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2019-polynesie.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie 2 – Analyse globale</h2>
+
+<section class="q"><h3><span class="num">Question Q1</span>Nombre de combinaisons</h3><div class="dem"><p>Calculer le nombre de combinaisons de cosmétiques possibles et le comparer aux 100 000 annoncées.</p></div><div class="corr"><p>Chaque choix est indépendant, donc on multiplie les possibilités :</p>
+<ul>
+<li>texture : 15 choix ;</li>
+<li>principes actifs (1 ou 2) : 210 combinaisons ;</li>
+<li>fragrance : 20 choix + « aucune », soit 21.</li>
+</ul>
+<p><span class="res"><span class="fx">N = 15 × 210 × 21</span></span> <span class="nw">→ <span class="fx">N = 66 150 combinaisons</span></span></p>
+<p><span class="fx">66 150 &lt; 100 000</span> : <span class="res">l'annonce de la start-up est exagérée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q2</span>Amortissement de la machine</h3><div class="dem"><p>Calculer le nombre de cosmétiques à fabriquer pour amortir la machine.</p></div><div class="corr"><p>Chaque cosmétique fait maison coûte 25 € au lieu de 50 €, soit 25 € d'économie. La machine est amortie quand les économies égalent son prix :</p>
+<p><span class="fx">350 + 25·n = 50·n</span> → <span class="res"><span class="fx">n = P<sub>machine</sub> / (P<sub>luxe</sub> − P<sub>capsules</sub>)</span></span> <span class="nw">→ <span class="fx">n = 350 / (50 − 25) = 14</span></span></p>
+<p><span class="res">La machine est amortie au 14<sup>e</sup> cosmétique.</span></p></div></section>
+
+<h2>Partie 3 – Déplacement de la capsule</h2>
+
+<section class="q"><h3><span class="num">Question Q3</span>Résolution du moteur pas à pas</h3><div class="dem"><p>Vérifier que le nombre de pas du moteur (400) respecte la précision de positionnement circulaire du cahier des charges.</p></div><div class="corr"><p>Le centre de la capsule décrit un cercle de diamètre 65 mm. Un pas déplace ce centre de :</p>
+<p><span class="res"><span class="fx">r<sub>pas</sub> = π·D / N<sub>pas</sub></span></span> <span class="nw">→ <span class="fx">r<sub>pas</sub> = π × 65 / 400 ≈ 0,51 mm</span></span></p>
+<p><span class="fx">0,51 mm ≤ 0,75 mm</span> : <span class="res">la précision FS13 est respectée</span>, si le moteur ne perd pas de pas.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q4</span>Chaîne fonctionnelle</h3><div class="dem"><p>Placer les repères A1 à A6 dans la chaîne fonctionnelle du DR1.</p></div><div class="corr"><ul>
+<li>Acquérir : <span class="res">A6</span> (générateur touche clavier OK, l'information utilisateur) et <span class="res">A3</span> (détecteur de position 0).</li>
+<li>Traiter : <span class="res">A4</span> (graphes d'états).</li>
+<li>Distribuer : <span class="res">A1</span> (interface de puissance). Convertir : <span class="res">A2</span> (moteur pas à pas). Agir : <span class="res">A5</span> (plateau rotatif).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q5</span>Nombre de pas entre postes</h3><div class="dem"><p>Déterminer le nombre de pas du moteur pour aller de la position 0 à la position 1, puis de la position 1 à la position 2.</p></div><div class="corr"><p>Un tour vaut 400 pas, donc <span class="res"><span class="fx">N<sub>pas</sub> = θ × 400 / 360°</span></span>.</p>
+<ul>
+<li>Position 0 → 1 : θ = 45°, <span class="fx">N = 45 × 400 / 360 = 50 pas</span>.</li>
+<li>Position 1 → 2 : θ = 225°, <span class="fx">N = 225 × 400 / 360 = 250 pas</span>.</li>
+</ul>
+<p>Retour de 2 à 0 : 90° correspondent à 100 pas. Le graphe demande 110 pas pour être sûr d'atteindre le détecteur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q6</span>Graphe d'états</h3><div class="dem"><p>Compléter le graphe d'états « positionner capsule texture » du DR1 : nombre de pas et sens dans les états E1 et E2, conditions C1 à C4.</p></div><div class="corr"><ul>
+<li>E1 (mvt_position0_position1) : <span class="res">Npas = 50 ; sens = 0</span></li>
+<li>E2 (mvt_position1_position2) : <span class="res">Npas = 250 ; sens = 0</span></li>
+<li>C1 : <span class="res">dcy</span> (départ cycle)</li>
+<li>C2 : <span class="res">fin_mvt</span></li>
+<li>C3 : <span class="res">fin_mvt</span></li>
+<li>C4 : <span class="res">pos0</span> (retour en position de référence)</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q7</span>Positions simulées</h3><div class="dem"><p>Compléter le tableau du DR1 avec les positions des figures 5 et 6, puis dire si la capsule est bien positionnée aux postes d'identification et de vidage.</p></div><div class="corr"><p>Positions théoriques sur le cercle de rayon <span class="fx">R = 32,5 mm</span> : <span class="res"><span class="fx">s = R·θ</span></span>.</p>
+<ul>
+<li>Position 1 : <span class="fx">s<sub>1</sub> = 32,5 × π/4 ≈ 25,5 mm</span></li>
+<li>Position 2 : <span class="fx">s<sub>2</sub> = 32,5 × 3π/2 ≈ 153,2 mm</span></li>
+<li>Tour complet : <span class="fx">2π × 32,5 ≈ 204 mm</span></li>
+</ul>
+<table><tr><th>N (tr·min<sup>−1</sup>)</th><th>Pos. 0</th><th>Pos. 1</th><th>Pos. 2</th><th>Pos. 0 (un tour)</th></tr>
+<tr><td>67</td><td>0</td><td>25,5</td><td>153</td><td>204</td></tr>
+<tr><td>106</td><td>0</td><td>21,5</td><td>133</td><td>204</td></tr></table>
+<p>À 67 tr·min<sup>−1</sup>, les écarts sont inférieurs à 0,75 mm : <span class="res">positionnement correct</span>. À 106 tr·min<sup>−1</sup>, les écarts sont de 4 mm et 20 mm, car le moteur perd des pas : <span class="res">positionnement incorrect</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q8</span>Vitesse maximale</h3><div class="dem"><p>Indiquer, à partir du tableau, la vitesse de rotation maximale du plateau qui assure la précision.</p></div><div class="corr"><p>À 103 tr·min<sup>−1</sup>, les positions sont encore exactes. À 104 tr·min<sup>−1</sup>, elles ne le sont plus.</p>
+<p><span class="res"><span class="fx">ω<sub>max</sub> = 2π·N / 60</span></span> <span class="nw">→ <span class="fx">ω<sub>max</sub> = 2π × 103 / 60 ≈ 10,8 rad·s<sup>−1</sup></span></span></p>
+<p>C'est supérieur aux 7 rad·s<sup>−1</sup> demandés (soit 67 tr·min<sup>−1</sup>) : <span class="res">la vitesse imposée garantit la précision</span>.</p></div></section>
+
+<h2>Partie 4 – Identification de la capsule</h2>
+
+<section class="q"><h3><span class="num">Question Q9</span>Nombre de capsules identifiables</h3><div class="dem"><p>Vérifier que le code permet d'identifier le nombre de capsules fixé par le cahier des charges.</p></div><div class="corr"><p>Le numéro de capsule tient sur 2 chiffres décimaux : <span class="fx">10² = 100</span> numéros, de 00 à 99.</p>
+<p><span class="fx">100 ≥ 90</span> : <span class="res">le code permet d'identifier les 90 capsules</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q10</span>Taille de la trame</h3><div class="dem"><p>Déterminer le nombre de bits de la trame qui caractérise une capsule.</p></div><div class="corr"><p><span class="res"><span class="fx">n<sub>bits</sub> = n<sub>caractères</sub> × 8</span></span> <span class="nw">→ <span class="fx">n = 15 × 8 = 120 bits</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q11</span>Extension du code</h3><div class="dem"><p>Déterminer le nombre de caractères qu'on peut ajouter avec le même QR code, puis le nombre maximal de capsules référençables.</p></div><div class="corr"><p>Bits libres : <span class="fx">128 − 120 = 8 bits</span>, soit <span class="res">1 caractère supplémentaire</span>.</p>
+<p>On l'ajoute au numéro, qui passe à 3 chiffres : <span class="res"><span class="fx">10³ = 1 000</span> numéros</span>, de 000 à 999.</p></div></section>
+
+<h2>Partie 5 – Chauffage de la capsule texture</h2>
+
+<section class="q"><h3><span class="num">Question Q12</span>Durée de chauffe théorique</h3><div class="dem"><p>Calculer la durée de chauffe nécessaire pour que la texture atteigne 75 °C.</p></div><div class="corr"><p>Masse de texture : <span class="fx">m = ρ·V = 1 200 × 12,5·10<sup>−6</sup> = 0,015 kg</span></p>
+<p><span class="res"><span class="fx">Δt<sub>c</sub> = m·C<sub>p</sub>·ΔT / P</span></span> <span class="nw">→ <span class="fx">Δt<sub>c</sub> = 0,015 × 1 400 × (75 − 20) / 30 = 1 155 / 30 ≈ 38,5 s</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q13</span>Écart calcul / mesure</h3><div class="dem"><p>Calculer et justifier l'écart entre la durée mesurée et la durée calculée.</p></div><div class="corr"><p>Figure 9 : le cœur atteint 75 °C au bout d'environ 580 s (9 min 40 s).</p>
+<p><span class="fx">Δt = 580 − 38,5 ≈ 541 s</span> : la mesure est environ 15 fois plus longue que le calcul.</p>
+<p>Le modèle suppose que toute la puissance chauffe la texture, de façon uniforme. En réalité :</p>
+<ul>
+<li>une partie de la puissance chauffe l'enveloppe et part dans l'air (pertes) ;</li>
+<li>la texture conduit très mal la chaleur (λ = 0,012 W·m<sup>−1</sup>·K<sup>−1</sup>) : le cœur est la zone la plus froide et chauffe en dernier.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q14</span>Comparaison au cahier des charges</h3><div class="dem"><p>Comparer la durée de chauffe mesurée à celle du cahier des charges et conclure.</p></div><div class="corr"><p><span class="fx">9 min 40 s > 7 min</span> : <span class="res">avec 30 W, la durée maximale n'est pas respectée</span>. Il faut un résistor plus puissant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q15</span>Nature des transferts</h3><div class="dem"><p>Préciser pour chaque transfert 1 à 4 s'il s'agit de conduction ou de convection, et indiquer les surfaces d'échange.</p></div><div class="corr"><table><tr><th>Transfert</th><th>Type</th><th>Surfaces</th></tr>
+<tr><td>1 : résistor → texture</td><td>conduction</td><td>S2</td></tr>
+<tr><td>2 : texture → enveloppes</td><td>conduction</td><td>S4 et S5</td></tr>
+<tr><td>3 : enveloppes → air</td><td>convection</td><td>S3 et S6</td></tr>
+<tr><td>4 : résistor → air</td><td>convection</td><td>S1</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question Q16</span>Coefficient de convection</h3><div class="dem"><p>Indiquer, à partir des figures 9 et 12, le coefficient de convection capsule / air qui donne en simulation la même température à cœur que la mesure.</p></div><div class="corr"><p>Figure 9 : en régime stabilisé, le cœur atteint environ 85 °C. Figure 12 : la courbe T<sub>cœur</sub> vaut 85 °C pour <span class="res">h ≈ 4 W·m<sup>−2</sup>·K<sup>−1</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q17</span>Puissance minimale</h3><div class="dem"><p>Déterminer, à partir de la figure 13, la puissance de chauffe minimale et justifier.</p></div><div class="corr"><p>Il faut au moins 75 °C au bout de 7 min :</p>
+<ul>
+<li>35 W : 68 °C, insuffisant ;</li>
+<li>40 W : 76 °C, convient (75 °C atteint en 405 s, soit 6 min 45 s) ;</li>
+<li>45 W : 83 °C, convient.</li>
+</ul>
+<p><span class="res">P<sub>min</sub> = 40 W</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q18</span>Choix compatible avec le PET</h3><div class="dem"><p>Déterminer, avec le DT4, la puissance de chauffe compatible avec des enveloppes en PET, puis choisir le résistor.</p></div><div class="corr"><p>DT4 : le PET supporte au maximum <span class="res">170 °C</span> pendant moins de 10 min.</p>
+<ul>
+<li>40 W : <span class="fx">T<sub>résistor</sub> = 163 °C &lt; 170 °C</span>, compatible ;</li>
+<li>45 W : <span class="fx">T<sub>résistor</sub> = 181 °C > 170 °C</span>, l'enveloppe serait dégradée.</li>
+</ul>
+<p><span class="res">On choisit le résistor de 40 W.</span></p></div></section>
+
+<h2>Partie 6 – Vidage de la capsule texture</h2>
+
+<section class="q"><h3><span class="num">Question Q19</span>Vitesse d'essai</h3><div class="dem"><p>Justifier, avec le cahier des charges, la vitesse choisie pour l'essai.</p></div><div class="corr"><p><span class="res"><span class="fx">V = course / durée</span></span> <span class="nw">→ <span class="fx">V = 22 / 10 = 2,2 mm·s<sup>−1</sup></span></span>, soit <span class="fx">2,2 × 60 = 132 mm·min<sup>−1</sup></span>.</p>
+<p>C'est exactement la vitesse réglée : <span class="res">l'essai reproduit les conditions réelles de vidage</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q20</span>Phases de l'essai</h3><div class="dem"><p>Indiquer, pour chaque phase de la figure 18, l'opération réalisée et l'intervalle de déplacement, puis la poussée maximale.</p></div><div class="corr"><ul>
+<li>Phase 1 (0 à 2 mm) : <span class="res">approche</span>, le piston descend jusqu'au contact du perforateur. L'effort est presque nul.</li>
+<li>Phase 2 (2 à 3 mm) : <span class="res">perforation de l'opercule</span>. L'effort monte jusqu'au pic, puis l'opercule se rompt.</li>
+<li>Phase 3 (3 à 22 mm) : <span class="res">vidage</span>, la texture visqueuse s'écoule sous un effort à peu près constant.</li>
+</ul>
+<p>Poussée maximale lue : <span class="res">F<sub>max</sub> ≈ 210 N</span>, pendant la perforation.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q21</span>Chaîne de transmission</h3><div class="dem"><p>Compléter la chaîne de transmission du DR2 : nature des énergies, grandeurs d'effort et de flux avec leurs unités.</p></div><div class="corr"><ul>
+<li>Entrée du moteur : énergie électrique, U (V) et I (A).</li>
+<li>Sortie du moteur : <span class="res">énergie mécanique de rotation, C (N·m) et ω (rad·s<sup>−1</sup>)</span>.</li>
+<li>Sortie du vis-écrou : <span class="res">énergie mécanique de translation, F (N) et V (m·s<sup>−1</sup>)</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q22</span>Vitesse du moteur</h3><div class="dem"><p>Calculer la vitesse de rotation N du moteur, en tr·min<sup>−1</sup>, qui donne la vitesse d'essai.</p></div><div class="corr"><p>Un tour de vis fait avancer de p : <span class="fx">V = p·N</span>.</p>
+<p><span class="res"><span class="fx">N = V / p</span></span> <span class="nw">→ <span class="fx">N = 132 / 2 = 66 tr·min<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q23</span>Couple limite</h3><div class="dem"><p>Faire le tracé sur le DR2 pour déterminer le couple limite C<sub>limite</sub> du moteur et en donner la valeur.</p></div><div class="corr"><p>On place <span class="fx">N / N<sub>max</sub> = 66 / 400 = 0,165</span> en abscisse, on monte jusqu'à la courbe limite et on lit <span class="fx">C<sub>limite</sub> / C<sub>max</sub> ≈ 0,96</span>.</p>
+<p><span class="res"><span class="fx">C<sub>limite</sub> ≈ 0,96 × 114 ≈ 109 N·mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q24</span>Effort de poussée limite</h3><div class="dem"><p>Calculer l'effort limite de poussée du dispositif, le comparer à la mesure et conclure.</p></div><div class="corr"><p>Conservation de la puissance avec rendement : <span class="fx">F·V = η·C·ω</span>, et <span class="fx">V = p·ω / (2π)</span>.</p>
+<p><span class="res"><span class="fx">F<sub>limite</sub> = 2π·η·C<sub>limite</sub> / p</span></span> <span class="nw">→ <span class="fx">F<sub>limite</sub> = 2π × 0,75 × 109 / 2 ≈ 257 N</span></span></p>
+<p><span class="fx">257 N > 210 N</span> : <span class="res">le vérin peut percer l'opercule et vider la capsule</span>, avec environ 20 % de marge.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q25</span>Déformation de la structure</h3><div class="dem"><p>Vérifier le bon fonctionnement du dispositif à partir de la simulation de la figure 21.</p></div><div class="corr"><p><span class="res"><span class="fx">Δy = y<sub>260 N</sub> − y<sub>0 N</sub></span></span> <span class="nw">→ <span class="fx">Δy = 4,95 − 4 = 0,95 mm</span></span></p>
+<p><span class="fx">0,95 mm > 0,5 mm</span> : <span class="res">la déformation est trop grande</span>, le fonctionnement n'est pas garanti.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q26</span>Effort sur la butée</h3><div class="dem"><p>Calculer l'effort maximal F<sub>bmax</sub> exercé sur la butée, en appliquant le théorème des moments au plateau autour de (O, z⃗).</p></div><div class="corr"><p>Les masses sont négligées et le plateau est à l'équilibre : <span class="fx">ΣM<sub>O,z</sub> = 0</span>. Avec les bras de levier de la figure 23 :</p>
+<p><span class="fx">F<sub>p</sub> × 32,5 − F<sub>bmax</sub> × 45 − C<sub>r</sub> = 0</span></p>
+<p><span class="res"><span class="fx">F<sub>bmax</sub> = (F<sub>p</sub>·32,5 − C<sub>r</sub>) / 45</span></span> <span class="nw">→ <span class="fx">F<sub>bmax</sub> = (260 × 32,5 − 4 690) / 45 = (8 450 − 4 690) / 45 ≈ 83,6 N</span></span></p>
+<p>Ici C<sub>r</sub> = 4,69 N·m = 4 690 N·mm.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q27</span>Sollicitation de la butée</h3><div class="dem"><p>Préciser la sollicitation subie par la butée pendant le vidage.</p></div><div class="corr"><p>Le plateau appuie sur la butée suivant son axe : <span class="res">compression</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q28</span>Vérification de la butée</h3><div class="dem"><p>Vérifier, avec la figure 24, que la butée ne se déforme pas de façon irréversible, calculer la variation de sa hauteur, puis conclure sur Δy.</p></div><div class="corr"><p>Section : <span class="fx">S = π·d²/4 = π × 4² / 4 ≈ 12,6 mm²</span></p>
+<p><span class="res"><span class="fx">σ = F / S</span></span> <span class="nw">→ <span class="fx">σ = 83,6 / 12,6 ≈ 6,7 MPa</span></span>. <span class="fx">6,7 MPa &lt; R<sub>e</sub> = 60 MPa</span> : <span class="res">la déformation reste élastique</span>.</p>
+<p>Loi de Hooke : <span class="fx">σ = E·Δh / h</span>, d'où <span class="res"><span class="fx">Δh = F·h / (E·S)</span></span> <span class="nw">→ <span class="fx">Δh = 83,6 × 3,6 / (1 000 × 12,6) ≈ 0,024 mm</span></span></p>
+<p>Le plateau descend du jeu de 0,4 mm, puis écrase la butée : <span class="fx">Δy = 0,4 + 0,024 ≈ 0,42 mm &lt; 0,5 mm</span>. <span class="res">L'amélioration est validée.</span></p></div></section>
+
+<h2>Partie 7 – Conclusion</h2>
+
+<section class="q"><h3><span class="num">Question Q29</span>Fonctions validées</h3><div class="dem"><p>Indiquer, parmi les fonctions de service étudiées, celles qui sont validées et celles qui ne le sont pas.</p></div><div class="corr"><ul>
+<li><b>FS11, identifier</b> : validée (100 numéros ≥ 90, extensible à 1 000).</li>
+<li><b>FS12, chauffer</b> : non validée avec 30 W (9 min 40 s). <span class="res">Validée avec un résistor de 40 W</span> (6 min 45 s, résistor à 163 °C &lt; 170 °C).</li>
+<li><b>FS13, déplacer</b> : validée (résolution de 0,51 mm, précision respectée jusqu'à 10,8 rad·s<sup>−1</sup>).</li>
+<li><b>FS14, vider</b> : validée en effort (257 N > 210 N). La déformation n'est acceptable qu'<span class="res">avec la butée en nylon</span> (0,42 mm &lt; 0,5 mm).</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

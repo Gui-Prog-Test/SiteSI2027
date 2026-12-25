@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 42 – Mini robot de prises de vues (Yelangu L4)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 42 de Première sciences de l'ingénieur (Mini robot de prises de vues (Yelangu L4)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 42 – Mini robot de prises de vues (Yelangu L4)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03665-sujet42.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-42">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : adhérence sur pente</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Pente maximale</h3><div class="dem"><p>Indiquer, à partir du diagramme des cas d'utilisation, la pente maximale que le robot doit gravir.</p></div><div class="corr"><p>Le robot doit « s'adapter à une surface lisse inclinée à 10° maximum (+ ou −) » : <span class="res">pente maximale de 10°</span>, en montée comme en descente.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Torseur sol → roue 5</h3><div class="dem"><p>Proposer, en le justifiant, la forme du torseur {τ<sub>1→5</sub>} au vu de la géométrie de contact.</p></div><div class="corr"><p>Le contact entre la roue et le sol plan est ponctuel en A, de normale z. Avec une liaison parfaite (sans frottement), l'action se réduit à une force normale passant par A :</p>
+<p><span class="res"><span class="fx">{τ<sub>1→5</sub>} = { 0·x + 0·y + Z<sub>15</sub>·z ; 0 }<sub>A</sub></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Relation par symétrie</h3><div class="dem"><p>Établir, en le justifiant, une relation entre les composantes de R<sub>1→3</sub> et de R<sub>1→5</sub>.</p></div><div class="corr"><p>Le plan (O, y, z) est un plan de symétrie : géométrie, chargement (C est dans ce plan) et répartition des efforts. Les points A et B sont symétriques par rapport à ce plan. Donc :</p>
+<p><span class="res"><span class="fx">Z<sub>13</sub> = Z<sub>15</sub></span></span>, et de même <span class="fx">X<sub>13</sub> = −X<sub>15</sub></span> et <span class="fx">Y<sub>13</sub> = Y<sub>15</sub></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Moments en O</h3><div class="dem"><p>Calculer en O les moments des actions 1→3, 1→4, 1→5 et de la pesanteur.</p></div><div class="corr"><p><span class="res"><span class="fx">M(O, F) = OP ∧ F</span></span>, avec les longueurs en mm, donc les moments en N·mm.</p>
+<ul>
+<li><span class="fx">M(O,1→3) = OB ∧ Z<sub>13</sub>z = (−62 ; 82 ; 0) ∧ (0 ; 0 ; Z<sub>13</sub>) = (82·Z<sub>13</sub> ; 62·Z<sub>13</sub> ; 0)</span></li>
+<li><span class="fx">M(O,1→4) = 0</span>, car la force passe par O.</li>
+<li><span class="fx">M(O,1→5) = OA ∧ Z<sub>15</sub>z = (62 ; 82 ; 0) ∧ (0 ; 0 ; Z<sub>15</sub>) = (82·Z<sub>15</sub> ; −62·Z<sub>15</sub> ; 0)</span></li>
+<li><span class="fx">M(O,pes→S) = OC ∧ P = (0 ; 32 ; 37) ∧ (0 ; 0 ; −30) = (32 × (−30) ; 0 ; 0) = (−960 ; 0 ; 0) N·mm</span></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Efforts normaux sur sol horizontal</h3><div class="dem"><p>Déduire des deux équations d'équilibre les valeurs de Z<sub>13</sub>, Z<sub>14</sub> et Z<sub>15</sub>.</p></div><div class="corr"><p>Moments selon x : <span class="fx">82·(Z<sub>13</sub> + Z<sub>15</sub>) − 960 = 0</span>, d'où <span class="fx">Z<sub>13</sub> + Z<sub>15</sub> = 960 / 82 ≈ 11,7 N</span>.</p>
+<p>Moments selon y : <span class="fx">62·(Z<sub>13</sub> − Z<sub>15</sub>) = 0</span>, d'où Z<sub>13</sub> = Z<sub>15</sub> (ce qui confirme I-3).</p>
+<p><span class="fx">Z<sub>13</sub> = Z<sub>15</sub> = 11,71 / 2 ≈ 5,85 N</span> → <span class="res">Z<sub>13</sub> = Z<sub>15</sub> ≈ 5,9 N</span></p>
+<p>Résultante selon z : <span class="fx">Z<sub>13</sub> + Z<sub>14</sub> + Z<sub>15</sub> − 30 = 0</span>.</p>
+<p><span class="fx">Z<sub>14</sub> = 30 − 11,71 ≈ 18,3 N</span> → <span class="res">Z<sub>14</sub> ≈ 18,3 N</span> : la roue motrice porte la plus grande part de la charge.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Poids sur la pente de 10°</h3><div class="dem"><p>Déterminer les coordonnées du poids dans la base (x, y, z), puis vérifier que l'effort qui s'oppose au déplacement sur la pente maximale reste inférieur à 6 N.</p></div><div class="corr"><p>Le sol est incliné de 10° : <span class="fx">z<sub>t</sub> = −sin 10° · x + cos 10° · z</span>.</p>
+<p><span class="res"><span class="fx">P = −m·g·z<sub>t</sub> = P·sin 10° · x − P·cos 10° · z</span></span></p>
+<p><span class="fx">P = 30 × 0,174 · x − 30 × 0,985 · z = 5,21 · x − 29,5 · z</span> (N)</p>
+<p>La composante tangentielle, celle qui s'oppose à la montée, vaut <span class="fx">5,2 N < 6 N</span>.</p>
+<p><span class="res">L'adhérence de la roue motrice suffit à faire monter le robot sur la pente maximale</span>, avec une marge d'environ 0,8 N.</p></div></section>
+
+<h2>Partie II – Commande : compenser la perte de vitesse</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Chaîne de puissance</h3><div class="dem"><p>Indiquer sur le DR1 les flux et efforts entre chaque élément, avec leurs unités SI.</p></div><div class="corr"><table>
+<tr><th>Lien</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>Batterie → hacheur</td><td>U (V)</td><td>I (A)</td></tr>
+<tr><td>Hacheur → moteur</td><td>U<sub>mot</sub> (V)</td><td>I (A)</td></tr>
+<tr><td>Moteur → réducteur</td><td>C<sub>m</sub> (N·m)</td><td>ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Réducteur → roue</td><td>C<sub>r</sub> (N·m)</td><td>ω<sub>r</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Roue → sol / robot</td><td>F (N)</td><td>V (m·s<sup>−1</sup>)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Exigence 1.2.1</h3><div class="dem"><p>Conclure sur l'exigence de performance 1.2.1 à partir des résultats de simulation.</p></div><div class="corr"><p>Consigne de 28 mm·s<sup>−1</sup> ± 1, soit une plage de 27 à 29 mm·s<sup>−1</sup>, pour une masse de 1 kg.</p>
+<ul>
+<li>m = 1 kg : 27,5 mm·s<sup>−1</sup> à plat et 27,1 mm·s<sup>−1</sup> en pente, <span class="res">exigence respectée</span> (tout juste).</li>
+<li>m = 3 kg en pente : <span class="fx">26,4 mm·s<sup>−1</sup> < 27 mm·s<sup>−1</sup></span>, avec une chute de <span class="fx">(27,5 − 26,4) / 27,5 ≈ 4 %</span>. <span class="res">Hors tolérance</span> : la vitesse baisse avec la charge et la pente.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Grandeur image de la vitesse</h3><div class="dem"><p>Indiquer la grandeur électrique image de ω, puis la grandeur qui n'est pas contrôlée par le système existant.</p></div><div class="corr"><p>La f.é.m. est l'image de la vitesse : <span class="res"><span class="fx">E = k · ω</span></span>.</p>
+<p><span class="fx">E = U − R·I</span>. En pente, la charge augmente et le courant passe de 0,23 A à 0,28 A. La tension U reste fixe, donc E diminue et la vitesse aussi.</p>
+<p><span class="res">La chute de tension R·I liée au courant n'est pas compensée</span> : U n'est pas ajustée en fonction de I.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Mesure du courant</h3><div class="dem"><p>Pour chaque fonctionnement de la figure 6, calculer U<sub>Im</sub>, puis U<sub>Imes</sub>, puis la valeur numérique, et compléter le DR2.</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>Im</sub> = R<sub>m</sub> · I</span></span> ; <span class="res"><span class="fx">U<sub>Imes</sub> = 1 085 · U<sub>Im</sub></span></span> ; <span class="res"><span class="fx">N<sub>I</sub> = 310 · U<sub>Imes</sub></span></span>, valeur tronquée.</p>
+<p>Exemple pour I = 0,23 A :</p>
+<p><span class="fx">U<sub>Im</sub> = 1,2·10<sup>−3</sup> × 0,23 = 0,276 mV</span> ; <span class="fx">U<sub>Imes</sub> = 1 085 × 0,276·10<sup>−3</sup> ≈ 0,299 V</span> ; <span class="fx">N = 310 × 0,299 ≈ 92</span>.</p>
+<table>
+<tr><th></th><th>Inclinaison</th><th>I (A)</th><th>U<sub>Im</sub> (mV)</th><th>U<sub>Imes</sub> (V)</th><th>N<sub>Im</sub></th></tr>
+<tr><td>1 kg</td><td>0°</td><td>0,23</td><td>0,276</td><td>0,299</td><td>92</td></tr>
+<tr><td>1 kg</td><td>10°</td><td>0,24</td><td>0,288</td><td>0,312</td><td>96</td></tr>
+<tr><td>3 kg</td><td>0°</td><td>0,23</td><td>0,276</td><td>0,299</td><td>92</td></tr>
+<tr><td>3 kg</td><td>10°</td><td>0,28</td><td>0,336</td><td>0,365</td><td>113</td></tr>
+</table>
+<p>Gain global : <span class="fx">1,2·10<sup>−3</sup> × 1 085 × 310 ≈ 404 ≈ 400</span>, ce qui retrouve <span class="fx">N<sub>I</sub> ≈ 400 · I</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Algorithme existant</h3><div class="dem"><p>Conclure sur la capacité de l'algorithme à respecter l'équation U<sub>mot</sub> = 2,8 + 2,3·I, puis proposer une solution pour compenser la perte de vitesse.</p></div><div class="corr"><p>L'algorithme lit N<sub>I</sub> mais ne s'en sert pas : <span class="fx">Rapport_cyclique = 2,8 / 0,013 ≈ 215</span> est constant, donc <span class="fx">U<sub>sortie</sub> = 2,8 V</span> quel que soit le courant.</p>
+<p><span class="res">Il ne respecte pas <span class="fx">U<sub>mot</sub> = 2,8 + 2,3·I</span></span>.</p>
+<p>Solution : calculer le courant à partir de la mesure, <span class="fx">I = N<sub>I</sub> / 400</span>, puis augmenter la tension en proportion du courant. C'est une compensation de la chute R·I.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Algorithme modifié</h3><div class="dem"><p>Modifier l'algorithme du DR3 pour compenser la perte de vitesse sur plan incliné.</p></div><div class="corr"><pre>N_I ← Lire_comme_entier(ADC0)           // N_I = I × 400
+Rapport_cyclique ← (2,8 + 2,3 × N_I / 400) / 0,013
+Set_duty_cycle(Rapport_cyclique)        // U_sortie = 0,013 × Rapport_cyclique</pre>
+<p>Exemple pour I = 0,24 A, soit N<sub>I</sub> = 96 :</p>
+<p><span class="fx">U<sub>mot</sub> = 2,8 + 2,3 × 96/400 ≈ 3,35 V</span> ; <span class="fx">Rapport ≈ 3,35 / 0,013 ≈ 258</span>.</p>
+<p><em>Pour 0,28 A, on obtiendrait 3,44 V, au-delà des 3,4 V de la batterie : il faudrait saturer la consigne.</em></p></div></section>
+
+</main>
+</body>
+</html>

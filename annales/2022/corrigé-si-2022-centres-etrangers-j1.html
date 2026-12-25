@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Tracteur à bagages électrique autonome (Centres étrangers 2022 — jour 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Tracteur à bagages électrique autonome, Centres étrangers 2022 — jour 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2022 — jour 1 (partie sciences de l'ingénieur)</div>
+<h1>Tracteur à bagages électrique autonome</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-centres-etrangers-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Assurer la sécurité lors des trajets (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Exigences de vitesse et de freinage</h3><div class="dem"><p>Rechercher dans le diagramme des exigences (figure 5) les valeurs liées à la gestion de la vitesse et au freinage d'urgence.</p></div><div class="corr"><ul>
+<li>Id 2.211 : <span class="res">vitesse maximale en ligne droite 15 km·h<sup>−1</sup></span>. L'accélération ne doit pas créer sur le timon un effort supérieur à <span class="res">12 000 N</span>.</li>
+<li>Id 2.112 : <span class="res">distance de freinage d'urgence 4 m ± 0,3 m</span>.</li>
+<li>Id 1.221 : charge maximale (bagages + remorques) <span class="res">12 tonnes</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Actions extérieures (DR1)</h3><div class="dem"><p>Tracer sans échelle, sur le DR1, les actions mécaniques extérieures exercées sur la remorque.</p></div><div class="corr"><ul>
+<li>P⃗ en G<sub>R</sub>, verticale vers le bas.</li>
+<li>A⃗<sub>0→3</sub> en A et B⃗<sub>0→4</sub> en B : composante verticale vers le haut (Y > 0), légèrement inclinée vers l'arrière (X &lt; 0, résistance au roulement).</li>
+<li>C⃗<sub>2→5</sub> en C, horizontale, vers l'arrière (−x⃗) pendant le freinage : c'est le tracteur qui retient la remorque.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Signe des composantes tangentielles</h3><div class="dem"><p>Justifier le signe négatif de X<sub>A</sub> et X<sub>B</sub>, sachant que Y<sub>A</sub> et Y<sub>B</sub> sont positives.</p></div><div class="corr"><p>La résistance au roulement <span class="res">s'oppose toujours au mouvement</span>. La remorque avance selon +x⃗, donc X<sub>A</sub> et X<sub>B</sub> sont dirigées selon −x⃗. Avec Y > 0, on a bien <span class="fx">X<sub>A</sub> = −Y<sub>A</sub>/35 &lt; 0</span> et <span class="fx">X<sub>B</sub> = −Y<sub>B</sub>/50 &lt; 0</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Théorème de la résultante dynamique</h3><div class="dem"><p>Appliquer le théorème de la résultante dynamique à la remorque, puis en déduire les équations de projection sur x⃗ et y⃗.</p></div><div class="corr"><p>On isole la remorque R : <span class="res"><span class="fx">P⃗ + A⃗<sub>0→3</sub> + B⃗<sub>0→4</sub> + C⃗<sub>2→5</sub> = m·a<sub>G</sub>·x⃗</span></span></p>
+<ul>
+<li>Sur x⃗ : <span class="res"><span class="fx">X<sub>A</sub> + X<sub>B</sub> + X<sub>C</sub> = m·a<sub>G</sub></span></span></li>
+<li>Sur y⃗ : <span class="res"><span class="fx">Y<sub>A</sub> + Y<sub>B</sub> − m·g = 0</span></span></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Décélération</h3><div class="dem"><p>Calculer a<sub>G</sub> avec les relations de résistance au roulement et les données (m = 12 000 kg, Y<sub>A</sub> = 61 000 N, X<sub>C</sub> = −12 000 N).</p></div><div class="corr"><p>Sur y⃗ : <span class="fx">Y<sub>B</sub> = m·g − Y<sub>A</sub> = 12 000 × 9,81 − 61 000 = 56 720 N</span></p>
+<p><span class="fx">X<sub>A</sub> = −61 000 / 35 ≈ −1 743 N</span> ; <span class="fx">X<sub>B</sub> = −56 720 / 50 ≈ −1 134 N</span></p>
+<p><span class="res"><span class="fx">a<sub>G</sub> = (X<sub>A</sub> + X<sub>B</sub> + X<sub>C</sub>) / m</span></span> <span class="nw">→ <span class="fx">a<sub>G</sub> = (−1 743 − 1 134 − 12 000) / 12 000 ≈ −1,24 m·s<sup>−2</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Vitesse initiale admissible</h3><div class="dem"><p>Écrire les équations de la vitesse et de la position pendant le freinage, puis calculer v<sub>0</sub> pour une distance de freinage de 4 m.</p></div><div class="corr"><p>La décélération est constante (a<sub>G</sub> &lt; 0) et x(0) = 0 :</p>
+<p><span class="res"><span class="fx">v(t) = a<sub>G</sub>·t + v<sub>0</sub></span></span> ; <span class="res"><span class="fx">x(t) = ½·a<sub>G</sub>·t² + v<sub>0</sub>·t</span></span></p>
+<p>Arrêt à <span class="fx">t<sub>f</sub> = −v<sub>0</sub> / a<sub>G</sub></span>, d'où <span class="fx">d<sub>f</sub> = x(t<sub>f</sub>) = −v<sub>0</sub>² / (2·a<sub>G</sub>)</span>.</p>
+<p><span class="res"><span class="fx">v<sub>0</sub> = √(−2·a<sub>G</sub>·d<sub>f</sub>)</span></span> <span class="nw">→ <span class="fx">v<sub>0</sub> = √(2 × 1,24 × 4) ≈ 3,15 m·s<sup>−1</sup> ≈ 11,3 km·h<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Ratio du bloc roue/sol</h3><div class="dem"><p>Déterminer la valeur du ratio k à saisir dans le bloc de transmission roue/sol (figure 10).</p></div><div class="corr"><p>L'entrée est la rotation α (rad) et la sortie le déplacement x (m), avec <span class="fx">x = R<sub>r</sub>·α</span>.</p>
+<p><span class="res"><span class="fx">k = α / x = 1 / R<sub>r</sub></span></span> <span class="nw">→ <span class="fx">k = 1 / 0,35 ≈ 2,86 rad·m<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Distance de freinage simulée (DR1)</h3><div class="dem"><p>Représenter sur le DR1 la distance de freinage simulée et donner sa valeur.</p></div><div class="corr"><p>Le freinage commence à t = 1 s (x ≈ 3,15 m). La vitesse s'annule à t ≈ 3,6 s, où x ≈ 7,37 m.</p>
+<p><span class="res"><span class="fx">d<sub>f</sub> = x(3,6 s) − x(1 s)</span></span> <span class="nw">→ <span class="fx">d<sub>f</sub> ≈ 7,37 − 3,15 ≈ 4,2 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Validité des modèles et sécurité</h3><div class="dem"><p>Conclure, avec les essais (figure 11), sur la validité des modèles de freinage et sur l'aptitude du tracteur à remplir sa mission en sécurité.</p></div><div class="corr"><p>Essai à 12 t et 11,3 km/h : la figure 11 donne ≈ 4,2 m. Le calcul donne 4 m, la simulation ≈ 4,2 m. Écart calcul / essai : <span class="fx">(4,2 − 4) / 4,2 ≈ 5 %</span>. <span class="res">Les modèles sont validés.</span></p>
+<p>À 15 km/h avec 12 t, il faudrait ≈ 6,8 m, bien plus que les 4,3 m autorisés. Il faut donc <span class="res">limiter la vitesse selon la charge</span> : ≈ 11,3 km/h à 12 t, ≈ 13,5 km/h à 7 t, 15 km/h possible à 5 t ou moins. Avec cette limitation (exigence 2.21), le tracteur reste dans 4 ± 0,3 m : la mission est assurée en sécurité.</p></div></section>
+
+<h2>Sous-partie 2 (choix A) – Autonomie de fonctionnement</h2>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Caractéristiques de la batterie</h3><div class="dem"><p>Relever les caractéristiques de la batterie dans le diagramme des exigences (figure 5).</p></div><div class="corr"><p><span class="res">80 V – 32 kW·h – 400 A·h</span>, autonomie de <span class="res">128 cycles aller-retour</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Association des batteries</h3><div class="dem"><p>Déterminer le type d'association des 25 batteries (3,2 V – 400 A·h), puis retrouver l'énergie annoncée.</p></div><div class="corr"><p><span class="fx">25 × 3,2 V = 80 V</span> et la capacité reste de 400 A·h : les 25 batteries sont <span class="res">en série</span>. En série, les tensions s'ajoutent et la capacité est inchangée.</p>
+<p><span class="res"><span class="fx">E = U·Q</span></span> <span class="nw">→ <span class="fx">E = 80 × 400 = 32 000 W·h = 32 kW·h</span></span> ✓</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Énergie d'un cycle</h3><div class="dem"><p>Déterminer l'énergie consommée par le moteur pour un aller en charge (figure 15), puis l'énergie totale d'un aller-retour, le retour à vide consommant 40 % de l'aller.</p></div><div class="corr"><p>Charge électrique sur l'aller (aire sous la courbe) :</p>
+<p><span class="fx">Q = 220 × 1 + 75 × 20 + 0 × 10 + 150 × 2,5 + 75 × 58,5 ≈ 6 480 C</span>, soit <span class="fx">6 480 / 3 600 ≈ 1,80 A·h</span>.</p>
+<p><span class="res"><span class="fx">E<sub>aller</sub> = U·Q</span></span> <span class="nw">→ <span class="fx">E<sub>aller</sub> = 80 × 1,80 ≈ 144 W·h = 0,144 kW·h</span></span></p>
+<p><span class="res"><span class="fx">E<sub>cycle</sub> = 1,4·E<sub>aller</sub></span></span> <span class="nw">→ <span class="fx">E<sub>cycle</sub> = 1,4 × 0,144 ≈ 0,202 kW·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Tension d'alerte</h3><div class="dem"><p>Déterminer, sur la figure 16, la tension U<sub>alerte</sub> correspondant au seuil d'alerte.</p></div><div class="corr"><p>Seuil d'alerte : <span class="fx">C<sub>alerte</sub> = 0,825 × 400 = 330 A·h</span> déchargés.</p>
+<p>Figure 16 à 330 A·h : <span class="res">U<sub>alerte</sub> ≈ 76,8 V</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Résolution du CAN</h3><div class="dem"><p>Déterminer le nombre de bits du CAN pour une précision de 0,1 % de la tension nominale, puis la valeur décimale N<sub>bat</sub> au seuil d'alerte.</p></div><div class="corr"><p>Précision voulue : <span class="fx">0,001 × 80 = 0,08 V</span> sur U<sub>bat</sub>, soit <span class="fx">0,1 × 0,08 = 8 mV</span> sur U<sub>acq</sub>.</p>
+<p><span class="res"><span class="fx">2<sup>n</sup> ≥ U<sub>PE</sub> / q</span></span> <span class="nw">→ <span class="fx">2<sup>n</sup> ≥ 8 / 0,008 = 1 000</span></span>, donc <span class="res">n = 10 bits</span> (1 024 niveaux).</p>
+<p><span class="res"><span class="fx">N<sub>bat</sub> = A·U<sub>bat</sub>·2<sup>n</sup> / U<sub>PE</sub></span></span> <span class="nw">→ <span class="fx">N<sub>bat</sub> = 0,1 × 76,8 × 1 024 / 8 ≈ 983</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Nombre de cycles</h3><div class="dem"><p>Calculer l'énergie utile pour 82,5 % de décharge et le nombre de cycles réalisables, puis comparer aux 128 cycles exigés.</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>utile</sub> = 0,825·E<sub>batt</sub></span></span> <span class="nw">→ <span class="fx">E<sub>utile</sub> = 0,825 × 32 000 = 26 400 W·h</span></span></p>
+<p><span class="res"><span class="fx">N = E<sub>utile</sub> / E<sub>cycle</sub></span></span> <span class="nw">→ <span class="fx">N = 26 400 / 202 ≈ 130,7</span></span>, soit 130 cycles complets.</p>
+<p><span class="fx">130 ≥ 128</span> : <span class="res">l'exigence d'autonomie est respectée</span>, avec une faible marge (≈ 1,6 %).</p></div></section>
+
+<h2>Sous-partie 2 (choix B) – Position en temps réel</h2>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Extraction latitude / longitude (DR2)</h3><div class="dem"><p>Compléter, sur le DR2, les fonctions latitude et longitude pour obtenir '43.37884' et '1.22222'.</p></div><div class="corr"><pre>def latitude(Ttrame):
+    degre=int(Ttrame[2][0:2])            # '43'
+    minute=int(Ttrame[2][2:4])           # '37'
+    seconde=round(float(Ttrame[2][5:]))  # '884'
+    message=str(degre)+'.'+str(minute)+str(seconde)
+    return float(message)                # 43.37884
+
+def longitude(Ttrame):
+    degre=int(Ttrame[4][0:3])            # '001' → 1
+    minute=int(Ttrame[4][3:5])           # '22'
+    seconde=round(float(Ttrame[4][6:]))  # '222'
+    message=str(degre)+'.'+str(minute)+str(seconde)
+    return float(message)                # 1.22222</pre>
+<p>Remarque : cette méthode suit la convention du sujet. Elle perd un zéro si les minutes valent moins de 10.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Fonction distance (DR3)</h3><div class="dem"><p>Compléter, sur le DR3, la fonction distance() qui renvoie d, arrondie au centimètre, entre les points des trames A et B.</p></div><div class="corr"><pre>def distance():
+    listeA=creationliste(trameA)
+    listeB=creationliste(trameB)
+    latA = listeA[1]
+    latB = listeB[1]
+    longA = listeA[2]
+    longB = listeB[2]
+    x = (longA - longB) * cos(radians((latA + latB) / 2))
+    y = latB - latA
+    d = 111120 * sqrt(x**2 + y**2)
+    return round(d, 2)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Distance entre A et B</h3><div class="dem"><p>Calculer la distance d renvoyée par la fonction pour les trames A et B.</p></div><div class="corr"><p>A : (43,37913 ; 1,22194). B : (43,37910 ; 1,22197).</p>
+<p><span class="fx">x = (1,22194 − 1,22197) × cos 43,379° = −3·10<sup>−5</sup> × 0,727 ≈ −2,18·10<sup>−5</sup>°</span></p>
+<p><span class="fx">y = 43,37910 − 43,37913 = −3·10<sup>−5</sup>°</span></p>
+<p><span class="res"><span class="fx">d = k·√(x² + y²)</span></span> <span class="nw">→ <span class="fx">d = 111 120 × √(4,76·10<sup>−10</sup> + 9·10<sup>−10</sup>) ≈ 111 120 × 3,71·10<sup>−5</sup> ≈ 4,12 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Vitesse du tracteur</h3><div class="dem"><p>Déterminer la vitesse du tracteur entre les deux points (m·s<sup>−1</sup> puis km·h<sup>−1</sup>) et conclure par rapport aux exigences.</p></div><div class="corr"><p>Les trames sont espacées de <span class="fx">10:29:28,028 − 10:29:27,028 = 1 s</span>.</p>
+<p><span class="res"><span class="fx">v = d / Δt</span></span> <span class="nw">→ <span class="fx">v = 4,12 / 1 = 4,12 m·s<sup>−1</sup> = 4,12 × 3,6 ≈ 14,8 km·h<sup>−1</sup></span></span></p>
+<p><span class="fx">14,8 &lt; 15 km·h<sup>−1</sup></span> : <span class="res">vitesse compatible avec l'exigence 2.211</span>. Elle reste trop élevée si le convoi porte 12 t, où la limite est ≈ 11,3 km·h<sup>−1</sup> (Q1.6).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Programme d'affichage (DR4)</h3><div class="dem"><p>Compléter, sur le DR4, la fonction affichageSuperviseur(latA, longA, vitA).</p></div><div class="corr"><pre>def affichageSuperviseur(latA, longA, vitA):
+    if vitA != 0:                    # le tracteur se déplace
+        afficherPoint(latA, longA)   # nouvelle position affichée
+    afficherVitesse(vitA)            # vitesse affichée en permanence</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.21</span>Autres solutions de géolocalisation</h3><div class="dem"><p>Citer d'autres solutions de géolocalisation et conclure sur la pertinence du GPS (précision, usage en intérieur ou en extérieur).</p></div><div class="corr"><ul>
+<li>Autres constellations : Galileo, GLONASS, de quelques mètres en extérieur à environ 1 m pour Galileo.</li>
+<li>GPS différentiel ou RTK : précision centimétrique, en extérieur.</li>
+<li>Triangulation par le réseau 4G ou Wi-Fi : de 10 à 100 m, utilisable en intérieur.</li>
+<li>Balises UWB, RFID, Bluetooth : de 10 cm à 1 m, en intérieur.</li>
+<li>Odométrie ou centrale inertielle et lidar (SLAM) : ces techniques n'ont pas besoin de satellites.</li>
+</ul>
+<p>Le tarmac est en extérieur dégagé : <span class="res">le GPS est pertinent</span> pour la supervision. Pour la conduite autonome, il faut l'associer à un système plus précis (RTK, lidar, odométrie), surtout dans le hall à bagages, qui est couvert.</p></div></section>
+
+</main>
+</body>
+</html>

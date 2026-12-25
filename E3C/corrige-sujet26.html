@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 26 – Stepper connecté</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 26 de Première sciences de l'ingénieur (Stepper connecté) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 26 – Stepper connecté</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03648-sujet26.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-26">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : fiabilité des calories affichées</h2>
+
+<section class="q"><h3><span class="num">Question 1-1</span>Action de l'utilisateur</h3><div class="dem"><p>Déterminer la résultante R<sub>utilisateur→3</sub> appliquée à la pédale 3.</p></div><div class="corr"><p>Tout le poids de l'utilisateur est transmis à la pédale : <span class="fx">R = m · g = 60 × 9,81 = 588,6 N</span>, verticale vers le bas.</p>
+<p><span class="res"><span class="fx">R<sub>utilisateur→3</sub> = −588,6 · y<sub>0</sub></span> (N)</span>, appliquée en M.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-2</span>Trajectoire du point M</h3><div class="dem"><p>Déterminer et justifier la trajectoire de M ∈ 3 dans son mouvement par rapport à 0.</p></div><div class="corr"><p>La pédale 3 est en liaison pivot d'axe (O, z<sub>0</sub>) avec le châssis 0 : son mouvement par rapport à 0 est une rotation d'axe (O, z<sub>0</sub>).</p>
+<p><span class="res">T<sub>M∈3/0</sub> est un arc de cercle de centre O et de rayon OM = 0,35 m.</span></p>
+<p><em>Remarque : l'énoncé écrit <span class="fx">OM = 0,35·z<sub>3</sub></span> ; d'après la figure, il s'agit de <span class="fx">OM = 0,35·x<sub>3</sub></span>.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-3</span>Déplacement vertical h</h3><div class="dem"><p>Déterminer le déplacement vertical h de M quand α<sub>3</sub> varie de +20° à −10°.</p></div><div class="corr"><p>Ordonnée de M : <span class="fx">y<sub>M</sub> = OM · sin α<sub>3</sub></span>.</p>
+<p><span class="res"><span class="fx">h = OM · [sin(20°) − sin(−10°)]</span></span></p>
+<p><span class="fx">h = 0,35 × (0,342 + 0,174) = 0,35 × 0,516 ≈ 0,180 m</span> → <span class="res">h ≈ 180 mm</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-4</span>Travail de l'utilisateur</h3><div class="dem"><p>Déterminer le travail de l'action de l'utilisateur, puis le convertir en calories (1 cal = 4,19 J).</p></div><div class="corr"><p>Force verticale constante, déplacement vertical h dans le même sens : <span class="res"><span class="fx">W = m · g · h</span></span></p>
+<p><span class="fx">W = 588,6 × 0,180 ≈ 106 J</span> → <span class="res">W ≈ 106 J</span></p>
+<p><span class="fx">W = 106 / 4,19 ≈ 25,3 cal</span> → <span class="res">W ≈ 25 cal</span> (l'énoncé retient 24 cal pour la suite).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-5</span>Dissipation dans le vérin</h3><div class="dem"><p>Expliquer par quel phénomène le travail de l'utilisateur est dissipé en chaleur dans le vérin amortisseur.</p></div><div class="corr"><p>Quand la tige s'enfonce, l'huile (ou l'air) du vérin est forcée à travers une restriction de faible section. Les <strong>frottements visqueux</strong> du fluide (laminage) transforment l'énergie mécanique en <span class="res">chaleur</span> : c'est l'effet Joule mécanique de l'amortisseur. C'est pourquoi le vérin chauffe (exigence 3.1.2 « Protection brûlures »).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-6</span>Écart avec l'expérience</h3><div class="dem"><p>Quantifier l'écart entre l'énergie mesurée et le travail calculé, puis le justifier à partir des hypothèses.</p></div><div class="corr"><p>Expérience : <span class="fx">2,7 kcal / 100 appuis = 2 700 / 100 = 27 cal</span> par appui.</p>
+<p><span class="fx">ε = (27 − 24) / 24 ≈ 0,125</span> → <span class="res">écart ≈ +12,5 %</span> (environ 7 % avec 25,3 cal).</p>
+<p>Justification par les hypothèses : les liaisons ne sont pas parfaites (frottements dans les pivots) ; le poids de la pédale et de l'amortisseur n'est pas nul ; le poids n'est pas entièrement transmis à la pédale (appui sur les mains, l'autre pied) ; la poussée de l'utilisateur, avec ses accélérations, dépasse le simple poids ; les pièces se déforment légèrement.</p></div></section>
+
+<h2>Partie II – Modification : mesure de l'effort</h2>
+
+<section class="q"><h3><span class="num">Question 2-1</span>Intérêt de la mesure de pression</h3><div class="dem"><p>Indiquer ce qu'apporte la mesure de pression dans les vérins par rapport au stepper classique.</p></div><div class="corr"><p>La pression est proportionnelle à l'effort sur la pédale, donc au poids de l'utilisateur. Mesurer cette pression permet de calculer l'<strong>énergie réellement dépensée</strong> à chaque marche (effort × déplacement), au lieu d'appliquer un coefficient fixe au nombre de marches. Le résultat tient compte de la masse de l'utilisateur et de l'intensité de l'effort.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2-2</span>Équation du capteur et numérisation</h3><div class="dem"><p>Exprimer V<sub>p</sub>(P), puis calculer V<sub>p</sub> et NV<sub>p</sub> pour P = 0,6 MPa.</p></div><div class="corr"><p>Droite passant par (0 MPa ; 0,5 V) et (1 MPa ; 4,5 V) : pente <span class="fx">(4,5 − 0,5) / 1 = 4 V/MPa</span>.</p>
+<p><span class="res"><span class="fx">V<sub>p</sub> = 0,5 + 4 · P</span> (V, P en MPa)</span></p>
+<p><span class="fx">V<sub>p</sub> = 0,5 + 4 × 0,6 = 2,9 V</span> → <span class="res">V<sub>p</sub> = 2,9 V</span></p>
+<p><span class="fx">NV<sub>p</sub> = V<sub>p</sub> × (2<sup>10</sup> − 1) / V<sub>ref</sub> = 2,9 × 1 023 / 5 ≈ 593,3</span> → <span class="res">NV<sub>p</sub> = 593</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 2-3</span>Localisation des phases</h3><div class="dem"><p>Placer approximativement les phases ① à ⑥ sur le chronogramme du DR1.</p></div><div class="corr"><table>
+<tr><th>Phase</th><th>Instants (1<sup>re</sup> marche)</th></tr>
+<tr><td>① attente d'une pression &gt; 0</td><td>de 0 à ≈ 0,85 s</td></tr>
+<tr><td>② temporisation de 200 ms</td><td>de ≈ 0,85 s à ≈ 1,05 s</td></tr>
+<tr><td>③ marche + 1, affichage</td><td>≈ 1,05 s</td></tr>
+<tr><td>④ mesure de NVp, calcul de l'énergie</td><td>≈ 1,05 s (pression établie à 0,8 MPa)</td></tr>
+<tr><td>⑤ cumul et affichage de l'énergie</td><td>juste après ≈ 1,05 s</td></tr>
+<tr><td>⑥ attente du retour à P = 0</td><td>de ≈ 1,05 s à ≈ 1,72 s</td></tr>
+</table>
+<p>Le cycle recommence à partir de 1,72 s (① jusqu'à ≈ 2,72 s, puis ② à ⑥ jusqu'à ≈ 3,6 s).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2-4</span>Algorithme Stepper_Modifié</h3><div class="dem"><p>Compléter l'algorithme du DR1.</p></div><div class="corr"><pre>algorithme Stepper_Modifié
+var   marche : entier, energie : réel
+const coeff = 0.2
+début
+   lire NVp ← entree An0
+   tant que NVp = 0 faire
+      lire NVp ← entree An0
+   fin tant que
+   attendre 200 ms                         # ②
+   marche ← marche + 1                     # ③
+   afficher marche
+   lire NVp ← entree An0                   # ④
+   energie ← energie + NVp*coeff
+   afficher energie                        # ⑤
+   tant que NVp > 0 faire                  # ⑥
+      lire NVp ← entree An0
+   fin tant que
+fin</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 2-5</span>Intérêt de la masse</h3><div class="dem"><p>Conclure sur l'intérêt de prendre en compte la masse de l'utilisateur pour estimer les calories.</p></div><div class="corr"><p>Le stepper classique affiche presque la même valeur quelle que soit la masse (540 à 560 Calories), alors que la dépense réelle croît avec elle. Le stepper modifié suit les données paramédicales : à 60 kg, <span class="fx">ε = (540 − 531) / 531 ≈ 1,7 %</span>, contre <span class="fx">(550 − 531)/531 ≈ 3,6 %</span> pour le classique. À 80 kg, il affiche 765 Calories, contre environ 728 par interpolation entre 70 et 85 kg (+5 %), alors que le classique sous-estime de 23 %. <span class="res">Prendre en compte la masse, via la mesure de pression, rend l'indication de calories nettement plus fiable.</span></p></div></section>
+
+</main>
+</body>
+</html>

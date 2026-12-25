@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 59 – Skateboard électrique</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 59 de Première sciences de l'ingénieur (Skateboard électrique) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 59 – Skateboard électrique</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03813-sujet59.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-59">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : distance parcourue après une chute</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Distance après la chute</h3><div class="dem"><p>Montrer, avec la figure 2, que la distance parcourue par le skate après la chute (à 10 s) dépasse celle de la problématique.</p></div><div class="corr"><p>Lecture de la figure 2 : position à la chute (t = 10 s) P<sub>0</sub> ≈ 43 m ; position finale P<sub>F</sub> ≈ 54,5 m.</p>
+<p><span class="res"><span class="fx">d = P<sub>F</sub> − P<sub>0</sub></span></span> → <span class="fx">d ≈ 54,5 − 43 ≈ 11,5 m</span></p>
+<p><span class="res">d ≈ 11,5 m ≫ 2 m</span> : l'exigence n'est pas respectée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Vitesse à la chute</h3><div class="dem"><p>Calculer avec la figure 2 la vitesse du skate au moment de la chute, puis conclure sur la validité du modèle multiphysique.</p></div><div class="corr"><p>Avec la figure 2 : avant la chute, la courbe est une droite, ce qui correspond à une vitesse constante. Entre 4 s (≈ 13 m) et 10 s (≈ 43 m) :</p>
+<p><span class="res"><span class="fx">V = Δx / Δt</span></span> → <span class="fx">V ≈ (43 − 13) / (10 − 4) = 5,0 m·s<sup>−1</sup></span></p>
+<p>Avec le modèle : <span class="fx">ω<sub>roue</sub> = ω<sub>m</sub>·15/65 = 225 × 0,2308 ≈ 51,9 rad·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">V = ω<sub>roue</sub> · D/2</span></span> → <span class="fx">V = 51,9 × 0,098 ≈ 5,09 m·s<sup>−1</sup></span></p>
+<p><span class="fx">Écart ≈ (5,09 − 5,0)/5,0 ≈ 2 %</span> : <span class="res">le modèle est valide</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Courant de freinage</h3><div class="dem"><p>Exprimer, avec la figure 4, le courant I en fonction de E, R et R<sub>CHARGE</sub>.</p></div><div class="corr"><p>Loi des mailles : <span class="fx">E = R·I + R<sub>CHARGE</sub>·I</span>, donc :</p>
+<p><span class="res"><span class="fx">I = E / (R + R<sub>CHARGE</sub>)</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Influence de R<sub>CHARGE</sub></h3><div class="dem"><p>Montrer, avec la relation entre C<sub>FREINAGE</sub> et I et la réponse précédente, que le couple résistant augmente quand R<sub>CHARGE</sub> diminue.</p></div><div class="corr"><p><span class="fx">C<sub>FREINAGE</sub> = k·I</span>, donc :</p>
+<p><span class="res"><span class="fx">C<sub>FREINAGE</sub> = k·E / (R + R<sub>CHARGE</sub>)</span></span></p>
+<p>À vitesse donnée (E = k·ω fixé), le dénominateur diminue quand R<sub>CHARGE</sub> diminue : <span class="res">le couple de freinage augmente</span>. La valeur maximale est atteinte en court-circuit (R<sub>CHARGE</sub> = 0).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Choix de R<sub>CHARGE</sub></h3><div class="dem"><p>Déterminer la valeur maximale de R<sub>CHARGE</sub> qui respecte le cahier des charges, puis conclure pour la valeur normalisée de 0,15 Ω.</p></div><div class="corr"><p>Il faut <span class="fx">P<sub>F</sub> − P<sub>0</sub> = a·R<sub>CHARGE</sub> ≤ 2 m</span>, d'où :</p>
+<p><span class="res"><span class="fx">R<sub>CHARGE,max</sub> = 2 / a</span></span> → <span class="fx">R<sub>CHARGE,max</sub> = 2 / 12,87 ≈ 0,155 Ω</span></p>
+<p>Avec 0,15 Ω : <span class="fx">d = 12,87 × 0,15 ≈ 1,93 m &lt; 2 m</span>.</p>
+<p><span class="res">La valeur de 0,15 Ω permet de respecter le cahier des charges</span>, mais la marge est faible : environ 7 cm.</p></div></section>
+
+<h2>Partie II – Commande : limiter la vitesse et l'accélération</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Écarts avec le cahier des charges</h3><div class="dem"><p>Quantifier, avec les figures 6 et 7, les écarts entre la vitesse et l'accélération maximales actuelles et les performances souhaitées, puis conclure sur la nécessité de modifier le skateboard.</p></div><div class="corr"><p>Relevés : <span class="res">V<sub>max</sub> ≈ 6,4 m·s<sup>−1</sup></span> (figure 7) et <span class="res">a<sub>max</sub> ≈ 3,75 m·s<sup>−2</sup></span> (figure 6, pic au démarrage).</p>
+<p><span class="res"><span class="fx">ε = (valeur mesurée − valeur souhaitée) / valeur souhaitée</span></span></p>
+<p>Vitesse : <span class="fx">ε<sub>V</sub> = (6,4 − 4) / 4 = +60 %</span>, soit 2,4 m·s<sup>−1</sup> de trop.</p>
+<p>Accélération : <span class="fx">ε<sub>a</sub> = (3,75 − 2) / 2 ≈ +88 %</span>, soit 1,75 m·s<sup>−2</sup> de trop.</p>
+<p><span class="res">Les deux performances dépassent nettement le cahier des charges : il faut brider le skateboard.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Énergies et grandeurs de la chaîne de puissance</h3><div class="dem"><p>Citer, pour chaque repère 1 à 5 de la chaîne de puissance, le type d'énergie ainsi que les grandeurs de flux et d'effort correspondantes.</p></div><div class="corr"><table>
+<tr><th>Repère</th><th>Énergie</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>1 – batterie → variateur</td><td>électrique (continue)</td><td>tension U (V)</td><td>courant I (A)</td></tr>
+<tr><td>2 – variateur → moteur</td><td>électrique (hachée)</td><td>tension V<sub>moteur</sub> (V)</td><td>courant I (A)</td></tr>
+<tr><td>3 – moteur → poulies</td><td>mécanique de rotation</td><td>couple C<sub>m</sub> (N·m)</td><td>vitesse ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>4 – poulies → roue</td><td>mécanique de rotation</td><td>couple C<sub>r</sub> (N·m)</td><td>vitesse ω<sub>r</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>5 – roue → sol</td><td>mécanique de translation</td><td>force F (N)</td><td>vitesse V (m·s<sup>−1</sup>)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Valeur moyenne de la tension MLI</h3><div class="dem"><p>Exprimer V<sub>moyen</sub> en fonction de V<sub>maxi</sub>, T<sub>h</sub> et T à partir de la figure 9.</p></div><div class="corr"><p>La valeur moyenne est l'aire sur une période divisée par la période :</p>
+<p><span class="fx">V<sub>moyen</sub> = (V<sub>maxi</sub>·T<sub>h</sub> + 0·(T − T<sub>h</sub>)) / T</span>, donc :</p>
+<p><span class="res"><span class="fx">V<sub>moyen</sub> = V<sub>maxi</sub> · T<sub>h</sub> / T = α·V<sub>maxi</sub></span></span>, où α est le rapport cyclique.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Limitation de la vitesse</h3><div class="dem"><p>Calculer la valeur de T<sub>h</sub> qui limite la vitesse à la valeur désirée, sachant que la vitesse est proportionnelle à V<sub>moyen</sub>.</p></div><div class="corr"><p>La vitesse est proportionnelle à V<sub>moyen</sub>, et 13,8 V donnent 6,3 m·s<sup>−1</sup>. On en déduit :</p>
+<p><span class="res"><span class="fx">V<sub>moyen</sub> = 13,8 × V<sub>souhaitée</sub> / 6,3</span></span> → <span class="fx">V<sub>moyen</sub> = 13,8 × 4 / 6,3 ≈ 8,76 V</span></p>
+<p><span class="res"><span class="fx">T<sub>h</sub> = T · V<sub>moyen</sub> / V<sub>maxi</sub></span></span> → <span class="fx">T<sub>h</sub> = 1 × 8,76 / 13,8 ≈ 0,635 ms</span></p>
+<p><span class="res">T<sub>h</sub> ≈ 0,63 ms</span>, soit un rapport cyclique d'environ 63 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Rampe de démarrage</h3><div class="dem"><p>Justifier la valeur de 8,76 V proposée comme maximum de V<sub>moyen</sub>, puis calculer t<sub>a</sub> et V<sub>delta</sub> à l'aide de la figure 10.</p></div><div class="corr"><p>8,76 V est la tension moyenne qui donne exactement 4 m·s<sup>−1</sup> (question II.4).</p>
+<p>La valeur finale est atteinte en 2 s, en 10 paliers identiques :</p>
+<p><span class="res"><span class="fx">t<sub>a</sub> = 2 / 10 = 0,2 s</span></span></p>
+<p><span class="res"><span class="fx">V<sub>delta</sub> = 8,76 / 10 ≈ 0,876 V</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Accélération imposée</h3><div class="dem"><p>Déterminer avec la figure 10 l'accélération imposée au skateboard, puis conclure sur sa conformité au cahier des charges.</p></div><div class="corr"><p>La vitesse passe de 0 à 4 m·s<sup>−1</sup> en 2 s, à raison de +0,4 m·s<sup>−1</sup> tous les 0,2 s :</p>
+<p><span class="res"><span class="fx">a<sub>moy</sub> = ΔV / Δt</span></span> → <span class="fx">a<sub>moy</sub> = 4 / 2 = 2 m·s<sup>−2</sup></span></p>
+<p><span class="res">a = 2 m·s<sup>−2</sup> : c'est conforme, exactement à la limite du cahier des charges.</span></p>
+<p>À chaque marche, la réponse du moteur crée un petit pic transitoire. Pour garder une marge, on peut allonger un peu la rampe, par exemple à 2,5 s.</p></div></section>
+
+</main>
+</body>
+</html>

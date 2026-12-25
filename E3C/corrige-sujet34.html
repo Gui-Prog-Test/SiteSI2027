@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 34 – Phare moto iZ-Night</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 34 de Première sciences de l'ingénieur (Phare moto iZ-Night) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 34 – Phare moto iZ-Night</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03656-sujet34.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-34">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : LED ou halogène ?</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Appareils de mesure</h3><div class="dem"><p>Indiquer les grandeurs mesurées par les blocs A et B et le nom des appareils, puis la nature des signaux observés en C.</p></div><div class="corr"><p>A est branché en parallèle sur la LED : il mesure la <span class="res">tension</span>, c'est un <span class="res">voltmètre</span>.</p>
+<p>B est branché en série dans le circuit : il mesure le <span class="res">courant</span>, c'est un <span class="res">ampèremètre</span>.</p>
+<p>La source est une batterie de 12 V : l'oscilloscope C affiche des <span class="res">signaux continus</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Efficacité lumineuse de la LED</h3><div class="dem"><p>Calculer l'efficacité lumineuse d'une LED WICOP-C.</p></div><div class="corr"><p><span class="fx">P<sub>LED</sub> = U · I = 12 × 0,9 = 10,8 W</span></p>
+<p><span class="res"><span class="fx">η<sub>lum</sub> = Φ / P</span></span></p>
+<p><span class="fx">η<sub>lum</sub> = 1 250 / 10,8 ≈ 116 lm·W<sup>−1</sup></span> → <span class="res">η<sub>LED</sub> ≈ 116 lm·W<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Câblage d'une optique</h3><div class="dem"><p>Compléter le câblage d'une optique sur le DR1, puis calculer la puissance maximale absorbée et le flux lumineux.</p></div><div class="corr"><p>Chaque LED fonctionne sous 12 V, comme la batterie : les 3 LED doivent être <span class="res">câblées en parallèle</span>, chacune directement sous 12 V. En série, chaque LED ne recevrait que 4 V.</p>
+<p>Pour une optique :</p>
+<p><span class="fx">P<sub>optique</sub> = 3 × 10,8 = 32,4 W</span> ; <span class="fx">Φ<sub>optique</sub> = 3 × 1 250 = 3 750 lm</span> → <span class="res">32,4 W et 3 750 lm</span></p>
+<p>Pour un module (2 optiques allumées au maximum) :</p>
+<p><span class="fx">P<sub>module</sub> = 2 × 32,4 = 64,8 W</span> ; <span class="fx">Φ<sub>module</sub> = 7 500 lm</span>.</p>
+<p><span class="fx">I<sub>module</sub> = P / U = 64,8 / 12 = 5,4 A</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Comparaison LED / halogène</h3><div class="dem"><p>Comparer l'efficacité énergétique du phare d'appoint iZ-Night et du phare principal.</p></div><div class="corr"><p>Halogène H4 :</p>
+<p><span class="fx">P<sub>H4</sub> = U · I = 12 × 5 = 60 W</span></p>
+<p><span class="fx">η<sub>H4</sub> = Φ / P = 1 650 / 60 = 27,5 lm·W<sup>−1</sup></span></p>
+<p><span class="fx">η<sub>LED</sub> / η<sub>H4</sub> = 115,7 / 27,5 ≈ 4,2</span> → <span class="res">la LED est environ 4,2 fois plus efficace</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Bilan énergétique</h3><div class="dem"><p>Faire le bilan énergétique d'une sortie de nuit de 3 h, avec chaque module iZ-Night allumé 1 h 15 au total.</p></div><div class="corr"><table>
+<tr><th>Source</th><th>Puissance</th><th>Durée</th><th>Énergie W = P·t</th></tr>
+<tr><td>Phare principal H4</td><td>60 W</td><td>3 h</td><td><span class="fx">60 × 3 = 180 W·h</span></td></tr>
+<tr><td>Module iZ-Night droit</td><td>64,8 W</td><td>1,25 h</td><td><span class="fx">64,8 × 1,25 = 81 W·h</span></td></tr>
+<tr><td>Module iZ-Night gauche</td><td>64,8 W</td><td>1,25 h</td><td>81 W·h</td></tr>
+<tr><td colspan="3"><strong>Total</strong></td><td><span class="res">342 W·h ≈ 1,23 MJ</span></td></tr>
+</table>
+<p>Pour produire le même flux (7 500 lm par module) avec des halogènes, il faudrait :</p>
+<p><span class="fx">P = 7 500 / 27,5 ≈ 273 W</span> par module.</p>
+<p><span class="fx">W = 2 × 273 × 1,25 ≈ 682 W·h</span>, au lieu de 162 W·h.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Conclusion</h3><div class="dem"><p>Conclure sur l'efficacité énergétique des LED et des halogènes.</p></div><div class="corr"><p>À flux égal, les LED consomment environ 4 fois moins d'énergie : 162 W·h contre ≈ 682 W·h pour les modules d'appoint. La batterie et l'alternateur de la moto sont donc moins sollicités. Pour un éclairage directionnel, une matrice de LED fixe évite aussi le moteur et les pièces mobiles d'un phare orientable. <span class="res">Le choix des LED est justifié</span>. Remplacer aussi l'ampoule H4 par des LED réduirait encore la consommation.</p></div></section>
+
+<h2>Partie II – Commande : séquence d'allumage des optiques</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Lacet du casque (figure 2)</h3><div class="dem"><p>Commenter la courbe de lacet du casque et la comparer au cahier des charges (±45°).</p></div><div class="corr"><p>De 0 à 30 s, la courbe montre des oscillations brèves (−16° à +18°) : ce sont de simples regards latéraux en ligne droite. Ensuite, le virage produit deux grandes amplitudes durables :</p>
+<ul>
+<li>≈ <span class="res">−60°</span> vers 35 s ;</li>
+<li>≈ <span class="res">+44°</span> vers 50 à 55 s.</li>
+</ul>
+<p>La valeur −60° <span class="res">sort de la plage de ±45°</span> du cahier des charges. Il faut soit élargir la plage de mesure, soit saturer la commande à 45°.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Trois comportements</h3><div class="dem"><p>Analyser les trois comportements de la figure 3 : trajectoire, direction du regard et changement de regard.</p></div><div class="corr"><p>Convention du tableau des conditions : un roulis positif correspond à un virage à gauche, un lacet positif à un regard à gauche.</p>
+<ul>
+<li><strong>Comportement 1 (5 à 25 s)</strong> : virage à gauche, roulis jusqu'à ≈ +26°. Le regard part à gauche (≈ +24°) <em>avant</em> l'inclinaison : le pilote anticipe en regardant la sortie du virage. Le regard ne change pas de direction.</li>
+<li><strong>Comportement 2 (25 à 40 s)</strong> : ligne droite, roulis ≈ 0. Le pilote jette un bref regard à gauche (≈ +15°), sans virage.</li>
+<li><strong>Comportement 3 (40 à 55 s)</strong> : virage à droite, roulis jusqu'à ≈ −17°. Le regard va d'abord à droite (≈ −13° vers 43 s), puis bascule nettement à gauche (≈ +29° vers 48 s) : <span class="res">le regard change de direction</span> pendant le virage.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Chronogramme des modules</h3><div class="dem"><p>Compléter le chronogramme du DR2 en indiquant le module optique à allumer.</p></div><div class="corr"><table>
+<tr><th>Intervalle</th><th>Module droit</th><th>Module gauche</th><th>Raison</th></tr>
+<tr><td>5 – 25 s</td><td>0</td><td><strong>1</strong></td><td>virage à gauche et regard à gauche</td></tr>
+<tr><td>25 – 40 s</td><td>0</td><td>0</td><td>ligne droite, regard dans ±15° (simple coup d'œil)</td></tr>
+<tr><td>40 – 45 s</td><td><strong>1</strong></td><td>0</td><td>virage à droite, regard à droite</td></tr>
+<tr><td>45 – 55 s</td><td>0</td><td><strong>1</strong></td><td>regard à gauche, prioritaire sur l'inclinaison</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>États logiques des optiques</h3><div class="dem"><p>Compléter le DR3 : état logique de chaque optique dans les situations proposées.</p></div><div class="corr"><table>
+<tr><th>Situation</th><th>MD1</th><th>MD2</th><th>MD3</th><th>MG1</th><th>MG2</th><th>MG3</th></tr>
+<tr><td>1. Ligne droite, regard devant</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2. Ligne droite, regard à gauche</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>3. Virage à gauche fort, regard à gauche</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>4. Virage à gauche léger, regard à droite</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p>En situation 3, le virage fort (MG2 + MG3) et le regard (MG3) concordent, et on reste à 2 optiques au maximum. En situation 4, le regard est prioritaire : on allume MD3 et non MG1.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Codes hexadécimaux</h3><div class="dem"><p>Donner les 4 mots hexadécimaux du module gauche, dans l'ordre, puis extrapoler au module droit.</p></div><div class="corr"><p>On code MG1 sur b0, MG2 sur b1 et MG3 sur b2.</p>
+<table>
+<tr><th>Cas</th><th>MG3 MG2 MG1</th><th>Code_allum</th></tr>
+<tr><td>allumer MG1</td><td>0 0 1</td><td><span class="res">0x01</span></td></tr>
+<tr><td>allumer MG1 et MG2</td><td>0 1 1</td><td><span class="res">0x03</span></td></tr>
+<tr><td>allumer MG2 et MG3</td><td>1 1 0</td><td><span class="res">0x06</span></td></tr>
+<tr><td>allumer MG3</td><td>1 0 0</td><td><span class="res">0x04</span></td></tr>
+</table>
+<p>Module droit, par analogie : MD1 → 0x01, MD1 + MD2 → 0x03, MD2 + MD3 → 0x06, MD3 → 0x04.</p>
+<p>Si les deux modules partagent un même octet, avec MD1 à MD3 sur les bits b3 à b5, les codes deviennent 0x08, 0x18, 0x30 et 0x20.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure sur l'intérêt de ce mode de fonctionnement de l'éclairage.</p></div><div class="corr"><p>La commande combine l'inclinaison de la moto et le regard du pilote, avec priorité au regard. Elle n'allume jamais plus de 2 optiques sur 9 par module. L'éclairage suit la direction réellement regardée, y compris quand le pilote anticipe. <span class="res">Les autres usagers ne sont pas éblouis</span> et la consommation reste limitée : au plus 64,8 W par module.</p></div></section>
+
+</main>
+</body>
+</html>

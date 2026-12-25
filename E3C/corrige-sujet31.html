@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 31 – Boboptic – machine à laver les lunettes</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 31 de Première sciences de l'ingénieur (Boboptic – machine à laver les lunettes) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 31 – Boboptic – machine à laver les lunettes</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03653-sujet31.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-31">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : ajout d'un rouleau essuyeur</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Exigences liées au nettoyage</h3><div class="dem"><p>Donner, à partir des diagrammes, les principales exigences liées au nettoyage des lunettes.</p></div><div class="corr"><ul>
+<li>Id 1 : laver écologiquement les lunettes.</li>
+<li>Id 1-1 : s'adapter à tous les types de lunettes (dimensions de 120 mm à 180 mm).</li>
+<li>Id 1-2 : projeter de l'eau et essuyer les lunettes, à une pression de 0,15 MPa et un débit de 3,3 L·min<sup>−1</sup> (5,5·10<sup>−5</sup> m³·s<sup>−1</sup>).</li>
+<li>Id 1-5 : se brancher sur le réseau (230 V AC, 50 Hz).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Enquête de satisfaction</h3><div class="dem"><p>Calculer le nombre de clients satisfaits et insatisfaits, puis conclure sur l'exigence de 90 % de lunettes bien nettoyées.</p></div><div class="corr"><p><span class="fx">N<sub>sat</sub> = 12 350 + 11 423 + 10 938 + 13 565 + 14 562 = 62 838</span> → <span class="res">62 838 clients satisfaits</span></p>
+<p><span class="fx">N<sub>insat</sub> = 25 735 + 24 865 + 25 762 + 28 798 + 30 562 = 135 722</span> → <span class="res">135 722 clients insatisfaits</span></p>
+<p><span class="fx">τ = N<sub>sat</sub> / (N<sub>sat</sub> + N<sub>insat</sub>) = 62 838 / 198 560 ≈ 31,6 %</span></p>
+<p><span class="fx">31,6 % ≪ 90 %</span> : <span class="res">l'exigence n'est pas satisfaite</span>. Le jet d'eau seul ne suffit pas, d'où l'idée d'ajouter un rouleau essuyeur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Liaisons et chaîne de puissance</h3><div class="dem"><p>Nommer les liaisons 3/1 et 9/1 avec leurs mobilités, donner la nature du mouvement 9/1, puis compléter la chaîne de puissance (DR1).</p></div><div class="corr"><table>
+<tr><th>Pièces</th><th>Liaison</th><th>Mobilités</th></tr>
+<tr><td>3/1</td><td>pivot d'axe parallèle à l'arbre moteur (x)</td><td>R<sub>x</sub> seulement → 1 mobilité</td></tr>
+<tr><td>9/1</td><td>pivot d'axe vertical (y)</td><td>R<sub>y</sub> seulement → 1 mobilité</td></tr>
+</table>
+<p>Mouvement de 9/1 : <span class="res">rotation d'axe vertical (y)</span>.</p>
+<p>Chaîne de puissance :</p>
+<ul>
+<li>puissance électrique → <strong>moteur 2</strong> (convertir) ;</li>
+<li>→ <strong>engrenage 3/4</strong> (modifier le mouvement) ;</li>
+<li>→ <strong>renvoi d'angle conique 7/8</strong> (transformer, diriger le mouvement) ;</li>
+<li>→ <strong>puissance mécanique de rotation du rouleau 9</strong>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Rapport de transmission et vitesse du rouleau</h3><div class="dem"><p>Calculer le rapport de transmission r et la vitesse du rouleau, puis conclure sur l'exigence de 135 tr·min<sup>−1</sup>.</p></div><div class="corr"><p>La chaîne de rotation du rouleau passe par 3 → 4, puis 7 → 8. Les pièces 4 et 7 sont sur le même arbre, et le rouleau 9 est lié à la roue 8.</p>
+<p><span class="res"><span class="fx">r = (Z<sub>3</sub> / Z<sub>4</sub>) · (Z<sub>7</sub> / Z<sub>8</sub>)</span></span></p>
+<p><span class="fx">r = (12/72) × (20/20) = 1/6 ≈ 0,167</span> → <span class="res">r = 1/6</span></p>
+<p><span class="fx">N<sub>rouleau/chariot</sub> = r · N<sub>moteur</sub> = 750 / 6 = 125 tr·min<sup>−1</sup></span> → <span class="res">N<sub>rouleau</sub> = 125 tr·min<sup>−1</sup></span></p>
+<p>Écart avec l'exigence : <span class="fx">(135 − 125) / 135 ≈ 7,4 %</span>.</p>
+<p><span class="res">Le rouleau tourne un peu trop lentement</span> : l'exigence n'est pas strictement respectée. Il faudrait modifier un nombre de dents ou la vitesse du moteur. Avec r = 0,18, on obtiendrait 135 tr·min<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Puissance utile et puissance d'entrée</h3><div class="dem"><p>Calculer la puissance mécanique P<sub>s</sub> fournie au rouleau, le rendement global et la puissance d'entrée P<sub>e</sub>.</p></div><div class="corr"><p><span class="fx">ω = 2π · N / 60 = 2π × 125 / 60 ≈ 13,09 rad·s<sup>−1</sup></span></p>
+<p><span class="fx">P<sub>s</sub> = C · ω = 0,28 × 13,09 ≈ 3,67 W</span> → <span class="res">P<sub>s</sub> ≈ 3,7 W</span></p>
+<p><span class="fx">η<sub>g</sub> = η<sub>1</sub> · η<sub>2</sub> · η<sub>3</sub> = 0,89 × 0,85 × 0,70 ≈ 0,530</span> → <span class="res">η<sub>g</sub> ≈ 53 %</span></p>
+<p><span class="fx">P<sub>e</sub> = P<sub>s</sub> / η<sub>g</sub> = 3,67 / 0,530 ≈ 6,9 W</span> → <span class="res">P<sub>e</sub> ≈ 6,9 W</span></p>
+<p>C'est moins que les 20 W du moteur : <span class="res">le moteur convient</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Apport du rouleau</h3><div class="dem"><p>Montrer que l'ajout du rouleau améliore le nettoyage.</p></div><div class="corr"><p>Le rouleau combine deux mouvements : la rotation du rouleau (≈ 125 tr·min<sup>−1</sup>) et la translation du chariot sur la crémaillère. Il balaie ainsi toute la face avant des verres, comme un chiffon après mouillage, en plus du jet d'eau. Il enlève les graisses que le jet seul laisse, ce qui explique le faible taux de satisfaction actuel (31,6 %). Le moteur est largement suffisant (6,9 W pour 20 W disponibles). <span class="res">Le système à rouleau améliore donc le nettoyage</span>, à condition d'ajuster la vitesse à 135 tr·min<sup>−1</sup>.</p></div></section>
+
+<h2>Partie II – Commande : paiement par carte magnétique</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Algorigramme et temps de traitement</h3><div class="dem"><p>Compléter l'algorigramme (DR2), puis déterminer le temps de traitement maximal (15 µs par symbole).</p></div><div class="corr"><pre>Début
+Détection carte magnétique
+Carte reconnue ?   NON → Fin
+   OUI
+Nb > 0 ?           NON → Fin
+   OUI
+Auto              (autoriser l'utilisation)
+Nb ← Nb − 1       (décompte d'un lavage)
+Mémo              (mémoriser le nouveau solde)
+Fin</pre>
+<p>Le chemin le plus long passe par 6 symboles de traitement : détection, test carte, test Nb, Auto, Nb − 1, Mémo.</p>
+<p><span class="fx">t<sub>max</sub> = 6 × 15 µs = 90 µs</span> → <span class="res">t<sub>traitement</sub> ≈ 90 µs = 0,09 ms</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Lecture des cartes A et B</h3><div class="dem"><p>Indiquer, pour chaque carte, le type de carte, le nombre de nettoyages restant et l'ID de la borne.</p></div><div class="corr"><p>Découpage de chaque piste : <span class="fx">;</span> | type (5) | nettoyages (8) | temps (6) | <span class="fx">=</span> | ville (4) | borne (13) | <span class="fx">?></span>.</p>
+<table>
+<tr><th>Carte</th><th>Type</th><th>Nettoyages restants</th><th>Ville</th><th>ID borne</th></tr>
+<tr><td>A</td><td>87402 : carte 10 nettoyages</td><td>00000005 → <strong>5</strong></td><td>4109 (Québec)</td><td>0001005406000</td></tr>
+<tr><td>B</td><td>87401 : carte 1 nettoyage</td><td>00000000 → <strong>0</strong></td><td>4006 (Las Vegas)</td><td>0001005413000</td></tr>
+</table>
+<p>Le temps restant vaut 460000 pour la carte A et 350000 pour la carte B. La carte B est épuisée : le test « Nb > 0 » refusera le lavage.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Codage de l'ID ville</h3><div class="dem"><p>Traduire l'ID ville 4109 en binaire avec l'alphabet à 5 bits.</p></div><div class="corr"><table>
+<tr><th>Caractère</th><th>4</th><th>1</th><th>0</th><th>9</th></tr>
+<tr><td>B5 B4 B3 B2 B1</td><td>00100</td><td>00001</td><td>10000</td><td>11001</td></tr>
+</table>
+<p><span class="res">4109 → 00100 00001 10000 11001</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Chronogrammes RS232</h3><div class="dem"><p>Compléter le signal logique et le signal physique (RS232) du premier octet de l'ID ville de la carte A.</p></div><div class="corr"><p>Octet transmis : 1001 0000. Le LSB part en premier, donc l'ordre d'émission est D0 → D7 = 0 0 0 0 1 0 0 1.</p>
+<table>
+<tr><th></th><th>Repos</th><th>Start</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>Stop</th><th>Repos</th></tr>
+<tr><td>Logique</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>RS232</td><td>−12 V</td><td>+12 V</td><td>+12</td><td>+12</td><td>+12</td><td>+12</td><td>−12</td><td>+12</td><td>+12</td><td>−12</td><td>−12 V</td><td>−12 V</td></tr>
+</table>
+<p>En RS232, un « 1 » logique est transmis à −12 V et un « 0 » à +12 V.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Durée de transmission</h3><div class="dem"><p>Déterminer le nombre de bits transmis pour les 40 caractères, puis la durée de transmission à 9 600 bit·s<sup>−1</sup>.</p></div><div class="corr"><p>Chaque caractère occupe <span class="fx">1 start + 8 données + 1 stop = 10 bits</span>.</p>
+<p><span class="fx">N<sub>bits</sub> = 40 × 10 = 400 bits</span> → <span class="res">400 bits</span></p>
+<p><span class="fx">t = N<sub>bits</sub> / D = 400 / 9 600 ≈ 41,7·10<sup>−3</sup> s</span> → <span class="res">t ≈ 41,7 ms</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure sur le temps de traitement et de transfert des informations de la carte.</p></div><div class="corr"><p><span class="fx">t<sub>total</sub> = t<sub>transmission</sub> + t<sub>traitement</sub> = 41,7 + 0,09 ≈ 41,8 ms</span></p>
+<p><span class="fx">41,8 ms < 50 ms</span> : <span class="res">l'exigence de rapidité est respectée</span>, avec une marge d'environ 8 ms. La transmission série représente presque tout ce temps. Un débit plus élevé, par exemple 19 200 bit·s<sup>−1</sup>, augmenterait la marge.</p></div></section>
+
+</main>
+</body>
+</html>

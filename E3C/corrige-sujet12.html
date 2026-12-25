@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 12 – Robot de manutention Effibot</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 12 de Première sciences de l'ingénieur (Robot de manutention Effibot) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 12 – Robot de manutention Effibot</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03634-sujet12.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-12">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : risque de basculement</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Grandeur physique et éléments de stabilité</h3><div class="dem"><p>Déterminer à quelle grandeur physique fait référence la problématique de non-basculement, puis les éléments structurels qui assurent la stabilité.</p></div><div class="corr"><p>La mission impose de transporter les charges « en toute sécurité ». Le non-basculement dépend de la <span class="res">position (hauteur) du centre de gravité de l'ensemble robot + charge</span>, donc de la hauteur et de la masse du chargement, et des actions mécaniques (poids, effet centrifuge) qui créent un moment de renversement.</p>
+<p>Éléments structurels qui assurent la stabilité : le <strong>châssis</strong> (dimensions S = 1 150 mm, L = 1 450 mm, charge maxi 300 kg, hauteur limite 2 800 mm) et les <strong>quatre roues</strong> qui définissent la voie e et le polygone de sustentation.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Trajectoire et mouvement en phase 2</h3><div class="dem"><p>Pour la phase 2, définir la trajectoire de G<sub>e</sub> dans R<sub>0</sub> et le mouvement du robot dans R<sub>0</sub>.</p></div><div class="corr"><p>Trajectoire de G<sub>e</sub> : <span class="res">arc de cercle de centre O<sub>1</sub> et de rayon R</span>.</p>
+<p>Mouvement du robot par rapport à R<sub>0</sub> : <span class="res">rotation d'axe (O<sub>1</sub>, y)</span>, perpendiculaire au sol (l'angle θ<sub>10</sub> varie).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Relation vitesse – vitesse angulaire et effort centrifuge</h3><div class="dem"><p>Exprimer la relation entre V<sub>Ge</sub>, θ̇<sub>10</sub> et R, puis F<sub>a</sub> en fonction de m, R et V<sub>Ge</sub>.</p></div><div class="corr"><p>Pour un point en rotation autour de O<sub>1</sub> : <span class="res"><span class="fx">V<sub>Ge</sub> = R · θ̇<sub>10</sub></span></span>, donc <span class="fx">θ̇<sub>10</sub> = V<sub>Ge</sub> / R</span>.</p>
+<p><span class="fx">F<sub>a</sub> = m · R · θ̇<sub>10</sub><sup>2</sup> = m · R · (V<sub>Ge</sub> / R)<sup>2</sup></span>, donc <span class="res"><span class="fx">F<sub>a</sub> = m · V<sub>Ge</sub><sup>2</sup> / R</span></span>.</p>
+<p>Application numérique (vitesse maxi, rayon mini) : <span class="fx">V<sub>Ge</sub> = 6 / 3,6 ≈ 1,67 m·s<sup>−1</sup></span> ; <span class="fx">F<sub>a</sub> = 430 × 1,667<sup>2</sup> / 1,2 ≈ 995 N</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Hypothèse de problème plan et inventaire des actions</h3><div class="dem"><p>Exprimer les conditions de l'étude plane, puis faire l'inventaire des actions extérieures à {S} sous forme de torseurs.</p></div><div class="corr"><p>Conditions de l'étude dans le plan (O, x<sub>e</sub>, y<sub>e</sub>) : le robot et son chargement sont <strong>symétriques</strong> par rapport à ce plan (G<sub>e</sub> et G<sub>c</sub> dans le plan), et toutes les actions mécaniques ont leurs résultantes dans ce plan (actions des deux roues d'un même côté regroupées en A et en B).</p>
+<p>Inventaire (torseurs exprimés au point d'application, dans la base (x<sub>e</sub>, y<sub>e</sub>, z)) :</p>
+<ul>
+<li>Poids du robot : <span class="fx">{P<sub>e</sub>} = {−m<sub>e</sub>·g·y<sub>e</sub> ; 0}<sub>Ge</sub></span> ;</li>
+<li>Poids du chargement : <span class="fx">{P<sub>c</sub>} = {−m<sub>c</sub>·g·y<sub>e</sub> ; 0}<sub>Gc</sub></span> ;</li>
+<li>Effets d'inertie (vers l'extérieur du virage) : <span class="fx">{F<sub>ae</sub>} = {−m<sub>e</sub>·V<sup>2</sup>/R · x<sub>e</sub> ; 0}<sub>Ge</sub></span> et <span class="fx">{F<sub>ac</sub>} = {−m<sub>c</sub>·V<sup>2</sup>/R · x<sub>e</sub> ; 0}<sub>Gc</sub></span> ;</li>
+<li>Action du sol en A : <span class="fx">{A<sub>0→S</sub>} = {X<sub>A</sub>·x<sub>e</sub> + Y<sub>A</sub>·y<sub>e</sub> ; 0}<sub>A</sub></span> ;</li>
+<li>Action du sol en B : <span class="fx">{B<sub>0→S</sub>} = {X<sub>B</sub>·x<sub>e</sub> + Y<sub>B</sub>·y<sub>e</sub> ; 0}<sub>B</sub></span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Limite de basculement</h3><div class="dem"><p>Indiquer la valeur de Y<sub>B</sub> à la limite du basculement, puis en déduire le rayon du virage R.</p></div><div class="corr"><p>À la limite du basculement, la roue intérieure B décolle : <span class="res">Y<sub>B</sub> = 0</span>.</p>
+<p>Sur la figure 7, Y<sub>B</sub> s'annule pour <span class="res">R ≈ 0,7 m</span>.</p>
+<p>Vérification avec l'équation 1 (Y<sub>B</sub> = 0, h<sub>c</sub> = 1 m) : <span class="fx">R = 2 · V<sup>2</sup> · (h<sub>e</sub>·m<sub>e</sub> + h<sub>c</sub>·m<sub>c</sub>) / (e · g · (m<sub>e</sub> + m<sub>c</sub>))</span>.</p>
+<p><span class="fx">R = 2 × 1,667<sup>2</sup> × (0,4 × 130 + 1 × 300) / (0,66 × 9,81 × 430) = 5,556 × 352 / 2 784 ≈ 0,70 m</span>.</p>
+<p>Le rayon mini du robot (1,2 m) est supérieur à 0,7 m : avec h<sub>c</sub> = 1 m, il n'y a pas de basculement.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Hauteur limite du chargement</h3><div class="dem"><p>Avec un chargement homogène et l'équation 2, déterminer la hauteur limite H<sub>limite</sub>, puis conclure à l'aide du bloc « Châssis ».</p></div><div class="corr"><p>Équation 2 avec R = 1,2 m (rayon mini) et V = 1,667 m·s<sup>−1</sup> :</p>
+<p><span class="fx">h<sub>c</sub> = −h<sub>e</sub> · m<sub>e</sub>/m<sub>c</sub> + R·e·g / (2·V<sup>2</sup>) · (1 + m<sub>e</sub>/m<sub>c</sub>)</span></p>
+<p><span class="fx">h<sub>c</sub> = −0,4 × 130/300 + (1,2 × 0,66 × 9,81) / (2 × 2,778) × (1 + 130/300) = −0,173 + 1,399 × 1,433 ≈ 1,83 m</span>.</p>
+<p>Chargement homogène : son centre de gravité est à mi-hauteur de la charge posée sur le plateau, <span class="fx">h<sub>c</sub> = h<sub>p</sub> + H<sub>charge</sub>/2</span>, donc <span class="fx">H<sub>charge</sub> = 2 · (h<sub>c</sub> − h<sub>p</sub>) = 2 × (1,83 − 0,55) ≈ 2,56 m</span>.</p>
+<p>Hauteur limite mesurée depuis le sol : <span class="fx">H<sub>limite</sub> = h<sub>p</sub> + H<sub>charge</sub> = 0,55 + 2,56 ≈ 3,11 m</span> → <span class="res">H<sub>limite</sub> ≈ 3,1 m (charge de 2,56 m sur le plateau)</span></p>
+<p>Le constructeur limite la hauteur à 2 800 mm < 3 110 mm : <span class="res">pas de risque de basculement</span> en virage à vitesse maximale, avec une marge d'environ 0,3 m.</p></div></section>
+
+<h2>Partie II – Commande : détection du patinage</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Périodes et nombres d'impulsions</h3><div class="dem"><p>Mesurer les périodes des signaux (1 ms/div), puis en déduire Ng et Nd sur 2 s.</p></div><div class="corr"><p>Roue droite : <span class="fx">T<sub>d</sub> ≈ 8 div × 1 ms = 8 ms</span> → <span class="fx">f<sub>d</sub> = 1 / T<sub>d</sub> = 1 / 0,008 = 125 Hz</span>.</p>
+<p>Roue gauche : <span class="fx">T<sub>g</sub> ≈ 7,25 div × 1 ms ≈ 7,25 ms</span> → <span class="fx">f<sub>g</sub> = 1 / 0,00725 ≈ 138 Hz</span>.</p>
+<p>Sur une fenêtre Δt = 2 s : <span class="fx">N = f · Δt</span>.</p>
+<ul>
+<li><span class="fx">N<sub>d</sub> = 125 × 2 = 250</span> → <span class="res">N<sub>d</sub> = 250 impulsions</span> (une roue dentée de 250 dents : exactement un tour) ;</li>
+<li><span class="fx">N<sub>g</sub> = 138 × 2 ≈ 276</span> → <span class="res">N<sub>g</sub> ≈ 276 impulsions</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Contexte de déplacement</h3><div class="dem"><p>Déterminer le contexte de déplacement (ligne droite, virage à droite, à gauche).</p></div><div class="corr"><p>Les deux périodes sont différentes : ce n'est <strong>pas une ligne droite</strong>. La roue gauche tourne plus vite (<span class="fx">T<sub>g</sub> < T<sub>d</sub></span>) : elle est à l'extérieur du virage, le robot tourne donc du côté de la roue droite → <span class="res">virage à droite</span>.</p>
+<p>Attention : dans les relations de la page 8 de l'énoncé (« virage à droite »), c'est la roue droite qui a le plus grand rayon. Avec cette convention, le relevé correspondrait à un virage à gauche. L'essentiel est d'argumenter à partir de la roue la plus rapide, qui est la roue extérieure.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Amplitude du signal et pont diviseur</h3><div class="dem"><p>Déterminer l'amplitude du signal du capteur, puis calculer R<sub>2</sub> pour obtenir 5 V en entrée du microcontrôleur.</p></div><div class="corr"><p>Le niveau haut est à 2 divisions de 0 V : <span class="fx">U<sub>capteur</sub> = 2 × 5 = 10 V</span> → <span class="res">amplitude 10 V</span>.</p>
+<p>Pont diviseur (courant d'entrée nul) : <span class="fx">U<sub>µC</sub> = U<sub>capteur</sub> · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span>.</p>
+<p>On isole R<sub>2</sub> : <span class="fx">R<sub>2</sub> = R<sub>1</sub> · U<sub>µC</sub> / (U<sub>capteur</sub> − U<sub>µC</sub>) = 10 × 5 / (10 − 5) = 10 kΩ</span> → <span class="res">R<sub>2</sub> = 10 kΩ</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Fonctions Verif_Rapp_Reel et Mesure_Vit_Rg_Rd</h3><div class="dem"><p>Compléter DR1 et DR2.</p></div><div class="corr"><p>Une impulsion = 1/250 de tour ; les impulsions sont comptées pendant 2 s : <span class="fx">ω = 2π · (N / 250) / 2 = π · N / 250</span> (rad·s<sup>−1</sup>).</p>
+<pre>Fonction Verif_Rapp_Reel(Nd,Ng):
+    Vit_rd = pi*Nd/250
+    Vit_rg = pi*Ng/250
+    Rapp_Vit_Reel = Vit_rd/Vit_rg
+    Retourner (Rapp_Vit_Reel)</pre>
+<p>Rapport théorique droite / gauche, avec e = 0,66 m et les relations de la page 8 :</p>
+<pre>Fonction Mesure_Vit_Rg_Rd(Cons_Vit,Sens_Rot,Ray_courb):
+    Si Sens_Rot est égal à "D" : Alors
+        Rapp_Vit_Th = (2*Ray_courb + 0.66)/(2*Ray_courb - 0.66)
+    Sinon :
+        Rapp_Vit_Th = (2*Ray_courb - 0.66)/(2*Ray_courb + 0.66)
+    Retourner Rapp_Vit_Th</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Fonction Detect_gliss</h3><div class="dem"><p>Compléter l'algorithme, puis déterminer le message retourné pour Rapp_Vit_Th = 1,055 et Rapp_Vit_Reel = 1,078.</p></div><div class="corr"><pre>SI abs((Rapp_Vit_Th - Rapp_Vit_Reel)/Rapp_Vit_Th) > 0.05 ALORS
+    Etat_Gliss = "Attention, risque de patinage"
+SINON
+    Etat_Gliss = "pas de patinage"
+FIN SI</pre>
+<p><span class="fx">écart = (valeur théorique − valeur mesurée) / valeur théorique = (1,055 − 1,078) / 1,055 ≈ −0,022</span>, soit <span class="fx">|écart| ≈ 2,2 % < 5 %</span> → <span class="res">« pas de patinage »</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Conclusion</h3><div class="dem"><p>Conclure sur la capacité de la gestion informatique à éviter le patinage et à mettre en place une boucle de rétroaction.</p></div><div class="corr"><p>Les capteurs inductifs (250 impulsions par tour) mesurent la vitesse réelle de chaque roue. Le programme compare le rapport réel au rapport théorique imposé par le rayon de courbure. <span class="res">Le système sait donc détecter un patinage</span>.</p>
+<p>Cette mesure peut servir de retour dans une <strong>boucle de rétroaction</strong> : en cas d'écart de plus de 5 %, on corrige la consigne des moteurs (ou on réduit la vitesse). Limite : une mesure toutes les 2 s est lente ; une fenêtre plus courte rendrait la correction plus réactive.</p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 28 – Pergola bioclimatique</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 28 de Première sciences de l'ingénieur (Pergola bioclimatique) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 28 – Pergola bioclimatique</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03650-sujet28.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-28">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : manœuvre des lames par vent de 30 km/h</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Action du vent sur une lame</h3><div class="dem"><p>Calculer la norme de l'action du vent sur une lame, puis écrire le torseur correspondant au point C<sub>p</sub>.</p></div><div class="corr"><p>Surface exposée (lame verticale) : <span class="fx">S = 0,190 × 4 = 0,76 m²</span> ; vitesse <span class="fx">V = 30 / 3,6 ≈ 8,33 m·s<sup>−1</sup></span>.</p>
+<p><span class="fx">F = ½ · ρ · S · C<sub>x</sub> · V² = 0,5 × 1,225 × 0,76 × 1 × 8,33² ≈ 32,3 N</span> → <span class="res">‖F<sub>vent→lame</sub>‖ ≈ 32,3 N</span></p>
+<p>Le vent est dirigé selon −x :</p>
+<p><span class="res"><span class="fx">{τ(vent→lame)} = { −32,3  0 ; 0  0 ; 0  0 }<sub>C<sub>p</sub></sub></span> dans (x, y, z)</span> (N et N·m). <em>L'énoncé écrit « pesanteur » dans le nom du torseur ; il s'agit bien de l'action du vent.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Hypothèse et moment maximal</h3><div class="dem"><p>Commenter l'hypothèse d'une action identique du vent sur toutes les lames, puis calculer le moment maximal en A.</p></div><div class="corr"><p>L'hypothèse est défavorable, donc sûre : en réalité, les premières lames abritent les suivantes (effet de masque), et le vent n'est ni uniforme ni toujours perpendiculaire. L'action réelle sur la plupart des lames est donc plus faible.</p>
+<p>C<sub>p</sub> est au milieu de [AB] : <span class="fx">d = AB / 2 = 0,095 m</span>.</p>
+<p><span class="fx">‖M<sub>A</sub>‖ = d · F = 0,095 × 32,3 ≈ 3,07 N·m</span> → <span class="res">‖M<sub>A</sub>(vent→lame)‖<sub>max</sub> ≈ 3,1 N·m</span> (soit <span class="fx">25 × 3,07 ≈ 77 N·m</span> pour les 25 lames).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Énergies et rendement du réducteur</h3><div class="dem"><p>Donner la nature des énergies en entrée et en sortie du moteur, puis calculer le rendement η<sub>red</sub> du réducteur.</p></div><div class="corr"><p>Entrée : <span class="res">énergie électrique</span> (U, I). Sortie : <span class="res">énergie mécanique de rotation</span> (C, ω).</p>
+<p>Trois étages en série : <span class="fx">η<sub>red</sub> = η³ = 0,92³ ≈ 0,779</span> → <span class="res">η<sub>red</sub> ≈ 0,78</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Vitesse et couple du moteur</h3><div class="dem"><p>Calculer la vitesse angulaire moyenne ω<sub>m,moy</sub> et le couple moyen C<sub>m,moy</sub> du moteur.</p></div><div class="corr"><p>Sortie : <span class="fx">ω<sub>moy</sub> = 2π · N<sub>moy</sub> / 60 = 2π × 9 / 60 ≈ 0,942 rad·s<sup>−1</sup></span>.</p>
+<p>Rapport global : <span class="fx">r<sub>g</sub> = (1/7)³ = 1/343</span>, donc <span class="fx">ω<sub>m</sub> = ω<sub>moy</sub> / r<sub>g</sub> = 343 × 0,942 ≈ 323 rad·s<sup>−1</sup></span> → <span class="res">ω<sub>m,moy</sub> ≈ 323 rad·s<sup>−1</sup></span> (≈ 3 087 tr·min<sup>−1</sup>).</p>
+<p><span class="fx">C<sub>moy</sub> = C<sub>vent,moy</sub> + C<sub>pes,moy</sub> = 38 + 70 = 108 N·m</span>.</p>
+<p><span class="fx">C<sub>m</sub>·ω<sub>m</sub>·η<sub>red</sub> = C<sub>moy</sub>·ω<sub>moy</sub></span>, donc <span class="res"><span class="fx">C<sub>m</sub> = C<sub>moy</sub> · r<sub>g</sub> / η<sub>red</sub></span></span></p>
+<p><span class="fx">C<sub>m</sub> = 108 / (343 × 0,779) ≈ 0,404 N·m</span> → <span class="res">C<sub>m,moy</sub> ≈ 0,40 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Puissance électrique et courant</h3><div class="dem"><p>Déterminer la puissance électrique absorbée, puis le courant moyen sous 48 V.</p></div><div class="corr"><p><span class="fx">P<sub>méca</sub> = C<sub>m</sub> · ω<sub>m</sub> = 0,404 × 323 ≈ 130,7 W</span></p>
+<p><span class="fx">P<sub>élec</sub> = P<sub>méca</sub> / η<sub>moteur</sub> = 130,7 / 0,55 ≈ 238 W</span> → <span class="res">P<sub>élec,moy</sub> ≈ 238 W</span></p>
+<p><span class="fx">I<sub>moy</sub> = P<sub>élec</sub> / U<sub>moy</sub> = 238 / 48 ≈ 4,95 A</span> → <span class="res">I<sub>moy</sub> ≈ 5,0 A</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Point de fonctionnement</h3><div class="dem"><p>Placer le point de fonctionnement sur la caractéristique du moteur (DR1) et conclure.</p></div><div class="corr"><p>Point : <span class="res">(≈ 3 090 tr·min<sup>−1</sup> ; ≈ 5,0 A)</span>. À cette vitesse, la limite de la zone normale vaut environ 5,5 A (partie courbe, entre 8 A à ≈ 2 400 tr·min<sup>−1</sup> et ≈ 5 A à 4 000 tr·min<sup>−1</sup>).</p>
+<p>Le point est <strong>dans la zone de fonctionnement normal</strong>, mais proche de sa limite : <span class="res">le moteur peut manœuvrer les lames par vent de 30 km·h<sup>−1</sup></span>, avec une faible marge.</p></div></section>
+
+<h2>Partie II – Commande : mise en sécurité par grand vent</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>États de l'ILS et fréquence</h3><div class="dem"><p>Compléter l'état de l'ILS pour les 8 positions de l'aimant, puis en déduire la fréquence de V<sub>ils</sub> pour 50,26 rad·s<sup>−1</sup>.</p></div><div class="corr"><p>L'ILS se ferme quand ses deux lames sont face à deux pôles différents (N et S).</p>
+<table>
+<tr><th>Position</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+<tr><td>ILS</td><td>fermé</td><td>ouvert</td><td>fermé</td><td>ouvert</td><td>fermé</td><td>ouvert</td><td>fermé</td><td>ouvert</td></tr>
+</table>
+<p>Dans les positions diagonales, l'ILS est face à deux pôles identiques, donc il reste ouvert. Il y a donc <span class="res">4 fermetures par tour</span>.</p>
+<p><span class="fx">n = ω / (2π) = 50,26 / (2π) = 8 tr·s<sup>−1</sup></span> ; <span class="fx">f = 4 · n = 4 × 8 = 32 Hz</span> → <span class="res">f<sub>Vils</sub> = 32 Hz</span></p>
+<p>Vérification avec le tableau : à 0,5 m·s<sup>−1</sup>, <span class="fx">ω = 16,32 rad·s<sup>−1</sup></span>, donc <span class="fx">f = 4 × 16,32 / (2π) ≈ 10,39 Hz</span> ✓.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Vitesse de rotation de la girouette</h3><div class="dem"><p>Compléter la ligne « vitesse de rotation de la girouette » du tableau 1.</p></div><div class="corr"><p><span class="fx">ω = 14,64 · V<sub>vent</sub> + 9</span></p>
+<table>
+<tr><th>V<sub>vent</sub> (m·s<sup>−1</sup>)</th><th>0,5</th><th>5</th><th>10</th><th>12,5</th><th>40</th></tr>
+<tr><td>ω (rad·s<sup>−1</sup>)</td><td>16,32</td><td>82,2</td><td>155,4</td><td>192,0</td><td>594,6</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Sortie du CAN</h3><div class="dem"><p>Compléter la ligne N<sub>vent</sub> du tableau 1 (10 bits, V<sub>ref</sub> = 5 V).</p></div><div class="corr"><p><span class="fx">q = V<sub>ref</sub> / 2<sup>n</sup> = 5 / 1 024 ≈ 4,883 mV</span> ; <span class="fx">N<sub>vent</sub> = V / q</span> (partie entière).</p>
+<table>
+<tr><th>Tension (V)</th><th>0,05</th><th>0,5</th><th>1</th><th>1,25</th><th>4</th></tr>
+<tr><td>N<sub>vent</sub></td><td>10</td><td>102</td><td>204</td><td>256</td><td>819</td></tr>
+</table>
+<p>Seuil 1 → N = 204 ; seuil 2 → N = 256.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Intérêt de la moyenne glissante</h3><div class="dem"><p>Expliquer l'intérêt de calculer la moyenne des 10 dernières valeurs de N<sub>vent</sub>.</p></div><div class="corr"><p>La moyenne glissante <strong>filtre</strong> la mesure. Une rafale brève ou un parasite ne suffit pas à déclencher une mise en sécurité : il faut une vitesse de vent élevée en moyenne. Elle évite des manœuvres répétées et inutiles (usure du moteur, consommation, bruit) quand le vent oscille autour du seuil.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Conclusion</h3><div class="dem"><p>Conclure sur la chaîne d'information du vent et l'algorigramme de mise en sécurité.</p></div><div class="corr"><p>La chaîne transforme la vitesse du vent en fréquence (ILS), puis en tension, puis en nombre N<sub>vent</sub>. Elle est quasi linéaire sur toute la plage mesurable (0,5 à 40 m·s<sup>−1</sup>). L'algorigramme combine trois protections : la moyenne glissante, deux seuils différents (fermeture au-delà de 12,5 m·s<sup>−1</sup> soit N &gt; 256, retour sous 10 m·s<sup>−1</sup> soit N &lt; 204 : <strong>hystérésis</strong>) et une temporisation avant la remise en position. <span class="res">Les deux remplissent bien leur fonction</span> : la pergola se protège sans manœuvres répétées.</p>
+<p><em>Remarque : la partie I évoque un repliement au-delà de 30 km·h<sup>−1</sup> (8,3 m·s<sup>−1</sup>), alors que les seuils de la partie II valent 36 et 45 km·h<sup>−1</sup>. Il faudrait harmoniser ces valeurs.</em></p></div></section>
+
+</main>
+</body>
+</html>

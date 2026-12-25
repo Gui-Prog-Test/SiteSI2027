@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Système de propulsion électrique pour fauteuil roulant (Solo+) (Métropole 2025 — sujet 3, jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Système de propulsion électrique pour fauteuil roulant (Solo+), Métropole 2025 — sujet 3, jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2025 — sujet 3, jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Système de propulsion électrique pour fauteuil roulant (Solo+)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2025-metropole-sujet3.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Autonomie du fauteuil</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Couple de résistance au roulement</h3><div class="dem"><p>Donner la relation de C<sub>r</sub> dans le modèle et sa valeur.</p></div><div class="corr"><p>Le modèle multiplie la masse, g et le paramètre de résistance au roulement δ = 0,02 m :</p>
+<p><span class="res"><span class="fx">C<sub>r</sub> = m·g·δ</span></span> <span class="nw">→ <span class="fx">C<sub>r</sub> = 200 × 9,81 × 0,02 ≈ 39,2 N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Gains K3 et K4</h3><div class="dem"><p>Donner K<sub>3</sub>, K<sub>4</sub> et justifier le bloc « rayon roue ».</p></div><div class="corr"><p><span class="fx">F<sub>air</sub> = ½·ρ·S·C<sub>x</sub>·V²</span> ⇒ <span class="res">K<sub>3</sub> = 0,5</span>.</p>
+<p>La vitesse arrive en km·h<sup>−1</sup> et doit être convertie en m·s<sup>−1</sup> : <span class="res"><span class="fx">K<sub>4</sub> = 1 / 3,6 ≈ 0,278</span></span>.</p>
+<p>Le bloc « rayon roue » transforme la force de traînée en couple résistant sur l'axe de la roue : <span class="fx">C = F<sub>air</sub> × R</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Puissance maximale consommée</h3><div class="dem"><p>Calculer P<sub>a max</sub> d'un moteur (η = 90 %).</p></div><div class="corr"><p>Figure 7 : <span class="fx">P<sub>u max</sub> ≈ 59 W</span>, à la fin de l'accélération.</p>
+<p><span class="res"><span class="fx">P<sub>a</sub> = P<sub>u</sub> / η</span></span> <span class="nw">→ <span class="fx">P<sub>a max</sub> = 59 / 0,9 ≈ 66 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Énergie d'un cycle</h3><div class="dem"><p>Calculer l'énergie de chaque phase et montrer que les deux moteurs consomment 1,29 Wh.</p></div><div class="corr"><p>Accélération (0 → 5 s, triangle) : <span class="fx">E<sub>1</sub> = ½ × 59 × 5 = 147,5 J</span></p>
+<p>Vitesse constante (5 → 55 s) : <span class="fx">E<sub>2</sub> = 38 × 50 = 1 900 J</span></p>
+<p>Décélération (55 → 60 s, triangle) : <span class="fx">E<sub>3</sub> = ½ × 16 × 5 = 40 J</span></p>
+<p><span class="res"><span class="fx">E = 2 × (E<sub>1</sub> + E<sub>2</sub> + E<sub>3</sub>) / η</span></span> <span class="nw">→ <span class="fx">E = 2 × 2 087,5 / 0,9 ≈ 4 639 J = 4 639 / 3 600 ≈ 1,29 Wh</span></span></p>
+<p><i>Le corrigé officiel écrit /0,92, mais son résultat (4 640 J) correspond bien à η = 0,9.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Trajet de 15 km à 6 km/h</h3><div class="dem"><p>Calculer la durée puis l'énergie consommée (200 W pour les deux moteurs).</p></div><div class="corr"><p><span class="res"><span class="fx">t = d / V</span></span> <span class="nw">→ <span class="fx">t = 15 / 6 = 2,5 h</span></span></p>
+<p><span class="res"><span class="fx">E = P·t</span></span> <span class="nw">→ <span class="fx">E = 200 × 2,5 = 500 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Énergie des batteries</h3><div class="dem"><p>Conclure sur l'exigence 1.4 (15 km).</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>batt</sub> = 2 × U × Q</span></span> <span class="nw">→ <span class="fx">E<sub>batt</sub> = 2 × 28,8 × 16 ≈ 921,6 Wh</span></span></p>
+<p><span class="fx">921,6 Wh > 500 Wh</span> : <span class="res">l'autonomie de 15 km est assurée</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Validation des motoréducteurs</h2>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Chaîne de puissance (DR1)</h3><div class="dem"><p>Compléter les éléments, efforts et flux.</p></div><div class="corr"><p>Alimenter : <b>batteries</b> (U en V, I en A). Distribuer : variateur (U en V, I en A).</p>
+<p>Convertir : <b>moteur</b> (C en N·m, ω en rad·s<sup>−1</sup>). Transmettre : <b>réducteur</b> (C en N·m, ω en rad·s<sup>−1</sup>). Agir : roue.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Écriture des actions</h3><div class="dem"><p>Écrire A⃗, B⃗ et P⃗ dans (O, x⃗, y⃗), x⃗ étant parallèle à la pente.</p></div><div class="corr"><p><span class="fx">A⃗<sub>sol→roues</sub> = N<sub>A</sub>·y⃗</span> (roue folle, pas de composante tangentielle)</p>
+<p><span class="fx">B⃗<sub>sol→roues</sub> = T<sub>B</sub>·x⃗ + N<sub>B</sub>·y⃗</span></p>
+<p><span class="fx">P⃗ = −M·g·sin α·x⃗ − M·g·cos α·y⃗</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Effort tangentiel TB</h3><div class="dem"><p>Établir T<sub>B</sub> et montrer que T<sub>B</sub> ≈ 385 N.</p></div><div class="corr"><p>Résultante sur x⃗ : <span class="res"><span class="fx">T<sub>B</sub> − M·g·sin α = 0</span> ⇒ <span class="fx">T<sub>B</sub> = M·g·sin α</span></span></p>
+<p><span class="fx">T<sub>B</sub> = 200 × 9,81 × sin 11,31° ≈ 384,8 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Couple moteur</h3><div class="dem"><p>Calculer le couple en sortie d'un moteur.</p></div><div class="corr"><p>T<sub>B</sub> se répartit sur deux roues : <span class="res"><span class="fx">C<sub>roue</sub> = (T<sub>B</sub>/2) × D<sub>m</sub>/2</span></span> <span class="nw">→ <span class="fx">C<sub>roue</sub> = 192,5 × 0,305 ≈ 58,7 N·m</span></span></p>
+<p><span class="res"><span class="fx">C<sub>m</sub> = C<sub>roue</sub> × r / η<sub>réd</sub></span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 58,7 / (30 × 0,95) ≈ 2,06 N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Vitesses de rotation</h3><div class="dem"><p>Calculer ω<sub>roue</sub>, ω<sub>m</sub> et N<sub>m</sub> à 6 km/h.</p></div><div class="corr"><p><span class="fx">V = 6 / 3,6 ≈ 1,667 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">ω<sub>roue</sub> = V / R</span></span> <span class="nw">→ <span class="fx">ω<sub>roue</sub> = 1,667 / 0,305 ≈ 5,46 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">ω<sub>m</sub> = ω<sub>roue</sub> / r</span></span> <span class="nw">→ <span class="fx">ω<sub>m</sub> = 5,46 × 30 ≈ 163,9 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">N<sub>m</sub> = 60·ω<sub>m</sub> / (2π)</span></span> <span class="nw">→ <span class="fx">N<sub>m</sub> ≈ 1 565 tr·min<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Puissance et choix du moteur</h3><div class="dem"><p>Montrer que P ≈ 340 W et conclure (moteur de 300 W, 2 N·m, 1 500 tr/min).</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>m</sub> = C<sub>m</sub>·ω<sub>m</sub></span></span> <span class="nw">→ <span class="fx">P<sub>m</sub> = 2,06 × 163,9 ≈ 338 W</span></span></p>
+<table><tr><th>Grandeur</th><th>Besoin</th><th>Nominal</th></tr>
+<tr><td>Couple</td><td>2,06 N·m</td><td>2 N·m</td></tr>
+<tr><td>Vitesse</td><td>1 565 tr/min</td><td>1 500 tr/min</td></tr>
+<tr><td>Puissance</td><td>338 W</td><td>300 W</td></tr></table>
+<p>Les besoins dépassent légèrement les valeurs nominales. Le moteur peut démarrer dans la pente de 20 % (exigence 1.3), mais <span class="res">pas à 6 km·h<sup>−1</sup> en même temps</span> avec 160 kg : la vitesse sera un peu réduite dans les fortes pentes. Un léger dépassement transitoire reste acceptable.</p></div></section>
+
+<h2>Sous-partie 3 – Sécurité des utilisateurs</h2>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Chaîne d'information (DR2)</h3><div class="dem"><p>Indiquer les types d'information et le convertisseur.</p></div><div class="corr"><p>Sortie du capteur : <span class="res">analogique</span>. Entrée du microprocesseur : <span class="res">numérique</span>. Élément de conversion : <span class="res">CAN</span> (convertisseur analogique-numérique).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Nombre d'esclaves I²C</h3><div class="dem"><p>Calculer le nombre d'adresses possibles et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">N = 2<sup>7</sup> = 128 adresses</span></span>, dont quelques-unes réservées par la norme. Le système n'a que 4 capteurs et quelques actionneurs : <span class="res">c'est compatible</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Adresse relevée</h3><div class="dem"><p>Relever l'adresse et identifier le capteur.</p></div><div class="corr"><p>Adresse sur 7 bits : <span class="fx">100 1000<sub>2</sub></span>, soit 0100 1000 sur 8 bits avec le bit de poids fort à 0. Cela donne <span class="res">0x48</span> : le <span class="res">capteur de température des batteries</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Résolution du capteur</h3><div class="dem"><p>Montrer que r = 0,488 °C.</p></div><div class="corr"><p><span class="res"><span class="fx">r = (θ<sub>max</sub> − θ<sub>min</sub>) / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">r = (85 − (−40)) / 256 = 125 / 256 ≈ 0,488 °C</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Température mesurée</h3><div class="dem"><p>Convertir N = 11010111<sub>2</sub> et calculer θ.</p></div><div class="corr"><p><span class="fx">N = 128 + 64 + 16 + 4 + 2 + 1 = 215</span></p>
+<p><span class="fx">N = ⌊θ/r⌋ + 82</span> ⇒ <span class="res"><span class="fx">θ ≈ (N − 82) × r</span></span> <span class="nw">→ <span class="fx">θ = 133 × 0,488 ≈ 64,9 °C</span></span></p>
+<p><span class="fx">64,9 °C > 50 °C</span> (exigence 1.5 : entre −10 °C et +50 °C) : <span class="res">la batterie est en surchauffe</span>, il faut afficher l'alerte.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Seuils et fonction d'alerte (DR2)</h3><div class="dem"><p>Calculer N<sub>min</sub>, N<sub>max</sub> et compléter le test.</p></div><div class="corr"><p><span class="fx">N<sub>min</sub> = ⌊−10 / 0,488 + 82⌋ = ⌊61,5⌋ = 61</span></p>
+<p><span class="fx">N<sub>max</sub> = ⌊50 / 0,488 + 82⌋ = ⌊184,5⌋ = 184</span></p>
+<pre>if temp &lt; 61 or temp > 184 :
+    print("Défaut batterie")</pre></div></section>
+
+</main>
+</body>
+</html>

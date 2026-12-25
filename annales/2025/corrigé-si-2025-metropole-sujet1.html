@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Drone de prises de vues sous-marines (Métropole 2025 — sujet 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Drone de prises de vues sous-marines, Métropole 2025 — sujet 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2025 — sujet 1 (partie sciences de l'ingénieur)</div>
+<h1>Drone de prises de vues sous-marines</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2025-metropole-sujet1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Optimisation de l'autonomie</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Énergie stockée</h3><div class="dem"><p>Montrer que la batterie stocke environ 96 Wh.</p></div><div class="corr"><p><span class="res"><span class="fx">E = U × Q</span></span> <span class="nw">→ <span class="fx">E = 14,8 × 6,5 ≈ 96,2 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Bilan des puissances (DR1)</h3><div class="dem"><p>Déterminer la puissance du projecteur et compléter le tableau.</p></div><div class="corr"><p>3 300 lm se situe dans la plage 2 200–4 400 lm. En LED, cela donne <span class="res">P<sub>projecteur</sub> = 30 W</span>.</p>
+<p>Caméra et capteurs : 6 W. Projecteur : 30 W. Chacun des quatre propulseurs (longitudinal gauche, longitudinal droit, vertical, transversal) : <span class="res">350 W au maximum</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Flottabilité neutre</h3><div class="dem"><p>Estimer l'écart maximal poids/poussée entre 0 et 40 g·kg<sup>−1</sup>.</p></div><div class="corr"><p>Pour chaque salinité, on mesure l'écart vertical entre la droite de la poussée d'Archimède et le palier de poids le plus proche (0, 1 ou 2 lests). Les écarts les plus grands apparaissent vers 9 g·kg<sup>−1</sup> et vers 26 g·kg<sup>−1</sup>.</p>
+<p><span class="res">Écart maximal ≈ 0,5 N (± 0,1 N) &lt; 0,8 N</span> : la flottabilité est neutre.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Intérêt du lest</h3><div class="dem"><p>Expliquer l'intérêt des masses additionnelles.</p></div><div class="corr"><p>Le lest permet d'égaler le poids et la poussée d'Archimède. Le drone reste alors en équilibre vertical sans aide du <b>propulseur vertical</b>, qui ne sert plus qu'à monter et à descendre. On économise jusqu'à 350 W.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Énergie du parcours-type</h3><div class="dem"><p>Montrer que E ≈ 85 Wh et conclure (décharge limitée à 90 %).</p></div><div class="corr"><p>Descente (1 min) : <span class="res"><span class="fx">E<sub>1</sub> = (P<sub>vert</sub> + P<sub>autres</sub>)·Δt</span></span> <span class="nw">→ <span class="fx">E<sub>1</sub> = (350 + 40) × 1/60 ≈ 6,5 Wh</span></span></p>
+<p>Exploration (30 min) : <span class="fx">P = 2 × 0,15 × 350 + 40 = 105 + 40 = 145 W</span>, donc <span class="fx">E<sub>2</sub> = 145 × 0,5 = 72,5 Wh</span>.</p>
+<p>Remontée (1 min) : <span class="fx">E<sub>3</sub> ≈ 6,5 Wh</span>.</p>
+<p><span class="fx">E = 6,5 + 72,5 + 6,5 ≈ 85,5 Wh</span></p>
+<p>Énergie utilisable : <span class="fx">E<sub>utile</sub> = 0,9 × 96,2 ≈ 86,6 Wh</span>. On a <span class="fx">85,5 ≤ 86,6 Wh</span> : <span class="res">le parcours est réalisable</span>, mais tout juste.</p></div></section>
+
+<h2>Sous-partie 2 – Pilotage et contrôle des mouvements</h2>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Position de G sous C</h3><div class="dem"><p>Comment disposer la mousse et la batterie ?</p></div><div class="corr"><p>C ne dépend que de la forme extérieure : il se trouve à peu près au milieu du volume. G dépend de la répartition des masses. Il faut mettre <span class="res">la mousse légère en haut et la batterie lourde en bas</span> pour abaisser G sous C.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Ni tangage ni roulis</h3><div class="dem"><p>Établir la relation entre les forces et montrer que e<sub>x</sub> = e<sub>y</sub> = 0.</p></div><div class="corr"><p>Résultante : <span class="res"><span class="fx">P⃗<sub>pes→S</sub> + P⃗<sub>eau→S</sub> = 0⃗</span></span>, donc le poids et la poussée sont opposés et de même norme P.</p>
+<p>Moment en C : la poussée est appliquée en C, son moment est nul. Il reste <span class="fx">CG⃗ ∧ P⃗<sub>pes</sub> = 0⃗</span>.</p>
+<p><span class="fx">(e<sub>x</sub> ; e<sub>y</sub> ; −e<sub>z</sub>) ∧ (0 ; 0 ; −P) = (−e<sub>y</sub>·P ; e<sub>x</sub>·P ; 0) = 0⃗</span> ⇒ <span class="res"><span class="fx">e<sub>x</sub> = e<sub>y</sub> = 0</span></span></p>
+<p>Pour qu'il n'y ait ni tangage ni roulis, <span class="res">G doit être sur la verticale de C</span>, et en dessous pour que l'équilibre soit stable.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Équation du mouvement</h3><div class="dem"><p>Établir la relation entre T, R, a et m.</p></div><div class="corr"><p>TRD sur S, en projection sur x⃗ : <span class="res"><span class="fx">2·T − R = m·a</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Poussée mesurée</h3><div class="dem"><p>Donner la poussée moyenne de chaque essai et décrire l'évolution.</p></div><div class="corr"><p>V = 0 et n = 14,5 tr/s : <span class="res">T ≈ 8 N</span>. V = 0 et n = 50 tr/s : <span class="res">T ≈ 31 N</span>. V = 1,5 m/s et n = 50 tr/s : <span class="res">T ≈ 17 N</span>.</p>
+<p>T <b>augmente avec n</b> et <b>diminue quand V augmente</b>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Modèle multiphysique (DR2)</h3><div class="dem"><p>Justifier le bloc « ×2 » et repérer le retour de vitesse.</p></div><div class="corr"><p>Le modèle ne représente qu'un seul propulseur. Comme il y a deux propulseurs longitudinaux identiques, la force motrice totale vaut 2T.</p>
+<p>Le retour de vitesse est la liaison qui part de la sortie vitesse du drone (signal 2) et revient en entrée du bloc « Propulseur ». C'est elle qui fait dépendre T de V.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Validation des performances</h3><div class="dem"><p>Valider 350 W et 1,5 m·s<sup>−1</sup> et justifier les signaux 2 à 4.</p></div><div class="corr"><p>Signal 5 : la puissance électrique ne dépasse pas <span class="res">350 W</span> par propulseur, valeur atteinte au démarrage. Signal 2 : la vitesse tend vers <span class="res">1,5 m·s<sup>−1</sup></span>.</p>
+<p>Au départ, V = 0 : T est maximale et R est nulle, donc l'accélération est forte. Quand V augmente, T diminue et R augmente, donc l'accélération diminue. En régime établi, <span class="fx">2T = R</span> et <span class="fx">a = 0</span> : la vitesse devient constante.</p></div></section>
+
+<h2>Sous-partie 3 – Enregistrement des prises de vues</h2>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Taille d'une image</h3><div class="dem"><p>Montrer qu'une image Full HD fait environ 50 Mbit.</p></div><div class="corr"><p><span class="res"><span class="fx">taille = définition × profondeur</span></span> <span class="nw">→ <span class="fx">1 920 × 1 080 × 24 = 49 766 400 bits ≈ 50·10<sup>6</sup> bits</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Niveaux par couleur</h3><div class="dem"><p>Combien de bits par couleur et combien de niveaux ?</p></div><div class="corr"><p><span class="fx">24 / 3 = 8 bits</span> par couleur, soit <span class="res"><span class="fx">2<sup>8</sup> = 256 niveaux</span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Taille de la vidéo</h3><div class="dem"><p>Calculer la taille MP4 d'un parcours de 30 min en Full HD.</p></div><div class="corr"><p>Taille d'une image : <span class="fx">49 766 400 / 8 = 6 220 800 octets</span>.</p>
+<p><span class="res"><span class="fx">T = taille<sub>image</sub> × f × t / k<sub>compression</sub></span></span> <span class="nw">→ <span class="fx">T = 6 220 800 × 30 × 1 800 / 20 ≈ 1,680·10<sup>10</sup> octets</span></span></p>
+<p><span class="fx">T = 1,680·10<sup>10</sup> / 1 024<sup>3</sup> ≈ 15,6 Go</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Nombre de parcours sur 64 Go</h3><div class="dem"><p>Calculer le nombre de parcours stockables.</p></div><div class="corr"><p><span class="res"><span class="fx">N = C<sub>carte</sub> / T</span></span> <span class="nw">→ <span class="fx">N = 64 / 15,6 ≈ 4,1</span></span>, soit <span class="res">4 parcours complets</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Fonction calcul_duree (DR3)</h3><div class="dem"><p>Compléter le code.</p></div><div class="corr"><pre>taille_restante = capacite_carte - taille_occupee
+if mode_video == 1 :                       # Full HD
+    debit = 0.5214                         # Go/min (= 15,64 / 30)
+else :
+    debit = 0.2317                         # Go/min (HD)
+duree_restante = taille_restante / debit   # en minutes</pre></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 27 – Pergola bioclimatique</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 27 de Première sciences de l'ingénieur (Pergola bioclimatique) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 27 – Pergola bioclimatique</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03649-sujet27.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-27">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : temps de manœuvre des lames</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Grandeurs du capteur</h3><div class="dem"><p>Donner les grandeurs en entrée et en sortie du capteur, et leur nature (analogique, logique, numérique).</p></div><div class="corr"><p>Entrée : <span class="res">position angulaire des lames θ (rad ou °)</span>, grandeur physique <strong>analogique</strong>.</p>
+<p>Sortie : <span class="res">tension U<sub>capt</sub> (V)</span>, image de la position, <strong>analogique</strong> (elle est comparée à la tension de consigne U<sub>consigne</sub>).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Poids d'une lame</h3><div class="dem"><p>Représenter le poids sur le DR1 (1 cm pour 10 N), puis écrire le torseur de la pesanteur au point G.</p></div><div class="corr"><p>Masse d'une lame : <span class="fx">m = μ · L = 1,5 × 4 = 6 kg</span>.</p>
+<p><span class="fx">P = m · g = 6 × 9,81 = 58,86 N</span> → <span class="res">P ≈ 58,9 N</span>, soit un vecteur vertical vers le bas de <span class="fx">58,86 / 10 ≈ 5,9 cm</span>, appliqué en G.</p>
+<p><span class="res"><span class="fx">{τ(pesanteur→lame)} = { 0  0 ; −58,86  0 ; 0  0 }<sub>G</sub></span> dans (x, y, z)</span> (résultante en N à gauche, moment en N·m à droite).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Bras de levier et moment maximal</h3><div class="dem"><p>Donner l'angle θ pour lequel d est maximal, puis calculer le moment maximal en A.</p></div><div class="corr"><p><span class="fx">d = AG · cos θ</span> est maximal pour <span class="fx">cos θ = 1</span>, soit <span class="res">θ = 0°</span> (lame horizontale).</p>
+<p><span class="fx">d<sub>max</sub> = AG = 95 mm = 0,095 m</span></p>
+<p><span class="fx">‖M<sub>A</sub>‖<sub>max</sub> = d<sub>max</sub> · P = 0,095 × 58,86 ≈ 5,59 N·m</span> → <span class="res">‖M<sub>A</sub>‖<sub>max</sub> ≈ 5,6 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Hypothèse et couple maximal</h3><div class="dem"><p>Commenter l'hypothèse « seule la pesanteur des lames est prise en compte », puis calculer C<sub>max</sub> pour les 25 lames.</p></div><div class="corr"><p>L'hypothèse est optimiste : elle néglige le poids du profil de manœuvre, les frottements dans les articulations, les effets d'inertie au démarrage et au freinage, le vent (même faible), ainsi que la neige, l'eau ou les feuilles sur les lames. Le couple réel sera donc plus élevé.</p>
+<p>Les 25 lames sont entraînées en parallèle et ont toutes le même angle :</p>
+<p><span class="fx">C<sub>max</sub> = 25 × ‖M<sub>A</sub>‖<sub>max</sub> = 25 × 5,59 ≈ 140 N·m</span> → <span class="res">C<sub>max</sub> ≈ 140 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Puissance et vitesse de sortie</h3><div class="dem"><p>Calculer P<sub>moy</sub> en sortie pour 90 W en entrée, puis la vitesse angulaire ω<sub>moy</sub>.</p></div><div class="corr"><p><span class="fx">P<sub>moy</sub> = P<sub>élec</sub> · η<sub>moteur</sub> · η<sub>réducteur</sub> = 90 × 0,95 × 0,75 ≈ 64,1 W</span> → <span class="res">P<sub>moy</sub> ≈ 64,1 W</span></p>
+<p><span class="fx">P<sub>moy</sub> = C<sub>moy</sub> · ω<sub>moy</sub></span>, donc <span class="fx">ω<sub>moy</sub> = P<sub>moy</sub> / C<sub>moy</sub> = 64,1 / 70 ≈ 0,916 rad·s<sup>−1</sup></span> → <span class="res">ω<sub>moy</sub> ≈ 0,92 rad·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Durée du mouvement complet</h3><div class="dem"><p>Déterminer la durée d'un mouvement complet de 90°, puis conclure sur l'exigence de 2 s.</p></div><div class="corr"><p><span class="fx">Δθ = 90° = π/2 ≈ 1,571 rad</span> (la manivelle en sortie de réducteur et les lames tournent du même angle : parallélogramme).</p>
+<p><span class="fx">t = Δθ / ω<sub>moy</sub> = 1,571 / 0,916 ≈ 1,71 s</span> → <span class="res">t ≈ 1,7 s</span></p>
+<p><span class="fx">1,7 s < 2 s</span> : <span class="res">l'exigence Id 3 est respectée</span> (marge d'environ 14 %).</p></div></section>
+
+<h2>Partie II – Commande : gestion automatique de la pluie</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Énergie du panneau et de la transmission</h3><div class="dem"><p>Calculer l'énergie minimale E<sub>pan</sub> produite en une journée par le panneau, puis l'énergie E<sub>tran</sub> dépensée chaque jour par la transmission.</p></div><div class="corr"><p><span class="fx">S = 2 925 mm² = 2 925·10<sup>−6</sup> m²</span> ; énergie minimale reçue : 1 kW·h·m<sup>−2</sup> par jour.</p>
+<p><span class="fx">E<sub>pan</sub> = 1 000 × 2 925·10<sup>−6</sup> = 2,925 W·h = 2,925 × 3 600 ≈ 10 530 J</span> → <span class="res">E<sub>pan</sub> ≈ 10 530 J</span></p>
+<p>Une transmission de 2 ms par seconde, soit 86 400 transmissions par jour :</p>
+<p><span class="fx">E<sub>tran</sub> = P<sub>tran</sub> · T<sub>tran</sub> · n = 0,1 × 2·10<sup>−3</sup> × 86 400 ≈ 17,3 J</span> → <span class="res">E<sub>tran</sub> ≈ 17,3 J</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Durée maximale de chauffage</h3><div class="dem"><p>Déterminer, dans le cas le plus défavorable, la durée maximale d'utilisation de la résistance chauffante, puis conclure sur le dimensionnement du panneau.</p></div><div class="corr"><p>Carte et anémomètre (2 mW en continu) : <span class="fx">E<sub>carte</sub> = 0,002 × 86 400 = 172,8 J</span>.</p>
+<p>Énergie disponible pour la résistance : <span class="fx">E<sub>res</sub> = E<sub>pan</sub> − E<sub>tran</sub> − E<sub>carte</sub> = 10 530 − 17,3 − 172,8 ≈ 10 340 J</span>.</p>
+<p><span class="fx">t<sub>res</sub> = E<sub>res</sub> / P<sub>res</sub> = 10 340 / 0,1 = 103 400 s ≈ 28,7 h</span> → <span class="res">t<sub>res,max</sub> ≈ 28 h</span></p>
+<p>Le besoin n'est que de 2 h par jour de pluie (<span class="fx">0,1 × 7 200 = 720 J</span>). Énergie totale nécessaire : <span class="fx">17,3 + 172,8 + 720 ≈ 910 J ≪ 10 530 J</span> → <span class="res">le panneau est largement dimensionné</span>. Il faut toutefois une batterie tampon, car le panneau ne produit pas la nuit ni par temps très couvert.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Tableau V_p1, V_p2, N_p</h3><div class="dem"><p>Relever V<sub>p1</sub> pour 0 %, 20 % et 100 % de surface mouillée, puis compléter le tableau 1.</p></div><div class="corr"><p><span class="fx">V<sub>p2</sub> = −4,5 · (V<sub>p1</sub> − 1)</span> ; <span class="fx">q = V<sub>ref</sub> / 2<sup>n</sup> = 5 / 1 024 ≈ 4,883 mV</span> ; <span class="fx">N<sub>p</sub> = V<sub>p2</sub> / q</span>.</p>
+<table>
+<tr><th>Surface mouillée</th><th>0 %</th><th>20 %</th><th>100 %</th></tr>
+<tr><td>V<sub>p1</sub> (V)</td><td>1</td><td>≈ 0,72</td><td>0</td></tr>
+<tr><td>V<sub>p2</sub> (V)</td><td>0</td><td>−4,5 × (0,72 − 1) ≈ 1,26</td><td>4,5</td></tr>
+<tr><td>N<sub>p</sub></td><td>0</td><td>1,26 / 0,004883 ≈ 258</td><td>4,5 / 0,004883 ≈ 921</td></tr>
+</table>
+<p>On retrouve le seuil S<sub>2</sub> = 258 de l'algorigramme.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Chronogrammes et conclusion</h3><div class="dem"><p>Compléter le chronogramme du DR2 (Res et Fermee à 0 au départ), puis conclure sur la conformité du comportement.</p></div><div class="corr"><p>Règles déduites de l'algorigramme : S<sub>1</sub> = 1 si N<sub>p</sub> ≥ 138 (10 %), S<sub>2</sub> = 1 si N<sub>p</sub> ≥ 258 (20 %), S<sub>3</sub> = 1 si N<sub>p</sub> ≥ 359 (30 %).</p>
+<table>
+<tr><th>Évolution de la courbe</th><th>S1</th><th>S2</th><th>S3</th><th>Res</th><th>Fermee</th></tr>
+<tr><td>&lt; 10 % au départ</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>passe entre 10 et 20 %, puis retombe sous 10 %</td><td>1 puis 0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>remonte au-dessus de 20 % (pics vers 25 %)</td><td>1</td><td>1</td><td>0</td><td><strong>1</strong></td><td>0</td></tr>
+<tr><td>creux entre 10 et 20 %</td><td>1</td><td>0</td><td>0</td><td>1 (inchangé)</td><td>0</td></tr>
+<tr><td>dépasse 30 %</td><td>1</td><td>1</td><td><strong>1</strong></td><td><strong>0</strong></td><td><strong>1</strong> (fermeture)</td></tr>
+<tr><td>creux entre 20 et 30 %, puis remontée au-dessus de 30 %</td><td>1</td><td>1</td><td>0 puis 1</td><td>0</td><td>1</td></tr>
+<tr><td>descend sous 20 %</td><td>1</td><td>0</td><td>0</td><td><strong>1</strong></td><td>1</td></tr>
+<tr><td>petit pic entre 20 et 30 %</td><td>1</td><td>1 puis 0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>descend sous 10 %</td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td><td><strong>0</strong> (ouverture)</td></tr>
+<tr><td>dernière bosse entre 10 et 20 %, puis retour sous 10 %</td><td>1 puis 0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p>Conclusion : la pergola se ferme seulement au-delà de 30 % et ne se rouvre qu'en dessous de 10 %. Cette <strong>hystérésis</strong> évite les ouvertures et fermetures répétées pendant les averses. La résistance chauffe en zone humide pour évaporer la condensation, puis s'arrête quand la pluie est franche (> 30 %) ou finie (&lt; 10 %). <span class="res">Le comportement est conforme</span> à la figure 8.</p></div></section>
+
+</main>
+</body>
+</html>

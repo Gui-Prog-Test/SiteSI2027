@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Dérailleur électronique avant de vélo de course (Shimano Di2) (Centres étrangers 2024 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Dérailleur électronique avant de vélo de course (Shimano Di2), Centres étrangers 2024 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2024 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Dérailleur électronique avant de vélo de course (Shimano Di2)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2024-centres-etrangers-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Déplacer la chaîne entre deux plateaux</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Repérage des pivots (DR1)</h3><div class="dem"><p>Repérer A, C, E, F et G sur la photo et tracer la biellette [EF].</p></div><div class="corr"><p>On place les centres des pivots en s'appuyant sur le schéma de la figure 5. La biellette se trace par le segment [EF] (31,1 mm à l'échelle 2:1) entre la manivelle [GF] et le levier de renvoi [EBA], sur les deux schémas.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Risque de collision</h3><div class="dem"><p>Le segment [EF] rencontre-t-il le cercle de Ø 12 mm ? Comment le concepteur l'a-t-il évité ?</p></div><div class="corr"><p><span class="res">Oui</span> : le segment [EF] traverse le cercle de Ø 12 mm du guidage du levier [CD]. Le concepteur a donné à la biellette une <span class="res">forme courbée</span> qui contourne ce guidage dans toutes les positions.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Position grand plateau et course (DR1)</h3><div class="dem"><p>Placer A et D en position grand plateau, puis tracer et mesurer la course c.</p></div><div class="corr"><p>Les longueurs CD, BA et les distances du parallélogramme ABCD sont reportées depuis le schéma 1. D est sur le cercle de centre C et de rayon CD. A est tel que ABCD reste un parallélogramme : <span class="fx">BA = CD</span> et <span class="fx">AD = BC</span>.</p>
+<p>Course horizontale mesurée : environ 22 mm sur le dessin à l'échelle 2:1, soit <span class="res">c ≈ 11 mm</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Déplacement de la chaîne</h3><div class="dem"><p>Calculer d et vérifier l'exigence de déplacement latéral.</p></div><div class="corr"><p>La fourchette (11 mm d'intérieur) doit d'abord rattraper le jeu avec la chaîne (5,5 mm d'épaisseur) :</p>
+<p><span class="res"><span class="fx">d = c − (L<sub>fourchette</sub> − e<sub>chaîne</sub>)</span></span> <span class="nw">→ <span class="fx">d = 11 − (11 − 5,5) = 5,5 mm</span></span></p>
+<p>C'est l'écart entre plateaux exigé (5,5 mm) : <span class="res">l'exigence est satisfaite</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Support de l'effort et couple Cs</h3><div class="dem"><p>Montrer que (EF) est le support de l'effort en F, puis vérifier Cs ≈ 183 N·mm.</p></div><div class="corr"><p>La biellette est soumise à deux actions seulement (en E et en F), poids négligé. D'après le PFS, ces deux forces sont opposées et portées par la droite <span class="res">(EF)</span>.</p>
+<p>Bras de levier : <span class="fx">d = GF × cos 17,6°</span>, où 17,6° est l'angle entre (EF) et la perpendiculaire à (GF), relevé sur la figure 5.</p>
+<p><span class="res"><span class="fx">C<sub>s</sub> = F × GF × cos 17,6°</span></span> <span class="nw">→ <span class="fx">C<sub>s</sub> = 27 × 7,1 × 0,953 ≈ 183 N·mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Couple moteur nécessaire</h3><div class="dem"><p>Calculer C<sub>m</sub> et conclure (couple nominal de 1,6 N·mm).</p></div><div class="corr"><p><span class="res"><span class="fx">r = r<sub>1</sub>·r<sub>2</sub>·r<sub>3</sub></span></span> <span class="nw">→ <span class="fx">r = 1 / (3,36 × 4,3 × 17) = 1 / 245,6 ≈ 4,07·10<sup>−3</sup></span></span></p>
+<p><span class="res"><span class="fx">η = η<sub>1</sub>·η<sub>2</sub>·η<sub>3</sub></span></span> <span class="nw">→ <span class="fx">η = 0,87 × 0,87 × 0,7 ≈ 0,530</span></span></p>
+<p><span class="res"><span class="fx">C<sub>m</sub> = C<sub>s</sub> × r / η</span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 183 × 4,07·10<sup>−3</sup> / 0,530 ≈ 1,41 N·mm</span></span></p>
+<p><span class="fx">1,41 &lt; 1,6 N·mm</span> : <span class="res">le moteur fournit un couple suffisant</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Vitesse du moteur</h3><div class="dem"><p>Montrer que N<sub>m</sub> ≈ 11 700 tr·min<sup>−1</sup> (manivelle de 100° en 0,35 s) et conclure.</p></div><div class="corr"><p>Angle parcouru : <span class="fx">36° + 64° = 100°</span> en 0,35 s.</p>
+<p><span class="res"><span class="fx">N<sub>G</sub> = (Δθ / 360) / Δt × 60</span></span> <span class="nw">→ <span class="fx">N<sub>G</sub> = (100/360) / 0,35 × 60 ≈ 47,6 tr·min<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">N<sub>m</sub> = N<sub>G</sub> / r</span></span> <span class="nw">→ <span class="fx">N<sub>m</sub> = 47,6 × 245,6 ≈ 11 700 tr·min<sup>−1</sup></span></span></p>
+<p><span class="fx">11 700 &lt; 12 500 tr·min<sup>−1</sup></span> : <span class="res">le changement se fait en moins de 0,35 s</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Contrôle du déplacement de la fourchette</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Nature des flux (DR2)</h3><div class="dem"><p>Compléter les repères 3, 4, 6 et 7.</p></div><div class="corr"><table><tr><th>Repère</th><th>Flux</th><th>Nature</th><th>Unité</th></tr>
+<tr><td>3</td><td>mot_sens, mot_on</td><td>logique</td><td>—</td></tr>
+<tr><td>4</td><td>θ</td><td>analogique</td><td>degré (ou rad)</td></tr>
+<tr><td>6</td><td>U(θ)</td><td>analogique</td><td>volt</td></tr>
+<tr><td>7</td><td>N(θ)</td><td>numérique</td><td>— (sans unité)</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Loi du capteur</h3><div class="dem"><p>Montrer que R(θ) = 22·θ.</p></div><div class="corr"><p>D'après la figure 13, la piste vaut 3 300 Ω pour 150°, et R(0) = 0 Ω. La loi est linéaire :</p>
+<p><span class="res"><span class="fx">R(θ) = (3 300 / 150)·θ = 22·θ</span></span> (R en Ω, θ en degrés)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Tension du pont diviseur</h3><div class="dem"><p>Établir U(θ) et calculer U<sub>PP</sub> (θ = 125°) et U<sub>GP</sub> (θ = 25°).</p></div><div class="corr"><p>Courant de sortie nul : <span class="res"><span class="fx">U(θ) = V<sub>alim</sub> × R(θ) / (R + R(θ))</span></span> = <span class="fx">3,3 × 22θ / (1 200 + 22θ) = 72,6·θ / (22·θ + 1 200)</span></p>
+<p><span class="fx">U<sub>PP</sub> = 72,6 × 125 / (2 750 + 1 200) = 9 075 / 3 950 ≈ 2,297 V</span></p>
+<p><span class="fx">U<sub>GP</sub> = 72,6 × 25 / (550 + 1 200) = 1 815 / 1 750 ≈ 1,037 V</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Quantum et valeurs numériques</h3><div class="dem"><p>Montrer que q = 3,223 mV (10 bits) et calculer N<sub>PP</sub> et N<sub>GP</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">q = V<sub>ref</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 3,3 / 1 024 ≈ 3,223 mV</span></span></p>
+<p><span class="res"><span class="fx">N = U / q</span></span> (partie entière) : <span class="fx">N<sub>PP</sub> = 2,297 / 3,223·10<sup>−3</sup> ≈ 712</span> et <span class="fx">N<sub>GP</sub> = 1,037 / 3,223·10<sup>−3</sup> ≈ 321</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Résolution du déplacement</h3><div class="dem"><p>Calculer la précision p pour un incrément et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">p = c / ΔN</span></span> <span class="nw">→ <span class="fx">p = 11 / 391 ≈ 0,028 1 mm = 28,1 µm</span></span></p>
+<p><span class="fx">28,1 µm &lt; 100 µm</span> (exigence de ± 0,1 mm) : <span class="res">le CAN est assez précis</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Algorigramme grand vers petit plateau (DR3)</h3><div class="dem"><p>Compléter l'algorigramme.</p></div><div class="corr"><p>Si le levier Y est actionné, alors : tant que <span class="fx">N(θ) &lt; 712</span>, mettre mot_sens à 1 et mot_on à 1, puis relire N(θ). Ensuite, mettre mot_on à 0.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Recul de 2,5 mm (DR4)</h3><div class="dem"><p>Compléter le programme Python, puis expliquer comment il répond à l'exigence.</p></div><div class="corr"><pre>while N(θ) &lt; (NGP+89):      # recul de 89 incréments vers le petit plateau
+    mot_sens.value(1)
+    mot_on.value(1)
+    N(θ)=can.read()
+...
+while N(θ) > (NPP-89):      # recul de 89 incréments vers le grand plateau
+    mot_sens.value(0)
+    mot_on.value(1)
+    N(θ)=can.read()</pre>
+<p>Contrôle : <span class="fx">89 × 28,1 µm ≈ 2,5 mm</span>. La position est mesurée en permanence par le capteur et le CAN, et la boucle ne s'arrête que lorsque la consigne est atteinte : c'est une commande en <span class="res">boucle fermée</span>. Le déplacement est donc précis, puis la fourchette est dégagée de la chaîne.</p></div></section>
+
+<h2>Sous-partie 3 – Autonomie</h2>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Phases de la seconde simulation (DR5)</h3><div class="dem"><p>Compléter les cases du DR5 et indiquer le paramètre modifié.</p></div><div class="corr"><p>Instants : Ch/PP au départ, puis F•Ch (contact), puis Ch/GP à la fin. Phases : F→ (fourchette seule), puis (F + Ch)→.</p>
+<p>Paramètre modifié : le <span class="res">couple résistant</span>. Pendant le rattrapage du jeu, seuls les frottements internes s'opposent au mouvement. L'effort de la chaîne n'apparaît qu'après le contact.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Démarche de calcul de Q</h3><div class="dem"><p>Indiquer la démarche pour calculer Q<sub>simulée</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">Q = ∫ i(t)·dt</span></span>. On découpe l'aire sous la courbe approximée en figures simples (un triangle pour le pic de démarrage et des rectangles pour les paliers). On additionne leurs aires en A·s, puis on divise par 3,6 pour obtenir des mA·h (<span class="fx">1 mAh = 3,6 A·s</span>).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Quantité mesurée</h3><div class="dem"><p>Calculer Q<sub>mesurée</sub> à partir de la figure 19.</p></div><div class="corr"><p>Rectangle de fond (0,4 A sur 0,33 s) : <span class="fx">0,4 × 0,33 = 0,132 A·s</span></p>
+<p>Pic de démarrage (triangle de 2 − 0,4 A sur 0,04 s) : <span class="fx">½ × 1,6 × 0,04 = 0,032 A·s</span></p>
+<p>Montée finale (triangle de 0,75 − 0,4 A sur 0,33 − 0,2 = 0,13 s) : <span class="fx">½ × 0,35 × 0,13 ≈ 0,022 75 A·s</span></p>
+<p><span class="res"><span class="fx">Q = Σ aires / 3 600</span></span> <span class="nw">→ <span class="fx">Q = 0,186 75 / 3 600 ≈ 5,19·10<sup>−5</sup> Ah ≈ 0,052 mAh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Validité du modèle</h3><div class="dem"><p>Calculer l'écart relatif et conclure (seuil de 20 %).</p></div><div class="corr"><p><span class="res"><span class="fx">écart = (Q<sub>mes</sub> − Q<sub>sim</sub>) / Q<sub>mes</sub></span></span> <span class="nw">→ <span class="fx">(0,052 − 0,045) / 0,052 ≈ 13,5 %</span></span>. Si l'on rapporte à la valeur simulée, on trouve ≈ 15,5 %.</p>
+<p><span class="fx">&lt; 20 %</span> : <span class="res">le modèle est validé</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Analyse des écarts</h3><div class="dem"><p>Comparer les courbes et proposer une amélioration du modèle.</p></div><div class="corr"><ul>
+<li>Le pic de démarrage est plus long en réel (0,04 s contre 0,01 s).</li>
+<li>Le courant « fourchette seule » est plus fort en réel (0,4 A contre 0,2 A), et cette phase est plus longue.</li>
+<li>Le courant avec la chaîne augmente progressivement en réel, alors qu'il est constant en simulation.</li>
+</ul>
+<p>Améliorations : augmenter les frottements internes, ajuster les inerties, ou introduire un <span class="res">couple résistant variable</span> qui dépend de la position du mécanisme à fourchette.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Consommation sur une semaine</h3><div class="dem"><p>Calculer la consommation sur 7 jours de 150 km et conclure.</p></div><div class="corr"><p>Dérailleur avant : <span class="fx">50 × 0,05 × 7 = 17,5 mAh</span></p>
+<p>Dérailleur arrière : <span class="fx">150 × 2 × 0,05 × 7 = 105 mAh</span></p>
+<p>Autres composants : <span class="fx">20 × 7 = 140 mAh</span></p>
+<p><span class="res"><span class="fx">Q<sub>totale</sub> = 17,5 + 105 + 140 = 262,5 mAh</span></span></p>
+<p><span class="fx">262,5 &lt; 500 mAh</span> : <span class="res">la batterie tient la semaine</span>.</p></div></section>
+
+</main>
+</body>
+</html>

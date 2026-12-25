@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 57 – Skateboard électrique</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 57 de Première sciences de l'ingénieur (Skateboard électrique) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 57 – Skateboard électrique</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03797-sujet57.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-57">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : soulèvement de la roue avant</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Diagramme de blocs internes</h3><div class="dem"><p>Compléter le diagramme de blocs internes du DR1 avec les constituants manquants et les fonctions qu'ils remplissent.</p></div><div class="corr"><p>Chaîne de puissance, à la suite du variateur :</p>
+<ul>
+<li><span class="res">CONVERTIR : moteur à courant continu</span>. Il transforme l'énergie électrique en énergie mécanique de rotation.</li>
+<li><span class="res">TRANSMETTRE : système poulies / courroie</span>. Il adapte la vitesse et le couple.</li>
+<li><span class="res">AGIR : roue motrice arrière</span>. Elle transforme la rotation en translation du skateboard, ce qui produit l'énergie cinétique.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Paramètres du moteur</h3><div class="dem"><p>Calculer la constante de f.é.m. K à partir de l'essai 1, puis la résistance du modèle du moteur à partir de l'essai 2.</p></div><div class="corr"><p>Essai 1 : <span class="fx">E = K·ω</span>, d'où :</p>
+<p><span class="res"><span class="fx">K = E / ω</span></span></p>
+<p><span class="fx">K = 6,1 / 59,6 ≈ 0,102 V·rad<sup>−1</sup>·s</span> → <span class="res">K ≈ 0,102 V·s·rad<sup>−1</sup></span></p>
+<p>Essai 2 (à vide, 36 V) :</p>
+<p><span class="fx">E = K·ω = 0,1023 × 334 ≈ 34,2 V</span></p>
+<p><span class="res"><span class="fx">R = (U − E) / I</span></span></p>
+<p><span class="fx">R = (36 − 34,2) / 0,5 ≈ 3,6 Ω</span> → <span class="res">R ≈ 3,6 Ω</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Rapport poulies / courroie</h3><div class="dem"><p>Calculer le rapport de transmission r<sub>p/c</sub> du système poulies / courroie, puis proposer une modélisation de ce constituant pour le modèle multiphysique.</p></div><div class="corr"><p><span class="res"><span class="fx">r<sub>p/c</sub> = ω<sub>réceptrice</sub> / ω<sub>motrice</sub> = Z<sub>motrice</sub> / Z<sub>réceptrice</sub></span></span></p>
+<p><span class="fx">r<sub>p/c</sub> = 15 / 65 ≈ 0,231</span> → <span class="res">r<sub>p/c</sub> ≈ 0,23</span></p>
+<p>On le modélise comme un <span class="res">réducteur (engrenage idéal)</span> de rapport 15/65, avec éventuellement un rendement : <span class="fx">ω<sub>2</sub> = r·ω<sub>1</sub></span> et <span class="fx">C<sub>2</sub> = η·C<sub>1</sub>/r</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Action en A et moment en G</h3><div class="dem"><p>Modéliser l'action du sol sur la roue avant en A avec le même formalisme que pour B, puis exprimer son moment au point G.</p></div><div class="corr"><p>Le contact est ponctuel, de normale Y, et parfait, donc il n'y a pas de composante tangentielle :</p>
+<p><span class="res"><span class="fx">τ<sub>A</sub> = { A<sub>0→1</sub> = Y<sub>0→1</sub>·Y ; 0 }<sub>A,R</sub></span></span></p>
+<p>Avec <span class="fx">GA = a·X − H·Y</span> :</p>
+<p><span class="res"><span class="fx">M<sub>G</sub>(A<sub>0→1</sub>) = GA ∧ A<sub>0→1</sub> = (a·X − H·Y) ∧ Y<sub>0→1</sub>·Y = a·Y<sub>0→1</sub>·Z</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Accélération de cabrage</h3><div class="dem"><p>Indiquer la valeur de Y<sub>0→1</sub> au soulèvement de la roue avant, puis calculer avec l'équation fournie l'accélération minimale qui provoque le cabrage.</p></div><div class="corr"><p>Au soulèvement, la roue avant ne touche plus le sol : <span class="res">Y<sub>0→1</sub> = 0</span>.</p>
+<p><span class="fx">(a + b)·0 − b·m·g + H·m·γ = 0</span>, donc :</p>
+<p><span class="res"><span class="fx">γ<sub>min</sub> = b·g / H</span></span></p>
+<p><span class="fx">γ<sub>min</sub> = 0,4 × 9,81 / 1 ≈ 3,92 m·s<sup>−2</sup></span> → <span class="res">γ<sub>min</sub> ≈ 3,9 m·s<sup>−2</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Conclusion</h3><div class="dem"><p>Comparer l'accélération du modèle multiphysique au résultat précédent, puis conclure sur le soulèvement de la roue avant.</p></div><div class="corr"><p><span class="fx">γ<sub>modèle</sub> = 3,6 m·s<sup>−2</sup> &lt; γ<sub>min</sub> = 3,92 m·s<sup>−2</sup></span></p>
+<p><span class="res">La roue avant ne se soulève pas</span> : l'utilisateur ne bascule pas au démarrage.</p>
+<p>La marge n'est que d'environ <span class="fx">(3,92 − 3,6)/3,92 ≈ 8 %</span>. Un utilisateur plus grand (H plus grand) ou penché vers l'arrière (b plus petit) pourrait cabrer.</p></div></section>
+
+<h2>Partie II – Commande : feu arrière de freinage</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Décélération maximale</h3><div class="dem"><p>Déterminer, à partir de l'essai de freinage, la décélération maximale γ<sub>Max</sub> du skateboard en m·s<sup>−2</sup>.</p></div><div class="corr"><p>Le mouvement est uniformément décéléré :</p>
+<p><span class="res"><span class="fx">γ<sub>Max</sub> = ΔV / Δt</span></span></p>
+<p><span class="fx">γ<sub>Max</sub> = (0 − 7) / 1,5 ≈ −4,67 m·s<sup>−2</sup></span> → <span class="res">|γ<sub>Max</sub>| ≈ 4,7 m·s<sup>−2</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Caractéristique de l'accéléromètre</h3><div class="dem"><p>Déterminer l'équation de U<sub>acc</sub> = f(γ<sub>Freinage</sub>), puis compléter le DR2 pour 0, −1 et −2 m·s<sup>−2</sup>.</p></div><div class="corr"><p>La caractéristique est une droite d'ordonnée à l'origine 1,5 V et de pente 30·10<sup>−3</sup> V·m<sup>−1</sup>·s<sup>2</sup> :</p>
+<p><span class="res"><span class="fx">U<sub>acc</sub> = 1,5 + 0,03·γ<sub>Freinage</sub></span></span></p>
+<p>γ = 0 → 1,50 V ; γ = −1 → <span class="fx">1,5 − 0,03 = 1,47 V</span> ; γ = −2 → <span class="fx">1,44 V</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Amplificateur</h3><div class="dem"><p>Compléter le DR2 avec U<sub>amp</sub> pour 0, −1 et −2 m·s<sup>−2</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>amp</sub> = (U<sub>acc</sub> − 1,3) × 15</span></span></p>
+<p>γ = 0 : <span class="fx">(1,50 − 1,3) × 15 = 3,00 V</span> ; γ = −1 : <span class="fx">0,17 × 15 = 2,55 V</span> ; γ = −2 : <span class="fx">0,14 × 15 = 2,10 V</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Conversion numérique</h3><div class="dem"><p>Calculer le quantum q du CAN, puis compléter le DR2 avec la valeur décimale de N (partie entière) pour 0, −1 et −2 m·s<sup>−2</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>REF</sub> / 2<sup>n</sup></span></span> → <span class="fx">q = 5 / 1 024 ≈ 4,88 mV</span></p>
+<p><span class="res"><span class="fx">N = partie entière(U<sub>amp</sub> / q)</span></span></p>
+<table>
+<tr><th>γ (m·s<sup>−2</sup>)</th><th>U<sub>acc</sub> (V)</th><th>U<sub>amp</sub> (V)</th><th>N</th></tr>
+<tr><td>0</td><td>1,50</td><td>3,00</td><td><span class="fx">3 / 0,004883 = 614,4</span> → <span class="res">614</span></td></tr>
+<tr><td>−1</td><td>1,47</td><td>2,55</td><td><span class="fx">522,2</span> → <span class="res">522</span></td></tr>
+<tr><td>−2</td><td>1,44</td><td>2,10</td><td><span class="fx">430,1</span> → <span class="res">430</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Valeurs de la variable FEU</h3><div class="dem"><p>Calculer la valeur binaire puis décimale de la variable FEU dans les 4 cas du comportement souhaité, et reporter les valeurs décimales dans le DR2.</p></div><div class="corr"><table>
+<tr><th>Situation</th><th>Zones allumées</th><th>FEU (binaire)</th><th>FEU (décimal)</th></tr>
+<tr><td>Pas de décélération</td><td>aucune</td><td>0000 0000</td><td><span class="res">0</span></td></tr>
+<tr><td>−1 ≤ γ &lt; 0</td><td>intérieure (B0)</td><td>0000 0001</td><td><span class="res">1</span></td></tr>
+<tr><td>−2 ≤ γ &lt; −1</td><td>intérieure et centrale (B0, B1)</td><td>0000 0011</td><td><span class="res">3</span></td></tr>
+<tr><td>γ &lt; −2</td><td>les trois (B0, B1, B2)</td><td>0000 0111</td><td><span class="res">7</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Algorigramme du feu</h3><div class="dem"><p>Compléter l'algorigramme de contrôle du feu arrière du DR2 pour obtenir le comportement souhaité.</p></div><div class="corr"><p>Plus la décélération est forte, plus N est petit.</p>
+<pre>Début
+Répéter
+   Lire N
+   Si N &lt; 614 ?             (Non → FEU = 0)
+      Si N &lt; 522 ?          (Non → FEU = 1)
+         Si N &lt; 430 ?       (Oui → FEU = 7 ; Non → FEU = 3)
+FinRépéter</pre>
+<p>Contrôle des bornes : pour γ = −1, N = 522, le test « N &lt; 522 » est faux, donc FEU = 1 ✓. Pour γ = −2, N = 430, le test « N &lt; 430 » est faux, donc FEU = 3 ✓.</p></div></section>
+
+</main>
+</body>
+</html>

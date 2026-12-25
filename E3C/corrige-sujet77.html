@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 77 – Imprimante 3D</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 77 de Première sciences de l'ingénieur (Imprimante 3D) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 77 – Imprimante 3D</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03895-sujet77.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-77">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : vitesse d'impression et qualité</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Chaîne de puissance « déplacer sur z »</h3><div class="dem"><p>Compléter la chaîne de puissance « déplacer sur z » du DR1 avec les grandeurs de flux et d'effort, puis caractériser la liaison en E entre le bâti et la roue d'entraînement.</p></div><div class="corr"><ul>
+<li>Variateur → moteur : puissance électrique modulée, avec une <span class="res">tension U<sub>m</sub> (V)</span> et un <span class="res">courant I<sub>m</sub> (A)</span>.</li>
+<li>Moteur → vis-écrou : puissance mécanique de rotation, avec un <span class="res">couple C (N·m)</span> et une <span class="res">vitesse angulaire ω (rad·s<sup>−1</sup>)</span>.</li>
+<li>Sortie vis-écrou : puissance mécanique de translation, avec une <span class="res">force F (N)</span> et une <span class="res">vitesse V (m·s<sup>−1</sup>)</span>.</li>
+</ul>
+<p>Liaison en E entre le bâti et la roue d'entraînement : <span class="res">liaison pivot</span>, d'axe celui de l'arbre du moteur pas à pas, soit <span class="res">(E, x)</span> sur la figure 5.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Rugosité</h3><div class="dem"><p>Calculer D<sub>x</sub> pour h = 0,3 mm et compléter le tableau du DR2, puis expliquer en une phrase l'influence de h sur la rugosité.</p></div><div class="corr"><p><span class="res"><span class="fx">D<sub>x</sub> = Ø<sub>buse</sub>/2 − √((Ø<sub>buse</sub>/2)² − h²/4)</span></span></p>
+<p><span class="fx">D<sub>x</sub> = 0,2 − √(0,04 − 0,0225) = 0,2 − 0,1323 ≈ 0,0677 mm</span> → <span class="res">D<sub>x</sub> ≈ 67,7·10<sup>−3</sup> mm</span></p>
+<p>Le tableau donne 6,35·10<sup>−3</sup> mm pour h = 0,1 mm et 26,8·10<sup>−3</sup> mm pour h = 0,2 mm.</p>
+<p><span class="res">Plus la hauteur de couche h est grande, plus la rugosité D<sub>x</sub> augmente</span>, et elle croît bien plus vite que h.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Débit de la buse</h3><div class="dem"><p>Exprimer Q<sub>buse</sub> en fonction de S et V<sub>Ob,Tête/plateau</sub>, puis calculer le débit nécessaire pour une vitesse de 50 mm·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">Q<sub>buse</sub> = S · V<sub>Ob,Tête/plateau</sub> = h · Ø<sub>buse</sub> · V</span></span></p>
+<p>Avec h = 0,2 mm : <span class="fx">S = 0,2 × 0,4 = 0,08 mm²</span></p>
+<p><span class="fx">Q<sub>buse</sub> = 0,08 × 50 = 4 mm³·s<sup>−1</sup></span> → <span class="res">Q<sub>buse</sub> = 4 mm³·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Vitesse du fil</h3><div class="dem"><p>Calculer V<sub>F,Fil/Bâti</sub> en mm·s<sup>−1</sup> pour Q<sub>buse</sub> = 4 mm³·s<sup>−1</sup> et Ø<sub>Fil</sub> = 1,75 mm.</p></div><div class="corr"><p><span class="fx">Q<sub>buse</sub> = V<sub>F,Fil/Bâti</sub> · π·Ø<sub>Fil</sub>²/4</span>, donc :</p>
+<p><span class="res"><span class="fx">V<sub>F,Fil/Bâti</sub> = 4·Q<sub>buse</sub> / (π·Ø<sub>Fil</sub>²)</span></span></p>
+<p><span class="fx">V = 4 × 4 / (π × 1,75²) = 16 / 9,62 ≈ 1,66 mm·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Vitesse angulaire du moteur</h3><div class="dem"><p>Établir l'expression de ω<sub>moteur/bâti</sub> en fonction de V<sub>F,Fil/Bâti</sub> et Ø<sub>E</sub>, puis la calculer pour Ø<sub>E</sub> = 12 mm.</p></div><div class="corr"><p>Le roulement est sans glissement en I, donc <span class="fx">V<sub>I,roue/fil</sub> = 0</span> et :</p>
+<p><span class="fx">V<sub>I,roue/Bâti</sub> = V<sub>I,Fil/Bâti</sub> = V<sub>F,Fil/Bâti</sub></span></p>
+<p><span class="res"><span class="fx">ω<sub>moteur/bâti</sub> = 2·V<sub>F,Fil/Bâti</sub> / Ø<sub>E</sub></span></span></p>
+<p><span class="fx">ω = 2 × 1,5 / 12 = 0,25 rad·s<sup>−1</sup></span>, soit <span class="fx">0,25 × 60 / (2π) ≈ 2,4 tr·min<sup>−1</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Conclusion</h3><div class="dem"><p>Conclure sur la compatibilité de cette vitesse de déplacement avec les capacités du moteur, puis préciser sur quels autres paramètres agir pour réduire le temps d'impression et leurs conséquences.</p></div><div class="corr"><p><span class="fx">2,4 tr·min<sup>−1</sup> ≪ 30 tr·min<sup>−1</sup></span> : <span class="res">le moteur d'entraînement du fil est largement compatible</span>. Les défauts observés à 50 mm·s<sup>−1</sup> ne viennent donc pas du moteur, mais plutôt de la fusion du plastique, dont le temps de chauffe est insuffisant.</p>
+<p>Autres leviers :</p>
+<ul>
+<li>augmenter la hauteur h des couches : moins de couches, mais une rugosité plus forte ;</li>
+<li>prendre une buse plus grosse (0,6 mm) : débit plus élevé, mais moins de précision dans les détails ;</li>
+<li>choisir une vitesse intermédiaire (30 ou 40 mm·s<sup>−1</sup>) : compromis entre durée et qualité.</li>
+</ul></div></section>
+
+<h2>Partie II – Commande : déplacement horizontal de la tête d'impression</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Pas et position</h3><div class="dem"><p>Exprimer le nombre de pas n pour un tour du moteur en fonction du pas p, puis la relation entre la position x de la tête et le nombre de pas n.</p></div><div class="corr"><p><span class="res"><span class="fx">n<sub>tour</sub> = 360° / p</span></span> → <span class="fx">n<sub>tour</sub> = 360 / 1,8 = 200 pas</span></p>
+<p>Un tour fait avancer la tête de <span class="fx">2π·R</span>, donc :</p>
+<p><span class="res"><span class="fx">x = n · 2π·R / n<sub>tour</sub> = n · p·π·R/180 = 0,01·π·R·n</span></span></p>
+<p><span class="fx">x ≈ 0,2356·n</span> (x en mm)</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Nombre de pas maximal</h3><div class="dem"><p>Calculer le nombre de pas n<sub>max</sub> qui permet d'atteindre x<sub>max</sub> = 205 mm.</p></div><div class="corr"><p><span class="res"><span class="fx">n<sub>max</sub> = x<sub>max</sub> / (0,01·π·R)</span></span> → <span class="fx">n<sub>max</sub> = 205 / (0,01 × π × 7,5) = 205 / 0,2356 ≈ 870 pas</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Écart avec la mesure</h3><div class="dem"><p>Quantifier l'écart entre la valeur mesurée (887 pas) et la valeur calculée, puis proposer une justification.</p></div><div class="corr"><p><span class="fx">Δn = 887 − 870 = 17 pas</span> ; <span class="fx">ε = 17 / 870 ≈ 2 %</span></p>
+<p>Il faut plus de pas que prévu, ce qui correspond à un rayon effectif plus petit : <span class="fx">R<sub>eff</sub> = 205 / (0,01·π·887) ≈ 7,36 mm</span>.</p>
+<p>Justifications possibles :</p>
+<ul>
+<li>le rayon primitif réel de la courroie crantée n'est pas exactement 7,5 mm ;</li>
+<li>l'élasticité de la courroie ;</li>
+<li>des pas perdus par le moteur au démarrage (décrochage).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Algorigramme</h3><div class="dem"><p>Compléter l'algorigramme du DR3.</p></div><div class="corr"><ul>
+<li>Branche OUI (sens antihoraire) : boucle tant que <span class="res">n_actuel &lt; n_cons</span>.</li>
+<li>Branche NON (sens horaire) : boucle tant que <span class="res">n_actuel &gt; n_cons</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Algorithme</h3><div class="dem"><p>Compléter l'algorithme du DR4.</p></div><div class="corr"><pre>T ← 0.01 * pi * R / v_cons
+n_cons ← x_cons / (0.01 * pi * R)
+SI (n_actuel &lt; n_cons) ALORS
+    activer_sens_antihoraire()
+    TANT QUE (n_actuel &lt; n_cons)
+        produire_pas_moteur(T)
+        n_actuel ← n_actuel + 1
+    FIN TANT QUE
+SINON
+    activer_sens_horaire()
+    TANT QUE (n_actuel > n_cons)
+        produire_pas_moteur(T)
+        n_actuel ← n_actuel − 1
+    FIN TANT QUE
+FIN SI</pre>
+<p>Contrôle des unités : <span class="fx">T = 0,01·π·R / v</span> donne des mm divisés par des mm·s<sup>−1</sup>, donc des secondes. C'est la durée d'un pas à la vitesse v.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Vibrations</h3><div class="dem"><p>Définir la cause possible des vibrations au début et à la fin du déplacement, puis proposer une solution pour les réduire.</p></div><div class="corr"><p>Cause : la période T est <span class="res">constante dès le premier pas</span>. La tête passe brutalement de 0 à v_cons, puis de v_cons à 0. L'accélération est alors très forte, voire théoriquement infinie. L'inertie de la tête provoque des à-coups, des vibrations et parfois des pas perdus.</p>
+<p>Solution : programmer des <span class="res">rampes d'accélération et de décélération</span>. On commence avec une période T grande, qu'on diminue progressivement jusqu'à T(v_cons). On fait l'inverse avant l'arrivée à n_cons. Le micro-pas améliore aussi la douceur du mouvement.</p></div></section>
+
+</main>
+</body>
+</html>

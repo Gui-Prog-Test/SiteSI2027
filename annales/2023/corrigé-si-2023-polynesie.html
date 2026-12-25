@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Containwatt — station solaire mobile de traitement d'eau (SAMTE) (Polynésie 2023 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Containwatt — station solaire mobile de traitement d'eau (SAMTE), Polynésie 2023 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie 2023 (partie sciences de l'ingénieur)</div>
+<h1>Containwatt — station solaire mobile de traitement d'eau (SAMTE)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2023-polynesie.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Dimensionnement en énergie électrique</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Besoin journalier de la station</h3><div class="dem"><p>Montrer que E<sub>station</sub> = 15 250 Wh par jour.</p></div><div class="corr"><p>Exigence 1.4 : 50 L par jour et par habitant, pour 250 habitants, soit <span class="fx">V = 50 × 250 = 12 500 L = 12,5 m³</span> par jour.</p>
+<p>Énergie de traitement : 1 220 Wh·m<sup>−3</sup>. <span class="res"><span class="fx">E<sub>station</sub> = V × e<sub>prod</sub></span></span> <span class="nw">→ <span class="fx">E = 12,5 × 1 220 = 15 250 Wh</span></span> par jour</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Énergie d'un module (cas défavorable)</h3><div class="dem"><p>Relever l'irradiation minimale et calculer E<sub>module</sub>.</p></div><div class="corr"><p>Figure 7 : minimum en décembre, <span class="res">Irrad = 60 kWh·m<sup>−2</sup> par mois</span>, sur 31 jours.</p>
+<p><span class="res"><span class="fx">E<sub>module</sub> = Irrad × S<sub>mod</sub> × η<sub>mod</sub> / n<sub>jours</sub></span></span> <span class="nw">→ <span class="fx">E = 60 000 × 1,63 × 0,203 / 31 ≈ 640 Wh</span></span> par jour</p>
+<p>Le corrigé officiel donne 631 Wh, ce qui correspond à η = 0,20. La suite ne change pas.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Baies, travées et nombre de travées</h3><div class="dem"><p>Calculer E<sub>baie</sub>, E<sub>travée</sub>, puis le nombre de travées en tenant compte du contrôleur (0,96) et de l'onduleur (0,958).</p></div><div class="corr"><p><span class="fx">E<sub>baie</sub> = 5 × 640 ≈ 3 200 Wh</span> ; <span class="fx">E<sub>travée</sub> = 3 × 3 200 ≈ 9 600 Wh</span> par jour</p>
+<p><span class="res"><span class="fx">N<sub>travées</sub> = E<sub>station</sub> / (E<sub>travée</sub> × η<sub>contrôleur</sub> × η<sub>onduleur</sub>)</span></span> <span class="nw">→ <span class="fx">N = 15 250 / (9 600 × 0,96 × 0,958) ≈ 1,73</span></span></p>
+<p>Il faut un nombre entier, d'où <span class="res">2 travées</span>. Avec 631 Wh, on trouve 1,75 : même conclusion.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Énergie à stocker</h3><div class="dem"><p>Déterminer E<sub>stockage</sub> pour 2 jours sans soleil.</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>stockage</sub> = 2 × E<sub>station</sub></span></span> <span class="nw">→ <span class="fx">E = 2 × 15 250 = 30 500 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Nombre, volume et masse des batteries</h3><div class="dem"><p>Déterminer le nombre de batteries 48TL200 de 9 600 Wh, leur volume et leur masse.</p></div><div class="corr"><p><span class="res"><span class="fx">n = E<sub>stockage</sub> / E<sub>batt</sub></span></span> <span class="nw">→ <span class="fx">n = 30 500 / 9 600 ≈ 3,18</span></span>, soit <span class="res">4 batteries</span>.</p>
+<p><span class="fx">V = 4 × 0,496 × 0,558 × 0,320 ≈ 0,354 m³</span> ; <span class="fx">m = 4 × 104 = 416 kg</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Réglage du correcteur MPPT</h3><div class="dem"><p>Relever l'erreur en régime permanent pour chaque réglage et choisir.</p></div><div class="corr"><p>Réglage 1 : <span class="res">erreur nulle</span> (U<sub>PV</sub> atteint 58,3 V). Réglage 2 : <span class="res">erreur ≈ 0,3 V</span>.</p>
+<p>On choisit le <span class="res">réglage 1</span> : il suit exactement la tension du point de puissance maximale.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Conclusion sur 1.1 et 1.4</h3><div class="dem"><p>Conclure sur les exigences.</p></div><div class="corr"><p>Deux travées couvrent le besoin quotidien même en décembre. Quatre batteries assurent deux jours sans soleil, et le MPPT réglé sans erreur optimise la production. <span class="res">Les exigences 1.1 et 1.4 sont respectées.</span> Il faut prévoir 416 kg et 0,35 m³ dans le conteneur.</p></div></section>
+
+<h2>Sous-partie 2 – Déploiement des modules</h2>
+
+<section class="q"><h3><span class="num">Question 8</span>Chaîne de puissance du treuil (DR1)</h3><div class="dem"><p>Compléter les composants et les grandeurs effort/flux.</p></div><div class="corr"><table><tr><th>Bloc</th><th>Fonction</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>Moteur</td><td>convertir</td><td>entrée : tension U (V)</td><td>courant I (A)</td></tr>
+<tr><td>Réducteur</td><td>transmettre et adapter</td><td>couple C (N·m)</td><td>vitesse angulaire ω (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Tambour et câble</td><td>transmettre et adapter</td><td>couple C (N·m)</td><td>ω (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Sortie (baie)</td><td></td><td>force F (N)</td><td>vitesse V (m·s<sup>−1</sup>)</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Distance parcourue par le point A</h3><div class="dem"><p>Calculer la distance totale parcourue par A.</p></div><div class="corr"><p><span class="res"><span class="fx">d = L<sub>transfert</sub> + 2 × L<sub>travée</sub></span></span> <span class="nw">→ <span class="fx">d = 5,095 + 2 × 5,166 ≈ 15,43 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Vitesse minimale de déploiement</h3><div class="dem"><p>Déterminer V<sub>A</sub> minimale pour l'exigence 1.5.2.1 (déploiement en 5 min au plus).</p></div><div class="corr"><p><span class="res"><span class="fx">V<sub>A</sub> = d / t<sub>max</sub></span></span> <span class="nw">→ <span class="fx">V<sub>A</sub> = 15,5 / 300 ≈ 0,052 m·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Couple moteur</h3><div class="dem"><p>Exprimer C<sub>m</sub> en fonction de F<sub>maxi</sub>, r et R<sub>tambour</sub>, puis montrer que C<sub>m</sub> = 0,75 N·m.</p></div><div class="corr"><p>Sans pertes : <span class="fx">C<sub>m</sub>·ω<sub>m</sub> = F<sub>maxi</sub>·V<sub>A</sub></span>, avec <span class="fx">V<sub>A</sub> = R<sub>tambour</sub>·ω<sub>tambour</sub></span> et <span class="fx">ω<sub>tambour</sub> = r·ω<sub>m</sub></span>.</p>
+<p>D'où <span class="res"><span class="fx">C<sub>m</sub> = F<sub>maxi</sub> × r × R<sub>tambour</sub></span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 500 × (1/60) × 0,09 = 0,75 N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Écart avec la simulation</h3><div class="dem"><p>Comparer au couple du modèle multiphysique.</p></div><div class="corr"><p>Figure 16 : C<sub>m</sub> ≈ 0,83 N·m.</p>
+<p><span class="res"><span class="fx">écart = (C<sub>simulé</sub> − C<sub>calculé</sub>) / C<sub>calculé</sub></span></span> <span class="nw">→ <span class="fx">(0,83 − 0,75) / 0,75 ≈ 10,7 %</span></span></p>
+<p>Le corrigé officiel écrit 6 %, mais le calcul donne bien 10,7 %. L'écart vient des frottements et des pertes que le modèle prend en compte.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Exigences 1.5.2.1 et 1.5.2.4</h3><div class="dem"><p>Conclure sur les performances.</p></div><div class="corr"><p>Le déploiement complet se fait en 300 s, et le couple reste inférieur à 1 N·m. <span class="res">Les exigences de durée et de couple du treuil sont respectées.</span></p></div></section>
+
+<h2>Sous-partie 3 – Télémaintenance</h2>
+
+<section class="q"><h3><span class="num">Question 14</span>Algorigramme (DR2)</h3><div class="dem"><p>Associer chaque instruction à sa case dans l'algorigramme.</p></div><div class="corr"><p>L'ordre suit le diagramme d'état : lire l'irradiance, puis lire la puissance réelle, puis calculer P<sub>théorique</sub> et la puissance d'alerte (80 %). Ensuite, tester <span class="fx">P<sub>réelle</sub> &lt; P<sub>alerte</sub></span>, et si oui, envoyer un message d'alerte. On attend enfin 1 h avant de recommencer. Les numéros de cases se reportent sur le DR2 dans cet ordre.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Programme Python (DR3)</h3><div class="dem"><p>Compléter les lignes 93, 94, 96 et 100.</p></div><div class="corr"><pre>93. Ptheorique = Aire*Irradiance*Rendement_module*Rendement_modulateur
+94. Palerte = 0.8*Ptheorique          # 20 % de perte admise
+96. if Preelle &lt; Palerte :
+100. time.sleep(3600)                  # une vérification par heure</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 16</span>Protocole du pyranomètre</h3><div class="dem"><p>Identifier le protocole.</p></div><div class="corr"><p>Ligne 20 (RtuMaster) et figure 18 : <span class="res">Modbus RTU sur liaison série RS485</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Intervalle entre alarmes</h3><div class="dem"><p>Donner l'intervalle de temps entre chaque alarme.</p></div><div class="corr"><p>D'après le diagramme d'état : <span class="res">1 h</span> (3 600 s).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 18</span>Exigences 1.3.2 et 1.3.3</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>Un courriel d'alerte est envoyé toutes les heures tant que la production est inférieure à 80 % de la production théorique : <span class="res">1.3.2 est respectée</span>. Les bus utilisés (Modbus RTU RS485 et CAN) sont ceux imposés : <span class="res">1.3.3 est respectée</span>.</p></div></section>
+
+</main>
+</body>
+</html>

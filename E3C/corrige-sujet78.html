@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 78 – Imprimante 3D</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 78 de Première sciences de l'ingénieur (Imprimante 3D) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 78 – Imprimante 3D</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03901-sujet78.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-78">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : tête d'impression à 200 mm·s<sup>−1</sup></h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Chaîne de puissance et schéma cinématique</h3><div class="dem"><p>Compléter la chaîne de puissance « déplacer suivant x » du DR1 avec les grandeurs de flux et d'effort, puis compléter le schéma cinématique spatial du DR2.</p></div><div class="corr"><ul>
+<li>Variateur → moteur : <span class="res">tension U (V) et courant I (A)</span>, modulés.</li>
+<li>Moteur → transmission : <span class="res">couple C (N·m) et vitesse angulaire ω (rad·s<sup>−1</sup>)</span>.</li>
+<li>Sortie : <span class="res">force F (N) et vitesse V (m·s<sup>−1</sup>)</span> de la tête.</li>
+</ul>
+<p>Le DR1 nomme la transmission « système vis-écrou ». Pour l'axe x, c'est en réalité le <em>système poulies-courroie</em>.</p>
+<p>DR2, zone à compléter : la <span class="res">poulie de renvoi</span> de la courroie de la tête, montée en <span class="res">liaison pivot d'axe z</span> sur le chariot.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Relations cinématiques</h3><div class="dem"><p>Exprimer ω<sub>poulie/bâti</sub> en fonction de V<sub>I,poulie/bâti</sub> et du rayon R, puis la relation entre ω<sub>poulie/bâti</sub> et ω<sub>moteur/bâti</sub>.</p></div><div class="corr"><p>I est un point de la poulie, à la distance R de l'axe :</p>
+<p><span class="res"><span class="fx">ω<sub>poulie/bâti</sub> = V<sub>I,poulie/bâti</sub> / R</span></span></p>
+<p>Le moteur est en prise directe (ω<sub>poulie/moteur</sub> = 0), donc :</p>
+<p><span class="res"><span class="fx">ω<sub>poulie/bâti</sub> = ω<sub>moteur/bâti</sub></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Valeurs numériques</h3><div class="dem"><p>Déduire V en m·s<sup>−1</sup> et ω<sub>poulie/bâti</sub> en rad·s<sup>−1</sup>, puis la vitesse de rotation N du moteur en tr·s<sup>−1</sup>.</p></div><div class="corr"><p>Il n'y a pas de glissement, donc <span class="fx">V = V<sub>I,courroie/bâti</sub> = 200 mm·s<sup>−1</sup> = 0,2 m·s<sup>−1</sup></span>.</p>
+<p><span class="fx">ω = 0,2 / 0,0075 ≈ 26,7 rad·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">N = ω / (2π)</span></span> → <span class="fx">N = 26,7 / 6,283 ≈ 4,24 tr·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Couple moteur</h3><div class="dem"><p>Exprimer le moment au point O<sub>p</sub> de l'action de la courroie sur la poulie en fonction de F<sub>courroie→poulie</sub> et R, puis en déduire le couple moteur en N·m.</p></div><div class="corr"><p>La force est tangente à la poulie, à la distance R de O<sub>p</sub> :</p>
+<p><span class="res"><span class="fx">M<sub>Op</sub>(courroie→poulie) = F<sub>courroie→poulie</sub> · R</span></span></p>
+<p><span class="fx">M = 40 × 0,0075 = 0,3 N·m</span></p>
+<p>À l'équilibre : <span class="res">C<sub>Op,(moteur→poulie)</sub> = 0,3 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Choix du moteur</h3><div class="dem"><p>Conclure sur le choix du moteur au regard des performances attendues et justifier.</p></div><div class="corr"><p>Figure 8, courbe 24 V : à N ≈ 4,2 tr·s<sup>−1</sup>, le moteur fournit environ 0,33 N·m.</p>
+<p><span class="fx">0,33 N·m ≥ 0,30 N·m</span> : <span class="res">le moteur convient</span> pour atteindre 200 mm·s<sup>−1</sup>, avec une marge faible, d'environ 10 %.</p>
+<p>Au-delà d'environ 8 tr·s<sup>−1</sup>, son couple descendrait sous 0,3 N·m. Une alimentation en 48 V donnerait plus de marge à haute vitesse.</p></div></section>
+
+<h2>Partie II – Commande : chauffage du plateau</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Valeur numérique pour 60 °C</h3><div class="dem"><p>Calculer la valeur de T<sub>num</sub> pour une température du plateau de 60 °C, puis l'exprimer en binaire.</p></div><div class="corr"><p><span class="fx">T = 0,19·T<sub>num</sub> + 15,4</span>, donc :</p>
+<p><span class="res"><span class="fx">T<sub>num</sub> = (T − 15,4) / 0,19</span></span></p>
+<p><span class="fx">T<sub>num</sub> = (60 − 15,4) / 0,19 = 44,6 / 0,19 ≈ 234,7</span> → <span class="res">T<sub>num</sub> = 235</span></p>
+<p><span class="fx">235 = 128 + 64 + 32 + 8 + 2 + 1</span>, d'où <span class="res">235 = (00 1110 1011)<sub>2</sub></span> sur 10 bits.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Courant et puissance maximaux</h3><div class="dem"><p>Calculer, quand la commande est active, le courant maximal I<sub>max</sub> dans la résistance et la puissance dissipée P<sub>max</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">I<sub>max</sub> = U / R</span></span> → <span class="fx">I<sub>max</sub> = 24 / 5 = 4,8 A</span></p>
+<p><span class="res"><span class="fx">P<sub>max</sub> = R · I<sub>max</sub>²</span></span> → <span class="fx">P<sub>max</sub> = 5 × 4,8² = 115,2 W</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Algorithme à hystérésis</h3><div class="dem"><p>Compléter la portion d'algorithme du DR3 qui réalise ce principe de commande en boucle.</p></div><div class="corr"><ul>
+<li>Premier test : <span class="res">T &lt; Tcons − 2</span> → OUI : CHAUFFER.</li>
+<li>Second test : <span class="res">T &gt; Tcons + 2</span> → OUI : COUPER.</li>
+<li>Sinon, on ne change rien et l'état précédent est conservé.</li>
+</ul>
+<pre>LIRE Tcons ; LIRE Tnum ; T ← 0,19·Tnum + 15,4
+SI T &lt; Tcons − 2 ALORS CHAUFFER
+SINON SI T > Tcons + 2 ALORS COUPER
+FIN SI</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Tension aux bornes de la résistance</h3><div class="dem"><p>Compléter sur le DR4 l'évolution de la tension aux bornes de la résistance chauffante en fonction du temps.</p></div><div class="corr"><ul>
+<li>De 0 à environ 62 s : la température monte jusqu'à 62 °C, donc <span class="res">V<sub>r</sub> = 24 V</span>.</li>
+<li>De 62 à environ 88 s : la température redescend à 58 °C, donc <span class="res">V<sub>r</sub> = 0 V</span>.</li>
+<li>Ensuite, on alterne : 24 V pendant chaque montée (≈ 58 → 62 °C) et 0 V pendant chaque descente (≈ 62 → 58 °C).</li>
+</ul>
+<p>On obtient un signal rectangulaire 0 / 24 V, synchronisé avec les dents de scie de la température.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Conformité</h3><div class="dem"><p>Montrer que l'évolution de la température mesurée est conforme à ce qui était attendu, et justifier.</p></div><div class="corr"><p>Figure 10 : après la montée initiale, la température oscille entre environ <span class="res">58 °C et 62 °C</span>, soit <span class="fx">60 ± 2 °C</span>. Ce sont exactement les seuils de la commande à hystérésis (Tcons ± 2 °C).</p>
+<p><span class="res">Le comportement est conforme</span> : le plateau est maintenu autour de 60 °C, ce qui favorise l'adhérence de la première couche.</p></div></section>
+
+</main>
+</body>
+</html>

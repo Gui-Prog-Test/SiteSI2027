@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 22 – Voiture électrique pour enfant</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 22 de Première sciences de l'ingénieur (Voiture électrique pour enfant) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 22 – Voiture électrique pour enfant</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03644-sujet22.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-22">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : autonomie de la batterie</h2>
+
+<section class="q"><h3><span class="num">Question Q1.1</span>Puissance moyenne</h3><div class="dem"><p>Calculer la puissance moyenne fournie par la batterie pendant l'essai d'étalonnage.</p></div><div class="corr"><p><span class="fx">P<sub>moy</sub> = U · I<sub>moy</sub> = 7,5 × 1,80 = 13,5 W</span> → <span class="res">P<sub>moy</sub> = 13,5 W</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.2</span>Énergie stockée</h3><div class="dem"><p>Calculer l'énergie stockée dans la batterie pleine, en W·h.</p></div><div class="corr"><p>Deux cellules en série : <span class="fx">U = 2 × 3,75 = 7,5 V</span> et <span class="fx">Q = 6,8 A·h</span> (la capacité ne s'additionne pas en série).</p>
+<p><span class="fx">E = U · Q = 7,5 × 6,8 = 51 W·h</span> → <span class="res">E = 51 W·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.3</span>Autonomie calculée</h3><div class="dem"><p>Déduire l'autonomie de la voiture en heures.</p></div><div class="corr"><p><span class="fx">t = E / P<sub>moy</sub> = 51 / 13,5 ≈ 3,78 h</span> (on retrouve <span class="fx">Q / I = 6,8 / 1,8 ≈ 3,78 h</span>) → <span class="res">t ≈ 3,8 h ≈ 3 h 47 min</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.4</span>Écart avec le constructeur</h3><div class="dem"><p>Justifier l'écart entre l'autonomie du constructeur et le calcul.</p></div><div class="corr"><p><em>La valeur du constructeur n'est pas donnée dans le sujet fourni.</em> Raisons générales de l'écart :</p>
+<ul>
+<li>le calcul suppose une tension constante de 7,5 V, alors qu'elle baisse pendant la décharge ;</li>
+<li>la batterie ne peut pas être vidée complètement (tension de coupure de 2,5 V par cellule) ;</li>
+<li>les pics de courant aux démarrages (≈ 8 A sur le relevé) et les variations de charge (masse de l'enfant, pente, sol) ne sont pas pris en compte ;</li>
+<li>le vieillissement et la température réduisent la capacité réelle ; le constructeur annonce une valeur obtenue dans des conditions favorables.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.5</span>Autonomie simulée</h3><div class="dem"><p>En tenant compte de la tension de coupure, relever l'autonomie du modèle simulé, puis la comparer au calcul et au constructeur.</p></div><div class="corr"><p>Tension de coupure de la batterie : <span class="fx">U<sub>coupure</sub> = 2 × 2,5 = 5 V</span>.</p>
+<p>Sur la courbe, la tension atteint 5 V vers <span class="fx">t ≈ 1,35·10<sup>4</sup> s</span>, soit <span class="fx">13 500 / 3 600 ≈ 3,75 h</span> → <span class="res">t<sub>simulé</sub> ≈ 3,75 h</span></p>
+<p><span class="fx">Écart avec le calcul = (3,78 − 3,75) / 3,78 ≈ 1 %</span> : modèle et calcul sont cohérents. La comparaison avec le constructeur suit la même formule, <span class="fx">|t<sub>constructeur</sub> − 3,75| / t<sub>constructeur</sub></span>, avec la valeur annoncée (non fournie ici).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.6</span>Autonomie annoncée</h3><div class="dem"><p>Avec un écart toléré de 10 %, indiquer si l'utilisateur peut espérer l'autonomie annoncée.</p></div><div class="corr"><p>Critère : <span class="fx">t<sub>simulé</sub> ≥ 0,9 · t<sub>constructeur</sub></span>, soit <span class="fx">t<sub>constructeur</sub> ≤ 3,75 / 0,9 ≈ 4,2 h</span>.</p>
+<p><span class="res">Si le constructeur annonce au plus 4 h 10 min environ, l'autonomie est atteinte</span> ; au-delà, l'annonce est trop optimiste. Le relevé simulé reste idéal (décharge à courant constant, sans pics de démarrage) : en usage réel, l'autonomie sera un peu plus faible.</p></div></section>
+
+<h2>Partie II – Commande : démarrage progressif</h2>
+
+<section class="q"><h3><span class="num">Question Q2.1</span>Chaînes d'information et de puissance</h3><div class="dem"><p>Compléter le DR1 : solutions (a), (b), (c), (d) et grandeurs de flux et d'effort.</p></div><div class="corr"><ul>
+<li>(a) Distribuer : <span class="res">hacheur de tension</span> (transistor commandé en MLI)</li>
+<li>(b) Convertir : <span class="res">moteur électrique à courant continu</span></li>
+<li>(c) Acquérir : <span class="res">interrupteur sous la pédale</span></li>
+<li>(d) Traiter : <span class="res">microcontrôleur</span></li>
+</ul>
+<table>
+<tr><th>Liaison</th><th>Grandeur de flux</th><th>Grandeur d'effort</th></tr>
+<tr><td>Alimenter → Distribuer</td><td>Courant I (A)</td><td>Tension U (V)</td></tr>
+<tr><td>Distribuer → Convertir</td><td>Courant I (A)</td><td>Tension moyenne U<sub>moteur</sub> (V)</td></tr>
+<tr><td>Convertir → Transmettre</td><td>Vitesse angulaire ω (rad·s<sup>−1</sup>)</td><td>Couple C (N·m)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.2</span>Durée d'un pas</h3><div class="dem"><p>Démontrer que la durée d'un pas de ALPHA doit être d'environ 7 ms.</p></div><div class="corr"><p>ALPHA passe de 0 à 255 par pas de 1, soit 255 pas en <span class="fx">Δt = 2 s</span> :</p>
+<p><span class="fx">t<sub>pas</sub> = Δt / 255 = 2 / 255 ≈ 7,84·10<sup>−3</sup> s ≈ 7,8 ms</span> → arrondi à l'inférieur : <span class="res">t<sub>pas</sub> = 7 ms</span></p>
+<p>Avec 7 ms, la montée dure <span class="fx">256 × 7 ≈ 1,79 s</span> (un peu moins que 2 s).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.3</span>Valeurs du DR2</h3><div class="dem"><p>Compléter les zones (a), (b), (c) et (d) du DR2.</p></div><div class="corr"><p><span class="fx">U<sub>moteur</sub> = ALPHA × U<sub>max</sub> / 255</span>, avec <span class="fx">U<sub>max</sub> = 7,5 V</span>, soit un pas de <span class="fx">7,5 / 255 ≈ 0,0294 V</span>.</p>
+<ul>
+<li>(c) ALPHA = 1 : <span class="fx">U = 7,5 / 255 ≈ 0,029 V</span> → <span class="res">(c) ≈ 0,029 V</span></li>
+<li>(b) ALPHA = 2 : <span class="fx">U = 2 × 7,5 / 255 ≈ 0,059 V</span> → <span class="res">(b) ≈ 0,059 V</span></li>
+<li>(a) ALPHA = 3 : <span class="fx">U = 3 × 7,5 / 255 ≈ 0,088 V</span> → <span class="res">(a) ≈ 0,088 V</span></li>
+<li>(d) durée d'un palier → <span class="res">(d) = 7 ms</span></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.4</span>Algorithme DR3</h3><div class="dem"><p>Compléter l'algorithme du DR3 d'après l'algorigramme.</p></div><div class="corr"><pre>DEBUTPROG
+   REPETER
+      Lire ETAT_PEDALE ;
+   JUSQU'A CE QUE (ETAT_PEDALE = 1) ;
+# Appui sur la pédale détecté
+   ALPHA = 0 ;
+   REPETER
+      Hacher la tension (ALPHA) ;
+      Attendre 7 ms ;
+      ALPHA = ALPHA + 1 ;
+   JUSQU'A CE QUE (ALPHA = 256) ;
+# Vitesse maximale atteinte
+FINPROG</pre>
+<p><em>Remarque : ALPHA doit pouvoir atteindre 256 ; une variable codée sur 8 bits (0 à 255) repasserait à 0. Il faut donc un entier sur plus de 8 bits, ou tester ALPHA = 255 avant l'incrémentation.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.5</span>Conclusion sur le confort</h3><div class="dem"><p>Conclure sur le confort apporté par la solution choisie.</p></div><div class="corr"><p>Durée de la montée en vitesse : <span class="fx">t<sub>acc</sub> = 256 × 7 ms ≈ 1,79 s > 0,6 s</span> → <span class="res">l'exigence est respectée</span>. La tension, et donc la vitesse, croît par petits paliers de 0,03 V toutes les 7 ms : l'enfant perçoit une accélération continue et douce, au lieu du démarrage brutal en tout ou rien. L'accélération est divisée par environ <span class="fx">1,79 / 0,6 ≈ 3</span> par rapport à la limite fixée.</p></div></section>
+
+</main>
+</body>
+</html>

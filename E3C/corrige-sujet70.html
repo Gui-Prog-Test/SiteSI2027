@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 70 – Surf électrique (e-foil)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 70 de Première sciences de l'ingénieur (Surf électrique (e-foil)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 70 – Surf électrique (e-foil)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03843-sujet70.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-70">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude des performances du e-surf</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Masse et poids</h3><div class="dem"><p>Calculer la masse totale de l'ensemble surfeur-planche-batterie, puis en déduire son poids.</p></div><div class="corr"><p><span class="res"><span class="fx">m = m<sub>surfeur</sub> + m<sub>surf</sub></span></span> → <span class="fx">m = 85 + 26,7 = 111,7 kg</span></p>
+<p><span class="res"><span class="fx">P = m · g</span></span> → <span class="fx">P = 111,7 × 9,81 ≈ 1 096 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Portance à 0°</h3><div class="dem"><p>Calculer la portance F<sub>z</sub> pour un angle de 0°, puis conclure sur la capacité du foil à soulever l'ensemble.</p></div><div class="corr"><p><span class="fx">V = 35 / 3,6 ≈ 9,72 m·s<sup>−1</sup></span> ; <span class="fx">V² ≈ 94,5 m²·s<sup>−2</sup></span></p>
+<p><span class="res"><span class="fx">F<sub>z</sub> = ½ · C<sub>z</sub> · ρ · S · V²</span></span> → <span class="fx">F<sub>z</sub> = 0,5 × 0,05 × 1 025 × 0,08 × 94,5 ≈ 194 N</span></p>
+<p><span class="fx">194 N ≪ 1 096 N</span> : <span class="res">à 0°, le foil ne peut pas soulever l'ensemble</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Incidence minimale</h3><div class="dem"><p>Déterminer avec le tableau 5 l'angle d'incidence minimal α<sub>minimum</sub> qui permet de soulever l'ensemble.</p></div><div class="corr"><p>Il faut <span class="fx">F<sub>z</sub> ≥ P</span>, donc :</p>
+<p><span class="res"><span class="fx">C<sub>z,min</sub> = 2·P / (ρ·S·V²)</span></span> → <span class="fx">C<sub>z,min</sub> = 2 × 1 096 / (1 025 × 0,08 × 94,5) ≈ 0,283</span></p>
+<p>Tableau 5 : C<sub>z</sub>(8°) = 0,25 &lt; 0,283 &lt; C<sub>z</sub>(10°) = 0,30.</p>
+<p><span class="res">α<sub>minimum</sub> ≈ 10°</span> parmi les valeurs du tableau. L'interpolation donne environ 9,3°.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Rendement arbre moteur → hélice</h3><div class="dem"><p>Calculer le rendement entre l'arbre moteur et l'hélice, puis commenter ce résultat.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>hélice</sub> = F<sub>p</sub> · V</span></span> → <span class="fx">P<sub>hélice</sub> = 500 × 9,72 ≈ 4 861 W</span></p>
+<p><span class="res"><span class="fx">η = P<sub>hélice</sub> / P<sub>m</sub></span></span> → <span class="fx">η = 4 861 / 8 970 ≈ 0,54</span> → <span class="res">η ≈ 54 %</span></p>
+<p>Commentaire : près de la moitié de la puissance de l'arbre est perdue dans l'eau (turbulences, traînée des pales, glissement de l'hélice). Le rendement est médiocre, ce qui réduit l'autonomie de la batterie.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Cavitation</h3><div class="dem"><p>Préciser si la cavitation existe à 3 000 tr·min<sup>−1</sup>, puis évaluer avec la figure 8 à partir de quelle fréquence de rotation elle apparaît.</p></div><div class="corr"><p>Figure 8 : à 3 000 tr·min<sup>−1</sup>, la dépression vaut environ 116 000 Pa, ce qui dépasse la limite de 100 617 Pa. <span class="res">La cavitation existe.</span></p>
+<p>Par interpolation entre 2 750 tr·min<sup>−1</sup> (≈ 92 000 Pa) et 3 000 tr·min<sup>−1</sup> (≈ 116 000 Pa) :</p>
+<p><span class="fx">N ≈ 2 750 + 250 × (100 617 − 92 000)/(116 000 − 92 000) ≈ 2 840 tr·min<sup>−1</sup></span> → <span class="res">la cavitation apparaît vers 2 800 – 2 850 tr·min<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Conclusion et améliorations</h3><div class="dem"><p>Conclure sur la capacité de l'engin à respecter le cahier des charges, puis proposer des solutions techniques pour améliorer ses performances.</p></div><div class="corr"><p>Bilan :</p>
+<ul>
+<li>le foil ne soulève le surfeur de 85 kg à 35 km·h<sup>−1</sup> qu'avec une incidence d'environ 10° ;</li>
+<li>le groupe propulseur fournit la poussée, mais avec un rendement de seulement 54 % ;</li>
+<li>à 3 000 tr·min<sup>−1</sup>, l'hélice <span class="res">cavite</span>, ce qui entraîne usure, bruit, vibrations et perte de poussée. La fiabilité exigée n'est donc pas garantie.</li>
+</ul>
+<p>Pistes d'amélioration :</p>
+<ul>
+<li>augmenter la surface S du foil, pour soulever l'ensemble avec une incidence plus faible ;</li>
+<li>utiliser une hélice de plus grand diamètre ou à plus de pales, tournant moins vite, éventuellement avec un réducteur, pour rester sous environ 2 800 tr·min<sup>−1</sup> ;</li>
+<li>immerger l'hélice plus profondément ;</li>
+<li>optimiser le profil des pales.</li>
+</ul></div></section>
+
+<h2>Partie II – Modification du comportement : surfeur du groupe 2</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Durée du parcours et démarrages</h3><div class="dem"><p>Déterminer la durée du parcours de la figure 9, puis le nombre de démarrages du e-surf en 45 minutes, avec une pause de 5 minutes entre deux parcours.</p></div><div class="corr"><p>Le parcours comprend deux diagonales d'un carré de 12 m et un côté de 12 m :</p>
+<p><span class="res"><span class="fx">L = 2·A·√2 + A</span></span> → <span class="fx">L = 2 × 12 × 1,414 + 12 ≈ 45,9 m</span></p>
+<p><span class="fx">V = 1 / 3,6 ≈ 0,278 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">t = L / V</span></span> → <span class="fx">t = 45,9 / 0,278 ≈ 165 s</span> → <span class="res">t ≈ 2 min 45 s</span></p>
+<p>Un cycle parcours + pause dure <span class="fx">165 + 300 = 465 s</span>. Les départs ont lieu à 0, 465, 931, 1 396, 1 862 et 2 327 s. Le 6<sup>e</sup> parcours se termine à 2 493 s, avant 2 700 s. Le suivant partirait à 2 792 s, après les 45 min.</p>
+<p><span class="res">6 démarrages en 45 min</span> (<span class="fx">2 700 / 465 ≈ 5,8</span> cycles).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Consigne pour 8 km·h<sup>−1</sup></h3><div class="dem"><p>Déterminer avec les figures 10 et 11 la consigne du potentiomètre qui donne 8 km·h<sup>−1</sup>, puis la tension U<sub>RP</sub> correspondante.</p></div><div class="corr"><p>Figure 10, droite passant par 0 et par (100 %, 15 km·h<sup>−1</sup>) :</p>
+<p><span class="res"><span class="fx">consigne = V / 15</span></span> → <span class="fx">consigne = 8 / 15 ≈ 0,533</span> → <span class="res">≈ 53 %</span></p>
+<p>Figure 11, droite passant par 0 et par (5 V, 1) :</p>
+<p><span class="res"><span class="fx">U<sub>RP</sub> = 5 × consigne</span></span> → <span class="fx">U<sub>RP</sub> = 5 × 0,533 ≈ 2,67 V</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Quantum</h3><div class="dem"><p>Calculer la valeur du quantum pour cette conversion.</p></div><div class="corr"><p><span class="fx">N<sub>PE</sub> = 2<sup>8</sup> = 256</span></p>
+<p><span class="res"><span class="fx">q = U<sub>PE</sub> / (N<sub>PE</sub> − 1)</span></span> → <span class="fx">q = 5 / 255 ≈ 19,6 mV</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Conversion de 8 km·h<sup>−1</sup></h3><div class="dem"><p>Déterminer la valeur décimale de la conversion de U<sub>RP</sub> pour V = 8 km·h<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">N = U<sub>RP</sub> / q</span></span> → <span class="fx">N = 2,667 / 0,01961 = 136</span> → <span class="res">N = 136</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Conversions du profil</h3><div class="dem"><p>Déterminer les valeurs décimales de la conversion de U<sub>RP</sub> pour V = 0, 5, 10 et 15 km·h<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">N = 255 · V / 15 = 17·V</span></span></p>
+<table>
+<tr><th>V (km·h<sup>−1</sup>)</th><th>U<sub>RP</sub> (V)</th><th>N</th></tr>
+<tr><td>0</td><td>0</td><td><span class="res">0</span></td></tr>
+<tr><td>5</td><td>1,67</td><td><span class="res">85</span></td></tr>
+<tr><td>10</td><td>3,33</td><td><span class="res">170</span></td></tr>
+<tr><td>15</td><td>5,00</td><td><span class="res">255</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Glisse ou vol</h3><div class="dem"><p>Recopier et compléter l'extrait de programme pour y faire apparaître la pratique du surf en glisse et celle du surf au-dessus de l'eau.</p></div><div class="corr"><p>Le vol commence à 8 km·h<sup>−1</sup>, ce qui correspond à N = 136.</p>
+<pre>CAN
+V_CAN ← résultat de la conversion (8 bits)
+Si V_CAN >= 136 ?
+   Oui → « Surf en vol au-dessus de l'eau »   (V ≥ 8 km/h)
+   Non → « Surf en glisse sur l'eau »         (V &lt; 8 km/h)</pre></div></section>
+
+</main>
+</body>
+</html>

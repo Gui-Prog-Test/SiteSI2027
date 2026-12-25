@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Système de compression thoracique LUCAS (Nouvelle-Calédonie 2023 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Système de compression thoracique LUCAS, Nouvelle-Calédonie 2023 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Nouvelle-Calédonie 2023 (partie sciences de l'ingénieur)</div>
+<h1>Système de compression thoracique LUCAS</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2023-nouvelle-caledonie.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Disposer d'une autonomie suffisante</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Réglages possibles</h3><div class="dem"><p>Rappeler les réglages en fréquence et en profondeur.</p></div><div class="corr"><p>Fréquence : <span class="res">102, 111 ou 120 compressions par minute</span> (102 ± 2 par défaut). Profondeur : <span class="res">de 45 à 53 mm (± 2 mm)</span>, 53 mm par défaut.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Instants t2 et t4, profil de vitesse</h3><div class="dem"><p>Déterminer t<sub>2</sub> et t<sub>4</sub>, la nature de chaque phase et tracer V(t).</p></div><div class="corr"><p><span class="res"><span class="fx">t<sub>4</sub> = T = 60 / f</span></span> <span class="nw">→ <span class="fx">t<sub>4</sub> = 60 / 102 ≈ 0,588 s = 588 ms</span></span></p>
+<p>Rapport compression/décompression de 50 % : <span class="res"><span class="fx">t<sub>2</sub> = T / 2 = 294 ms</span></span>. Vérification : <span class="fx">t<sub>3</sub> − t<sub>2</sub> = 414 − 294 = 120 ms = t<sub>1</sub></span>, ce qui est cohérent car les phases 1 et 3 ont la même durée.</p>
+<ul>
+<li>Phase 1 [t<sub>0</sub> ; t<sub>1</sub>] : translation rectiligne uniforme vers le bas, <span class="fx">V = −53 / 0,120 ≈ −442 mm·s<sup>−1</sup></span>.</li>
+<li>Phase 2 [t<sub>1</sub> ; t<sub>2</sub>] : piston immobile, V = 0.</li>
+<li>Phase 3 [t<sub>2</sub> ; t<sub>3</sub>] : translation uniforme vers le haut, <span class="fx">V = +442 mm·s<sup>−1</sup></span>.</li>
+<li>Phase 4 [t<sub>3</sub> ; t<sub>4</sub>] : piston immobile, V = 0.</li>
+</ul>
+<p>Le graphe V(t) est formé de créneaux : −442 mm·s<sup>−1</sup>, puis 0, puis +442 mm·s<sup>−1</sup>, puis 0.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Énergie pour une RCP de 45 min (estimation)</h3><div class="dem"><p>Calculer la puissance de t<sub>0</sub> à t<sub>1</sub> (600 N, 53 mm en 100 ms), l'énergie d'un cycle et d'une RCP à 120 compressions par minute.</p></div><div class="corr"><p><span class="fx">V = 0,053 / 0,100 = 0,53 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">P = F × V</span></span> <span class="nw">→ <span class="fx">P = 600 × 0,53 = 318 W</span></span></p>
+<p><span class="fx">E<sub>comp</sub> = P × Δt = 318 × 0,1 = 31,8 J</span> ; <span class="fx">E<sub>cycle</sub> = 31,8 + 15 = 46,8 J</span></p>
+<p><span class="fx">N = 120 × 45 = 5 400 cycles</span> ; <span class="res"><span class="fx">E = N × E<sub>cycle</sub></span></span> <span class="nw">→ <span class="fx">E = 5 400 × 46,8 = 252 720 J = 252 720 / 3 600 ≈ 70,2 Wh</span></span></p>
+<p><span class="fx">70,2 Wh &lt; 86 Wh</span> : la batterie suffit. Mais le rendement est supposé égal à 100 %, ce qui reste optimiste.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Erreur statique et choix de kp</h3><div class="dem"><p>Évaluer l'erreur statique pour k<sub>p</sub> = 5 et k<sub>p</sub> = 20, puis choisir.</p></div><div class="corr"><p><span class="res"><span class="fx">ε<sub>s</sub> = (consigne − valeur finale) / consigne</span></span></p>
+<p>Lectures sur la figure 11 : k<sub>p</sub> = 5 donne <span class="res">ε ≈ 13,5 %</span> ; k<sub>p</sub> = 20 donne <span class="res">ε ≈ 3,7 %</span>.</p>
+<p>On retient <span class="res">k<sub>p</sub> = 20</span> : il est plus précis et plus rapide, sans dépassement gênant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Simulation et mesure</h3><div class="dem"><p>Comparer temps de compression, temps de décompression et profondeur.</p></div><div class="corr"><ul>
+<li>Fin de compression à 260 ms dans les deux cas, et cycle de 500 ms : <span class="res">même rapport compression/décompression</span>.</li>
+<li>Profondeur d'environ 53 mm dans les deux cas.</li>
+<li>Le modèle descend un peu moins vite (50 mm atteints à 130 ms contre 110–120 ms en réel). Il remonte plus vite : à 370 ms, il reste 8 mm contre 15 mm en réel.</li>
+</ul>
+<p>Les écarts restent faibles et portent surtout sur les vitesses, car la cage thoracique est difficile à modéliser. <span class="res">Le modèle est acceptable.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Autonomie avec la simulation</h3><div class="dem"><p>Avec 54,9 J par cycle, conclure sur les 45 min d'autonomie.</p></div><div class="corr"><p><span class="res"><span class="fx">E = 54,9 × 120 × 45</span></span> <span class="nw">→ <span class="fx">E = 296 460 J ≈ 82,4 Wh</span></span></p>
+<p><span class="fx">82,4 Wh &lt; 86 Wh</span> : <span class="res">la batterie convient</span>, avec une marge faible d'environ 4 %.</p></div></section>
+
+<h2>Sous-partie 2 – Informer l'équipe soignante</h2>
+
+<section class="q"><h3><span class="num">Question 7</span>Branches de l'algorigramme (DR1)</h3><div class="dem"><p>Associer chaque branche à Etat_Batt.</p></div><div class="corr"><p>De gauche à droite sur le DR1 : <span class="res">Etat_Batt = 2, 1, 4, 3</span>, selon les seuils de la figure 15 et les affichages de la figure 16.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Nouvel affichage Etat_Batt = 4 (DR2)</h3><div class="dem"><p>Compléter le programme : 2 LED blanches fixes et 1 LED jaune clignotant à 2 Hz.</p></div><div class="corr"><p>Deux clignotements par seconde donnent une période de 0,5 s, soit 0,25 s allumé (blanc) et 0,25 s en jaune. Le jaune s'obtient avec R + V : (255, 255, 0).</p>
+<pre>if Etat_Batt == 4 :
+    R=255 ; V=255 ; B=255
+    LED=2 ; SetColor(LED,R,V,B)
+    LED=1 ; SetColor(LED,R,V,B)
+    while Etat_Batt == 4 :
+        R=255 ; V=255 ; B=255
+        LED=0 ; SetColor(LED,R,V,B)
+        time.sleep(0.25)
+        R=255 ; V=255 ; B=0       # jaune
+        SetColor(LED,R,V,B)
+        time.sleep(0.25)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Ratio données utiles / données transmises</h3><div class="dem"><p>Pour 1,5 kio de données utiles dans une trame, calculer le ratio.</p></div><div class="corr"><p>Données utiles : <span class="fx">1,5 × 1 024 = 1 536 octets</span>.</p>
+<p>Le corrigé officiel rapporte ces données à une trame de taille maximale (32 octets d'en-tête et de contrôle + 2 312 octets de corps) : <span class="res"><span class="fx">1 536 / (32 + 2 312) ≈ 65,5 %</span></span>.</p>
+<p>Si le corps de trame ne contenait que les 1 536 octets, on obtiendrait <span class="fx">1 536 / 1 568 ≈ 98 %</span>. Le sujet attend la première interprétation.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Volume transmis pour le PDF</h3><div class="dem"><p>Avec un ratio réel de 35 %, calculer le volume transmis pour 273 kio.</p></div><div class="corr"><p><span class="res"><span class="fx">V<sub>transmis</sub> = V<sub>utile</sub> / 0,35</span></span> <span class="nw">→ <span class="fx">V = 273 / 0,35 = 780 kio</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Durée de transfert</h3><div class="dem"><p>Calculer la durée à 100 Mbit·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="fx">780 × 1 024 × 8 = 6 389 760 bits</span></p>
+<p><span class="res"><span class="fx">t = N<sub>bits</sub> / D</span></span> <span class="nw">→ <span class="fx">t = 6 389 760 / 100·10<sup>6</sup> ≈ 64 ms</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Conclusion sur Id21</h3><div class="dem"><p>Conclure sur l'indicateur de charge et la transmission du rapport.</p></div><div class="corr"><p>L'indicateur amélioré laisse 10 min pour changer de batterie, sans interrompre la RCP.</p>
+<p><span class="fx">64 ms ≪ 5 s</span> exigées : <span class="res">l'envoi du PDF ne pénalise pas la prise en charge</span>. Le format PDF se lit sur tout appareil, sans logiciel dédié.</p></div></section>
+
+<h2>Sous-partie 3 – Massage sans traumatisme</h2>
+
+<section class="q"><h3><span class="num">Question 13</span>Liaisons vis/boîtier et vis/écrou (DR3)</h3><div class="dem"><p>Représenter les deux liaisons.</p></div><div class="corr"><p>Vis 2 / boîtier 7 : <span class="res">liaison pivot</span> d'axe z (roulement). Vis 2 / écrou 3 : <span class="res">liaison hélicoïdale</span> d'axe z.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Actions sur le piston (DR3)</h3><div class="dem"><p>Représenter les actions mécaniques extérieures sur le piston 8.</p></div><div class="corr"><ul>
+<li>Action du ressort de rappel 4 en C (déjà tracée).</li>
+<li>Action du ressort de compression 6 en D, verticale.</li>
+<li>Action de la poitrine du patient en D (sur la ventouse), verticale vers le haut.</li>
+<li>Poids en G, négligé ensuite.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Relation effort / déformation</h3><div class="dem"><p>Montrer que Z<sub>patient→8</sub> ≈ −k<sub>R</sub>·(Δe − Δp).</p></div><div class="corr"><p>Masse négligée, donc somme des forces nulle sur z⃗ :</p>
+<p><span class="fx">[−F<sub>0</sub> + k<sub>R</sub>·(Δe − Δp)] + [F<sub>0</sub> + k<sub>r</sub>·(Δe − Δp)] + Z<sub>patient→8</sub> = 0</span></p>
+<p><span class="res"><span class="fx">Z<sub>patient→8</sub> = −(k<sub>R</sub> + k<sub>r</sub>)·(Δe − Δp)</span></span></p>
+<p>Comme <span class="fx">k<sub>r</sub> = 0,12 = 0,001 × k<sub>R</sub></span>, on peut négliger k<sub>r</sub> : <span class="res"><span class="fx">Z ≈ −k<sub>R</sub>·(Δe − Δp)</span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 16</span>Pas de la vis et précision sur l'écrou</h3><div class="dem"><p>Calculer le pas et la précision p<sub>z3</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">p = 2π × k</span></span> <span class="nw">→ <span class="fx">p = 2π × 0,001 91 ≈ 0,012 m = 12 mm</span></span></p>
+<p>Poulie motrice à ± 0,18°, donc vis à <span class="fx">0,18 × 0,5 = 0,09°</span>.</p>
+<p><span class="res"><span class="fx">p<sub>z3</sub> = Δθ<sub>vis</sub> / 360 × p</span></span> <span class="nw">→ <span class="fx">p<sub>z3</sub> = 0,09 / 360 × 12 = 0,003 mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Sensibilité, quantum, précision sur le piston</h3><div class="dem"><p>Calculer S<sub>C</sub>, le quantum q (12 bits, 5 V) et p<sub>z8</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">S<sub>C</sub> = ΔU / Δz</span></span> <span class="nw">→ <span class="fx">S<sub>C</sub> = 5 000 / 206,8 ≈ 24,2 mV·mm<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">q = U<sub>PE</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 4 096 ≈ 1,22 mV</span></span></p>
+<p><span class="res"><span class="fx">p<sub>z8</sub> = q / S<sub>C</sub></span></span> <span class="nw">→ <span class="fx">p<sub>z8</sub> = 1,22 / 24,2 ≈ 0,05 mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 18</span>Précision sur l'effort (Id 35)</h3><div class="dem"><p>Déterminer la précision sur la force et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">ΔF = k<sub>R</sub> × (p<sub>z3</sub> + p<sub>z8</sub>)</span></span> <span class="nw">→ <span class="fx">ΔF = 120 × (0,003 + 0,05) ≈ 6,4 N</span></span></p>
+<p><span class="fx">6,4 N &lt; 13 N</span> : <span class="res">l'exigence Id 35 est respectée</span>.</p></div></section>
+
+</main>
+</body>
+</html>

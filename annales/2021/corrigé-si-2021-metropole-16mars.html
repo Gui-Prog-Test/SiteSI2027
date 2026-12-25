@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Véhicules autonomes Rouen Normandy Autonomous Lab (Métropole — 16 mars 2021 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Véhicules autonomes Rouen Normandy Autonomous Lab, Métropole — 16 mars 2021 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole — 16 mars 2021 (partie sciences de l'ingénieur)</div>
+<h1>Véhicules autonomes Rouen Normandy Autonomous Lab</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2021-metropole-16mars.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Réservation d'un véhicule (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Diagramme de séquence (DR1)</h3><div class="dem"><p>Compléter le tableau du DR1 en indiquant, pour chaque échange, son numéro sur le diagramme de séquence.</p></div><div class="corr"><ol>
+<li>Le client envoie une requête depuis son smartphone.</li>
+<li>La supervision demande leur position et leur disponibilité à tous les véhicules.</li>
+<li>Les véhicules lisent leur position GPS.</li>
+<li>Les véhicules transmettent leur position et leur disponibilité.</li>
+<li>La supervision détermine et affecte le meilleur véhicule.</li>
+<li>La supervision répond au client (identifiant et temps d'arrivée).</li>
+<li>La supervision envoie le véhicule vers la station du client.</li>
+<li>Le client embarque.</li>
+</ol></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Tableau temps_attente_V</h3><div class="dem"><p>Déterminer sur le DR2 les éléments du tableau temps_attente_V pour la situation de la figure 5.</p></div><div class="corr"><p>Client à la station 4. Le temps se calcule de station en station dans le sens de circulation : 1 min entre 3 et 4 et entre 4 et 0, 2 min ailleurs. Un véhicule indisponible vaut 60.</p>
+<p><span class="res">temps_attente_V = [7, 3, 60, 1]</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Fonction choisir_véhicule</h3><div class="dem"><p>Compléter l'algorithme de choisir_véhicule sur le DR2, puis indiquer la variable qui permet d'affecter un véhicule selon la disponibilité.</p></div><div class="corr"><pre>Si (temps_attente_V[num_véhicule] &lt; temps_mini) Alors
+    temps_mini  ← temps_attente_V[num_véhicule]
+    identifiant ← num_véhicule
+...
+Si (temps_mini &lt; 60) Alors
+    Afficher identifiant ... Afficher temps_mini</pre>
+<p>C'est le test de <span class="res">temps_mini</span> qui décide : s'il reste à 60, aucun véhicule n'est disponible. Sinon, il donne le temps du véhicule le plus proche, ici le véhicule 3 en 1 min.</p></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Infrastructure routière</h2>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Énergie consommée et stockée</h3><div class="dem"><p>Calculer l'énergie E<sub>cons</sub> consommée en 16 h, puis l'énergie E<sub>batt</sub> de la batterie pleine si elle perd 50 % de sa charge.</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>cons</sub> = P·t</span></span> <span class="nw">→ <span class="fx">E<sub>cons</sub> = 300 × 16 = 4 800 W·h</span></span></p>
+<p><span class="fx">0,5·E<sub>batt</sub> = E<sub>cons</sub></span> → <span class="res"><span class="fx">E<sub>batt</sub> = E<sub>cons</sub> / 0,5</span></span> <span class="nw">→ <span class="fx">E<sub>batt</sub> = 9 600 W·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Capacité de la batterie</h3><div class="dem"><p>Calculer la capacité C<sub>batt</sub> en A·h pour une tension de 24 V.</p></div><div class="corr"><p><span class="res"><span class="fx">C = E / U</span></span> <span class="nw">→ <span class="fx">C<sub>batt</sub> = 9 600 / 24 = 400 A·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Association de batteries</h3><div class="dem"><p>Proposer et représenter, en justifiant, une association de batteries 12 V – 220 A·h qui forme la batterie de l'UBR.</p></div><div class="corr"><p>Tension : <span class="fx">24 / 12 = 2</span> batteries <span class="res">en série</span> par branche, soit 24 V – 220 A·h.</p>
+<p>Capacité : 220 A·h &lt; 400 A·h, il faut donc <span class="res">2 branches en parallèle</span>, soit 24 V – 440 A·h.</p>
+<p>En tout, <span class="res">4 batteries (2 en série × 2 en parallèle)</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Puissance de recharge</h3><div class="dem"><p>Calculer la puissance P<sub>charg</sub> absorbée sur le réseau d'éclairage pendant la recharge (rendement 80 %, exigence Id 1.2.2).</p></div><div class="corr"><p>Il faut fournir 5 kW·h aux batteries pendant la nuit, en 8 h au plus (exigence 1.2.2).</p>
+<p><span class="res"><span class="fx">P<sub>charg</sub> = E / (η·t)</span></span> <span class="nw">→ <span class="fx">P<sub>charg</sub> = 5 000 / (0,8 × 8) ≈ 781 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Décodage ASCII (DR3)</h3><div class="dem"><p>Compléter le tableau du DR3 avec la table ASCII.</p></div><div class="corr"><table><tr><th></th><th>DELAI_DEBUT_OUVERTURE</th><th>DELAI_FIN_OUVERTURE</th></tr>
+<tr><td>Codes ASCII</td><td>$35 $41</td><td>$31 $39</td></tr>
+<tr><td>Caractères</td><td>'5' 'A'</td><td>'1' '9'</td></tr>
+<tr><td>Valeur</td><td>$5A</td><td>$19</td></tr>
+<tr><td>Durée</td><td><span class="fx">5 × 16 + 10 =</span> <span class="res">90 s</span></td><td><span class="fx">1 × 16 + 9 =</span> <span class="res">25 s</span></td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Instant de la question</h3><div class="dem"><p>Placer DDO et DFO sur le chronogramme du DR3, puis en déduire l'instant de la question et l'état de la ligne de feux à cet instant.</p></div><div class="corr"><p>La fermeture arrive dans 25 s, puis la ligne reste fermée 65 s : <span class="fx">25 + 65 = 90 s</span> = DDO, c'est cohérent.</p>
+<p>La question a été posée <span class="res"><span class="fx">45 − 25 = 20 s</span> après le début de l'ouverture</span> : à cet instant, <span class="res">la ligne est ouverte (feu vert)</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Règle de décision</h3><div class="dem"><p>Expliquer comment le véhicule connaît l'état de la ligne de feux à partir des deux délais, quelle que soit la durée du cycle.</p></div><div class="corr"><ul>
+<li><span class="res">DFO &lt; DDO</span> : la fermeture vient avant la prochaine ouverture, donc la ligne est <span class="res">ouverte</span> (vert).</li>
+<li><span class="res">DFO > DDO</span> : la prochaine ouverture vient en premier, donc la ligne est <span class="res">fermée</span> (orange ou rouge).</li>
+</ul></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Insertion sur une voie prioritaire</h2>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Principe fondamental de la dynamique</h3><div class="dem"><p>Écrire l'équation vectorielle de la résultante du PFD appliqué au véhicule, puis sa projection sur x⃗.</p></div><div class="corr"><p><span class="res"><span class="fx">P⃗ + A⃗ + R⃗ + C⃗<sub>air</sub> = m·Γ⃗<sub>G</sub></span></span></p>
+<p>Sur x⃗ : <span class="fx">A<sub>t</sub> + R<sub>t</sub> + X<sub>C</sub> = m·a<sub>t</sub></span> ; sur y⃗ : <span class="fx">−m·g + A<sub>n</sub> + R<sub>n</sub> = 0</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Lois de Coulomb</h3><div class="dem"><p>Justifier les relations R<sub>t</sub> = −0,7·R<sub>n</sub> et A<sub>t</sub> = −0,7·A<sub>n</sub>.</p></div><div class="corr"><p>Avec l'ABS, chaque contact est <span class="res">à la limite du glissement</span> : l'action est sur le bord du cône d'adhérence, d'où <span class="fx">|T| = f·N</span> avec <span class="fx">f = tan φ = 0,7</span> (φ ≈ 35°).</p>
+<p>La composante tangentielle s'oppose au glissement des pneus vers l'avant : elle est dirigée vers −x⃗, d'où le signe moins.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Décélération</h3><div class="dem"><p>Exprimer a<sub>t</sub> en fonction de f, R<sub>n</sub>, A<sub>n</sub>, X<sub>C</sub> et m, puis la calculer.</p></div><div class="corr"><p><span class="res"><span class="fx">a<sub>t</sub> = (−f·(A<sub>n</sub> + R<sub>n</sub>) + X<sub>C</sub>) / m</span></span></p>
+<ul>
+<li><span class="fx">A<sub>n</sub> = 871 × 9,81 ≈ 8 545 N</span> ; <span class="fx">R<sub>n</sub> = 597 × 9,81 ≈ 5 857 N</span></li>
+<li><span class="fx">v = 30 / 3,6 = 8,33 m·s<sup>−1</sup></span> <span class="nw">→ <span class="fx">X<sub>C</sub> = −0,5 × 1,295 × 0,75 × 8,33² ≈ −33,7 N</span></span></li>
+</ul>
+<p><span class="fx">a<sub>t</sub> = (−0,7 × 14 402 − 33,7) / 1 468 ≈ −6,89 m·s<sup>−2</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Distance de freinage</h3><div class="dem"><p>Calculer la distance de freinage d<sub>f</sub> et vérifier que la valeur 5,1 m est cohérente.</p></div><div class="corr"><p>Mouvement uniformément décéléré jusqu'à l'arrêt : <span class="fx">v² − v<sub>0</sub>² = 2·a<sub>t</sub>·d</span>, donc <span class="res"><span class="fx">d<sub>f</sub> = v<sub>0</sub>² / (2·|a<sub>t</sub>|)</span></span>.</p>
+<p><span class="fx">d<sub>f</sub> = 8,33² / (2 × 6,9) ≈ 5,03 m</span>. La durée vaut <span class="fx">t = 8,33 / 6,9 ≈ 1,21 s</span>.</p>
+<p><span class="fx">5,03 ≈ 5,1 m</span> : <span class="res">la valeur retenue est cohérente</span> et légèrement sécuritaire.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Distance d1</h3><div class="dem"><p>En déduire la distance d<sub>1</sub>, selon x⃗, entre P<sub>lfu</sub> et le point A.</p></div><div class="corr"><p>Le véhicule ne doit pas dépasser A à la fin d'un freinage d'urgence : <span class="res"><span class="fx">d<sub>1</sub> = d<sub>f</sub> = 5,1 m</span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Distance d2</h3><div class="dem"><p>Déterminer la distance x parcourue pour que le côté gauche du véhicule tangente la ligne de séparation, puis la distance d<sub>2</sub> entre P<sub>ldi</sub> et A.</p></div><div class="corr"><p>Voie de 3 m, véhicule de 2 m centré : il y a <span class="fx">(3 − 2) / 2 = 0,5 m</span> de marge à gauche. Le véhicule tangente la ligne pour <span class="res">y = 0,5 m</span>.</p>
+<p>Figure 14 : y = 0,5 m pour <span class="res">x ≈ 9,5 m</span>.</p>
+<p><span class="res"><span class="fx">d<sub>2</sub> = x + d<sub>1</sub></span></span> <span class="nw">→ <span class="fx">d<sub>2</sub> = 9,5 + 5,1 = 14,6 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Vérification de l'insertion</h3><div class="dem"><p>Déterminer le déplacement transversal du véhicule aux points A et B, puis vérifier qu'il peut s'insérer correctement.</p></div><div class="corr"><ul>
+<li>A (x = 14,6 m) : y ≈ 1,15 m. Le côté droit est à <span class="fx">1,15 − 0,5 = 0,65 m</span> au-delà du bord : <span class="res">pas de chevauchement de la zone zébrée</span>.</li>
+<li>B (x ≈ 28,6 m) : y ≈ 2,9 m, presque sur l'axe de la nouvelle voie (3 m).</li>
+</ul>
+<p><span class="res">L'insertion se fait correctement.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Choix du réglage</h3><div class="dem"><p>Analyser les trois réglages de la figure 17 au regard des exigences de la figure 16, puis choisir le plus adapté.</p></div><div class="corr"><table><tr><th></th><th>Réglage 1</th><th>Réglage 2</th><th>Réglage 3</th></tr>
+<tr><td>Erreur (≤ 5 cm)</td><td>&lt; 5 cm ✓</td><td>≈ 0 ✓</td><td>≈ 60 cm ✗</td></tr>
+<tr><td>Dépassement (≤ 0,4 m)</td><td>≈ 0,7 m ✗</td><td>≈ 6 cm ✓</td><td>aucun ✓</td></tr>
+<tr><td>y à x = 28 m (≥ 2,5 m)</td><td>≈ 3 m ✓</td><td>≈ 2,9 m ✓</td><td>≈ 2,2 m ✗</td></tr></table>
+<p><span class="res">Le réglage 2 est le seul qui respecte les trois exigences.</span></p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot Barman (Métropole 2022 — sujet 4 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot Barman, Métropole 2022 — sujet 4 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2022 — sujet 4 (partie sciences de l'ingénieur)</div>
+<h1>Robot Barman</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-metropole-sujet4.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Besoin et performances de déplacement (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Liaison sur l'axe J2</h3><div class="dem"><p>Indiquer la liaison sur l'axe J2 : nom, axe, représentation normalisée.</p></div><div class="corr"><p>J2 relie le bras B1 et le bras B2 : <span class="res">liaison pivot d'axe (O, y⃗)</span>. Elle se représente par un cylindre (ou un rectangle en vue de côté) traversé par l'axe, avec deux traits d'arrêt de part et d'autre.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Trajectoire de D0 (DR1)</h3><div class="dem"><p>Indiquer la trajectoire de D0 ∈ B2 par rapport à B1 et la tracer dans les deux situations.</p></div><div class="corr"><p>B2 est en pivot d'axe A par rapport à B1. <span class="res">La trajectoire de D est un arc de cercle de centre A et de rayon AD</span> (790 mm), parcouru dans le sens de rotation indiqué.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Trajectoire de D1 et accessibilité du doseur 7 (DR1)</h3><div class="dem"><p>Tracer la trajectoire de D ∈ B3 autour de C1 pour les deux situations, conclure sur le doseur 7 et proposer une solution.</p></div><div class="corr"><p>D est en pivot d'axe C par rapport à B3 : D décrit un <b>cercle de centre C1 et de rayon CD = 680 mm</b>. D1 doit se trouver à l'intersection de ce cercle et de l'arc de centre A tracé à la question 1.2.</p>
+<p>Situation 1 (doseur 6) : les deux courbes se coupent, la position est atteignable.</p>
+<p>Situation 2 (doseur 7) : <span class="res">les deux courbes ne se coupent pas, le doseur 7 est hors de l'espace de travail</span>.</p>
+<p>Solution : rapprocher le robot des doseurs, ou placer les doseurs dans la zone de travail du robot, pour respecter Id 14.1.2.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Angle α</h3><div class="dem"><p>Calculer α dans la position de la figure 4.</p></div><div class="corr"><p>Dans le triangle rectangle, α est mesuré depuis la verticale : la projection horizontale de A<sub>0</sub>D<sub>0</sub> est le côté opposé à α.</p>
+<p><span class="res"><span class="fx">sin α = (A<sub>0</sub>D<sub>0</sub>·x⃗) / A<sub>0</sub>D<sub>0</sub></span></span> <span class="nw">→ <span class="fx">sin α = 645 / 790 = 0,816</span></span>, d'où <span class="fx">α ≈ 54,7°</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Impulsions par tour moteur</h3><div class="dem"><p>Calculer N<sub>impul</sub> pour un tour moteur (60° par impulsion).</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>impul</sub> = 360° / 60°</span></span> <span class="nw">→ <span class="fx">N = 6 impulsions par tour</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Angle moteur et nombre d'impulsions</h3><div class="dem"><p>Pour α = 54° et r = 1/308, calculer θ<sub>moteur</sub> et le nombre entier d'impulsions.</p></div><div class="corr"><p><span class="fx">r = θ<sub>bras</sub> / θ<sub>moteur</sub></span>, d'où <span class="res"><span class="fx">θ<sub>moteur</sub> = α / r</span></span> <span class="nw">→ <span class="fx">θ<sub>moteur</sub> = 54 × 308 = 16 632°</span></span></p>
+<p><span class="res"><span class="fx">N<sub>impul</sub> = θ<sub>moteur</sub> / 60°</span></span> <span class="nw">→ <span class="fx">N = 16 632 / 60 = 277,2</span></span>, soit <span class="res">277 impulsions</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Angle réel du bras</h3><div class="dem"><p>Calculer l'angle réel du bras B2 pour 277 impulsions.</p></div><div class="corr"><p><span class="res"><span class="fx">α<sub>réel</sub> = N<sub>impul</sub> × 60° × r</span></span> <span class="nw">→ <span class="fx">α<sub>réel</sub> = 277 × 60 / 308 ≈ 53,961°</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Écart et précision</h3><div class="dem"><p>Calculer l'écart relatif entre 54° et l'angle réel, puis conclure sur l'exigence Id 14.1.3.</p></div><div class="corr"><p>Écart absolu : <span class="fx">Δα = 54 − 53,961 = 0,039°</span></p>
+<p><span class="res"><span class="fx">ε = Δα / α</span></span> <span class="nw">→ <span class="fx">ε = 0,039 / 54 ≈ 0,07 %</span></span></p>
+<p><span class="fx">0,039° &lt; 0,2°</span> (Id 14.1.3) : <span class="res">la précision de positionnement est conforme</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix A) – Capacité à déplacer une charge</h2>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Actions mécaniques extérieures (DR2)</h3><div class="dem"><p>Représenter P<sub>1</sub> en F, P<sub>2</sub> en E (à l'échelle) et le couple C<sub>bras</sub> en O.</p></div><div class="corr"><ul>
+<li><b>P⃗<sub>2</sub></b> en E : verticale vers le bas, 40 N, soit 4 cm à l'échelle 1 cm ↔ 10 N.</li>
+<li><b>P⃗<sub>1</sub></b> en F : verticale vers le bas, 7 N, soit 0,7 cm.</li>
+<li><b>C⃗<sub>bras</sub></b> en O : couple porté par y⃗, de sens opposé au basculement dû aux poids.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Couple de maintien</h3><div class="dem"><p>Écrire l'équation des moments en O sur y⃗ et calculer C<sub>bras</sub>.</p></div><div class="corr"><p>Bras de levier horizontaux : OE = 0,82 m et OF = 0,82 + 0,64 = 1,46 m.</p>
+<p><span class="res"><span class="fx">C<sub>bras</sub> − P<sub>2</sub>·OE − P<sub>1</sub>·OF = 0</span></span></p>
+<p><span class="fx">C<sub>bras</sub> = 40 × 0,82 + 7 × 1,46 = 32,8 + 10,2 ≈ 43,0 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Couple moteur</h3><div class="dem"><p>Calculer C<sub>moteur</sub> pour C<sub>bras</sub> = 45 N·m.</p></div><div class="corr"><p>Pour un réducteur de rendement η : <span class="fx">C<sub>bras</sub>·ω<sub>bras</sub> = η·C<sub>moteur</sub>·ω<sub>moteur</sub></span>, avec <span class="fx">ω<sub>bras</sub> = r·ω<sub>moteur</sub></span>.</p>
+<p><span class="res"><span class="fx">C<sub>moteur</sub> = C<sub>bras</sub>·r / η</span></span> <span class="nw">→ <span class="fx">C<sub>moteur</sub> = 45 × (1/308) / 0,7 ≈ 0,209 N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Capacité de maintien</h3><div class="dem"><p>Conclure sur la capacité du moteur à maintenir la position.</p></div><div class="corr"><p><span class="fx">0,209 N·m &lt; 0,36 N·m</span> (couple nominal) : <span class="res">le moteur maintient la position</span>, avec une marge d'environ 40 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Élément entouré du modèle</h3><div class="dem"><p>Donner la fonction de l'élément entouré et sa caractéristique principale.</p></div><div class="corr"><p>C'est le <span class="res">réducteur</span> : il réduit la vitesse et augmente le couple entre le moteur et le bras. Sa caractéristique principale est <span class="res">le rapport de réduction 1/308</span>, auquel s'ajoute un rendement de 70 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Association positions / points de la courbe</h3><div class="dem"><p>Associer les positions 1 à 4 aux points A à D et justifier le courant négatif après 4,7 s.</p></div><div class="corr"><p>Le couple résistant dû au poids est maximal quand le bras est horizontal (plus grand bras de levier). Il change de signe quand le centre de gravité passe de l'autre côté de l'axe.</p>
+<p><span class="res">Position 1 → D ; position 2 → B ; position 3 → C ; position 4 → A</span> (corrigé officiel).</p>
+<p>Après 4,7 s, le poids entraîne le bras dans le sens du mouvement : le couple résistant devient moteur. Le moteur doit alors retenir la charge et fonctionne en génératrice (freinage). <span class="res">Le courant s'inverse.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Exigence de courant</h3><div class="dem"><p>Conclure sur l'exigence Id 14.1.4.</p></div><div class="corr"><p>Le courant maximal simulé est ≈ 3 A, inférieur à la limite de 4,2 A par moteur : <span class="res">Id 14.1.4 est respectée</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix B) – Programmes de contrôle du robot</h2>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Durée de préparation</h3><div class="dem"><p>Calculer la durée de réalisation du cocktail (figure 11) et conclure sur Id 14.1.5.</p></div><div class="corr"><p><span class="res"><span class="fx">t = Σ t<sub>tâches</sub></span></span> <span class="nw">→ <span class="fx">t = 2 + 2 + 1 + 6 + 5 + 3 + 0,8 + 3 + 4 + 2 + 3 + 2,2 + 2 + 2,5 + 2 + 3 + 2,5 + 3 + 2,5 + 3,5 = 55 s</span></span></p>
+<p><span class="fx">55 s > 50 s</span> : <span class="res">l'exigence Id 14.1.5 n'est pas respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Commande simultanée J2 et J3 (DR3)</h3><div class="dem"><p>Compléter l'enchaînement avec les rotations J2 et J3 simultanées, recalculer la durée et conclure.</p></div><div class="corr"><p>Les rotations autour de J2 et J3 sont lancées en parallèle (divergence ET). La durée de ce bloc est celle de la plus longue des deux rotations, et non plus leur somme.</p>
+<p>Le corrigé officiel donne : <span class="fx">t = (2 + 1 + 6 + 3,8) + 11,7 + 14,5 ≈ 39 s</span></p>
+<p><span class="fx">39 s &lt; 50 s</span> : <span class="res">l'exigence Id 14.1.5 est respectée avec la commande simultanée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Données pour le sirop</h3><div class="dem"><p>Extraire de la figure 2 les données nécessaires au calcul du nombre de doses.</p></div><div class="corr"><p>Bouteille de sirop : <span class="res">1 L</span>. Verre : <span class="res">30 cl</span>. Dilution : <span class="res">1 volume de sirop pour 8 volumes d'eau</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Doseur et nombre de doses</h3><div class="dem"><p>Calculer le volume de sirop par verre, choisir le doseur, puis le nombre de doses par bouteille.</p></div><div class="corr"><p>Le verre contient 1 + 8 = 9 parts : <span class="res"><span class="fx">V<sub>sirop</sub> = V<sub>verre</sub> / 9</span></span> <span class="nw">→ <span class="fx">V = 30 / 9 ≈ 3,33 cl</span></span></p>
+<p>Doseur standard le plus proche : <span class="res">3,5 cl</span>.</p>
+<p><span class="res"><span class="fx">N = V<sub>bouteille</sub> / V<sub>dose</sub></span></span> <span class="nw">→ <span class="fx">N = 100 / 3,5 ≈ 28,6</span></span>, soit <span class="res">28 doses</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Consignes de pré-alerte et d'alerte</h3><div class="dem"><p>Calculer les valeurs du compteur pour la pré-alerte (¾ vide) et l'alerte (3 doses restantes).</p></div><div class="corr"><p>Pré-alerte : <span class="fx">N<sub>pré</sub> = 3/4 × 28 = 21</span> doses utilisées.</p>
+<p>Alerte : <span class="fx">N<sub>alerte</sub> = 28 − 3 = 25</span> doses utilisées.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.21</span>Programme de suivi des doses (DR4)</h3><div class="dem"><p>Compléter le programme et justifier les deux lignes encadrées.</p></div><div class="corr"><pre>for i in range(0,7) :
+    if listb[i].read() is True :
+        Doses[i] = Doses[i] + 1
+        while listb[i].read() is True :   # attente du relâchement
+            pass
+        if Doses[i] >= 21 and Doses[i] &lt; 25 :
+            print("Bouteille", i+1, "presque vide")
+        elif Doses[i] >= 25 :
+            print("Bouteille", i+1, "vide")</pre>
+<p>Les deux lignes encadrées <span class="res">attendent que le capteur repasse à 0</span>. Sans elles, un appui maintenu sur le doseur serait compté plusieurs fois à chaque tour de boucle. Elles assurent qu'un appui compte une seule dose, ce qui revient à détecter un front.</p>
+<p>Le DR écrit « while … not True », qui n'est pas une syntaxe Python valide. L'intention est bien d'attendre tant que le capteur est à 1.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.22</span>Capteurs simultanés</h3><div class="dem"><p>Expliquer pourquoi l'absence de gestion de deux capteurs simultanés ne pose pas problème.</p></div><div class="corr"><p>Le robot n'a qu'une pince et ne tient qu'un verre : <span class="res">il ne peut appuyer que sur un seul doseur à la fois</span>. Deux capteurs ne peuvent donc pas passer à 1 en même temps.</p></div></section>
+
+</main>
+</body>
+</html>

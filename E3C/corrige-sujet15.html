@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 15 – Robot tondeuse Bosch Indego</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 15 de Première sciences de l'ingénieur (Robot tondeuse Bosch Indego) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 15 – Robot tondeuse Bosch Indego</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03637-sujet15.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-15">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : autonomie en conditions extrêmes</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Pente maximale</h3><div class="dem"><p>Déduire de la figure 1.3 la pente maximale, puis calculer l'angle correspondant.</p></div><div class="corr"><p>Exigence 1.1.1 : <span class="res">pente jusqu'à 27 %</span>.</p>
+<p><span class="fx">Pente = h / d × 100</span> et <span class="fx">tan α = h / d</span>, donc <span class="fx">α = arctan(Pente / 100)</span>.</p>
+<p><span class="fx">α = arctan(0,27) ≈ 15,1°</span> → <span class="res">α ≈ 15°</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Torseur du poids et flux du DR1</h3><div class="dem"><p>Exprimer le poids sous forme de torseur au point G dans (O, x, y, z), littéralement puis numériquement, puis compléter les bulles du DR1.</p></div><div class="corr"><p>Masse du robot (bdd) : m = 7,6 kg, donc <span class="fx">P = m · g = 7,6 × 9,81 ≈ 74,6 N</span>. Le poids est vertical vers le bas ; dans le repère lié à la pente (x parallèle à la pente, vers le haut) :</p>
+<p><span class="res"><span class="fx">{P} = { −P·sin α · x − P·cos α · y ; 0 }<sub>G</sub></span></span></p>
+<p>Avec α = 15° : <span class="fx">P·sin α = 74,6 × 0,259 ≈ 19,3 N</span> et <span class="fx">P·cos α = 74,6 × 0,966 ≈ 72,0 N</span> → <span class="res"><span class="fx">{P} = { −19,3·x − 72,0·y ; 0 }<sub>G</sub></span> (N)</span></p>
+<p>Par symétrie, on n'étudie que la moitié du robot : <span class="fx">P/2 ≈ 37,3 N</span>, soit <span class="fx">{ −9,65·x − 36,0·y ; 0 }<sub>G</sub></span> (N).</p>
+<p>Bulles du DR1 : Électronique embarquée → Moteur : <strong>énergie électrique</strong> ; Codeur → Électronique : <strong>information (signal)</strong> ; Réducteur → Roue motrice : <strong>énergie mécanique</strong> (rotation).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Couple moteur</h3><div class="dem"><p>Exprimer C<sub>moteur</sub> en fonction des autres paramètres, puis le calculer (g = 9,81 m·s<sup>−2</sup>).</p></div><div class="corr"><p>De la relation statique : <span class="fx">C<sub>roue</sub> / R<sub>roue</sub> = (P/2) · (sin α + K<sub>rr</sub> · cos α)</span>, donc <span class="fx">C<sub>roue</sub> = R<sub>roue</sub> · (P/2) · (sin α + K<sub>rr</sub> · cos α)</span>.</p>
+<p>Rendement : <span class="fx">η = C<sub>roue</sub> · K / C<sub>moteur</sub></span>, donc <span class="res"><span class="fx">C<sub>moteur</sub> = K · R<sub>roue</sub> · (P/2) · (sin α + K<sub>rr</sub> · cos α) / η</span></span></p>
+<p><span class="fx">C<sub>roue</sub> = 0,08 × 37,3 × (0,259 + 0,2 × 0,966) = 0,08 × 37,3 × 0,452 ≈ 1,35 N·m</span>.</p>
+<p><span class="fx">C<sub>moteur</sub> = (1/126) × 1,35 / 0,8 ≈ 0,0134 N·m</span> → <span class="res">C<sub>moteur</sub> ≈ 0,013 N·m</span> (on retient 0,015 N·m pour la suite, avec une marge).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Courant théorique et autonomie</h3><div class="dem"><p>Calculer le courant théorique consommé en montée à 27 %, puis l'autonomie théorique en minutes.</p></div><div class="corr"><p>Courant d'un moteur d'avance : <span class="fx">I<sub>moteur</sub> = C<sub>moteur</sub> / K<sub>i</sub> = 0,015 / 0,005 = 3 A</span>.</p>
+<p>Les trois moteurs fonctionnent en même temps (deux d'avance et celui de coupe, 1 800 mA) :</p>
+<p><span class="fx">I<sub>théorique</sub> = 2 × I<sub>moteur</sub> + I<sub>coupe</sub> = 2 × 3 + 1,8 = 7,8 A</span> → <span class="res">I<sub>théorique</sub> = 7,8 A</span></p>
+<p>Autonomie : <span class="fx">t = Q / I = 2,5 / 7,8 ≈ 0,32 h</span>, soit <span class="fx">0,32 × 60 ≈ 19 min</span> → <span class="res">t<sub>théorique</sub> ≈ 19 min</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Courant simulé et autonomie</h3><div class="dem"><p>Relever le courant moyen simulé d'un moteur d'avance (figure 1.9), puis calculer l'autonomie dans les conditions de la simulation.</p></div><div class="corr"><p>Figure 1.9 : <span class="res">I<sub>simulé</sub> ≈ 1,5 A</span> par moteur d'avance.</p>
+<p><span class="fx">I<sub>total</sub> = 2 × 1,5 + 1,8 = 4,8 A</span>.</p>
+<p><span class="fx">t = Q / I<sub>total</sub> = 2,5 / 4,8 ≈ 0,52 h ≈ 31 min</span> → <span class="res">t<sub>simulé</sub> ≈ 31 min</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Causes des écarts d'autonomie</h3><div class="dem"><p>Présenter dans un tableau les raisons des écarts entre l'autonomie annoncée, l'autonomie calculée et l'autonomie simulée.</p></div><div class="corr"><table>
+<tr><th>Valeur</th><th>Pourquoi elle diffère</th></tr>
+<tr><td>Calcul théorique (≈ 19 min)</td><td>Cas extrême permanent : pente de 27 % pendant toute la tonte, couple arrondi à 0,015 N·m, rendement constant, batterie vidée jusqu'à 0 %.</td></tr>
+<tr><td>Simulation (≈ 31 min)</td><td>Parcours vallonné : montées et descentes alternent, le courant moyen (1,5 A) est deux fois plus faible ; le modèle néglige toutefois les pertes électriques et le glissement.</td></tr>
+<tr><td>Constructeur</td><td>Terrain plat et herbe courte ; le robot revient à sa base à 10 % de charge (exigence 1.3), donc seulement 90 % de la capacité sert à tondre ; usure et température de la batterie non prises en compte.</td></tr>
+</table></div></section>
+
+<h2>Partie II – Commande : mesure du taux de charge</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Association des cellules</h3><div class="dem"><p>Indiquer les caractéristiques nominales de la batterie, puis compléter le schéma du DR1 avec des cellules Li-ion (3,6 V ; 2,5 A·h).</p></div><div class="corr"><p>Batterie : <span class="res">U<sub>bat</sub> = 18 V, Q = 2,5 A·h</span>.</p>
+<p>Nombre de cellules en série : <span class="fx">n<sub>s</sub> = U<sub>bat</sub> / U<sub>CN</sub> = 18 / 3,6 = 5</span>. Nombre de branches en parallèle : <span class="fx">n<sub>p</sub> = Q / Q<sub>C</sub> = 2,5 / 2,5 = 1</span>.</p>
+<p><span class="res">5 cellules en série</span> (le + de l'une relié au − de la suivante).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Pont diviseur</h3><div class="dem"><p>Exprimer U<sub>2</sub> en fonction de U<sub>bat</sub>, R<sub>1</sub> et R<sub>2</sub>, puis calculer U<sub>2</sub> pour un taux de charge de 25 % (U<sub>bat</sub> = 17,25 V).</p></div><div class="corr"><p>Pont diviseur (courant de sortie nul) : <span class="res"><span class="fx">U<sub>2</sub> = U<sub>bat</sub> · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span></span></p>
+<p><span class="fx">U<sub>2</sub> = 17,25 × 100 / (560 + 100) = 17,25 × 0,1515 ≈ 2,61 V</span> → <span class="res">U<sub>2</sub> ≈ 2,61 V</span> (inférieur à 3,3 V : la carte est protégée).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Valeur convertie N</h3><div class="dem"><p>Exprimer N en fonction de U<sub>2</sub> et des caractéristiques du convertisseur, puis calculer N à 25 %.</p></div><div class="corr"><p>Quantum : <span class="fx">q = U<sub>réf</sub> / 2<sup>n</sup> = 3,3 / 4 096 ≈ 0,806 mV</span>. <span class="res"><span class="fx">N = U<sub>2</sub> · 2<sup>n</sup> / U<sub>réf</sub></span></span> (partie entière).</p>
+<p><span class="fx">N = 2,614 × 4 096 / 3,3 ≈ 3 244</span> → <span class="res">N ≈ 3 244</span>, cohérent avec la constante N25 = 3 250 de l'algorithme.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Algorithme Taux_de_charge</h3><div class="dem"><p>Compléter l'algorithme du DR2.</p></div><div class="corr"><pre>Début
+   N ← convertir la tension U2
+   SI N > N75 ALORS
+      vTauxCh = 100
+   SINON
+      SI N > N50 ALORS
+         vTauxCh = 75
+      SINON
+         SI N > N25 ALORS
+            vTauxCh = 50
+         SINON
+            SI N > N0 ALORS
+               vTauxCh = 25
+            SINON
+               vTauxCh = 0
+            FIN_SI
+         FIN_SI
+      FIN_SI
+   FIN_SI
+   Envoyer(vTauxCh)
+Fin</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Code ASCII de « 5 » et trame UART</h3><div class="dem"><p>Indiquer le code ASCII du caractère « 5 » en hexadécimal et en binaire, puis compléter la trame du DR3.</p></div><div class="corr"><p>Tableau ASCII : poids fort 3, poids faible 5 → <span class="res">« 5 » = 0x35 = 0011 0101<sub>2</sub></span></p>
+<p>Nombre de bits à 1 dans la donnée : 4 (pair). En parité impaire, le total doit être impair : <span class="res">bit de parité = 1</span>.</p>
+<p>Trame (données envoyées en commençant par D0, le bit de poids faible) :</p>
+<table>
+<tr><th>Start</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>Parité</th><th>Stop</th></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+</table>
+<p>Durée d'un bit : <span class="fx">t<sub>bit</sub> = 1 / 19 200 ≈ 52 µs</span> ; trame de 11 bits : <span class="fx">11 × 52 ≈ 573 µs</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Réponse à la problématique</h3><div class="dem"><p>Expliquer comment le robot mesure le taux de charge et en informe l'utilisateur.</p></div><div class="corr"><p>Le robot mesure la tension de la batterie (5 cellules Li-ion), qui baisse avec la charge restante (figure 2.1). Un pont diviseur ramène cette tension sous 3,3 V, puis le convertisseur 12 bits la transforme en nombre N. L'algorithme compare N aux seuils N75, N50, N25 et N0 pour en déduire un taux de 100, 75, 50, 25 ou 0 %. Ce taux est envoyé en ASCII sur la liaison série UART (19 200 bauds, parité impaire) à l'IHM, qui l'affiche sur l'écran LCD. Sous 10 %, le robot retourne seul à sa base.</p></div></section>
+
+</main>
+</body>
+</html>

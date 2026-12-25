@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 30 – Distributeur de nourriture Surefeed</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 30 de Première sciences de l'ingénieur (Distributeur de nourriture Surefeed) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 30 – Distributeur de nourriture Surefeed</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03652-sujet30.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-30">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : autonomie du distributeur</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Appareils de mesure</h3><div class="dem"><p>Nommer les appareils 1 et 2, puis indiquer le sens de la tension et du courant.</p></div><div class="corr"><p>Appareil 1, en série : <span class="res">ampèremètre</span>. Appareil 2, en parallèle sur le moteur : <span class="res">voltmètre</span>.</p>
+<p>Le courant I sort par la borne + de la source et traverse le moteur de la borne + vers la borne −. On travaille en convention récepteur : la flèche de U<sub>mot</sub> est opposée au sens de I dans le moteur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Loi des mailles</h3><div class="dem"><p>Écrire l'équation qui relie U, R, E et I, puis proposer un appareil pour mesurer R.</p></div><div class="corr"><p>Loi des mailles : <span class="res"><span class="fx">U = R · I + E</span></span>, avec <span class="fx">E = K · ω</span>.</p>
+<p>À l'arrêt, E = 0. On mesure R avec un <span class="res">ohmmètre</span>, moteur hors tension. On peut aussi faire une mesure voltampèremétrique, rotor bloqué : <span class="fx">R = U / I</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Calcul de E et K</h3><div class="dem"><p>Calculer E et K à partir de la relation précédente.</p></div><div class="corr"><p><span class="fx">E = U − R · I = 12 − 2,22 × 0,144 = 12 − 0,320 ≈ 11,68 V</span> → <span class="res">E ≈ 11,7 V</span></p>
+<p><span class="fx">K = E / ω = 11,68 / 785 ≈ 0,0149 V·s·rad<sup>−1</sup></span> → <span class="res">K ≈ 1,49·10<sup>−2</sup> V·s·rad<sup>−1</sup></span> (en N·m·A<sup>−1</sup>)</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Conversion des caractéristiques</h3><div class="dem"><p>Convertir les caractéristiques du motoréducteur dans les unités des simulations, puis compléter le DR1.</p></div><div class="corr"><p><span class="fx">ω = 2π · N / 60 = 2π × 2,5 / 60 ≈ 0,262 rad·s<sup>−1</sup></span> → <span class="res">ω ≈ 0,26 rad·s<sup>−1</sup></span></p>
+<p>La simulation donne environ 0,27 rad·s<sup>−1</sup> en régime établi : les deux valeurs sont cohérentes.</p>
+<p>Couple disponible : <span class="res">0,6 N·m</span>. Le couple résistant simulé, ≈ 0,45 N·m, reste inférieur à ce couple disponible.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Énergie et autonomie</h3><div class="dem"><p>Calculer l'énergie W<sub>bat</sub> stockée dans les piles, puis l'autonomie en fonctionnement continu.</p></div><div class="corr"><p><span class="res"><span class="fx">W<sub>bat</sub> = U · Q</span></span></p>
+<p><span class="fx">W<sub>bat</sub> = 12 × 2,2 = 26,4 W·h = 26,4 × 3 600 = 95 040 J</span> → <span class="res">W<sub>bat</sub> = 26,4 W·h ≈ 95 kJ</span></p>
+<p><span class="fx">t = W<sub>bat</sub> / P<sub>moy</sub> = 26,4 / 12 = 2,2 h = 132 min</span> → <span class="res">t<sub>distributeur</sub> = 2,2 h = 132 min</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Conclusion</h3><div class="dem"><p>Conclure sur une utilisation pendant 6 mois et proposer des améliorations.</p></div><div class="corr"><p>Par jour : 10 repas × (6 s + 6 s) = 120 s de fonctionnement.</p>
+<p><span class="fx">W<sub>jour</sub> = P<sub>moy</sub> · t = 12 × 120 = 1 440 J = 0,4 W·h</span></p>
+<p><span class="fx">n = W<sub>bat</sub> / W<sub>jour</sub> = 26,4 / 0,4 = 66 jours</span> → <span class="res">≈ 66 jours ≈ 2,2 mois &lt; 6 mois</span></p>
+<p>Ce calcul ne compte même pas l'électronique en veille. Alimentée en permanence à 1,1 W, elle viderait les piles en 24 h environ. <span class="res">La durée annoncée n'est pas atteinte</span> avec ces hypothèses.</p>
+<p>Améliorations possibles :</p>
+<ul>
+<li>mise en veille profonde de l'électronique, réveillée par un détecteur de présence ;</li>
+<li>moteur à meilleur rendement ;</li>
+<li>piles de plus grande capacité, ou une batterie rechargeable ;</li>
+<li>un panneau solaire d'appoint.</li>
+</ul></div></section>
+
+<h2>Partie II – Commande : nettoyage, remplissage et pesée</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Organigramme des boutons</h3><div class="dem"><p>Compléter l'organigramme du DR2 à partir de la table de vérité.</p></div><div class="corr"><table>
+<tr><th>Condition</th><th>Marche_moteur</th><th>Sens_moteur</th><th>Action</th></tr>
+<tr><td>BP1 = 1 et BP2 = 0</td><td>1</td><td>1</td><td>ouverture</td></tr>
+<tr><td>BP1 = 0 et BP2 = 1</td><td>1</td><td>0</td><td>fermeture</td></tr>
+<tr><td>BP1 = 0 et BP2 = 0</td><td>0</td><td>X (0)</td><td>arrêt</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Pont de Wheatstone</h3><div class="dem"><p>Exprimer V<sub>A</sub>, V<sub>B</sub> et V<sub>out</sub>, puis montrer la formule de V<sub>out</sub> donnée.</p></div><div class="corr"><p><span class="fx">V<sub>A</sub> = R<sub>j</sub> / (R + R<sub>j</sub>) · V<sub>alim</sub></span> ; <span class="fx">V<sub>B</sub> = R / (R + R) · V<sub>alim</sub> = V<sub>alim</sub> / 2</span></p>
+<p><span class="fx">V<sub>out</sub> = V<sub>A</sub> − V<sub>B</sub> = V<sub>alim</sub> · [2R<sub>j</sub> − (R + R<sub>j</sub>)] / [2(R + R<sub>j</sub>)]</span></p>
+<p><span class="res"><span class="fx">V<sub>out</sub> = V<sub>alim</sub> · (R<sub>j</sub> − R) / (2(R + R<sub>j</sub>))</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Coefficient d'amplification</h3><div class="dem"><p>Calculer G = V<sub>amp</sub> / V<sub>out</sub>.</p></div><div class="corr"><p><span class="fx">G = V<sub>amp,max</sub> / V<sub>out,max</sub> = 5 / 0,100 = 50</span> → <span class="res">G = 50</span> (sans unité)</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Tableau de la chaîne d'acquisition</h3><div class="dem"><p>Compléter V<sub>out</sub>, V<sub>amp</sub>, M<sub>num</sub> et le poids dans le tableau du DR2.</p></div><div class="corr"><p>Formules utilisées :</p>
+<ul>
+<li><span class="fx">V<sub>out</sub> = 100 mV × P / 258 g</span></li>
+<li><span class="fx">V<sub>amp</sub> = 50 · V<sub>out</sub></span></li>
+<li><span class="fx">q = 5 / 2<sup>8</sup> ≈ 19,53 mV</span></li>
+<li><span class="fx">M<sub>num</sub> = V<sub>amp</sub> / q</span>, valeur entière plafonnée à 255</li>
+</ul>
+<table>
+<tr><th>Poids</th><th>V<sub>out</sub></th><th>V<sub>amp</sub></th><th>M<sub>num</sub></th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1 g</td><td>0,39 mV</td><td>19,4 mV</td><td>≈ 1 (0,99)</td></tr>
+<tr><td>58 g</td><td>22,5 mV</td><td>1,12 V</td><td>57</td></tr>
+<tr><td>132 g</td><td>51,2 mV</td><td>2,56 V</td><td>131</td></tr>
+<tr><td>258 g</td><td>100 mV</td><td>5 V</td><td>255</td></tr>
+</table>
+<p>On a donc environ 1 point par gramme.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Tarage</h3><div class="dem"><p>Exprimer le calcul à faire sur M<sub>num</sub> pour qu'Affich donne le poids réel des aliments.</p></div><div class="corr"><p>On convertit M<sub>num</sub> en grammes, puis on retire la masse du bol vide :</p>
+<p><span class="res"><span class="fx">Affich = M<sub>num</sub> × 258 / 255 − 58</span></span> (en g)</p>
+<p>Comme le facteur vaut ≈ 1, on peut écrire simplement <span class="fx">Affich ≈ M<sub>num</sub> − 58</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Trame I²C pour 75 g</h3><div class="dem"><p>Donner la valeur binaire d'Affich pour afficher 75 g, puis compléter le chronogramme.</p></div><div class="corr"><p><span class="fx">75 = 64 + 8 + 2 + 1</span> → <span class="res">Affich = 0100 1011<sub>2</sub> (0x4B)</span></p>
+<p>Chronogramme de SDA :</p>
+<ul>
+<li>start : front descendant de SDA pendant que SCL est haut ;</li>
+<li>bits D7 → D0 = 0, 1, 0, 0, 1, 0, 1, 1, chacun stable pendant les impulsions 1 à 8 de SCL ;</li>
+<li>ACK : SDA à 0 pendant l'impulsion 9 ;</li>
+<li>stop : front montant de SDA pendant que SCL est haut.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

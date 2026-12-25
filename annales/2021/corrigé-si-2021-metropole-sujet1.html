@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Bus électrique NEMO (Amiens) (Métropole — 7 juin 2021, sujet 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Bus électrique NEMO (Amiens), Métropole — 7 juin 2021, sujet 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole — 7 juin 2021, sujet 1 (partie sciences de l'ingénieur)</div>
+<h1>Bus électrique NEMO (Amiens)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2021-metropole-sujet1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Autonomie en énergie (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Types de charge</h3><div class="dem"><p>Citer les caractéristiques des différents types de charge : lieu, moment, durée et moyen utilisé.</p></div><div class="corr"><ul>
+<li><span class="res">Charge lente</span> : au dépôt, la nuit, pendant 4 h, avec des chargeurs externes, pour la batterie principale.</li>
+<li><span class="res">Charge rapide</span> : à chaque terminus, pendant 5 min, par pantographe à 650 kW, pour la batterie additionnelle.</li>
+<li>S'y ajoute la récupération d'énergie au freinage.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Énergie stockable</h3><div class="dem"><p>Calculer en W·h l'énergie électrique maximale que le bus peut stocker.</p></div><div class="corr"><p><span class="res"><span class="fx">E = E<sub>principale</sub> + E<sub>additionnelle</sub></span></span> <span class="nw">→ <span class="fx">E = 525 + 150 = 675 kW·h = 675 000 W·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Chaîne de puissance (DR1)</h3><div class="dem"><p>Compléter sur le DR1 la chaîne de puissance du bus : éléments, grandeurs d'effort et de flux, rendements.</p></div><div class="corr"><table><tr><th>Fonction</th><th>Élément</th><th>Rendement</th><th>Sortie (effort / flux)</th></tr>
+<tr><td>Stocker</td><td>batteries Li-ion</td><td>0,90</td><td>U (V) / I (A)</td></tr>
+<tr><td>Distribuer</td><td>onduleur DC/AC</td><td>0,98</td><td>U (V) / I (A)</td></tr>
+<tr><td>Convertir</td><td>moteur synchrone</td><td>0,90</td><td>C (N·m) / ω (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Transmettre</td><td>boîte et différentiel</td><td><span class="fx">0,98 × 0,95 ≈ 0,93</span></td><td>C (N·m) / ω (rad·s<sup>−1</sup>)</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Puissance fournie par la batterie</h3><div class="dem"><p>Calculer la puissance électrique fournie par la batterie en régime nominal, à partir de la puissance nominale du moteur.</p></div><div class="corr"><p>La batterie alimente l'onduleur, qui alimente le moteur (235 kW utiles) :</p>
+<p><span class="res"><span class="fx">P<sub>batt</sub> = P<sub>moteur</sub> / (η<sub>ond</sub>·η<sub>mot</sub>)</span></span> <span class="nw">→ <span class="fx">P<sub>batt</sub> = 235 / (0,98 × 0,90) ≈ 266,4 kW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Phases du trajet type (DR2)</h3><div class="dem"><p>Identifier les phases du mouvement du trajet type.</p></div><div class="corr"><table><tr><th>Phase</th><th>Durée</th><th>Nature</th></tr>
+<tr><td>1</td><td>0 – 10 s</td><td><span class="res">arrêt</span></td></tr>
+<tr><td>2</td><td>10 – 20 s</td><td><span class="res">accélération</span> de 0 à 50 km/h</td></tr>
+<tr><td>3</td><td>20 – 85 s</td><td><span class="res">vitesse constante</span> de 50 km/h</td></tr>
+<tr><td>4</td><td>85 – 95 s</td><td><span class="res">freinage</span> (décélération)</td></tr>
+<tr><td>5</td><td>95 – 100 s</td><td><span class="res">arrêt</span></td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Puissances et énergie du trajet</h3><div class="dem"><p>Calculer la puissance consommée pour chaque phase, puis l'énergie consommée sur le trajet de 850 m.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>i</sub> = k<sub>i</sub> × 266,4 kW</span></span>, avec k le pourcentage de puissance installée :</p>
+<ul>
+<li>Phase 2 (80 %) : <span class="fx">P<sub>2</sub> = 213,2 kW</span> ; phase 3 (40 %) : <span class="fx">P<sub>3</sub> = 106,6 kW</span></li>
+<li>Phase 4 (−30 %) : <span class="fx">P<sub>4</sub> = −79,9 kW</span>, récupération au freinage ; phases 1 et 5 : 0.</li>
+</ul>
+<p><span class="res"><span class="fx">E = Σ P<sub>i</sub>·Δt<sub>i</sub></span></span> <span class="nw">→ <span class="fx">E = (213,2 × 10 + 106,6 × 65 − 79,9 × 10) / 3 600</span></span></p>
+<p><span class="fx">E = (2 132 + 6 929 − 799) / 3 600 ≈ 2,29 kW·h</span> pour 100 s</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Énergie pour la ligne N2</h3><div class="dem"><p>Calculer l'énergie consommée sur un trajet complet de la ligne N2.</p></div><div class="corr"><p>Un aller dure 24 min, soit 1 440 s, c'est-à-dire <span class="fx">1 440 / 100 = 14,4</span> tronçons.</p>
+<ul>
+<li>Propulsion : <span class="fx">14,4 × 2,29 ≈ 33,0 kW·h</span></li>
+<li>Équipements : <span class="fx">65 kW × 0,4 h = 26 kW·h</span></li>
+</ul>
+<p><span class="res"><span class="fx">E<sub>N2</sub> = P<sub>éq</sub>·t + n·E<sub>tronçon</sub></span></span> <span class="nw">→ <span class="fx">E<sub>N2</sub> ≈ 26 + 33 = 59 kW·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Énergie restante en fin de journée</h3><div class="dem"><p>Déterminer l'énergie restante en fin de journée avant la charge lente, puis valider le critère 1.2 « Assurer une autonomie en énergie ».</p></div><div class="corr"><ul>
+<li>Consommation : 20 allers-retours, soit 40 trajets : <span class="fx">40 × 59 ≈ 2 360 kW·h</span></li>
+<li>Recharges rapides : <span class="fx">39 × 650 × 5/60 ≈ 2 112,5 kW·h</span></li>
+</ul>
+<p><span class="res"><span class="fx">E<sub>rest</sub> = E<sub>initiale</sub> + E<sub>rapides</sub> − E<sub>conso</sub></span></span> <span class="nw">→ <span class="fx">E<sub>rest</sub> ≈ 675 + 2 112,5 − 2 360 ≈ 428 kW·h</span></span></p>
+<p><span class="fx">E<sub>rest</sub> > 0</span> (environ 63 % de la capacité) : <span class="res">le critère 1.2 est validé</span>. Les charges rapides aux terminus assurent le service de toute la journée.</p></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Franchissement du pont</h2>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Principe fondamental de la statique</h3><div class="dem"><p>Énoncer le PFS et en déduire les deux équations vectorielles issues de l'isolement du bus.</p></div><div class="corr"><p>Un solide en équilibre dans un repère galiléen : <span class="res">la somme des forces extérieures est nulle et la somme de leurs moments en un point est nulle</span>.</p>
+<p><span class="fx">A⃗ + B⃗ + C⃗ + P⃗<sub>1</sub> + P⃗<sub>2</sub> = 0⃗</span> et <span class="fx">M⃗<sub>B</sub>(A⃗) + M⃗<sub>B</sub>(C⃗) + M⃗<sub>B</sub>(P⃗<sub>1</sub>) + M⃗<sub>B</sub>(P⃗<sub>2</sub>) = 0⃗</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Résolution</h3><div class="dem"><p>Justifier s'il est possible ou non de résoudre le problème.</p></div><div class="corr"><p>Le problème est plan et les forces sont verticales : il y a seulement <span class="res">2 équations utiles pour 3 inconnues</span> (A, B, C). Le système est hyperstatique : <span class="res">on ne peut pas le résoudre ainsi</span>. Il faut isoler séparément l'arrière, puis l'avant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Partie arrière</h3><div class="dem"><p>Isoler la partie arrière et écrire les deux équations du PFS en R, puis calculer les normes de C et de R.</p></div><div class="corr"><p><span class="fx">C⃗ + R⃗ + P⃗<sub>2</sub> = 0⃗</span> ; moments en R (R⃗ passe par R) : <span class="fx">4,5·C − 4·P<sub>2</sub> = 0</span>.</p>
+<p><span class="fx">P<sub>2</sub> = 14 000 × 10 = 140 000 N</span></p>
+<p><span class="res"><span class="fx">C = 4·P<sub>2</sub> / 4,5</span></span> <span class="nw">→ <span class="fx">C = 4 × 140 000 / 4,5 ≈ 124 444 N</span></span></p>
+<p><span class="res"><span class="fx">R = P<sub>2</sub> − C</span></span> <span class="nw">→ <span class="fx">R = 140 000 − 124 444 ≈ 15 556 N</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Partie avant</h3><div class="dem"><p>Isoler la partie avant et écrire les deux équations du PFS en B, puis calculer les normes de A et de B.</p></div><div class="corr"><p><span class="fx">P<sub>1</sub> = 16 000 × 10 = 160 000 N</span>. L'action de l'arrière sur l'avant vaut 15 556 N vers le bas (actions réciproques).</p>
+<p>Moments en B : <span class="fx">6·A − 3·P<sub>1</sub> − 2·R = 0</span> → <span class="res"><span class="fx">A = (3·P<sub>1</sub> + 2·R) / 6</span></span> <span class="nw">→ <span class="fx">A = (480 000 + 31 111) / 6 ≈ 85 185 N</span></span></p>
+<p>Résultante : <span class="res"><span class="fx">B = P<sub>1</sub> + R − A</span></span> <span class="nw">→ <span class="fx">B = 160 000 + 15 556 − 85 185 ≈ 90 371 N</span></span></p>
+<p>Vérification : <span class="fx">A + B + C = 85 185 + 90 371 + 124 444 = 300 000 N = (M<sub>1</sub> + M<sub>2</sub>)·g</span> ✓</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Passage sur le pont</h3><div class="dem"><p>Vérifier le critère 1.3.3 avec la charge de l'essieu le plus chargé, puis conclure sur le passage du pont.</p></div><div class="corr"><p>Charges par essieu (<span class="fx">m = F / g</span>) : A ≈ 8,5 t ; B ≈ 9,0 t ; <span class="res">C ≈ 12,4 t</span> (le plus chargé).</p>
+<p><span class="fx">12,4 t &lt; 13 t</span> : <span class="res">le critère est respecté, le bus peut franchir le pont</span>, avec une marge faible d'environ 4 %.</p></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Sécurité aux carrefours</h2>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Boucle de régulation (DR3)</h3><div class="dem"><p>Relier sur le DR3 les fonctions de la boucle de régulation de vitesse.</p></div><div class="corr"><p>Consigne de vitesse → <span class="res">comparateur</span> (+ / −) → régulateur → moteur → véhicule (perturbé par l'environnement) → vitesse réelle. La vitesse est mesurée par un <span class="res">capteur</span> qui renvoie l'information sur l'entrée − du comparateur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Erreur statique</h3><div class="dem"><p>Estimer l'erreur statique à partir de la simulation de la figure 13.</p></div><div class="corr"><p>En régime établi, la vitesse atteint exactement 50 km/h : <span class="res">ε<sub>s</sub> = 50 − 50 = 0 km/h</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Algorigramme des feux (DR4)</h3><div class="dem"><p>Compléter sur le DR4 l'algorigramme du boîtier des feux, puis en déduire la durée entre le passage des feux piétons et voitures à l'orange et le passage du feu du bus au vert.</p></div><div class="corr"><pre>Présence bus ?
+  oui : Allumer « piéton interdit » ; Feux voitures orange ; Attendre 2 s
+        Feux voitures rouge ; Attendre 2 s ; Feu bus vert ; Attendre (passage du bus)
+  non : Éteindre « piéton interdit » ; Feu bus rouge</pre>
+<p>Délai entre l'orange voitures et le vert bus : <span class="fx">2 + 2 =</span> <span class="res">4 s</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Durée d'une trame</h3><div class="dem"><p>Déterminer, à partir de la figure 14, le temps nécessaire pour transmettre une trame.</p></div><div class="corr"><p>La trame occupe 6 divisions de 50 µs : <span class="res"><span class="fx">t<sub>trame</sub> = 6 × 50 = 300 µs</span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Respect de l'exigence 1.3.1</h3><div class="dem"><p>Déterminer le temps total de transmission et d'action avant le passage du bus, puis conclure sur l'exigence 1.3.1 (bus à 100 m à 50 km/h).</p></div><div class="corr"><p>Temps disponible : <span class="res"><span class="fx">t = d / v</span></span> <span class="nw">→ <span class="fx">t = 100 / (50/3,6) = 100 / 13,9 ≈ 7,2 s</span></span></p>
+<p>Temps nécessaire : <span class="fx">300 µs + 4 s ≈ 4,0 s</span>.</p>
+<p><span class="fx">4,0 s &lt; 7,2 s</span> : les feux sont prêts avant l'arrivée du bus. <span class="res">L'exigence 1.3.1 est respectée.</span></p></div></section>
+
+</main>
+</body>
+</html>

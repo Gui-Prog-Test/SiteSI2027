@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 2 – Télescope Stellina</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 2 de Première sciences de l'ingénieur (Télescope Stellina) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 2 – Télescope Stellina</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03204-sujet2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-2">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : stabilité du tube</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Couple d'équilibre du tube</h3><div class="dem"><p>Montrer que <span class="fx">|C<sub>al</sub>| = g · cos β · |c · m<sub>m</sub> + d · m<sub>c</sub> − a · m<sub>l</sub> − b · m<sub>t</sub>|</span> pour 0 ≤ β ≤ 90°.</p></div><div class="corr"><p>Le tube est incliné d'un angle β : <span class="fx">u = cos β · x + sin β · y</span>. Chaque poids s'écrit <span class="fx">P = −m · g · y</span>.</p>
+<p>Moment en O d'un poids appliqué en un point X tel que <span class="fx">OX = k · u</span> :</p>
+<p><span class="fx">M<sub>O</sub>(P) = OX ∧ P = k · (cos β · x + sin β · y) ∧ (−m · g · y) = −k · m · g · cos β · z</span> (car <span class="fx">x ∧ y = z</span> et <span class="fx">y ∧ y = 0</span>).</p>
+<ul>
+<li>Lentille, <span class="fx">k = a</span> : <span class="fx">M<sub>O</sub>(P<sub>l</sub>) = −a · m<sub>l</sub> · g · cos β · z</span> ;</li>
+<li>Tube, <span class="fx">k = b</span> : <span class="fx">M<sub>O</sub>(P<sub>t</sub>) = −b · m<sub>t</sub> · g · cos β · z</span> ;</li>
+<li>Miroir, <span class="fx">k = −c</span> : <span class="fx">M<sub>O</sub>(P<sub>m</sub>) = +c · m<sub>m</sub> · g · cos β · z</span> ;</li>
+<li>Contrepoids, <span class="fx">k = −d</span> : <span class="fx">M<sub>O</sub>(P<sub>c</sub>) = +d · m<sub>c</sub> · g · cos β · z</span>.</li>
+</ul>
+<p>Équation des moments en O, projetée sur z :</p>
+<p><span class="fx">C<sub>al</sub> + g · cos β · (c · m<sub>m</sub> + d · m<sub>c</sub> − a · m<sub>l</sub> − b · m<sub>t</sub>) = 0</span></p>
+<p>donc <span class="fx">C<sub>al</sub> = −g · cos β · (c · m<sub>m</sub> + d · m<sub>c</sub> − a · m<sub>l</sub> − b · m<sub>t</sub>)</span>. Pour 0 ≤ β ≤ 90°, <span class="fx">cos β ≥ 0</span>, d'où :</p>
+<p><span class="res"><span class="fx">|C<sub>al</sub>| = g · cos β · |c · m<sub>m</sub> + d · m<sub>c</sub> − a · m<sub>l</sub> − b · m<sub>t</sub>|</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Utilité du contrepoids</h3><div class="dem"><p>À partir des courbes des figures 2 et 3, justifier ou non la présence du contrepoids.</p></div><div class="corr"><p>Les deux courbes ont la même forme en <span class="fx">cos β</span> : le couple est maximal tube horizontal (β = 0°) et nul tube vertical (β = 90°). On compare donc les maximums.</p>
+<ul>
+<li>Avec contrepoids (figure 2) : <span class="fx">|C<sub>al</sub>|<sub>max</sub> ≈ 0,60 N·m</span> ;</li>
+<li>Sans contrepoids (figure 3) : <span class="fx">|C<sub>al</sub>|<sub>max</sub> ≈ 0,96 N·m</span>.</li>
+</ul>
+<p>Réduction relative : <span class="fx">(C<sub>sans</sub> − C<sub>avec</sub>) / C<sub>sans</sub> = (0,96 − 0,60) / 0,96 ≈ 0,375</span>, soit environ <span class="res">37,5 % de couple en moins</span>.</p>
+<p>Le contrepoids rapproche le centre de gravité de l'axe (O, z) : le moteur doit fournir un couple plus faible pour maintenir le tube. Sa présence est <strong>justifiée</strong>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Couple moteur nécessaire</h3><div class="dem"><p>Montrer que <span class="fx">C<sub>m</sub> = C<sub>al</sub> · r<sub>al</sub> / η</span>, puis calculer le couple moteur pour le tube horizontal avec contrepoids.</p></div><div class="corr"><p>Rendement du réducteur : <span class="fx">η = P<sub>al</sub> / P<sub>m</sub> = (C<sub>al</sub> · ω<sub>al</sub>) / (C<sub>m</sub> · ω<sub>m</sub>)</span>.</p>
+<p>Rapport de réduction : <span class="fx">r<sub>al</sub> = ω<sub>al</sub> / ω<sub>m</sub></span>. Donc <span class="fx">η = C<sub>al</sub> · r<sub>al</sub> / C<sub>m</sub></span>, soit :</p>
+<p><span class="res"><span class="fx">C<sub>m</sub> = C<sub>al</sub> · r<sub>al</sub> / η</span></span></p>
+<p>Tube horizontal (β = 0°) avec contrepoids : <span class="fx">C<sub>al</sub> = 0,60 N·m</span> (figure 2).</p>
+<p><span class="fx">C<sub>m</sub> = 0,60 × 0,008 / 0,45 ≈ 0,0107 N·m</span>, soit <span class="res">C<sub>m</sub> ≈ 1,07 × 10<sup>−2</sup> N·m ≈ 10,7 mN·m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Capacité du moteur à maintenir l'équilibre</h3><div class="dem"><p>Relever la caractéristique du moteur qui traduit sa capacité à maintenir le tube, puis conclure.</p></div><div class="corr"><p>La caractéristique utile est le <strong>couple nominal de maintien</strong> : <span class="fx">C<sub>maintien</sub> = 0,095 N·m</span>.</p>
+<p>Le couple nécessaire est maximal pour β = 0° (cos β = 1) : <span class="fx">C<sub>m,max</sub> ≈ 0,0107 N·m</span>.</p>
+<p>Coefficient de sécurité : <span class="fx">k = C<sub>maintien</sub> / C<sub>m,max</sub> = 0,095 / 0,0107 ≈ 8,9</span>.</p>
+<p><span class="fx">0,095 N·m > 0,0107 N·m</span> : le moteur maintient le tube en équilibre <span class="res">dans toutes les positions de pointage</span>, avec une large marge.</p></div></section>
+
+<h2>Partie II – Transmission de l'image et mise au point automatique</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Taille d'une image brute</h3><div class="dem"><p>Calculer le poids en mégaoctets d'une image brute du capteur (3 096 × 2 080 pixels, 3 octets par pixel).</p></div><div class="corr"><p>Nombre de pixels : <span class="fx">N<sub>px</sub> = L × H = 3 096 × 2 080 = 6 439 680 pixels</span>.</p>
+<p>Taille : <span class="fx">T = N<sub>px</sub> × 3 = 6 439 680 × 3 = 19 319 040 octets</span>.</p>
+<p>Avec <span class="fx">1 Mo = 10<sup>6</sup> octets</span> : <span class="fx">T = 19 319 040 / 10<sup>6</sup> ≈ 19,3 Mo</span>, soit <span class="res">T ≈ 19,3 Mo</span> (ou <span class="fx">19 319 040 / 1 048 576 ≈ 18,4 Mio</span> si l'on compte en puissances de 2).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Durée d'envoi d'une image compressée</h3><div class="dem"><p>Déterminer le temps moyen d'envoi d'une image compressée de 3,5 Mo en Bluetooth 4.1 et en Wi-Fi 802.11n.</p></div><div class="corr"><p>Taille en bits : <span class="fx">T = 3,5 Mo × 8 = 3,5 × 10<sup>6</sup> × 8 = 28 × 10<sup>6</sup> bits = 28 Mbit</span>.</p>
+<p>Durée d'envoi : <span class="fx">t = T / D</span> (D : débit).</p>
+<ul>
+<li>Bluetooth 4.1, <span class="fx">D = 3 Mbit/s</span> : <span class="fx">t<sub>BT</sub> = 28 / 3 ≈ 9,3 s</span> → <span class="res">t<sub>BT</sub> ≈ 9,3 s</span> ;</li>
+<li>Wi-Fi 802.11n, <span class="fx">D = 40 Mbit/s</span> : <span class="fx">t<sub>WiFi</sub> = 28 / 40 = 0,7 s</span> → <span class="res">t<sub>WiFi</sub> = 0,7 s</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Choix du Wi-Fi et cahier des charges</h3><div class="dem"><p>Comparer les deux durées, justifier le choix du Wi-Fi et conclure sur le cahier des charges (image transmise en moins d'une seconde).</p></div><div class="corr"><p>Rapport des durées : <span class="fx">t<sub>BT</sub> / t<sub>WiFi</sub> = 9,3 / 0,7 ≈ 13</span> : le Wi-Fi est environ 13 fois plus rapide (et sa portée, 250 m, est bien supérieure aux 10 m du Bluetooth).</p>
+<ul>
+<li>Bluetooth : <span class="fx">9,3 s > 1 s</span> → exigence <strong>non respectée</strong> ;</li>
+<li>Wi-Fi : <span class="fx">0,7 s < 1 s</span> → exigence <strong>respectée</strong>.</li>
+</ul>
+<p>Le constructeur choisit le Wi-Fi : <span class="res">c'est la seule technologie qui respecte le cahier des charges</span>, avec une marge de <span class="fx">1 − 0,7 = 0,3 s</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Algorithme de mise au point</h3><div class="dem"><p>Compléter les lignes 13 et 14 de l'algorithme.</p></div><div class="corr"><p>Rappels : <span class="fx">avance(4)</span> et <span class="fx">recule(4)</span> déplacent le capteur de <span class="fx">4 / 10 = 0,4 mm</span>. Au début d'un tour, le capteur est en P1 ; on mesure m1, on avance en P2 (m2), on avance en P3 (m3), puis la ligne 12 ramène le capteur en P2.</p>
+<ul>
+<li><strong>Courbe montante</strong> (m1 &lt; m2 &lt; m3) : l'optimum est à une distance plus faible. D'après la figure 7, le nouveau P1 est l'ancien P1 décalé de −0,4 mm, soit <span class="fx">P2 − 0,4 − 0,4 = P2 − 0,8 mm</span> : il faut reculer de 0,8 mm, donc <span class="fx">recule(8)</span>.</li>
+<li><strong>Courbe descendante</strong> : le nouveau P1 est l'ancien P2, où se trouve déjà le capteur : aucune action.</li>
+<li><strong>Courbe en V</strong> : la boucle s'arrête, le capteur reste en P2, position optimale.</li>
+</ul>
+<pre>13. SI (m1 &lt; m2 ET m2 &lt; m3) ALORS      # courbe montante
+14.     recule(8)                       # nouveau P1 = ancien P1 − 0,4 mm</pre>
+<p>(La condition simplifiée <span class="fx">m3 &gt; m1</span> est aussi acceptée.)</p></div></section>
+
+</main>
+</body>
+</html>

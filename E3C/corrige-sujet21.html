@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 21 – Voiture électrique pour enfant</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 21 de Première sciences de l'ingénieur (Voiture électrique pour enfant) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 21 – Voiture électrique pour enfant</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03643-sujet21.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-21">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : confort de l'enfant</h2>
+
+<section class="q"><h3><span class="num">Question Q1.1</span>Phases du mouvement</h3><div class="dem"><p>Identifier les deux phases du mouvement, leurs intervalles de temps et le type de mouvement de chacune.</p></div><div class="corr"><ul>
+<li><span class="res">Phase 1 : de 0 à 0,65 s</span>, la vitesse croît linéairement → <strong>mouvement rectiligne uniformément accéléré</strong>.</li>
+<li><span class="res">Phase 2 : de 0,65 s à 3,5 s</span>, la vitesse est constante → <strong>mouvement rectiligne uniforme</strong>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.2</span>Vitesse en phase uniforme</h3><div class="dem"><p>Donner la vitesse de la voiture en phase uniforme.</p></div><div class="corr"><p>Lecture : <span class="res">V ≈ 1,03 m·s<sup>−1</sup></span>, soit <span class="fx">1,03 × 3,6 ≈ 3,7 km·h<sup>−1</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.3</span>Accélérations</h3><div class="dem"><p>Calculer l'accélération pour chacune des phases.</p></div><div class="corr"><p><span class="fx">a = ΔV / Δt</span></p>
+<p>Phase 1 : <span class="fx">a<sub>1</sub> = (1,03 − 0) / (0,65 − 0) ≈ 1,58 m·s<sup>−2</sup></span> → <span class="res">a<sub>1</sub> ≈ 1,6 m·s<sup>−2</sup></span></p>
+<p>Phase 2 : V constante, donc <span class="res">a<sub>2</sub> = 0 m·s<sup>−2</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.4</span>Écarts avec le cahier des charges</h3><div class="dem"><p>Donner les écarts relatifs par rapport au cahier des charges (3 km·h<sup>−1</sup>, 1 m·s<sup>−2</sup>, ±0,5 m·s<sup>−2</sup> admis) et conclure.</p></div><div class="corr"><p>Vitesse : <span class="fx">ε<sub>V</sub> = (3,7 − 3) / 3 ≈ 0,24</span> → <span class="res">+24 %</span> (« environ 3 km·h<sup>−1</sup> » : écart notable).</p>
+<p>Accélération : <span class="fx">ε<sub>a</sub> = (1,58 − 1) / 1 = 0,58</span> → <span class="res">+58 %</span>, soit un écart absolu de <span class="fx">0,58 m·s<sup>−2</sup> > 0,5 m·s<sup>−2</sup></span>.</p>
+<p><span class="res">Le cahier des charges n'est pas respecté</span> : le démarrage est trop brutal (risque de « coup du lapin »).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.5</span>Accélération simulée</h3><div class="dem"><p>Calculer l'accélération de la voiture simulée.</p></div><div class="corr"><p>La vitesse atteint 1,05 m·s<sup>−1</sup> à t ≈ 0,95 s : <span class="fx">a = 1,05 / 0,95 ≈ 1,1 m·s<sup>−2</sup></span> → <span class="res">a ≈ 1,1 m·s<sup>−2</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q1.6</span>Confort après modification</h3><div class="dem"><p>Que penser du confort de l'enfant après la modification ?</p></div><div class="corr"><p>Écart sur l'accélération : <span class="fx">1,1 − 1 = 0,1 m·s<sup>−2</sup> < 0,5 m·s<sup>−2</sup></span> (+10 %) → <span class="res">le démarrage est désormais progressif : le confort est assuré</span>. La vitesse de croisière (1,05 m·s<sup>−1</sup> ≈ 3,8 km·h<sup>−1</sup>) reste un peu au-dessus des 3 km·h<sup>−1</sup> visés.</p></div></section>
+
+<h2>Partie II – Commande : rester sur la route et éviter les obstacles</h2>
+
+<section class="q"><h3><span class="num">Question Q2.1</span>Chaînes d'information et de puissance</h3><div class="dem"><p>Compléter le DR1 : solutions (a), (b), (c), (d) et grandeurs de flux et d'effort.</p></div><div class="corr"><ul>
+<li>(a) Distribuer : <span class="res">relais + transistor</span></li>
+<li>(b) Convertir : <span class="res">moteur à courant continu</span></li>
+<li>(c) Acquérir : <span class="res">capteurs infrarouges</span> (et capteur ultrason)</li>
+<li>(d) Traiter : <span class="res">microcontrôleur</span></li>
+</ul>
+<table>
+<tr><th>Liaison</th><th>Grandeur de flux</th><th>Grandeur d'effort</th></tr>
+<tr><td>Alimenter → Distribuer</td><td>Courant I (A)</td><td>Tension U (V)</td></tr>
+<tr><td>Distribuer → Convertir</td><td>Courant I (A)</td><td>Tension U (V)</td></tr>
+<tr><td>Convertir → Transmettre</td><td>Vitesse angulaire ω (rad·s<sup>−1</sup>)</td><td>Couple C (N·m)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.2</span>États des capteurs</h3><div class="dem"><p>Compléter le tableau du DR2 donnant l'état de chaque capteur selon la situation.</p></div><div class="corr"><p>Rouge (route) → 1 ; carrelage → 0. Voiture vue de dessus, avant en haut : le capteur gauche est du côté gauche de l'image.</p>
+<table>
+<tr><th>Situation</th><th>Capteur gauche</th><th>Capteur droit</th></tr>
+<tr><td>1 – Voiture sur la route</td><td>1</td><td>1</td></tr>
+<tr><td>2 – Sortie partielle par la gauche (route seulement à droite)</td><td>0</td><td>1</td></tr>
+<tr><td>3 – Sortie partielle par la droite (route seulement à gauche)</td><td>1</td><td>0</td></tr>
+<tr><td>4 – Voiture totalement hors de la route</td><td>0</td><td>0</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.3</span>Algorithme de sécurité</h3><div class="dem"><p>Compléter l'algorithme du DR3 à partir de l'algorigramme.</p></div><div class="corr"><pre>DEBUTPROG
+Lire Capt_G ;
+Lire Capt_D ;
+   SI (Capt_G = 1 et Capt_D = 1) ALORS
+      Arrêt = 0  Alarme = 0 ;
+   SINON
+      SI (Capt_G = 1 et Capt_D = 0) ALORS
+         Arrêt = 0  Alarme = 1 ;
+      SINON
+         SI (Capt_G = 0 et Capt_D = 1) ALORS
+            Arrêt = 0  Alarme = 1 ;
+         SINON
+            Arrêt = 1  Alarme = 1 ;
+         FINSI
+      FINSI
+   FINSI
+FINPROG</pre></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.4</span>Distance mesurée par ultrason</h3><div class="dem"><p>Exprimer littéralement le calcul de la distance d à partir de la célérité c et de la durée aller-retour t.</p></div><div class="corr"><p>L'onde parcourt l'aller et le retour, soit <span class="fx">2·d = c · t</span>, donc <span class="res"><span class="fx">d = c · t / 2</span></span></p>
+<p>Exemple : avec c = 340 m·s<sup>−1</sup> et d = 0,90 m, <span class="fx">t = 2 × 0,90 / 340 ≈ 5,3 ms</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.5</span>Algorigramme avec détection d'obstacle</h3><div class="dem"><p>Compléter l'algorigramme du DR4.</p></div><div class="corr"><ul>
+<li>Losange après « Mesurer la distance d » : <span class="res">d > 90 cm ?</span></li>
+<li>OUI (pas d'obstacle proche) → on poursuit avec la lecture de Capt_G et Capt_D (algorithme de la route).</li>
+<li>NON (branche « / ») → sortie : <span class="res">Arrêt = 1, Alarme = 1</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q2.6</span>Aspects sécuritaires</h3><div class="dem"><p>Tous les aspects de sécurité sont-ils respectés ? Justifier.</p></div><div class="corr"><p>Non, pas entièrement :</p>
+<ul>
+<li>l'algorigramme ne boucle pas (il s'exécute une seule fois : il faut une boucle « répéter indéfiniment ») ;</li>
+<li>un seul capteur ultrason à l'avant : rien ne détecte les obstacles sur les côtés ni à l'arrière (marche arrière) ;</li>
+<li>le cône de détection est étroit : un enfant ou un objet bas peut échapper au capteur ;</li>
+<li>la distance de freinage, l'état du sol et les pannes de capteurs ne sont pas traités ; il n'y a pas d'arrêt d'urgence télécommandé par le parent.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

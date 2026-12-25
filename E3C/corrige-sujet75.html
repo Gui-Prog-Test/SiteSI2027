@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 75 – Distributeur de savon automatique</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 75 de Première sciences de l'ingénieur (Distributeur de savon automatique) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 75 – Distributeur de savon automatique</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03880-sujet75.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-75">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Exercice 1 – Étude d'une performance : délivrer une dose en 2,5 s</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Équilibre du coulisse/piston</h3><div class="dem"><p>Établir, à l'équilibre du coulisse/piston, la relation entre les normes de F<sub>r/e</sub> et F<sub>s</sub>, puis en déduire F<sub>r/e</sub>.</p></div><div class="corr"><p>On isole le coulisse/piston, à l'équilibre, et on projette le PFS sur x. A et N n'ont pas de composante selon x, donc :</p>
+<p><span class="fx">F<sub>r/e</sub> − F<sub>s</sub> = 0</span> → <span class="res"><span class="fx">‖F<sub>r/e</sub>‖ = ‖F<sub>s</sub>‖</span></span></p>
+<p><span class="res">F<sub>r/e</sub> = 20 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Couple sur l'excentrique</h3><div class="dem"><p>Calculer le couple C<sub>r</sub> pour θ = 0°, 90° et 180°, puis en déduire sa valeur maximale.</p></div><div class="corr"><p><span class="res"><span class="fx">C<sub>r</sub> = OA · F<sub>c/p</sub> · sin θ</span></span>, avec OA = 5 mm et F<sub>c/p</sub> = 20 N.</p>
+<ul>
+<li>θ = 0° : <span class="fx">C<sub>r</sub> = 5 × 20 × 0 = 0 N·mm</span></li>
+<li>θ = 90° : <span class="fx">C<sub>r</sub> = 5 × 20 × 1 = 100 N·mm</span></li>
+<li>θ = 180° : <span class="fx">C<sub>r</sub> = 0 N·mm</span></li>
+</ul>
+<p><span class="res">C<sub>r,max</sub> = 100 N·mm = 0,1 N·m</span>, atteint à θ = 90°.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Couple moteur</h3><div class="dem"><p>Donner l'expression littérale du couple moteur C<sub>mot</sub> en fonction de C<sub>r</sub>, η et r, puis calculer sa valeur maximale en N·mm.</p></div><div class="corr"><p><span class="fx">η = C<sub>r</sub> / (C<sub>mot</sub>·r)</span>, donc :</p>
+<p><span class="res"><span class="fx">C<sub>mot</sub> = C<sub>r</sub> / (η · r)</span></span></p>
+<p><span class="fx">C<sub>mot,max</sub> = 100 / (0,81 × 198) ≈ 0,62 N·mm</span> → <span class="res">C<sub>mot,max</sub> ≈ 0,62 N·mm</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Point de fonctionnement</h3><div class="dem"><p>Relever dans le tableau de la figure 5 les valeurs de P<sub>u</sub>, η et N<sub>m</sub> pour C<sub>m</sub> = 0,75 N·mm, puis conclure sur la puissance et le rendement.</p></div><div class="corr"><p>Tableau, ligne C<sub>m</sub> = 0,00075 N·m :</p>
+<p><span class="res">P<sub>u</sub> = 0,232 W</span> ; <span class="res">η = 0,229</span> ; <span class="res">N<sub>m</sub> = 2 953,8 tr·min<sup>−1</sup></span></p>
+<p>La puissance utile est maximale à ce point (0,232 W) et le rendement est proche de son maximum (0,234). Le moteur fonctionne donc à son <span class="res">point optimal</span>, mais son rendement reste faible, environ 23 %, ce qui est typique d'un petit moteur à courant continu.</p>
+<p>Le couple nécessaire, 0,62 N·mm, est inférieur à 0,75 N·mm.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Vitesse de la roue/excentrique</h3><div class="dem"><p>Calculer la vitesse N<sub>r</sub> de la roue/excentrique, avec un rapport de réduction de 198.</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>r</sub> = N<sub>m</sub> / r</span></span> → <span class="fx">N<sub>r</sub> = 3 517 / 198 ≈ 17,8 tr·min<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Durée d'une dose</h3><div class="dem"><p>Déterminer la durée de refoulement d'une dose (1 tour de roue), puis conclure par rapport à la valeur annoncée par le fabricant.</p></div><div class="corr"><p><span class="res"><span class="fx">t = 60 / N<sub>r</sub></span></span> → <span class="fx">t = 60 / 17,76 ≈ 3,4 s</span></p>
+<p><span class="fx">3,4 s &gt; 2,5 s</span> : <span class="res">la durée annoncée par le fabricant n'est pas respectée</span>, d'environ 35 % de plus.</p>
+<p>Le refoulement proprement dit, de θ = 0 à 180°, ne dure que la moitié du tour, soit environ 1,7 s.</p></div></section>
+
+<h2>Exercice 2 – Modification du comportement : temporisation et capteur de proximité</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Correspondances de l'algorigramme</h3><div class="dem"><p>Établir dans le tableau du DR les correspondances entre les blocs de l'algorigramme et les propositions.</p></div><div class="corr"><table>
+<tr><th>Bloc</th><th>Proposition</th></tr>
+<tr><td>1</td><td><span class="res">Début_Boucle</span></td></tr>
+<tr><td>2</td><td><span class="res">Lire_Capteur</span></td></tr>
+<tr><td>3</td><td><span class="res">Présence_Main ?</span></td></tr>
+<tr><td>4</td><td><span class="res">Temporisation</span> (2 s)</td></tr>
+<tr><td>5</td><td><span class="res">Lire_Capteur</span></td></tr>
+<tr><td>6</td><td><span class="res">Présence_Main ?</span></td></tr>
+<tr><td>7</td><td><span class="res">Emission_Dose</span></td></tr>
+<tr><td>8</td><td><span class="res">Fin_Boucle</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Notation algorithmique</h3><div class="dem"><p>Compléter sur le DR la description de ce fonctionnement en notation algorithmique.</p></div><div class="corr"><pre>DEBUT
+   REPETER
+      Lire_Capteur
+      SI Présence_Main
+         Alors Temporisation (2 s)
+         Lire_Capteur
+         SI Présence_Main
+            Alors Emission_Dose
+         FIN SI
+      FIN SI
+   FIN REPETER
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Durée détection → dose</h3><div class="dem"><p>Évaluer la durée entre la détection d'une main et l'émission de la dose, puis conclure sur l'utilité de la temporisation de 2 s.</p></div><div class="corr"><p>Après la détection, on exécute :</p>
+<ul>
+<li>la temporisation : 2 s ;</li>
+<li>la lecture du capteur, un échange avec la périphérie : 6 µs ;</li>
+<li>le test, une opération interne : 2 µs ;</li>
+<li>la commande d'émission, un échange avec la périphérie : 6 µs.</li>
+</ul>
+<p><span class="fx">t ≈ 2 s + 6 µs + 2 µs + 6 µs = 2,000 014 s</span> → <span class="res">t ≈ 2 s</span></p>
+<p>Les instructions ne durent que quelques microsecondes : la durée est imposée uniquement par la temporisation. Celle-ci <span class="res">évite le gaspillage</span> : la dose n'est émise que si la main est encore présente 2 s plus tard, ce qui écarte les passages fortuits.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Tableau comparatif des capteurs</h3><div class="dem"><p>Compléter le tableau comparatif du DR à l'aide des documents techniques des figures 7, 8 et 9.</p></div><div class="corr"><table>
+<tr><th></th><th>IT15IR</th><th>VL6180X</th><th>GP2Y0D810Z0F</th></tr>
+<tr><td>Alimentation</td><td>4,5 à 20 V</td><td>2,8 V</td><td>2,7 à 6,2 V</td></tr>
+<tr><td>Distance de détection</td><td>7 m</td><td>0 à 100 mm</td><td>2 à 10 cm</td></tr>
+<tr><td>Angle de détection</td><td>110°</td><td>15°</td><td>≈ 30°</td></tr>
+<tr><td>Signal de sortie</td><td>logique 0,3 V / 5 V</td><td>logique 0,4 V / 2,4 V</td><td>logique 0 V / 3 V</td></tr>
+<tr><td>Consommation</td><td>50 µA</td><td>45 µA</td><td>5 mA</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Choix du capteur</h3><div class="dem"><p>Choisir et justifier le nouveau capteur de détection de la main, en respectant le cahier des charges.</p></div><div class="corr"><ul>
+<li>IT15IR : il faut au moins 4,5 V, ce qui dépasse les 3 V des piles, et sa portée de 7 m pour 110° est trop large. <span class="res">Rejeté.</span></li>
+<li>GP2Y0D810Z0F : son angle d'environ 30° dépasse 20° et sa consommation de 5 mA est élevée. <span class="res">Rejeté.</span></li>
+<li>VL6180X : alimentation 2,8 V compatible avec 3 V, portée de 100 mm (soit 10 cm), angle de 15° (≤ 20°), et consommation la plus faible (45 µA).</li>
+</ul>
+<p><span class="res">On choisit le capteur VL6180X.</span></p></div></section>
+
+</main>
+</body>
+</html>

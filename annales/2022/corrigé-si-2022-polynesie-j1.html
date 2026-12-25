@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Respirateur artificiel MakAir (Polynésie 2022 — jour 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Respirateur artificiel MakAir, Polynésie 2022 — jour 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie 2022 — jour 1 (partie sciences de l'ingénieur)</div>
+<h1>Respirateur artificiel MakAir</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-polynesie-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Ventilation en pression contrôlée (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Blocs de la chaîne de puissance</h3><div class="dem"><p>Indiquer les blocs de la chaîne de puissance qui satisfont les exigences 1.2 et 1.3.</p></div><div class="corr"><p>Exigence 1.2 (insufflation, pression crête et plateau) : <span class="res">la turbine et l'électrovanne d'inspiration</span>.</p>
+<p>Exigence 1.3 (expiration, PEP) : <span class="res">l'électrovanne d'expiration</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Adaptation du capteur de pression</h3><div class="dem"><p>Relever les pressions caractéristiques, montrer que le capteur (0–10 kPa, 450 mV·kPa<sup>−1</sup>) convient et établir U<sub>p</sub> = 0,044 × P (cmH<sub>2</sub>O).</p></div><div class="corr"><p>Exigences : PEP de 5 à 30 cmH<sub>2</sub>O, plateau de 10 à 40 cmH<sub>2</sub>O, crête jusqu'à 70 cmH<sub>2</sub>O.</p>
+<p>Conversion : <span class="fx">1 cmH<sub>2</sub>O = 9,806·10<sup>−4</sup> bar = 98,06 Pa</span>.</p>
+<p><span class="fx">P<sub>max</sub> = 70 × 98,06 ≈ 6 864 Pa ≈ 6,9 kPa &lt; 10 kPa</span> : <span class="res">toute la plage médicale est mesurable</span>.</p>
+<p><span class="res"><span class="fx">U<sub>p</sub> = S × P<sub>kPa</sub></span></span> <span class="nw">→ <span class="fx">U<sub>p</sub> = 0,45 × 0,09806 × P<sub>cmH2O</sub> ≈ 0,044 × P<sub>cmH2O</sub></span></span> (U<sub>p</sub> en V)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Résolution du CAN</h3><div class="dem"><p>Montrer qu'un CAN de 10 bits donne la précision de 0,1 cmH<sub>2</sub>O de la phase de test.</p></div><div class="corr"><p>Quantum : on cherche U<sub>p</sub> pour N<sub>p</sub> = 1. <span class="res"><span class="fx">q = 3,3 / (2<sup>n</sup> − 1)</span></span> <span class="nw">→ <span class="fx">q = 3,3 / 1 023 ≈ 3,23 mV</span></span></p>
+<p><span class="res"><span class="fx">ΔP = q / 0,044</span></span> <span class="nw">→ <span class="fx">ΔP = 0,00323 / 0,044 ≈ 0,073 cmH<sub>2</sub>O</span></span></p>
+<p><span class="fx">0,073 &lt; 0,1 cmH<sub>2</sub>O</span> : <span class="res">10 bits suffisent</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Boucle ouverte</h3><div class="dem"><p>Montrer que la simulation en boucle ouverte ne satisfait pas l'exigence 1.3.1.1 (tolérance de 5 %).</p></div><div class="corr"><p>Pour une consigne de 38 cmH<sub>2</sub>O, l'écart vaut 3 cmH<sub>2</sub>O au 1<sup>er</sup> cycle, puis augmente jusqu'à 5 cmH<sub>2</sub>O.</p>
+<p><span class="res"><span class="fx">ε = ΔP / P<sub>consigne</sub></span></span> <span class="nw">→ <span class="fx">3 / 38 ≈ 7,9 %</span></span>, jusqu'à <span class="fx">5 / 38 ≈ 13 %</span></p>
+<p>L'écart dépasse 5 % et augmente (dérive) : <span class="res">l'exigence n'est pas satisfaite</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Principe de la boucle fermée</h3><div class="dem"><p>Préciser le principe de la boucle fermée et le rôle des éléments ajoutés dans le microcontrôleur.</p></div><div class="corr"><p>La pression mesurée est renvoyée et <b>comparée</b> à la consigne. Un <b>comparateur</b> (soustracteur) calcule l'écart. Un <b>correcteur proportionnel K</b> amplifie cet écart et ajuste la commande de la turbine ou de la vanne.</p>
+<p>Le système corrige ainsi ses dérives. La valeur de K règle précision et rapidité, mais une valeur trop grande peut rendre le système instable.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Choix du gain K</h3><div class="dem"><p>Choisir K parmi 0,5 ; 2 et 4 pour satisfaire l'exigence 1.3.1.1.</p></div><div class="corr"><ul>
+<li>K = 0,5 : écarts de 7,9 %, 7,6 %, 7,3 %, 6,5 %. La correction est trop lente et l'écart reste au-dessus de 5 % sur plusieurs cycles ✗</li>
+<li>K = 2 : écarts de 7,9 %, 0 %, 1,6 %, 1,3 %. L'écart passe sous 5 % dès le 2<sup>e</sup> cycle ✓</li>
+<li>K = 4 : écarts de 7,9 %, 9,5 %, 14,2 %, 16,8 %. Le système diverge (instable) ✗</li>
+</ul>
+<p><span class="res">On retient K = 2.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Exigence 1.2</h3><div class="dem"><p>Le réglage choisi satisfait-il aussi l'exigence 1.2 ?</p></div><div class="corr"><p>Oui : avec K = 2, la pression crête reste <span class="res">inférieure à 70 cmH<sub>2</sub>O</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Sécurité en cas de défaut d'alimentation</h2>
+
+<section class="q"><h3><span class="num">Question 8</span>Intensité moyenne et autonomie théorique</h3><div class="dem"><p>Estimer l'intensité moyenne délivrée par les batteries, puis l'autonomie (en h min), et comparer aux exigences.</p></div><div class="corr"><p>Lecture sur la figure 14 : <span class="res">I<sub>moy</sub> ≈ 0,86 A</span>.</p>
+<p>Les deux batteries sont en série : la tension s'ajoute (12 × 2 = 24 V), mais la capacité reste de 7 Ah.</p>
+<p><span class="res"><span class="fx">t = Q / I<sub>moy</sub></span></span> <span class="nw">→ <span class="fx">t = 7 / 0,86 ≈ 8,14 h ≈ 8 h 08 min</span></span></p>
+<p><span class="fx">8 h 08 > 5 h</span> : l'exigence d'autonomie est satisfaite en théorie.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Fréquence respiratoire mesurée</h3><div class="dem"><p>Déterminer la fréquence respiratoire sur la figure 14 et la comparer au réglage.</p></div><div class="corr"><p>Période lue : <span class="fx">T = 15 carreaux × 0,2 s = 3 s</span>.</p>
+<p><span class="res"><span class="fx">f = 60 / T</span></span> <span class="nw">→ <span class="fx">f = 60 / 3 = 20 cycles·min<sup>−1</sup></span></span>, identique au réglage de 20 cpm.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Influence de la fréquence sur l'autonomie</h3><div class="dem"><p>Les pointes de courant ne dépassant pas 1 A, une fréquence plus élevée réduit-elle beaucoup l'autonomie ?</p></div><div class="corr"><p>Une fréquence plus élevée multiplie les pointes et augmente I<sub>moy</sub>, mais au pire jusqu'à 1 A.</p>
+<p><span class="fx">t<sub>min</sub> = 7 / 1 = 7 h</span>, soit <span class="fx">(8,14 − 7)/8,14 ≈ 14 %</span> d'autonomie en moins. <span class="res">L'incidence est modérée, et l'autonomie reste supérieure à 5 h.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Autonomie expérimentale</h3><div class="dem"><p>Déterminer avec la figure 15 l'autonomie sans compromettre les batteries.</p></div><div class="corr"><p>Tension de décharge limite : <span class="res"><span class="fx">U<sub>min</sub> = 12 × 1,8 = 21,6 V</span></span>. La courbe atteint 21,6 V à <span class="res">t ≈ 385 min ≈ 6 h 25 min</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Comparaison théorie / expérience</h3><div class="dem"><p>Comparer l'autonomie expérimentale à la valeur calculée et expliquer l'écart.</p></div><div class="corr"><p><span class="fx">6,4 h &lt; 8,1 h</span>, soit ≈ 21 % de moins. Le calcul supposait un courant constant. En réalité, la décharge se fait par pointes de courant répétées, qui « fatiguent » davantage une batterie au plomb : sa capacité utile diminue quand le courant augmente (effet Peukert). Le calcul ignore aussi le vieillissement et la température.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Rôle du pont diviseur</h3><div class="dem"><p>Justifier la présence du pont diviseur.</p></div><div class="corr"><p>U<sub>bat</sub> (≈ 24 V) dépasse la tension admissible par l'entrée analogique du microcontrôleur (3,3 V ou 5 V). <span class="res">Le pont diviseur abaisse la tension dans cette plage</span>, avec un rapport <span class="fx">R<sub>30</sub>/(R<sub>29</sub> + R<sub>30</sub>) = 1/9,2</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Seuil d'alarme et temps restant</h3><div class="dem"><p>Déterminer U<sub>bat</sub> qui déclenche l'alarme (N<sub>bat</sub> = 760) et le temps restant avant l'arrêt.</p></div><div class="corr"><p><span class="res"><span class="fx">U'<sub>bat</sub> = N<sub>bat</sub> / 310</span></span> <span class="nw">→ <span class="fx">U'<sub>bat</sub> = 760 / 310 ≈ 2,45 V</span></span></p>
+<p><span class="res"><span class="fx">U<sub>bat</sub> = U'<sub>bat</sub> × (R<sub>29</sub> + R<sub>30</sub>) / R<sub>30</sub></span></span> <span class="nw">→ <span class="fx">U<sub>bat</sub> = 2,45 × 9,2 / 1 ≈ 22,55 V</span></span></p>
+<p>Figure 15 : 22,55 V correspond à t ≈ 305 min. Temps restant : <span class="fx">385 − 305 = 80 min = 1 h 20 min</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Exigence 1.5</h3><div class="dem"><p>Conclure sur la sécurité du patient.</p></div><div class="corr"><p>Autonomie réelle <span class="fx">6,4 h > 5 h</span>, et alarme déclenchée <span class="fx">1 h 20 > 1 h</span> avant l'arrêt : <span class="res">l'exigence 1.5 est respectée</span>.</p></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Contrôle de la fréquence respiratoire</h2>
+
+<section class="q"><h3><span class="num">Question 16</span>Fonction Afficher_fréquence (DR1)</h3><div class="dem"><p>Compléter le script d'affichage.</p></div><div class="corr"><pre>def Afficher_frequence(Frequence):
+    lcd.clear()
+    lcd.setCursor(0,1)
+    lcd.write("Frequence Resp")
+    lcd.setCursor(7,2)
+    lcd.write(Frequence)
+    lcd.setCursor(10,2)
+    lcd.write("cpm")
+    lcd.color(0, 255, 0)
+    sleep(0.5)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Tests de l'algorigramme et pas de réglage</h3><div class="dem"><p>Donner le contenu des tests 1 et 2 et le pas de réglage.</p></div><div class="corr"><p>Test 1 : <span class="res">Bouton_moins appuyé ET Fréquence > 5</span>. Test 2 : <span class="res">Bouton_plus appuyé ET Fréquence &lt; 35</span>. La plage exigée va de 5 à 35 cpm.</p>
+<p>Pas de réglage : <span class="res">1 cpm</span> par appui.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 18</span>Fonction Réglage_fréquence (DR1)</h3><div class="dem"><p>Compléter le script de réglage.</p></div><div class="corr"><pre>def Reglage_frequence():
+    global Frequence
+    Afficher_frequence(Frequence)
+    if (Bouton_moins.value() == 1 and Frequence > 5):
+        Frequence -= 1
+        sleep(0.5)
+    elif (Bouton_plus.value() == 1 and Frequence &lt; 35):
+        Frequence += 1
+        sleep(0.5)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 19</span>Angle de fermeture (DR2)</h3><div class="dem"><p>Déterminer graphiquement l'angle θ pour fermer la vanne et conclure.</p></div><div class="corr"><p>B décrit un cercle de centre A et de rayon AB = L = 4,38 mm. On cherche la position où B est descendu de d<sub>i</sub> (diamètre intérieur du tuyau) : il ne reste alors entre galet et support que les deux épaisseurs de paroi.</p>
+<p>Construction : <span class="res">θ ≈ 120°</span>. Le galet écrase alors complètement le tuyau : <span class="res">la vanne peut obstruer le passage</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 20</span>Loi α = f(θ)</h3><div class="dem"><p>Établir α = f(θ) et la valeur de α qui ferme la vanne.</p></div><div class="corr"><p>Figure 22 : α = 0,08 pour θ = 0° et α = 0,25 pour θ = 180°.</p>
+<p><span class="res"><span class="fx">α = (0,25 − 0,08)/180 × θ + 0,08 ≈ 0,000 94·θ + 0,08</span></span> (θ en degrés)</p>
+<p><span class="fx">α(120°) = 0,000 94 × 120 + 0,08 ≈ 0,19</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 21</span>Position réelle du galet</h3><div class="dem"><p>Déterminer θ correspondant au signal de la figure 23, puis comparer et justifier l'écart.</p></div><div class="corr"><p>Figure 23 : impulsion de 2 ms, période de 10 ms. <span class="res"><span class="fx">α = t<sub>haut</sub> / T</span></span> <span class="nw">→ <span class="fx">α = 2 / 10 = 0,20</span></span></p>
+<p><span class="res"><span class="fx">θ = (α − 0,08) / 0,000 94</span></span> <span class="nw">→ <span class="fx">θ = 0,12 / 0,000 94 ≈ 127,7°</span></span></p>
+<p>Écart : <span class="fx">(127,7 − 120)/120 ≈ 6 %</span>. La construction graphique est imprécise, et le tuyau se déforme : son épaisseur s'écrase un peu. Il faut donc tourner un peu plus pour fermer réellement.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 22</span>Couple du servomoteur</h3><div class="dem"><p>Vérifier que le couple du servomoteur suffit à écraser le tuyau (F = 50 N).</p></div><div class="corr"><p>Bras de levier : distance horizontale entre A et la droite d'action verticale de F. <span class="fx">d = L·sin 127° = 4,38 × 0,799 ≈ 3,5 mm</span>.</p>
+<p><span class="res"><span class="fx">C<sub>m</sub> = F × d</span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 50 × 0,0035 = 0,175 N·m ≈ 1,78 kg·cm</span></span></p>
+<p>Le servomoteur fournit 3 kg·cm à 4,8 V (≈ 0,29 N·m) : <span class="fx">1,78 &lt; 3 kg·cm</span>, <span class="res">le couple est suffisant</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 23</span>Exigences 1.4 et 1.6</h3><div class="dem"><p>Les solutions permettent-elles de respecter les exigences 1.4 et 1.6 ?</p></div><div class="corr"><p>Oui. Le logiciel limite la fréquence entre 5 et 35 cpm et l'affiche sur le LCD. La vanne à pincement assure l'ouverture et la fermeture sans contact entre l'air et les pièces mécaniques. Le servomoteur a la course (127° &lt; 180°) et le couple nécessaires.</p></div></section>
+
+</main>
+</body>
+</html>

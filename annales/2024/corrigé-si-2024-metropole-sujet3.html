@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot logistique intelligent (Boby, Scallog) (Métropole 2024 — sujet 3 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot logistique intelligent (Boby, Scallog), Métropole 2024 — sujet 3 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2024 — sujet 3 (partie sciences de l'ingénieur)</div>
+<h1>Robot logistique intelligent (Boby, Scallog)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2024-metropole-sujet3.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Autonomie du robot lors d'un parcours</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Distance par cycle</h3><div class="dem"><p>Déterminer la distance cumulée de la flotte et montrer que la distance moyenne par cycle est de 111 m.</p></div><div class="corr"><p><span class="res"><span class="fx">D<sub>flotte</sub> = n<sub>postes</sub> × d<sub>poste</sub></span></span> <span class="nw">→ <span class="fx">D<sub>flotte</sub> = 8 × 100 = 800 km</span></span> par jour</p>
+<p><span class="fx">D<sub>robot</sub> = 800 / 40 = 20 km</span> par robot et par jour</p>
+<p><span class="res"><span class="fx">d<sub>cycle</sub> = D<sub>robot</sub> / N<sub>cycles</sub></span></span> <span class="nw">→ <span class="fx">d<sub>cycle</sub> = 20 000 / 180 ≈ 111 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Durée de déplacement</h3><div class="dem"><p>Calculer la durée moyenne de déplacement d'un cycle.</p></div><div class="corr"><p><span class="res"><span class="fx">t = d / V<sub>moy</sub></span></span> <span class="nw">→ <span class="fx">t = 111 / 1,2 ≈ 92,5 s</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Vitesses, couple et courant moteur</h3><div class="dem"><p>Calculer ω<sub>roue</sub>, ω<sub>m</sub>, montrer que C<sub>m</sub> = 0,86 N·m et en déduire I<sub>m</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">ω<sub>roue</sub> = V / R</span></span> <span class="nw">→ <span class="fx">ω<sub>roue</sub> = 1,2 / 0,097 5 ≈ 12,3 rad·s<sup>−1</sup></span></span></p>
+<p>Rapport de réduction r = 1/20 : <span class="res"><span class="fx">ω<sub>m</sub> = ω<sub>roue</sub> / r</span></span> <span class="nw">→ <span class="fx">ω<sub>m</sub> = 12,3 × 20 ≈ 246 rad·s<sup>−1</sup></span></span></p>
+<p>Le moteur fonctionne à 25 % de P<sub>nom</sub> : <span class="res"><span class="fx">C<sub>m</sub> = 0,25·P<sub>nom</sub> / ω<sub>m</sub></span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 0,25 × 850 / 246 ≈ 0,86 N·m</span></span></p>
+<p><span class="res"><span class="fx">I<sub>m</sub> = C<sub>m</sub> / K<sub>c</sub></span></span> <span class="nw">→ <span class="fx">I<sub>m</sub> = 0,86 / 0,085 3 ≈ 10,1 A</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Énergie de déplacement</h3><div class="dem"><p>Calculer la puissance électrique d'un moteur et l'énergie des deux moteurs sur un cycle de 90 s.</p></div><div class="corr"><p><span class="res"><span class="fx">P = U × I</span></span> <span class="nw">→ <span class="fx">P = 24 × 10 = 240 W</span></span></p>
+<p><span class="res"><span class="fx">E = 2 × P × Δt</span></span> <span class="nw">→ <span class="fx">E = 2 × 240 × 90 / 3 600 = 12 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Énergie du vérin</h3><div class="dem"><p>Pour 600 kg, relever v<sub>vérin</sub> et I<sub>vérin</sub>, puis calculer la durée de levée et l'énergie.</p></div><div class="corr"><p>Effort : <span class="fx">F = m·g = 600 × 9,81 = 5 886 N</span>. Sur la figure 4, seule la vitesse de <span class="res">4 mm·s<sup>−1</sup></span> permet ce niveau d'effort, avec <span class="res">I<sub>vérin</sub> ≈ 5,75 A</span>.</p>
+<p><span class="res"><span class="fx">t = h / v</span></span> <span class="nw">→ <span class="fx">t = 100 / 4 = 25 s</span></span></p>
+<p><span class="res"><span class="fx">E = U·I·t</span></span> <span class="nw">→ <span class="fx">E = 24 × 5,75 × 25 / 3 600 ≈ 0,96 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Énergie d'un cycle</h3><div class="dem"><p>Calculer l'énergie globale d'un cycle.</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>cycle</sub> = 2·E<sub>m</sub> + E<sub>vm</sub> + E<sub>vd</sub> + E<sub>em</sub></span></span> <span class="nw">→ <span class="fx">E<sub>cycle</sub> = 2 × 6 + 1 + 0,5 + 0,5 = 14 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Nombre de cycles par charge</h3><div class="dem"><p>Calculer le nombre de cycles et conclure (180 cycles par jour).</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>batt</sub> = U × Q</span></span> <span class="nw">→ <span class="fx">E<sub>batt</sub> = 24 × 110 = 2 640 Wh</span></span></p>
+<p><span class="res"><span class="fx">N = E<sub>batt</sub> / E<sub>cycle</sub></span></span> <span class="nw">→ <span class="fx">N = 2 640 / 14 ≈ 188 cycles</span></span></p>
+<p><span class="fx">188 > 180</span> : <span class="res">une charge suffit pour une journée</span>, avec une marge faible. La batterie est supposée déchargée à 100 %, alors que sa durée de vie est donnée pour 600 cycles à 100 %.</p></div></section>
+
+<h2>Sous-partie 2 – Vérification d'une performance</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Nature du mouvement et distance</h3><div class="dem"><p>Préciser la nature de chaque phase et montrer que la distance est de 48 m.</p></div><div class="corr"><ul><li>Phase 1 (0 → 1 s) : mouvement rectiligne <b>uniformément accéléré</b>, <span class="fx">a = 1,2 / 1 = 1,2 m·s<sup>−2</sup></span>.</li>
+<li>Phase 2 (1 → 40 s) : mouvement rectiligne <b>uniforme</b> à 1,2 m·s<sup>−1</sup>.</li>
+<li>Phase 3 (40 → 41 s) : mouvement rectiligne <b>uniformément décéléré</b>.</li></ul>
+<p>La distance est l'aire sous la courbe v(t) :</p>
+<p><span class="res"><span class="fx">d = ½·V·t<sub>1</sub> + V·t<sub>2</sub> + ½·V·t<sub>3</sub></span></span> <span class="nw">→ <span class="fx">d = 0,6 + 1,2 × 39 + 0,6 = 48 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Liaisons sol/roues</h3><div class="dem"><p>Préciser la nature des liaisons en A et B dans un modèle plan.</p></div><div class="corr"><p><span class="res">Liaisons ponctuelles (sphère-plan) en A et B, de normale y⃗</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Effort tangentiel TB</h3><div class="dem"><p>Écrire l'équation du PFD permettant d'obtenir T<sub>B</sub> et faire l'application numérique.</p></div><div class="corr"><p>Théorème de la résultante dynamique en projection sur x⃗ (seul T<sub>B</sub> a une composante sur x⃗) :</p>
+<p><span class="res"><span class="fx">T<sub>B</sub> = (M<sub>robot</sub> + M<sub>charge</sub>)·a<sub>x</sub></span></span> <span class="nw">→ <span class="fx">T<sub>B</sub> = (180 + 600) × 1,2 = 936 N</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Couples réducteur et moteur</h3><div class="dem"><p>Calculer C<sub>réducteur</sub> puis C<sub>m</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">C<sub>réd</sub> = R × T<sub>B</sub> / 2</span></span> <span class="nw">→ <span class="fx">C<sub>réd</sub> = 0,097 5 × 468 ≈ 45,6 N·m</span></span></p>
+<p><span class="res"><span class="fx">C<sub>m</sub> = C<sub>réd</sub> × r / η</span></span> <span class="nw">→ <span class="fx">C<sub>m</sub> = 45,6 / (20 × 0,79) ≈ 2,89 N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Puissance mécanique moteur</h3><div class="dem"><p>Calculer la puissance en fin d'accélération.</p></div><div class="corr"><p><span class="res"><span class="fx">P = C<sub>m</sub> × ω<sub>m</sub></span></span> <span class="nw">→ <span class="fx">P = 2,89 × 246 ≈ 711 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Conclusion</h3><div class="dem"><p>Conclure sur le moteur de 850 W.</p></div><div class="corr"><p><span class="fx">711 W &lt; 850 W</span> : <span class="res">le moteur peut assurer le profil de vitesse</span>, même à charge maximale.</p></div></section>
+
+<h2>Sous-partie 3 – Système de commande</h2>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Capteur de température</h3><div class="dem"><p>Nature de l'information, sensibilité et tensions extrêmes (10 °C et 50 °C).</p></div><div class="corr"><p>Information <span class="res">analogique</span>.</p>
+<p><span class="res"><span class="fx">S<sub>θ</sub> = ΔU<sub>C</sub> / Δθ</span></span> <span class="nw">→ <span class="fx">S<sub>θ</sub> = (5,5 − 0) / (100 − 0) = 0,055 mV·°C<sup>−1</sup></span></span></p>
+<p><span class="fx">U<sub>Cmin</sub> = 0,055 × 10 = 0,55 mV</span> et <span class="fx">U<sub>Cmax</sub> = 0,055 × 50 = 2,75 mV</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Conditionneur</h3><div class="dem"><p>Montrer que U<sub>CAN</sub> = 2 273·U<sub>C</sub> − 1,25.</p></div><div class="corr"><p>Conditions : <span class="fx">0 = U<sub>0</sub> + A<sub>V</sub> × 0,55·10<sup>−3</sup></span> et <span class="fx">5 = U<sub>0</sub> + A<sub>V</sub> × 2,75·10<sup>−3</sup></span>.</p>
+<p>En soustrayant : <span class="res"><span class="fx">A<sub>V</sub> = 5 / (2,75 − 0,55)·10<sup>−3</sup></span></span> <span class="nw">→ <span class="fx">A<sub>V</sub> = 5 / 2,2·10<sup>−3</sup> ≈ 2 273</span></span></p>
+<p><span class="fx">U<sub>0</sub> = −2 273 × 0,55·10<sup>−3</sup> ≈ −1,25 V</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Quantum</h3><div class="dem"><p>Calculer q en mV.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>PE</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 1 024 ≈ 4,88 mV</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Tableau « acquérir température » (DR1)</h3><div class="dem"><p>Compléter la ligne 30 °C.</p></div><div class="corr"><p><span class="fx">U<sub>C</sub> = 0,055 × 30 = 1,65 mV</span></p>
+<p><span class="fx">U<sub>CAN</sub> = 2 273 × 1,65·10<sup>−3</sup> − 1,25 ≈ 2,5 V</span></p>
+<p><span class="fx">N = 2,5 / 4,883·10<sup>−3</sup> = 512</span> (511 est accepté si l'on arrondit au plus bas).</p>
+<p>En binaire : <span class="res">10 0000 0000</span>. En hexadécimal : <span class="res">200</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Résolution en température</h3><div class="dem"><p>Calculer Δθ / 2<sup>n</sup> et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">r<sub>θ</sub> = (θ<sub>max</sub> − θ<sub>min</sub>) / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">r<sub>θ</sub> = 40 / 1 024 ≈ 0,039 °C</span></span></p>
+<p>Moins d'un dixième de degré : <span class="res">la résolution est largement suffisante</span> pour surveiller la batterie.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Commande des moteurs (DR1)</h3><div class="dem"><p>Compléter le tableau pour les quatre cas.</p></div><div class="corr"><table><tr><th>Cas</th><th>RB0 (droit)</th><th>RB1 (gauche)</th><th>RC2 RC3</th><th>RC0 RC1</th><th>RB4</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0 1</td><td>0 1</td><td>0</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>0 1</td><td>0 0</td><td>0</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>0 0</td><td>0 1</td><td>0</td></tr>
+<tr><td>4</td><td>0</td><td>0</td><td>0 0</td><td>0 0</td><td>1</td></tr></table>
+<p>Cas 2 : la bande est à gauche, donc on arrête le moteur gauche et le robot tourne à gauche. Cas 3 : symétrique. Cas 4 : arrêt complet et buzzer.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Algorigramme (DR2)</h3><div class="dem"><p>Compléter l'algorigramme de suivi de bande.</p></div><div class="corr"><pre>Si RB0=1 &amp; RB1=1 → RC2=0 &amp; RC3=1 ; RC0=0 &amp; RC1=1 ; RB4=0
+Sinon si RB0=0 &amp; RB1=1 → RC2=0 &amp; RC3=1 ; RC0=0 &amp; RC1=0 ; RB4=0
+Sinon si RB0=1 &amp; RB1=0 → RC2=0 &amp; RC3=0 ; RC0=0 &amp; RC1=1 ; RB4=0
+Sinon si RB0=0 &amp; RB1=0 → RC2=0 &amp; RC3=0 ; RC0=0 &amp; RC1=0 ; RB4=1</pre></div></section>
+
+</main>
+</body>
+</html>

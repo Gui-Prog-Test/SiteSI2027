@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Enjambeur électrique autonome BAKUS-P75S (Centres étrangers 2023 — sujet 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Enjambeur électrique autonome BAKUS-P75S, Centres étrangers 2023 — sujet 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2023 — sujet 2 (partie sciences de l'ingénieur)</div>
+<h1>Enjambeur électrique autonome BAKUS-P75S</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2023-centres-etrangers-sujet2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Déplacement autonome sur une pente</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Vitesse de rotation du moteur</h3><div class="dem"><p>Montrer que N<sub>moteur</sub> = 577 tr·min<sup>−1</sup> pour 3 km·h<sup>−1</sup>, puis conclure.</p></div><div class="corr"><p><span class="fx">V = 3 / 3,6 = 0,833 m·s<sup>−1</sup></span> ; <span class="fx">R<sub>roue</sub> = 0,827 / 2 = 0,4135 m</span></p>
+<p><span class="res"><span class="fx">ω<sub>roue</sub> = V / R<sub>roue</sub></span></span> <span class="nw">→ <span class="fx">ω<sub>roue</sub> = 0,833 / 0,4135 ≈ 2,02 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">N<sub>roue</sub> = 30·ω<sub>roue</sub> / π</span></span> <span class="nw">→ <span class="fx">N<sub>roue</sub> ≈ 19,2 tr·min<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">N<sub>moteur</sub> = K × N<sub>roue</sub></span></span> <span class="nw">→ <span class="fx">N<sub>moteur</sub> = 30 × 19,24 ≈ 577 tr·min<sup>−1</sup></span></span></p>
+<p>577 tr·min<sup>−1</sup> est compris entre 500 et 1 500 tr·min<sup>−1</sup> : <span class="res">le moteur peut atteindre cette vitesse</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Composantes du poids</h3><div class="dem"><p>Calculer P<sub>x</sub> et P<sub>y</sub> (α = 6,8°, m = 2 600 kg).</p></div><div class="corr"><p><span class="fx">P = m·g = 2 600 × 9,81 = 25 506 N</span></p>
+<p><span class="res"><span class="fx">P<sub>x</sub> = m·g·sin α</span></span> <span class="nw">→ <span class="fx">P<sub>x</sub> = 25 506 × sin 6,8° ≈ 3 020 N</span></span></p>
+<p><span class="res"><span class="fx">P<sub>y</sub> = m·g·cos α</span></span> <span class="nw">→ <span class="fx">P<sub>y</sub> = 25 506 × cos 6,8° ≈ 25 330 N</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Action tangentielle T</h3><div class="dem"><p>Écrire le théorème de la résultante statique sur x⃗ et en déduire T.</p></div><div class="corr"><p>Vitesse constante, donc somme des forces nulle. Sur x⃗ :</p>
+<p><span class="res"><span class="fx">T + T − P<sub>x</sub> − F<sub>O</sub> = 0</span></span> ⇒ <span class="res"><span class="fx">T = (P<sub>x</sub> + F<sub>O</sub>) / 2</span></span></p>
+<p><span class="fx">T = (3 020 + 250) / 2 = 1 635 N</span> (pour un essieu, c'est-à-dire deux roues)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Composante normale N et adhérence</h3><div class="dem"><p>Écrire le théorème sur y⃗, en déduire N, puis conclure sur le roulement sans glissement.</p></div><div class="corr"><p><span class="res"><span class="fx">N + N − P<sub>y</sub> = 0</span></span> ⇒ <span class="fx">N = P<sub>y</sub> / 2 = 25 330 / 2 ≈ 12 665 N</span></p>
+<p><span class="fx">|T / N| = 1 635 / 12 665 ≈ 0,13 &lt; f<sub>0</sub> = 0,5</span> : <span class="res">il y a bien roulement sans glissement</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Chaîne de puissance (DR1)</h3><div class="dem"><p>Compléter les éléments et les grandeurs flux/effort.</p></div><div class="corr"><ul>
+<li>Stocker : batteries — flux I (A), effort U (V).</li>
+<li>Distribuer : modulateur d'énergie (variateur) — I (A), U (V).</li>
+<li>Convertir : <span class="res">moteur électrique</span> — flux ω<sub>moteur</sub> (rad·s<sup>−1</sup>), effort C<sub>moteur</sub> (N·m).</li>
+<li>Transmettre : réducteur 1/30 (η<sub>1</sub> = 0,9) — flux ω<sub>roue</sub> (rad·s<sup>−1</sup>), effort C<sub>roue</sub> (N·m).</li>
+<li>Transmettre : <span class="res">roue</span> (η<sub>2</sub> = 0,95) — flux V (m·s<sup>−1</sup>), effort F (N).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Puissance par roue et par moteur</h3><div class="dem"><p>Avec T/2 = 817 N par roue, calculer la puissance par roue puis par moteur.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>roue</sub> = (T/2) × V</span></span> <span class="nw">→ <span class="fx">P<sub>roue</sub> = 817 × 0,833 ≈ 681 W</span></span></p>
+<p><span class="res"><span class="fx">P<sub>moteur</sub> = P<sub>roue</sub> / (η<sub>1</sub>·η<sub>2</sub>)</span></span> <span class="nw">→ <span class="fx">P<sub>moteur</sub> = 681 / (0,9 × 0,95) ≈ 796 W</span></span></p>
+<p>Le corrigé officiel donne 718 W et 840 W, mais <span class="fx">817 × 0,833 = 681 W</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Choix du moteur</h3><div class="dem"><p>Conclure sur le moteur retenu et expliquer l'écart.</p></div><div class="corr"><p>D'après le corrigé officiel, le moteur retenu (figure 4) fait environ 20 kW. Il est donc <span class="res">largement surdimensionné</span> par rapport aux ≈ 0,8 kW calculés.</p>
+<p>Le calcul ne représente pas le cas le plus défavorable : pente maximale de 25 % exigée, phases d'accélération, efforts réels des outils, résistance au roulement en terrain meuble, obstacles. Il faut aussi des réserves pour la durée de vie et l'échauffement.</p></div></section>
+
+<h2>Sous-partie 2 – Autonomie en déplacement</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Tension et énergie du bloc de batteries</h3><div class="dem"><p>Déterminer U<sub>bat</sub> et E<sub>bat</sub> (4 batteries de 7 cellules de 3,6 V, 750 Ah).</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>bat</sub> = 4 × 7 × 3,6 = 100,8 V</span></span></p>
+<p><span class="res"><span class="fx">E<sub>bat</sub> = U<sub>bat</sub> × Q</span></span> <span class="nw">→ <span class="fx">E = 100,8 × 750 = 75 600 Wh = 75,6 kWh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Taux de charge après 10 h</h3><div class="dem"><p>Déterminer le taux de charge après 10 h et conclure sur Id 8.</p></div><div class="corr"><p>Figure 8 à <span class="fx">t = 10 h = 36 000 s</span> : <span class="res">taux de charge ≈ 76 %</span>. Le robot tient une journée de 10 h sur une pente de 12 % : <span class="res">l'exigence Id 8 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Profondeur de décharge et durée de vie</h3><div class="dem"><p>Expliquer pourquoi la durée de vie n'est pas garantie en cas de forte décharge.</p></div><div class="corr"><p>Figure 9 : le nombre de cycles chute fortement quand la profondeur de décharge augmente. Il passe de plusieurs milliers de cycles à moins de 1 200 au-delà d'environ 60 %. Des décharges profondes répétées épuisent la batterie en quelques années, d'où la limite de 60 % recommandée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Nombre de cycles et durée de vie</h3><div class="dem"><p>Déterminer le nombre de cycles puis la durée de vie en années.</p></div><div class="corr"><p>Profondeur de décharge : <span class="fx">100 − 76 = 24 %</span>. Figure 9 : <span class="res">≈ 3 800 cycles</span>.</p>
+<p><span class="res"><span class="fx">durée = N<sub>cycles</sub> / N<sub>cycles par an</sub></span></span> <span class="nw">→ <span class="fx">3 800 / 200 = 19 ans > 7 ans</span></span>. <span class="res">La garantie de 7 ans est assurée.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Temps de recharge</h3><div class="dem"><p>Déterminer le temps de recharge pour 80 % de profondeur de décharge (borne de 22 kW).</p></div><div class="corr"><p><span class="fx">E = 0,8 × 75,6 ≈ 60,5 kWh</span></p>
+<p><span class="res"><span class="fx">t = E / P</span></span> <span class="nw">→ <span class="fx">t = 60,5 / 22 ≈ 2,75 h ≈ 2 h 45 min</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Exigence Id 9</h3><div class="dem"><p>Conclure sur la recharge rapide.</p></div><div class="corr"><p>Le temps est supérieur aux 2 h exigées : <span class="res">l'exigence Id 9 n'est pas respectée</span>. C'est peu gênant si la recharge se fait la nuit.</p></div></section>
+
+<h2>Sous-partie 3 – Gestion d'un parcours</h2>
+
+<section class="q"><h3><span class="num">Question 1.14</span>États de MRot et MPiv (DR2)</h3><div class="dem"><p>Compléter l'état des moteurs pendant les 4 phases.</p></div><div class="corr"><table><tr><th>Phase</th><th>MRot</th><th>MPiv</th></tr>
+<tr><td>1 – descente outil</td><td>0</td><td>0</td></tr>
+<tr><td>2 – avance</td><td>1</td><td>0</td></tr>
+<tr><td>3 – montée outil</td><td>0</td><td>0</td></tr>
+<tr><td>4 – demi-tour</td><td>1</td><td>1</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Graphe d'états et code Python (DR3)</h3><div class="dem"><p>Compléter le graphe d'états et les fonctions Monter_Outils() et Faire_Demi_Tour().</p></div><div class="corr"><p>Graphe d'états : Descente outil (Do = 1), puis [pbo = 1] Avance (MRot = 1), puis [pv = 1] Montée outil (Mo = 1), puis [pho = 1] Demi-tour (MRot = 1, MPiv = 1), puis [pv = 1] retour à Descente outil pour le rang suivant.</p>
+<pre>def Monter_Outils() :
+    while pho == 0 :
+        Mo = 1
+        Do = 0
+        pho = verifie_position_haute_outil()
+    Mo = 0
+
+def Faire_Demi_Tour() :
+    while pv == 0 :
+        MRot = 1
+        MPiv = 1
+        pv = verifie_position_alignement()
+    MRot = 0
+    MPiv = 0</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Écarts de positionnement RTK</h3><div class="dem"><p>Relever les écarts maximaux en degrés et les convertir en cm.</p></div><div class="corr"><p><span class="fx">1° = 60′</span> et <span class="fx">1′ = 1 855 m</span>, donc <span class="fx">1° = 111 300 m</span>.</p>
+<p>Longitude : <span class="fx">|−9,237·10<sup>−8</sup>|°</span>. <span class="res"><span class="fx">d = θ(°) × 60 × 1 855</span></span> <span class="nw">→ <span class="fx">9,237·10<sup>−8</sup> × 111 300 ≈ 1,03·10<sup>−2</sup> m = 1,03 cm</span></span></p>
+<p>Latitude : <span class="fx">9,445·10<sup>−8</sup>°</span> <span class="nw">→ <span class="fx">9,445·10<sup>−8</sup> × 111 300 ≈ 1,05 cm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Exigence de précision</h3><div class="dem"><p>Conclure sur la précision exigée (&lt; 1,5 cm).</p></div><div class="corr"><p><span class="fx">1,03 cm</span> et <span class="fx">1,05 cm &lt; 1,5 cm</span> : <span class="res">l'exigence est respectée</span> grâce au RTK. Le corrigé officiel cite 0,934 cm, une valeur incohérente avec son propre calcul.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Adresse de sous-réseau</h3><div class="dem"><p>Déterminer l'adresse réseau et le nombre maximal d'appareils.</p></div><div class="corr"><p>ET logique entre 192.168.0.69 et 255.255.255.0 : <span class="res">adresse réseau 192.168.0.0</span>.</p>
+<p>Il reste 8 bits pour les machines : <span class="fx">2<sup>8</sup> − 2 = 254</span> adresses, moins l'adresse réseau et la diffusion 192.168.0.255. Le routeur en prend une : <span class="res">253 appareils</span> au maximum en plus du routeur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Capacité du réseau</h3><div class="dem"><p>Conclure sur la capacité à connecter 8 caméras et 2 tablettes.</p></div><div class="corr"><p><span class="fx">8 + 2 = 10 appareils ≪ 253</span> : <span class="res">le réseau convient largement</span>.</p></div></section>
+
+</main>
+</body>
+</html>

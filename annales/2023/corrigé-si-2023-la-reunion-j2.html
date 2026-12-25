@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Trottinette électrique avec récupération d'énergie (KERS) (La Réunion 2023 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Trottinette électrique avec récupération d'énergie (KERS), La Réunion 2023 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · La Réunion 2023 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Trottinette électrique avec récupération d'énergie (KERS)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2023-la-reunion-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Adhérence lors d'un freinage</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Nature du mouvement et décélération</h3><div class="dem"><p>Indiquer la nature du mouvement pendant le freinage et calculer a<sub>G</sub>.</p></div><div class="corr"><p>La vitesse décroît linéairement : c'est une <span class="res">translation rectiligne uniformément décélérée</span>.</p>
+<p><span class="fx">V<sub>0</sub> = 25 / 3,6 = 6,94 m·s<sup>−1</sup></span>, arrêt en Δt = 2,3 s.</p>
+<p><span class="res"><span class="fx">a<sub>G</sub> = ΔV / Δt</span></span> <span class="nw">→ <span class="fx">a<sub>G</sub> = (0 − 6,94) / 2,3 ≈ −3,0 m·s<sup>−2</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Théorème de la résultante dynamique</h3><div class="dem"><p>Écrire l'équation vectorielle et ses projections sur x⃗ et y⃗.</p></div><div class="corr"><p><span class="fx">P⃗ + A⃗<sub>sol→T</sub> + B⃗<sub>sol→T</sub> = M·a⃗<sub>G</sub></span>, avec <span class="fx">M = 14,2 + 75 = 89,2 kg</span>.</p>
+<p>Sur x⃗ : <span class="res"><span class="fx">T<sub>A</sub> + T<sub>B</sub> = M·a<sub>G</sub></span></span> (équation 1)</p>
+<p>Sur y⃗ : <span class="res"><span class="fx">N<sub>A</sub> + N<sub>B</sub> − M·g = 0</span></span> (équation 2). Ici <span class="fx">P = 89,2 × 9,81 ≈ 875 N</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Théorème du moment dynamique en G</h3><div class="dem"><p>Écrire l'équation des moments en G sur z⃗ et montrer l'expression de N<sub>A</sub>.</p></div><div class="corr"><p>En translation, le moment dynamique en G est nul. Avec <span class="fx">GA⃗ = l<sub>1</sub>·x⃗ − h·y⃗</span> et <span class="fx">GB⃗ = −l<sub>2</sub>·x⃗ − h·y⃗</span> :</p>
+<p><span class="fx">M<sub>G</sub>(A) = l<sub>1</sub>·N<sub>A</sub> + h·T<sub>A</sub></span> ; <span class="fx">M<sub>G</sub>(B) = −l<sub>2</sub>·N<sub>B</sub> + h·T<sub>B</sub></span> ; le poids a un moment nul en G.</p>
+<p><span class="res"><span class="fx">l<sub>1</sub>·N<sub>A</sub> − l<sub>2</sub>·N<sub>B</sub> + h·(T<sub>A</sub> + T<sub>B</sub>) = 0</span></span> (équation 3)</p>
+<p>Avec <span class="fx">N<sub>B</sub> = P − N<sub>A</sub></span> : <span class="fx">(l<sub>1</sub> + l<sub>2</sub>)·N<sub>A</sub> = l<sub>2</sub>·P − h·(T<sub>A</sub> + T<sub>B</sub>)</span>, d'où</p>
+<p><span class="res"><span class="fx">N<sub>A</sub> = [l<sub>2</sub>·P − h·(T<sub>A</sub> + T<sub>B</sub>)] / (l<sub>1</sub> + l<sub>2</sub>) = (l<sub>2</sub>·P − h·M·a<sub>G</sub>) / l</span></span>, avec <span class="fx">l = l<sub>1</sub> + l<sub>2</sub></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Efforts sur la roue avant</h3><div class="dem"><p>Calculer N<sub>A</sub>, T<sub>A</sub> et le rapport T<sub>A</sub>/N<sub>A</sub> pour a<sub>G</sub> = −3 m·s<sup>−2</sup>.</p></div><div class="corr"><p><span class="fx">N<sub>A</sub> = [0,42 × 875 − 0,9 × 89,2 × (−3)] / 0,81 = (367,5 + 240,8) / 0,81 ≈ 751 N</span></p>
+<p><span class="fx">T<sub>A</sub> + T<sub>B</sub> = 89,2 × (−3) = −267,6 N</span></p>
+<p>Répartition de 86 % à l'avant : <span class="res"><span class="fx">T<sub>A</sub> = 0,86·M·a<sub>G</sub></span></span> <span class="nw">→ <span class="fx">T<sub>A</sub> ≈ −230 N</span></span> (dirigé vers l'arrière)</p>
+<p><span class="res"><span class="fx">|T<sub>A</sub>| / N<sub>A</sub> = 230 / 751 ≈ 0,31</span></span></p>
+<p>À l'arrière : <span class="fx">N<sub>B</sub> = 875 − 751 = 124 N</span> et <span class="fx">|T<sub>B</sub>| = 0,14 × 267,6 ≈ 37,5 N</span>, d'où un rapport ≈ 0,30.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Exigence d'adhérence</h3><div class="dem"><p>Conclure avec la loi de Coulomb (f = 0,8 sur sol sec, 0,4 sur sol mouillé).</p></div><div class="corr"><p>Il n'y a pas de glissement tant que <span class="fx">|T| / N &lt; f</span>. Ici <span class="fx">0,31 &lt; 0,4 &lt; 0,8</span> à l'avant, et 0,30 à l'arrière.</p>
+<p><span class="res">L'exigence id 1.7.2 est respectée</span> même sur chaussée mouillée, avec une marge plus faible dans ce cas.</p></div></section>
+
+<h2>Sous-partie 2 – Régulation de vitesse et récupération d'énergie</h2>
+
+<section class="q"><h3><span class="num">Question 6</span>Signal du capteur à effet Hall</h3><div class="dem"><p>Mesurer la période T, calculer la fréquence puis la fréquence de rotation de la roue.</p></div><div class="corr"><p>Figure 6 : <span class="res">T ≈ 17,5 ms</span>.</p>
+<p><span class="res"><span class="fx">f = 1 / T</span></span> <span class="nw">→ <span class="fx">f = 1 / 0,0175 ≈ 57 Hz</span></span></p>
+<p>8 impulsions par tour : <span class="res"><span class="fx">n<sub>roue</sub> = f / 8</span></span> <span class="nw">→ <span class="fx">n = 57 / 8 ≈ 7,14 tr·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Vitesse de la trottinette</h3><div class="dem"><p>Calculer la vitesse linéaire et l'exprimer en fonction de T.</p></div><div class="corr"><p><span class="res"><span class="fx">V = 2π·R·n<sub>roue</sub></span></span> <span class="nw">→ <span class="fx">V = 2π × 0,108 × 7,14 ≈ 4,85 m·s<sup>−1</sup> ≈ 17,4 km·h<sup>−1</sup></span></span></p>
+<p>Comme <span class="fx">n = 1 / (8T)</span> : <span class="res"><span class="fx">V<sub>T</sub> = 2π·R / (8·T) ≈ 0,084 8 / T</span></span> (V en m·s<sup>−1</sup>, T en s).</p>
+<p>En km·h<sup>−1</sup> avec T en ms : <span class="fx">V ≈ 305 / T</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Efficacité de la régulation</h3><div class="dem"><p>Pour chaque simulation, calculer l'écart maximal par rapport à 6 m·s<sup>−1</sup> et conclure (exigence de ± 10 %).</p></div><div class="corr"><p><span class="res"><span class="fx">écart = |ΔV<sub>max</sub>| / V<sub>consigne</sub></span></span></p>
+<table><tr><th>Simulation</th><th>ΔV<sub>max</sub></th><th>Écart</th><th>Id 1.3</th></tr>
+<tr><td>1 (−80 N / +40 N, sans vent)</td><td>0,5 m·s<sup>−1</sup></td><td>8,3 %</td><td>respectée</td></tr>
+<tr><td>2 (−80 N / +80 N)</td><td>1,5 m·s<sup>−1</sup></td><td>25 %</td><td>non respectée</td></tr>
+<tr><td>3 (avec vent de −60 N)</td><td>1 m·s<sup>−1</sup></td><td>16,7 %</td><td>non respectée</td></tr></table>
+<p>La régulation est efficace dans des conditions modérées. Elle décroche quand la descente est trop forte (le frein moteur ne suffit plus) ou quand le vent de face s'ajoute à la montée (le moteur sature).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Énergie récupérée par freinage</h3><div class="dem"><p>Avec la méthode des aires, calculer E<sub>récupérable</sub> et E<sub>récupérée</sub>, puis montrer que Q<sub>récupérée</sub> = 6,88 mAh.</p></div><div class="corr"><p>La puissance décroît linéairement de 1 552 W à 0 W en 2,3 s. L'aire est un triangle :</p>
+<p><span class="res"><span class="fx">E<sub>récupérable</sub> = ½·P<sub>0</sub>·Δt</span></span> <span class="nw">→ <span class="fx">E = 0,5 × 1 552 × 2,3 ≈ 1 785 J</span></span></p>
+<p>Chaîne de récupération (figure 11), rendement global de 0,5 : <span class="fx">E<sub>récupérée</sub> = 0,5 × 1 785 ≈ 892 J = 892 / 3 600 ≈ 0,248 Wh</span></p>
+<p><span class="res"><span class="fx">Q = E / U<sub>bat</sub></span></span> <span class="nw">→ <span class="fx">Q = 0,248 / 36 ≈ 6,88·10<sup>−3</sup> Ah = 6,88 mAh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Taux de récupération</h3><div class="dem"><p>Calculer Q pour 40 freinages et le taux de récupération.</p></div><div class="corr"><p><span class="fx">Q<sub>40</sub> = 40 × 6,88 ≈ 275 mAh</span></p>
+<p><span class="res"><span class="fx">τ = Q<sub>40</sub> / Q<sub>conso</sub></span></span> <span class="nw">→ <span class="fx">τ = 275 / 5 740 ≈ 4,8 %</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Exigences de récupération et d'autonomie</h3><div class="dem"><p>Conclure sur id 1.1 (KERS) et id 1.4 (autonomie).</p></div><div class="corr"><p>Le taux est d'environ 4,8 %, pour environ 5 % attendus : <span class="res">id 1.1 est quasiment respectée</span>.</p>
+<p>Avec une batterie de 12 800 mAh :</p>
+<p><span class="res"><span class="fx">d = Q<sub>bat</sub> / Q<sub>conso</sub> × d<sub>trajet</sub></span></span>. Sans KERS : <span class="fx">12 800 / 5 740 × 17,2 ≈ 38,4 km</span>. Avec KERS : <span class="fx">12 800 / (5 740 − 275) × 17,2 ≈ 40,3 km</span>.</p>
+<p>Le KERS apporte environ 2 km et permet de dépasser les 39 km exigés : <span class="res">id 1.4 est respectée grâce au KERS</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Sécurisation</h2>
+
+<section class="q"><h3><span class="num">Question 12</span>Détection du double appui (DR1)</h3><div class="dem"><p>Compléter l'algorigramme.</p></div><div class="corr"><p>Principe :</p>
+<ol>
+<li>Attendre un front montant et mémoriser l'horodatage : HD<sub>précédent</sub> ← HD<sub>actuel</sub>.</li>
+<li>À chaque nouveau front montant, lire HD<sub>actuel</sub> et tester <span class="res">HD<sub>actuel</sub> − HD<sub>précédent</sub> &lt; 250 ms</span>.</li>
+<li>Si vrai : changement de mode circulaire, <span class="fx">Mode ← Mode + 1</span>, et si <span class="fx">Mode > 3</span> alors <span class="fx">Mode ← 1</span>.</li>
+<li>Si faux : HD<sub>précédent</sub> ← HD<sub>actuel</sub>, car ce front devient le premier d'un éventuel double appui.</li>
+</ol>
+<p>Le tout boucle tant que EnService = 1.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Portée Bluetooth</h3><div class="dem"><p>Indiquer la distance maximale de verrouillage et sa pertinence.</p></div><div class="corr"><p>100 mW correspond à la classe 1 : <span class="res">portée d'environ 100 m</span>.</p>
+<p>C'est peu pertinent : on verrouille à quelques mètres de la trottinette. Une classe 2 (≈ 10 m) suffirait, consommerait moins et limiterait les risques de piratage à distance.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Taille de la trame</h3><div class="dem"><p>Justifier que les quatre données tiennent dans une seule trame.</p></div><div class="corr"><p><span class="fx">4 + 4 + 4 + 1 = 13 octets</span>, soit <span class="fx">13 × 8 = 104 bits</span>.</p>
+<p><span class="fx">104 bits &lt; 240 bits</span> de données utiles par trame (figure 14) : <span class="res">une seule trame suffit</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Activation de la régulation (DR2)</h3><div class="dem"><p>Identifier la ligne qui vérifie que la trottinette avance, puis la nouvelle couleur et le nouveau texte du bouton.</p></div><div class="corr"><p>Ligne : <span class="res"><span class="fx">if Acquisition_vitesse() > 0:</span></span></p>
+<p>Après un appui sur « Activer » (bleu), le bouton devient <span class="res">orange</span> et affiche <span class="res">« Désactiver »</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 16</span>Verrouillage à l'arrêt (DR2)</h3><div class="dem"><p>Compléter le code de permutation verrouiller / déverrouiller.</p></div><div class="corr"><pre>else :   # vitesse nulle : trottinette à l'arrêt
+    if bouton["bg"] == "red" :
+        bouton.config(bg="green", text="Verrouiller")
+        deverrouiller()
+    else :
+        bouton.config(bg="red", text="Déverrouiller")
+        verrouiller()</pre>
+<p>Le bouton rouge affiche « Déverrouiller » (trottinette verrouillée). Le bouton vert affiche « Verrouiller » (trottinette libre).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Bilan sécurisation</h3><div class="dem"><p>Conclure sur la pertinence de ces fonctions pour id 1.6 et id 1.7.1.</p></div><div class="corr"><p>Le double appui empêche un passage involontaire en mode Sport, dangereux pour un débutant : la sécurité d'usage est respectée (id 1.6). Le verrouillage par application avec mot de passe rend la trottinette inutilisable par un voleur : la protection contre le vol est respectée (id 1.7.1). <span class="res">Ces deux fonctions valident les exigences.</span></p></div></section>
+
+</main>
+</body>
+</html>

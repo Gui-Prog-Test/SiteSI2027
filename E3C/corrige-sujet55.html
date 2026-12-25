@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 55 – Portail coulissant motorisé</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 55 de Première sciences de l'ingénieur (Portail coulissant motorisé) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 55 – Portail coulissant motorisé</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03768-sujet55.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-55">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : fonctionnement en site isolé</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Chaîne de puissance</h3><div class="dem"><p>Compléter le diagramme de la chaîne de puissance du DR1 avec les grandeurs de flux et d'effort manquantes et leurs unités.</p></div><div class="corr"><table>
+<tr><th>Liaison</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>Panneau → batterie</td><td>Tension U (V)</td><td>Courant I (A)</td></tr>
+<tr><td>Batterie → carte de commande</td><td>Tension U (V)</td><td>Courant I (A)</td></tr>
+<tr><td>Carte → moteur</td><td>Tension U<sub>m</sub> (V)</td><td>Courant I<sub>m</sub> (A)</td></tr>
+<tr><td>Moteur → roue/vis</td><td>Couple C<sub>m</sub> (N·m)</td><td>Vitesse angulaire ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Roue/vis → pignon/crémaillère</td><td>Couple C<sub>r</sub> (N·m)</td><td>Vitesse angulaire ω<sub>r</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Crémaillère → portail</td><td>Force F (N)</td><td>Vitesse V (m·s<sup>−1</sup>)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Grandeurs qui conditionnent la consommation</h3><div class="dem"><p>Indiquer les grandeurs physiques de la chaîne de puissance qui conditionnent la consommation électrique du moteur.</p></div><div class="corr"><p>La consommation dépend de l'énergie <span class="fx">W = ∫ U·I dt</span>. Elle augmente avec :</p>
+<ul>
+<li>l'<span class="res">effort résistant</span> : masse du portail (jusqu'à 600 kg), frottements du rail, vent, inertie lors des accélérations ;</li>
+<li>la <span class="res">vitesse</span> et la <span class="res">durée</span> du mouvement : P = F·V et W = P·t ;</li>
+<li>les <span class="res">rendements</span> de la chaîne (roue/vis, moteur, carte), car un rendement faible augmente la puissance absorbée.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Énergie d'un cycle</h3><div class="dem"><p>Proposer une simplification de la courbe de puissance pour calculer l'énergie consommée, puis déterminer l'énergie d'un cycle (ouverture et fermeture).</p></div><div class="corr"><p>Simplification : on néglige le pic de démarrage et on découpe la courbe en formes simples. On utilise <span class="res"><span class="fx">W = ∫ P dt</span></span>, c'est-à-dire l'aire sous la courbe.</p>
+<ul>
+<li>0 → 1,2 s, triangle : <span class="fx">½ × 1,2 × 28 = 16,8 J</span></li>
+<li>1,2 → 23,2 s, rectangle : <span class="fx">22 × 28 = 616 J</span></li>
+<li>23,2 → 24,6 s, trapèze : <span class="fx">(28 + 4)/2 × 1,4 = 22,4 J</span></li>
+<li>24,6 → 31,2 s, rectangle : <span class="fx">6,6 × 4 = 26,4 J</span></li>
+</ul>
+<p><span class="fx">W<sub>ouverture</sub> ≈ 16,8 + 616 + 22,4 + 26,4 ≈ 682 J</span></p>
+<p><span class="fx">W<sub>cycle</sub> = 2 × 682 ≈ 1 363 J</span> → <span class="res">W<sub>cycle</sub> ≈ 1 360 J</span>, cohérent avec les 1 340 J de l'énoncé.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>45 jours sans soleil</h3><div class="dem"><p>Calculer l'énergie consommée dans le cas le plus défavorable, puis conclure sur la capacité de la batterie à assurer la continuité de fonctionnement.</p></div><div class="corr"><p><span class="res"><span class="fx">W = N<sub>jours</sub> · N<sub>cycles</sub> · W<sub>cycle</sub></span></span></p>
+<p><span class="fx">W = 45 × 2 × 1 340 = 120 600 J</span> ; <span class="fx">120 600 / 3 600 ≈ 33,5 W·h</span> → <span class="res">W ≈ 33,5 W·h</span></p>
+<p>Énergie stockée : <span class="res"><span class="fx">W<sub>bat</sub> = U · Q</span></span> → <span class="fx">W<sub>bat</sub> = 24 × 12 = 288 W·h</span></p>
+<p><span class="fx">33,5 W·h ≪ 288 W·h</span> : <span class="res">la batterie assure la continuité</span>, en n'utilisant qu'environ 12 % de sa capacité.</p>
+<p><em>Remarque : l'énoncé néglige la veille (4,5 W). Sur 45 jours, elle représenterait <span class="fx">4,5 × 24 × 45 ≈ 4 860 W·h</span> et viderait la batterie en environ 2,7 jours. L'hypothèse de l'énoncé est donc très favorable.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Profondeur de décharge</h3><div class="dem"><p>Déterminer la profondeur de décharge dans le cas le plus défavorable, puis conclure sur la durée de vie de la batterie si cette situation se répète régulièrement.</p></div><div class="corr"><p><span class="res"><span class="fx">DOD = W / W<sub>bat</sub></span></span></p>
+<p><span class="fx">DOD = 33,5 / 288 ≈ 11,6 %</span> → <span class="res">DOD ≈ 12 %</span></p>
+<p>C'est moins que 30 %. D'après la figure 5, la batterie garde plus de 60 % de sa capacité au-delà de 1 200 cycles, donc <span class="res">sa durée de vie est très longue</span>, même si la situation se répète.</p></div></section>
+
+<h2>Partie II – Commande : piloter le portail sans capteur de position</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Grandeurs mesurées pendant l'apprentissage</h3><div class="dem"><p>Identifier, avec le diagramme des exigences, les grandeurs physiques mesurées pendant l'apprentissage qui permettent de commander le portail sans capteurs.</p></div><div class="corr"><ul>
+<li>Le <span class="res">couple moteur</span>, mesuré par son image, le courant absorbé. On mémorise le couple normal, et une élévation du couple signale une butée (fin de course) ou un obstacle.</li>
+<li>Le <span class="res">temps</span> d'ouverture et de fermeture, à vitesse constante connue. On en déduit les <span class="res">courses</span> : <span class="fx">course = V · t</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Diagramme d'apprentissage</h3><div class="dem"><p>Compléter le diagramme états-transitions du DR2 pour qu'il corresponde à la séquence d'apprentissage.</p></div><div class="corr"><table>
+<tr><th>État</th><th>Entry</th><th>On</th><th>Transition de sortie</th></tr>
+<tr><td>1</td><td>Fermeture du portail</td><td>Mesure du couple moteur</td><td>Détection d'une élévation du couple moteur</td></tr>
+<tr><td>2</td><td>Arrêt de la motorisation du portail</td><td>–</td><td><span class="res">Appui sur le bouton de la télécommande</span></td></tr>
+<tr><td>3</td><td><span class="res">Ouverture du portail à vitesse constante</span></td><td>Mesure du temps d'ouverture</td><td><span class="res">Détection d'une élévation du couple moteur</span></td></tr>
+<tr><td>4</td><td><span class="res">Arrêt de la motorisation</span></td><td><span class="res">Mémorisation du temps d'ouverture et du couple</span></td><td><span class="res">Appui sur le bouton de la télécommande</span></td></tr>
+<tr><td>5</td><td><span class="res">Fermeture du portail à vitesse constante</span></td><td><span class="res">Mesure du temps de fermeture</span></td><td><span class="res">Détection d'une élévation du couple moteur</span></td></tr>
+<tr><td>6</td><td><span class="res">Arrêt de la motorisation</span></td><td><span class="res">Mémorisation du temps de fermeture et des courses</span></td><td>→ fin de l'apprentissage</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Course du portail</h3><div class="dem"><p>Préciser les deux paramètres du relevé de la figure 5 qui permettent de calculer la course du portail, puis calculer sa valeur.</p></div><div class="corr"><p>Les deux paramètres sont la <span class="res">vitesse constante V</span> et la <span class="res">durée du mouvement Δt</span>.</p>
+<p><span class="res"><span class="fx">course = V · Δt</span></span></p>
+<p><span class="fx">course = 83·10<sup>−3</sup> × (51,1 − 5) = 0,083 × 46,1 ≈ 3,83 m</span> → <span class="res">course ≈ 3,8 m</span></p>
+<p>L'énoncé retient ensuite 3,90 m.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Phase rapide</h3><div class="dem"><p>Déterminer la distance parcourue à vitesse rapide pendant l'ouverture, puis la durée de cette phase.</p></div><div class="corr"><p>La vitesse lente est utilisée sur les 20 derniers centimètres :</p>
+<p><span class="fx">d<sub>rapide</sub> = 3,90 − 0,20 = 3,70 m</span> → <span class="res">d<sub>rapide</sub> = 3,70 m</span></p>
+<p><span class="res"><span class="fx">t<sub>rapide</sub> = d<sub>rapide</sub> / V<sub>rapide</sub></span></span></p>
+<p><span class="fx">t<sub>rapide</sub> = 3,70 / 0,188 ≈ 19,7 s</span> → <span class="res">t<sub>rapide</sub> ≈ 19,7 s</span></p>
+<p>La phase lente dure ensuite <span class="fx">0,20 / 0,043 ≈ 4,7 s</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Diagramme de fonctionnement normal</h3><div class="dem"><p>Compléter le diagramme états-transitions du DR2 pour le fonctionnement normal du portail.</p></div><div class="corr"><ul>
+<li>« Ouverture à vitesse rapide » → « Ouverture à vitesse lente » : <span class="res">[temps d'ouverture rapide écoulé, soit 19,7 s]</span>.</li>
+<li>« Arrêt de la motorisation » après un passage de véhicule : On = <span class="res">détection du passage / temporisation</span>, puis « Attente de 5 s » vers la fermeture rapide.</li>
+<li>« Fermeture à vitesse rapide » → « Fermeture à vitesse lente » : <span class="res">[temps de fermeture rapide écoulé, soit 19,7 s]</span>.</li>
+<li>« Fermeture à vitesse lente » → « Arrêt en position fermée » : élévation du couple moteur, c'est-à-dire l'arrivée en butée.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure sur la possibilité de commander le portail sans capteur, puis préciser les conséquences de ce choix sur les constituants et sur l'algorithme.</p></div><div class="corr"><p><span class="res">On peut commander le portail sans capteur de position ni fin de course.</span> La position est estimée par le temps à vitesse connue, et les butées sont détectées par la surintensité, c'est-à-dire l'élévation du couple.</p>
+<p>Conséquences sur les constituants :</p>
+<ul>
+<li>moins de capteurs et de câblage, donc un coût et une maintenance réduits ;</li>
+<li>il faut en revanche une mesure du courant moteur et une base de temps dans la carte de commande.</li>
+</ul>
+<p>Conséquences sur l'algorithme :</p>
+<ul>
+<li>il faut une séquence d'apprentissage et la mémorisation des paramètres (couple de référence, temps) ;</li>
+<li>il faut surveiller le couple en permanence (détection d'obstacle) ;</li>
+<li>il faut recaler la position à chaque butée, car l'estimation par le temps dérive : glissement, vitesse variable selon la charge ou la batterie.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

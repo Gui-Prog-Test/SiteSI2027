@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 61 – Roue électrique Rool'in</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 61 de Première sciences de l'ingénieur (Roue électrique Rool'in) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 61 – Roue électrique Rool'in</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03826-sujet61.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-61">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : autonomie de la batterie</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Analyse du cycle et distance</h3><div class="dem"><p>Compléter le tableau du DR1 (type de mouvement et état de l'assistance) à partir de la vitesse du vélo au cours du cycle, puis calculer la distance parcourue.</p></div><div class="corr"><p>L'assistance est active quand le courant moteur n'est pas nul, ce qui suppose V &lt; 25 km·h<sup>−1</sup>.</p>
+<table>
+<tr><th>Intervalle</th><th>Mouvement</th><th>Assistance</th></tr>
+<tr><td>10 → 30 s</td><td>accélération (0 → 15 km·h<sup>−1</sup>)</td><td>active (8 A)</td></tr>
+<tr><td>30 → 50 s</td><td>vitesse constante (15 km·h<sup>−1</sup>)</td><td>active (6 A)</td></tr>
+<tr><td>50 → 60 s</td><td>décélération (15 → 10 km·h<sup>−1</sup>)</td><td>inactive (0 A, pas de pédalage)</td></tr>
+<tr><td>60 → 75 s</td><td>accélération (10 → 25 km·h<sup>−1</sup>)</td><td>active (8 A)</td></tr>
+<tr><td>75 → 80 s</td><td>accélération (25 → 30 km·h<sup>−1</sup>)</td><td>inactive (V ≥ 25 km·h<sup>−1</sup>)</td></tr>
+<tr><td>80 → 90 s</td><td>vitesse constante (30 km·h<sup>−1</sup>)</td><td>inactive</td></tr>
+<tr><td>90 → 100 s</td><td>décélération (30 → 0)</td><td>inactive</td></tr>
+</table>
+<p><em>La ligne « 50 à 65 s » du DR1 chevauche les autres. Sur 50 → 60 s, la phase est une décélération sans assistance ; sur 60 → 65 s, une accélération assistée.</em></p>
+<p>La distance est l'aire sous la courbe de vitesse : <span class="res"><span class="fx">d = ∫ V dt</span></span>.</p>
+<p><span class="fx">d = (7,5×20 + 15×20 + 12,5×10 + 20×20 + 30×10 + 15×10) / 3,6 = 1 425 / 3,6</span></p>
+<p><span class="res">d ≈ 396 m par cycle</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Énergie de la batterie</h3><div class="dem"><p>Calculer l'énergie stockée dans la batterie, puis l'énergie exploitable avec un taux de décharge limité à 80 %.</p></div><div class="corr"><p><span class="res"><span class="fx">E = Q · U</span></span> → <span class="fx">E = 17 × 30 = 510 W·h</span></p>
+<p><span class="res"><span class="fx">E<sub>exploitable</sub> = 0,8 · E</span></span> → <span class="fx">E<sub>exploitable</sub> = 0,8 × 510 = 408 W·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Autonomie</h3><div class="dem"><p>Calculer l'énergie nécessaire à un cycle, puis l'autonomie en heures et en kilomètres si le vélo ne parcourt que des cycles identiques. Comparer aux performances attendues.</p></div><div class="corr"><p>Charge consommée sur un cycle, c'est-à-dire l'aire sous la courbe du courant :</p>
+<p><span class="fx">Q = 8×20 + 6×20 + 8×15 = 400 A·s</span></p>
+<p><span class="res"><span class="fx">E<sub>cycle</sub> = U · Q</span></span> → <span class="fx">E<sub>cycle</sub> = 30 × 400 = 12 000 J = 3,33 W·h</span></p>
+<p><span class="res"><span class="fx">N = E<sub>exploitable</sub> / E<sub>cycle</sub></span></span> → <span class="fx">N = 408 / 3,333 ≈ 122 cycles</span></p>
+<p><span class="fx">t = 122,4 × 90 s ≈ 11 016 s</span> → <span class="res">autonomie ≈ 3,1 h</span></p>
+<p><span class="fx">d = 122,4 × 0,396 km</span> → <span class="res">autonomie ≈ 48 km</span></p>
+<p>La valeur est comprise entre 40 et 60 km, avec l'assistance maximale : <span class="res">c'est cohérent avec l'annonce du constructeur</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Diagramme de blocs internes</h3><div class="dem"><p>Associer, sur le DR1, les noms des composants aux numéros, puis indiquer la nature de chaque lien de puissance : mécanique (M) ou électrique (E).</p></div><div class="corr"><table>
+<tr><th>N°</th><th>Composant</th></tr>
+<tr><td>1</td><td>Cellules photovoltaïques</td></tr>
+<tr><td>2</td><td>Régulateur</td></tr>
+<tr><td>3</td><td>Batterie</td></tr>
+<tr><td>4</td><td>Carte de puissance</td></tr>
+<tr><td>5</td><td>Moteur</td></tr>
+<tr><td>6</td><td>Console</td></tr>
+</table>
+<p>Liens de puissance : 1→2 <span class="res">E</span> ; 2↔3 <span class="res">E</span> ; 4→5 <span class="res">E</span> ; sortie du moteur vers la route <span class="res">M</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Point de puissance maximale et câblage</h3><div class="dem"><p>Relever I et U au point de puissance maximale, puis indiquer comment brancher les 12 cellules d'une face (série ou parallèle) pour obtenir environ 6 V.</p></div><div class="corr"><p>Lecture : <span class="res">I<sub>MPP</sub> ≈ 4,15 A</span> ; <span class="res">U<sub>MPP</sub> ≈ 0,49 V</span>.</p>
+<p>Les tensions s'ajoutent en série :</p>
+<p><span class="res"><span class="fx">U<sub>face</sub> = n · U<sub>MPP</sub></span></span> → <span class="fx">12 × 0,49 ≈ 5,9 V ≈ 6 V</span></p>
+<p><span class="res">Les 12 cellules d'une face sont branchées en série.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Temps d'exposition</h3><div class="dem"><p>Calculer le temps d'exposition solaire nécessaire pour obtenir 140 Wh, puis conclure sur l'intérêt des panneaux pour l'autonomie.</p></div><div class="corr"><p><span class="res"><span class="fx">P = U<sub>face</sub> · I<sub>MPP</sub></span></span> → <span class="fx">P = 5,88 × 4,15 ≈ 24,4 W</span></p>
+<p><span class="res"><span class="fx">t = E / P</span></span> → <span class="fx">t = 140 / 24,4 ≈ 5,7 h</span></p>
+<p>Il faut environ 6 h de plein soleil sur une face.</p>
+<p>Conclusion : les panneaux apportent environ 20 km, soit à peu près 40 % de l'autonomie nominale. <span class="res">C'est intéressant</span> quand le vélo est souvent garé au soleil, mais très dépendant de l'ensoleillement : le gain est faible en hiver ou sous un ciel couvert.</p></div></section>
+
+<h2>Partie II – Commande : limitation de l'assistance au-delà de 25 km·h<sup>−1</sup></h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Condition sur la vitesse</h3><div class="dem"><p>Indiquer, d'après la figure 2-1, la condition sur la vitesse qui fait croître ou décroître le couple.</p></div><div class="corr"><p>Figure 2-1 (détail) : le couple décroît quand la vitesse dépasse 25 km·h<sup>−1</sup>, par exemple entre 4 009 et 4 010 s. Il croît quand la vitesse redescend sous 25 km·h<sup>−1</sup>.</p>
+<p><span class="res">V &gt; 25 km·h<sup>−1</sup> → le couple moteur diminue ; V &lt; 25 km·h<sup>−1</sup> → le couple moteur augmente</span> (jusqu'à N<sub>a</sub>·C<sub>musc</sub>).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Rapport des couples</h3><div class="dem"><p>Préciser et justifier la valeur du rapport C_mot_max / C_mot_min à partir des valeurs relevées sur les courbes.</p></div><div class="corr"><p>Relevés : C<sub>mot,max</sub> ≈ 18,1 N·m ; C<sub>mot,min</sub> ≈ 7,25 N·m.</p>
+<p><span class="res"><span class="fx">C<sub>mot,max</sub> / C<sub>mot,min</sub> ≈ 18,1 / 7,25 ≈ 2,5</span></span></p>
+<p>Justification : sous 25 km·h<sup>−1</sup>, <span class="fx">C<sub>mot,max</sub> = N<sub>a</sub>·C<sub>musc</sub> = 2,5 × 7,25 ≈ 18,1 N·m</span>. Le rapport vaut donc N<sub>a</sub> = 2,5. Pendant le dépassement, le couple redescend jusqu'à environ C<sub>musc</sub>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Vitesse à partir du capteur à effet Hall</h3><div class="dem"><p>Déterminer, avec le chronogramme de la figure 2-2, le nombre d'impulsions par seconde N<sub>imp</sub> (arrondi à l'entier), puis la vitesse du cycliste en m·s<sup>−1</sup> et en km·h<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>imp</sub> = 1 / T</span></span> → <span class="fx">N<sub>imp</sub> = 1 / 0,017 ≈ 58,8</span> → <span class="res">N<sub>imp</sub> ≈ 59 impulsions·s<sup>−1</sup></span></p>
+<p>Il y a 16 aimants par tour de roue :</p>
+<p><span class="fx">n<sub>roue</sub> = 59 / 16 ≈ 3,69 tr·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">V = π · D<sub>r</sub> · N<sub>imp</sub> / 16</span></span> → <span class="fx">V = π × 0,7 × 3,69 ≈ 8,1 m·s<sup>−1</sup></span></p>
+<p><span class="res">V ≈ 8,1 m·s<sup>−1</sup> ≈ 29 km·h<sup>−1</sup></span> : le vélo est en survitesse.</p>
+<p>À titre de vérification, N<sub>max</sub> = 50 donne <span class="fx">π × 0,7 × 50/16 ≈ 6,87 m·s<sup>−1</sup> ≈ 24,7 km·h<sup>−1</sup></span>, ce qui correspond bien à la limite de 25 km·h<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Algorigrammes</h3><div class="dem"><p>Compléter les cases en trait fort du DR2 : le sous-programme d'interruption et la tâche de fond.</p></div><div class="corr"><pre>Interruption (front montant de Capt_H) :
+   N ← N + 1
+
+Tâche de fond (toutes les 100 ms) :
+   Si N > Nmax/10           (plus de 5 impulsions en 100 ms : survitesse)
+       alors i ← i − 0,5
+       sinon i ← i + 0,5
+   N ← 0                    (réinitialisation du comptage)
+   Si i &lt; 0 alors i ← 0                 (le courant ne devient pas négatif)
+   sinon Si i > icons alors i ← icons   (pas plus que la consigne d'assistance)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Pas un asservissement de vitesse</h3><div class="dem"><p>Expliquer, en 5 lignes au maximum, pourquoi ce dispositif de contrôle de la vitesse n'est pas un asservissement de vitesse, en envisageant le cas d'une descente.</p></div><div class="corr"><p>Le dispositif ne fait que <span class="res">limiter le courant d'assistance</span>, entre 0 et i<sub>cons</sub>. Il ne cherche pas à imposer une vitesse de consigne.</p>
+<p>En descente, la pesanteur accélère le vélo au-delà de 25 km·h<sup>−1</sup>. Le courant tombe alors à 0, mais le moteur ne freine pas : la vitesse continue d'augmenter.</p>
+<p>Un asservissement corrigerait l'écart dans les deux sens, en motorisant et en freinant, pour ramener la vitesse à la consigne. <span class="res">Ici, il n'y a pas de correction de l'écart dans les deux sens.</span></p></div></section>
+
+</main>
+</body>
+</html>

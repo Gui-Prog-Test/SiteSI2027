@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 73 – Distributeur de savon automatique</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 73 de Première sciences de l'ingénieur (Distributeur de savon automatique) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 73 – Distributeur de savon automatique</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03863-sujet73.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-73">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Exercice 1 – Étude d'une performance : dose délivrée sans contact</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Diagramme d'exigences</h3><div class="dem"><p>Compléter le diagramme d'exigences du DR1 avec les propositions fournies.</p></div><div class="corr"><table>
+<tr><th>Id</th><th>Exigence</th><th>Texte</th></tr>
+<tr><td>1.1</td><td>Détecter la présence d'une main</td><td><span class="res">« capter, sans contact, la présence d'une main sous l'orifice de distribution »</span></td></tr>
+<tr><td>1.3</td><td><span class="res">Alimenter en énergie</span></td><td>« le distributeur fonctionnera grâce à trois piles LR6 »</td></tr>
+<tr><td>1.4</td><td><span class="res">Utiliser des recharges spécifiques</span></td><td>« le rechargement… avec les recharges du fabricant »</td></tr>
+<tr><td>1.5</td><td>Résister aux infiltrations d'eau</td><td><span class="res">« le distributeur doit résister aux éclaboussures (contact avec l'eau) »</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Solution sans contact</h3><div class="dem"><p>Indiquer la solution technique retenue pour limiter la transmission des bactéries et expliquer en quoi elle répond au besoin.</p></div><div class="corr"><p>La solution est un <span class="res">capteur optique infrarouge</span> (émetteur J et récepteur K) qui détecte la main, associé à une pompe motorisée.</p>
+<p>La distribution se déclenche sans toucher le distributeur. Il n'y a donc <span class="res">aucun contact des mains</span> avec l'appareil, et les bactéries ne passent pas d'un utilisateur à l'autre.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Liaison piston / corps</h3><div class="dem"><p>Définir la liaison entre le piston et le corps (nom, axe et mobilités), puis compléter le schéma cinématique de la pompe sur le DR1.</p></div><div class="corr"><ul>
+<li>Nom : <span class="res">liaison glissière</span>, ou pivot glissant si le piston cylindrique peut tourner sur lui-même ; la coulisse empêche cette rotation.</li>
+<li>Axe : <span class="res">x</span>.</li>
+<li>Mobilité : <span class="res">1 translation selon x</span>.</li>
+</ul>
+<p>Sur le DR1, on dessine le symbole de la glissière d'axe x entre le piston 3 et le bâti 1, dans la zone à compléter.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Volume d'une dose</h3><div class="dem"><p>Calculer le volume de savon délivré pour un tour d'excentrique, puis conclure par rapport aux recommandations de l'OMS.</p></div><div class="corr"><p>La course du piston vaut deux fois l'excentricité :</p>
+<p><span class="res"><span class="fx">c = 2·e</span></span> → <span class="fx">c = 2 × 6 = 12 mm</span></p>
+<p><span class="res"><span class="fx">V = π · R² · c</span></span> → <span class="fx">V = π × 6² × 12 ≈ 1 357 mm³ ≈ 1,36 cm³</span></p>
+<p><span class="res">V ≈ 1,4 ml</span> : la dose est comprise entre 1 et 3 ml, <span class="res">la recommandation de l'OMS est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Rendement global</h3><div class="dem"><p>Calculer le rendement global de la chaîne de puissance.</p></div><div class="corr"><p><span class="res"><span class="fx">η<sub>g</sub> = η<sub>réducteur</sub> × η<sub>excentrique</sub></span></span> → <span class="fx">η<sub>g</sub> = 0,81 × 0,7 ≈ 0,567</span> → <span class="res">η<sub>g</sub> ≈ 57 %</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Capacité du moteur</h3><div class="dem"><p>Vérifier la capacité du moteur à fournir une dose de savon.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>moteur,nécessaire</sub> = P<sub>piston</sub> / η<sub>g</sub></span></span> → <span class="fx">P = 0,13 / 0,567 ≈ 0,229 W</span></p>
+<p><span class="fx">0,229 W ≤ 0,232 W</span> : <span class="res">le moteur est capable de délivrer la dose</span>, mais avec une marge très faible, d'environ 1 %.</p>
+<p>En complément, la vitesse de la roue excentrique vaut <span class="fx">N<sub>3</sub> = 3 517 × (1/32) × (8/48) ≈ 18,3 tr·min<sup>−1</sup></span>, soit environ 3,3 s par dose.</p></div></section>
+
+<h2>Exercice 2 – Modification du comportement : temporisation et capteur de proximité</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Correspondances de l'algorigramme</h3><div class="dem"><p>Établir dans le tableau du DR les correspondances entre les blocs de l'algorigramme et les propositions.</p></div><div class="corr"><table>
+<tr><th>Bloc</th><th>Proposition</th></tr>
+<tr><td>1</td><td><span class="res">Début_Boucle</span></td></tr>
+<tr><td>2</td><td><span class="res">Lire_Capteur</span></td></tr>
+<tr><td>3</td><td><span class="res">Présence_Main ?</span></td></tr>
+<tr><td>4</td><td><span class="res">Temporisation</span> (2 s)</td></tr>
+<tr><td>5</td><td><span class="res">Lire_Capteur</span></td></tr>
+<tr><td>6</td><td><span class="res">Présence_Main ?</span></td></tr>
+<tr><td>7</td><td><span class="res">Emission_Dose</span></td></tr>
+<tr><td>8</td><td><span class="res">Fin_Boucle</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Notation algorithmique</h3><div class="dem"><p>Compléter sur le DR la description de ce fonctionnement en notation algorithmique.</p></div><div class="corr"><pre>DEBUT
+   REPETER
+      Lire_Capteur
+      SI Présence_Main
+         Alors Temporisation (2 s)
+         Lire_Capteur
+         SI Présence_Main
+            Alors Emission_Dose
+         FIN SI
+      FIN SI
+   FIN REPETER
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Durée détection → dose</h3><div class="dem"><p>Évaluer la durée entre la détection d'une main et l'émission de la dose, puis conclure sur l'utilité de la temporisation de 2 s.</p></div><div class="corr"><p>Après la détection, on exécute :</p>
+<ul>
+<li>la temporisation : 2 s ;</li>
+<li>la lecture du capteur, un échange avec la périphérie : 6 µs ;</li>
+<li>le test, une opération interne : 2 µs ;</li>
+<li>la commande d'émission, un échange avec la périphérie : 6 µs.</li>
+</ul>
+<p><span class="fx">t ≈ 2 s + 6 µs + 2 µs + 6 µs = 2,000 014 s</span> → <span class="res">t ≈ 2 s</span></p>
+<p>Les instructions ne durent que quelques microsecondes : la durée est imposée uniquement par la temporisation. Celle-ci <span class="res">évite le gaspillage</span> : la dose n'est émise que si la main est encore présente 2 s plus tard, ce qui écarte les passages fortuits.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Tableau comparatif des capteurs</h3><div class="dem"><p>Compléter le tableau comparatif du DR à l'aide des documents techniques des figures 7, 8 et 9.</p></div><div class="corr"><table>
+<tr><th></th><th>IT15IR</th><th>VL6180X</th><th>GP2Y0D810Z0F</th></tr>
+<tr><td>Alimentation</td><td>4,5 à 20 V</td><td>2,8 V</td><td>2,7 à 6,2 V</td></tr>
+<tr><td>Distance de détection</td><td>7 m</td><td>0 à 100 mm</td><td>2 à 10 cm</td></tr>
+<tr><td>Angle de détection</td><td>110°</td><td>15°</td><td>≈ 30°</td></tr>
+<tr><td>Signal de sortie</td><td>logique 0,3 V / 5 V</td><td>logique 0,4 V / 2,4 V</td><td>logique 0 V / 3 V</td></tr>
+<tr><td>Consommation</td><td>50 µA</td><td>45 µA</td><td>5 mA</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Choix du capteur</h3><div class="dem"><p>Choisir et justifier le nouveau capteur de détection de la main, en respectant le cahier des charges.</p></div><div class="corr"><ul>
+<li>IT15IR : il faut au moins 4,5 V, ce qui dépasse les 3 V des piles, et sa portée de 7 m pour 110° est trop large. <span class="res">Rejeté.</span></li>
+<li>GP2Y0D810Z0F : son angle d'environ 30° dépasse 20° et sa consommation de 5 mA est élevée. <span class="res">Rejeté.</span></li>
+<li>VL6180X : alimentation 2,8 V compatible avec 3 V, portée de 100 mm (soit 10 cm), angle de 15° (≤ 20°), et consommation la plus faible (45 µA).</li>
+</ul>
+<p><span class="res">On choisit le capteur VL6180X.</span></p></div></section>
+
+</main>
+</body>
+</html>

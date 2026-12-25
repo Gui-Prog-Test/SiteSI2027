@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sujets E3C de Première SI</title>
+<meta name="claude:search" content="Les 79 sujets E3C de Première en sciences de l'ingénieur, classés par système étudié, avec recherche par système, chapitre ou numéro et PDF à ouvrir. Banque de sujets, annales, épreuves communes de contrôle continu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1fa,#0a0f2c);--carte:light-dark(#ffffff,#141a40);--ink:light-dark(#161b3d,#eef1ff);--mut:light-dark(#555c80,#a5acd0);--line:light-dark(#d3d8ea,#2c3465);--lien:light-dark(#3a56d4,#9db2ff);--tete:light-dark(#3a46c8,#252f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--tete);color:#fff;padding-block:36px 32px}
+h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:12px 0 0;max-width:62ch}
+header a{color:#fff;font-weight:600}
+.r{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:14px;border-bottom:1px solid var(--line)}
+.r .w{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+input{flex:1 1 260px;min-height:46px;font:inherit;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--carte);color:var(--ink)}
+output{color:var(--mut);font-size:15px}
+:focus-visible{outline:3px solid var(--lien);outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;padding-block:22px 60px}
+article{background:var(--carte);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+h2{font-size:20px;margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+li a:hover,li a.vise{border-color:var(--lien)}
+li a.vise{box-shadow:0 0 0 2px var(--lien)}
+b{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+b span{font-weight:500;font-size:14px;color:var(--lien)}
+small{display:block;color:var(--mut);font-size:14px}
+li{display:grid;gap:4px}
+li a.cor{justify-self:end;padding:2px 12px;font-size:14px;font-weight:600;color:var(--lien);border-radius:999px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Sujets E3C de Première</h1><p>Les 79 sujets de sciences de l'ingénieur, classés par système étudié. Sous chaque numéro, les chapitres qui tiennent la plus grande place. <a href="tableau-chapitres.html" target="_blank" rel="noopener">Voir le tableau des chapitres par sujet</a></p></div></header>
+<div class="r"><div class="w"><input type="search" id="q" placeholder="Trottinette, statique, 47…" aria-label="Rechercher un système, un chapitre ou un numéro de sujet"><output id="n" for="q"></output></div></div>
+<main class="w" id="l"></main>
+<script>
+{
+/* [système, [[n°, code du fichier, chapitres]]] : un chiffre par chapitre (0 absent, 1 abordé, 2 au cœur) */
+const CH=["SysML","Chaînes","Énergie","Statique","Liaisons","Cinématique","Transmetteurs","Moteur CC","Numérisation","Programmation","Réseaux","Asservissements","Écarts"];
+const D=[
+  ["Télescope Stellina", [[1,"03203","0102002012200"],[2,"03204","0102002021200"],[3,"03205","0000012012201"],[4,"03206","0000012021201"]]],
+  ["Monture équatoriale motorisée de télescope", [[5,"03207","1020021012000"],[6,"03208","0001212002000"],[7,"03209","0000021002000"],[8,"03210","1021212012000"]]],
+  ["Lanceur de balles de tennis de table RoboPro", [[9,"03211","1010220102001"]]],
+  ["Robot de manutention Effibot", [[10,"03212","1112020012000"],[11,"03213","0101020022000"],[12,"03634","0002020022000"],[13,"03635","1111020012000"]]],
+  ["Robot tondeuse", [[14,"03636","1000021012001"],[15,"03637","0022000122101"]]],
+  ["Moto électrique (suspension arrière)", [[16,"03638","1001220021000"]]],
+  ["Catamaran électro-solaire", [[17,"03639","0012010002200"],[18,"03640","1220000002000"]]],
+  ["Trottinette électrique", [[19,"03641","0221010020000"],[20,"03642","1020000002201"]]],
+  ["Voiture électrique pour enfants", [[21,"03643","0100020012001"],[22,"03644","0120000102001"]]],
+  ["Diffuseur de parfum automatique", [[23,"03645","0120000002001"],[24,"03646","2020212012000"]]],
+  ["Stepper (appareil de fitness)", [[25,"03647","1010220021100"],[26,"03648","0021020022001"]]],
+  ["Pergola bioclimatique", [[27,"03649","0122000012000"],[28,"03650","0111000222000"]]],
+  ["Distributeur de nourriture Surefeed", [[29,"03651","1100212011101"],[30,"03652","0010000222000"]]],
+  ["Nettoyeur de lunettes Boboptic", [[31,"03653","1010202012200"],[32,"03654","1100212020000"]]],
+  ["Phare d'appoint de moto iZ-Night", [[33,"03655","1000000022000"],[34,"03656","0120000021000"]]],
+  ["Collecteur de gobelets réutilisables", [[35,"03657","1100022021100"],[36,"03658","0001021102000"]]],
+  ["Dérailleur électronique de vélo", [[37,"03659","1000021002001"]]],
+  ["Frein de VTT à commande électronique", [[38,"03660","0100000022000"]]],
+  ["Grand Éléphant des Machines de l'île", [[39,"03661","0210021002001"],[40,"03662","0020111112000"]]],
+  ["Robot motorisé pour prise de vues", [[41,"03663","0000221201001"],[42,"03665","1102000212000"]]],
+  ["Gyropode (hoverboard)", [[43,"03666","2020020002001"],[44,"03668","2020010002001"],[45,"03669","2100020012010"],[46,"03672","2110010012000"]]],
+  ["Trottinette électrique M365", [[47,"03734","0022010012000"],[48,"03735","0020010012001"]]],
+  ["Bras robotisé d'assistance", [[49,"03736","1100221021001"],[50,"03737","1010221022000"],[51,"03738","0121000021001"],[52,"03739","1021000022001"]]],
+  ["Portail coulissant solaire", [[53,"03753","0220000020000"],[54,"03760","2000020001001"],[55,"03768","2220010001000"],[56,"03791","1000020020001"]]],
+  ["Skateboard électrique", [[57,"03797","1002001222001"],[58,"03800","1102001200002"],[59,"03813","0100020200001"],[60,"03824","0000020222000"]]],
+  ["Roue électrique Rool'in (VAE)", [[61,"03826","0120010012010"],[62,"03831","2120010002000"],[63,"03835","1200110012010"],[64,"03836","2200110002000"]]],
+  ["Trains autonomes d'Île-de-France", [[65,"03837","0001100021201"],[66,"03838","1001100012101"],[67,"03839","1120020011201"],[68,"03840","2120020002101"]]],
+  ["Planche e-surf (foil électrique)", [[69,"03842","0012010112000"],[70,"03843","0012010022000"],[71,"03844","0012010022000"],[72,"03845","0012010112000"]]],
+  ["Distributeur de savon automatique", [[73,"03863","1110201002000"],[74,"03873","1020201002000"],[75,"03880","0102002102000"],[76,"03887","0022002102000"]]],
+  ["Imprimante 3D", [[77,"03895","0100021002001"],[78,"03901","0111011022000"],[79,"03906","0110021022000"]]]
+];
+D.sort((a,b)=>a[0].localeCompare(b[0],"fr"));
+const $=i=>document.getElementById(i);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/’/g,"'");
+const fort=c=>CH.filter((x,i)=>c[i]==="2");
+const pl=(n,m)=>n+" "+m+(n>1?"s":"");
+const draw=()=>{
+ const q=norm($("q").value.trim()),num=/^(sujet\s*)?\d+$/.test(q)?+q.replace(/\D/g,""):0;
+ const vus=D.map(([nom,l])=>[nom,!q||!num&&norm(nom).includes(q)?l:l.filter(s=>num?s[0]===num:fort(s[2]).some(c=>norm(c).includes(q)))]).filter(s=>s[1].length);
+ const n=vus.reduce((t,s)=>t+s[1].length,0);
+ $("l").innerHTML=vus.map(([nom,l])=>`<article><h2>${nom}</h2><ul>${l.map(s=>`<li><a id="sujet-${s[0]}" href="G1SSCIN${s[1]}-sujet${s[0]}.pdf" target="_blank" rel="noopener"><b>Sujet ${s[0]}<span>PDF</span></b><small>${fort(s[2]).join(" · ")}</small></a><a class="cor" href="corrige-sujet${s[0]}.html" target="_blank" rel="noopener" aria-label="Corrigé détaillé du sujet ${s[0]}">Corrigé détaillé</a></li>`).join("")}</ul></article>`).join("");
+ $("n").textContent=n?pl(n,"sujet")+" · "+pl(vus.length,"système"):"Aucun sujet ne correspond à cette recherche.";
+};
+const viser=()=>{
+ const id=location.hash.slice(1);if(!/^sujet-\d+$/.test(id))return;
+ if(!$(id)){$("q").value="";draw()}
+ document.querySelectorAll(".vise").forEach(a=>a.classList.remove("vise"));
+ const a=$(id);if(a){a.classList.add("vise");a.scrollIntoView({block:"center"})}
+};
+$("q").addEventListener("input",draw);
+addEventListener("hashchange",viser);
+draw();viser();
+}
+</script>
+</body>
+</html>

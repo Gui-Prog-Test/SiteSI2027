@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Avion solaire Solar Impulse 2 (Polynésie — septembre 2020)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Avion solaire Solar Impulse 2, Polynésie — septembre 2020. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie — septembre 2020</div>
+<h1>Avion solaire Solar Impulse 2</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2020-polynesie-septembre.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie 1 – Analyse des enregistrements</h2>
+
+<section class="q"><h3><span class="num">Question Q1</span>Phases de vol</h3><div class="dem"><p>À partir des relevés du DT2, associer les phases 1, 2 et 3 aux termes « vol à niveau constant », « vol en ascension » et « vol en descente ».</p></div><div class="corr"><ul>
+<li>Phase 1 : <span class="res">vol à niveau constant</span> (palier vers FL 75–80, la nuit et le matin).</li>
+<li>Phase 2 : <span class="res">vol en ascension</span> (de 10 h à 15 h environ, jusqu'à 28 000 pieds).</li>
+<li>Phase 3 : <span class="res">vol en descente</span> (planeur, de 17 h à 21 h environ).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q2</span>Puissance absorbée par les moteurs</h3><div class="dem"><p>Relever les valeurs de puissance de la figure 3, les associer aux phases de vol et justifier l'allure de la courbe.</p></div><div class="corr"><ul>
+<li><span class="res">≈ 28 kW</span> en phase 2 (montée) : il faut vaincre la traînée et le poids.</li>
+<li><span class="res">≈ 14 kW</span> en phase 1 (palier) : il faut seulement vaincre la traînée.</li>
+<li><span class="res">≈ 2 kW</span> en phase 3 (descente) : l'avion plane en consommant l'énergie potentielle stockée.</li>
+</ul>
+<p>L'avion stocke le surplus solaire en prenant de l'altitude le jour, et le restitue en descendant au début de la nuit.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q3</span>Signe de la puissance des batteries</h3><div class="dem"><p>Justifier le changement de signe de la puissance fournie par les batteries sur le DT2.</p></div><div class="corr"><p>Convention : P > 0 quand la batterie <span class="res">fonctionne en générateur</span> (décharge), P &lt; 0 quand elle <span class="res">fonctionne en récepteur</span> (charge).</p>
+<ul>
+<li>De 0 h à 6 h et de 17 h à 24 h : décharge (P > 0).</li>
+<li>De 6 h à 13 h : charge par les panneaux (P &lt; 0).</li>
+<li>De 13 h à 17 h : batteries pleines, P ≈ 0 : les panneaux suffisent.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q4</span>Énergie nocturne à altitude constante</h3><div class="dem"><p>Relever les heures de début et de fin de production des panneaux, puis en déduire l'énergie nécessaire pour voler à altitude constante hors des heures de jour.</p></div><div class="corr"><p>Production de 6 h à 17 h, donc <span class="fx">T<sub>nuit</sub> = 24 − 11 = 13 h</span>.</p>
+<p><span class="res"><span class="fx">W = P<sub>palier</sub>·T<sub>nuit</sub></span></span> <span class="nw">→ <span class="fx">W = 14 × 13 = 182 kW·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q5</span>Énergie potentielle stockée</h3><div class="dem"><p>Déterminer la variation du niveau de vol sur le DT2, puis calculer ΔE<sub>pot</sub> en joules et en kW·h.</p></div><div class="corr"><p><span class="fx">Δh = 28 000 − 7 500 = 21 500 pieds = 21 500 × 0,3048 ≈ 6 553 m</span></p>
+<p><span class="res"><span class="fx">ΔE<sub>pot</sub> = m·g·Δh</span></span> <span class="nw">→ <span class="fx">ΔE<sub>pot</sub> = 2 500 × 9,81 × 6 553 ≈ 1,61·10<sup>8</sup> J</span></span></p>
+<p>Avec 1 kW·h = 3,6·10<sup>6</sup> J : <span class="fx">ΔE<sub>pot</sub> = 1,61·10<sup>8</sup> / 3,6·10<sup>6</sup> ≈ 45 kW·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q6</span>Écart d'énergie</h3><div class="dem"><p>Conclure sur l'écart d'énergie utilisée entre le vol à altitude constante et le vol à niveau variable.</p></div><div class="corr"><p>Vol à niveau variable, la nuit : 9 h de palier et 4 h de descente, d'où <span class="fx">W' = 14 × 9 + 2 × 4 = 134 kW·h</span>.</p>
+<p>Écart : <span class="fx">182 − 134 =</span> <span class="res">48 kW·h</span>. C'est à peu près l'énergie potentielle stockée le jour (45 kW·h).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q7</span>Choix du vol à niveau variable</h3><div class="dem"><p>Justifier le choix d'un plan de vol à niveau variable.</p></div><div class="corr"><p><span class="res"><span class="fx">m<sub>batt</sub> = W / e<sub>spé</sub></span></span> <span class="nw">→ <span class="fx">m = 48 / 0,260 ≈ 185 kg</span></span> de batteries en moins.</p>
+<p>Cela représente <span class="fx">185 / 2 500 ≈ 7,4 %</span> de la masse de l'avion. <span class="res">L'altitude sert de « batterie gratuite »</span> : l'avion est plus léger, donc il consomme moins.</p></div></section>
+
+<h2>Partie 2 – Besoins énergétiques de nuit</h2>
+
+<section class="q"><h3><span class="num">Question Q8</span>Portance et Cz</h3><div class="dem"><p>Appliquer le théorème de la résultante dynamique sur (G, z⃗) pour déterminer R<sub>z</sub>, puis en déduire C<sub>z</sub>.</p></div><div class="corr"><p>Vol en palier uniforme : <span class="fx">R<sub>z</sub> − m·g = 0</span>, donc <span class="res"><span class="fx">R<sub>z</sub> = m·g</span></span> <span class="nw">→ <span class="fx">R<sub>z</sub> = 2 500 × 9,81 = 24 525 N</span></span>.</p>
+<p><span class="fx">V = 60 / 3,6 = 16,67 m·s<sup>−1</sup></span> ; figure 5 : à 2 500 m, <span class="fx">ρ ≈ 0,95 kg·m<sup>−3</sup></span>.</p>
+<p><span class="res"><span class="fx">C<sub>z</sub> = 2·R<sub>z</sub> / (ρ·S·V²)</span></span> <span class="nw">→ <span class="fx">C<sub>z</sub> = 2 × 24 525 / (0,95 × 284 × 16,67²) ≈ 0,65</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q9</span>Traînée et traction</h3><div class="dem"><p>Déterminer l'intensité de la traînée R<sub>x</sub>, puis celle de la traction T.</p></div><div class="corr"><p>Figure 6, pour C<sub>z</sub> = 0,6 : <span class="fx">C<sub>x</sub> ≈ 0,018</span>.</p>
+<p><span class="res"><span class="fx">R<sub>x</sub> = ½·ρ·S·C<sub>x</sub>·V²</span></span> <span class="nw">→ <span class="fx">R<sub>x</sub> = 0,5 × 0,95 × 284 × 0,018 × 16,67² ≈ 675 N</span></span></p>
+<p>Palier à vitesse constante : <span class="fx">T − R<sub>x</sub> = 0</span>, donc <span class="res">T ≈ 675 N</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q10</span>Puissance de nuit</h3><div class="dem"><p>Calculer la puissance P<sub>h</sub> des quatre hélices, puis la puissance P<sub>am</sub> absorbée par les quatre moteurs, et analyser l'écart avec la mesure du DT2.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>h</sub> = T·V</span></span> <span class="nw">→ <span class="fx">P<sub>h</sub> = 650 × 16,67 ≈ 10,8 kW</span></span></p>
+<p><span class="res"><span class="fx">P<sub>am</sub> = P<sub>h</sub> / η</span></span> <span class="nw">→ <span class="fx">P<sub>am</sub> = 10,8 / 0,77 ≈ 14,1 kW</span></span></p>
+<p>Le DT2 donne environ 14 kW en palier : <span class="res">l'écart est très faible</span>, le modèle est validé.</p></div></section>
+
+<h2>Partie 3 – Phase d'ascension</h2>
+
+<section class="q"><h3><span class="num">Question Q11</span>Traction en montée</h3><div class="dem"><p>Déterminer la traînée R<sub>x'</sub>, puis exprimer et calculer la traction T en montée à partir de la résultante dynamique sur x⃗'.</p></div><div class="corr"><p><span class="fx">V = 55 / 3,6 = 15,28 m·s<sup>−1</sup></span></p>
+<p><span class="fx">R<sub>x'</sub> = 0,5 × 0,75 × 284 × 0,03 × 15,28² ≈ 746 N</span></p>
+<p>Montée à vitesse constante : <span class="fx">T − R<sub>x'</sub> − m·g·sin β = 0</span>, d'où <span class="res"><span class="fx">T = R<sub>x'</sub> + m·g·sin β</span></span>.</p>
+<p><span class="fx">T = 746 + 2 500 × 9,81 × sin 1,3° = 746 + 556 ≈ 1 302 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q12</span>Puissance en montée</h3><div class="dem"><p>Déterminer la puissance de traction P<sub>h</sub> des hélices et la puissance P<sub>am</sub> absorbée par les moteurs, puis analyser l'écart avec la mesure.</p></div><div class="corr"><p>Avec la valeur retenue T = 1 400 N : <span class="res"><span class="fx">P<sub>h</sub> = T·V</span></span> <span class="nw">→ <span class="fx">P<sub>h</sub> = 1 400 × 15,28 ≈ 21,4 kW</span></span></p>
+<p><span class="fx">P<sub>am</sub> = 21,4 / 0,77 ≈ 27,8 kW</span>. Avec T = 1 302 N, on trouverait 25,8 kW.</p>
+<p>Mesure : ≈ 28 kW. <span class="res">Le calcul est cohérent avec la mesure</span>.</p></div></section>
+
+<h2>Partie 4 – Gestion de l'énergie</h2>
+
+<section class="q"><h3><span class="num">Question Q13</span>Énergie productible</h3><div class="dem"><p>Justifier le choix du mois de juillet, puis déterminer l'énergie journalière productible E<sub>jp</sub> des cellules, en kW·h.</p></div><div class="corr"><p>En juillet, dans l'hémisphère nord, <span class="res">l'éclairement journalier est maximal</span> : environ 8,2 kW·h·m<sup>−2</sup> (figure 8).</p>
+<p><span class="res"><span class="fx">E<sub>jp</sub> = E<sub>s</sub>·S·η</span></span> <span class="nw">→ <span class="fx">E<sub>jp</sub> = 8,2 × 269 × 0,227 ≈ 500 kW·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q14</span>Énergie réellement produite</h3><div class="dem"><p>Calculer, à partir de la figure 9 décomposée en éléments simples, l'énergie produite par les panneaux, et expliquer l'écart avec E<sub>jp</sub>.</p></div><div class="corr"><p>Décomposition de l'aire : un triangle de 60 kW sur 7 h, plus deux rectangles.</p>
+<p><span class="fx">E = (60 × 7) / 2 + 30 × 2 + 15 × 2 = 210 + 60 + 30 =</span> <span class="res">240 kW·h</span></p>
+<p>C'est moins de la moitié de E<sub>jp</sub>. Les panneaux ne sont pas toujours orientés au mieux (route, inclinaison de l'avion), et la production est réduite quand les batteries sont pleines (vers 13 h).</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q15</span>Puissance crête</h3><div class="dem"><p>Déterminer la puissance maximale théorique Pmax<sub>Th</sub> des 17 248 cellules, la comparer à la valeur réelle Pmax<sub>R</sub> du DT2 et justifier l'écart.</p></div><div class="corr"><p>Figure 10 : le point de puissance maximale d'une cellule est vers 0,6 V et 6 A, soit <span class="fx">P<sub>cel</sub> ≈ 3,6 W</span> (le DT1 annonce 3,55 W).</p>
+<p><span class="res"><span class="fx">P<sub>maxTh</sub> = N·P<sub>cel</sub></span></span> <span class="nw">→ <span class="fx">P<sub>maxTh</sub> = 17 248 × 3,6 ≈ 62 kW</span></span></p>
+<p>DT2 : P<sub>maxR</sub> ≈ 55 kW, soit environ 11 % de moins. Causes possibles : orientation non optimale par rapport au soleil, échauffement des cellules, pertes du régulateur MPPT.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q16</span>Placement du Scope 2</h3><div class="dem"><p>Placer sur le DR1 un « Scope 2 » qui donne cette puissance.</p></div><div class="corr"><p>Le Scope 2 se branche <span class="res">en sortie du bloc « Panneaux photovoltaïques »</span>, avant le régulateur MPPT, pour mesurer la puissance produite par les cellules.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q17</span>Ajustement du modèle</h3><div class="dem"><p>Comparer la durée de production et la puissance crête entre simulation et mesures, nommer le paramètre du modèle qui ajuste la crête et déterminer sa nouvelle valeur.</p></div><div class="corr"><p>La durée de production est la même (11 h). La crête simulée vaut environ 61 kW, contre 55 kW mesurés.</p>
+<p>On ajuste le paramètre <span class="res">« Efficacité exposition »</span> (1 au départ) :</p>
+<p><span class="res"><span class="fx">k = P<sub>maxR</sub> / (S·η·E<sub>max</sub>)</span></span> <span class="nw">→ <span class="fx">k = 55 000 / (269 × 0,227 × 1 000) ≈ 0,90</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q18</span>État de charge simulé</h3><div class="dem"><p>Comparer l'état de charge des batteries simulé à celui des enregistrements, puis conclure sur la pertinence du modèle.</p></div><div class="corr"><p>Même allure : décharge la nuit, recharge le matin jusqu'à 100 % vers 13 h, puis décharge à partir de 17 h. <span class="res">Le modèle est représentatif</span> du comportement réel des batteries.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q19</span>Zone d'écart</h3><div class="dem"><p>Comparer les deux courbes du DR1 et entourer la zone où les écarts sont significatifs.</p></div><div class="corr"><p>Les écarts sont importants <span class="res">entre 12 h 30 et 17 h environ</span>. La mesure reste près de 0 (batteries pleines), alors que la simulation continue de charger, puis remonte en dents de scie.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q20</span>Prise en compte de la saturation</h3><div class="dem"><p>Modifier sur le DR1 l'allure de la puissance simulée des batteries en tenant compte de leur saturation.</p></div><div class="corr"><p>Une fois la charge à 100 % (vers 12 h 30 – 13 h), la puissance des batteries passe à <span class="res">P = 0</span> jusqu'à 17 h : les panneaux alimentent seuls les moteurs. Ensuite, la courbe reprend la décharge, en palier positif.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q21</span>Deux profils de descente</h3><div class="dem"><p>Montrer que les deux parcours sont équivalents d'un point de vue énergétique, puis justifier le choix de parcours retenu (oxygène nécessaire au-delà de 10 000 pieds).</p></div><div class="corr"><p>Figure 16 : la charge des batteries en fin de nuit est <span class="res">la même pour les deux parcours</span>, qui sont donc équivalents en énergie.</p>
+<p>Le parcours 2 reste au-dessus de 10 000 pieds pendant environ 11 h, contre environ 4 h pour le parcours 1. Il faudrait plus d'oxygène, donc plus de masse, avec moins de confort et plus de froid. <span class="res">Le parcours 1 est retenu.</span></p></div></section>
+
+<h2>Partie 5 – Navigation et sécurité</h2>
+
+<section class="q"><h3><span class="num">Question Q22</span>Équilibre en tangage</h3><div class="dem"><p>Écrire au point G l'équation littérale des moments en projection sur (G, y⃗).</p></div><div class="corr"><p>Le poids passe par G, et la traînée et la traction n'ont pas d'effet. Avec les distances de la figure 17 :</p>
+<p><span class="res"><span class="fx">−R<sub>z1</sub>·(d − a) + R<sub>z2</sub>·(b + d) = 0</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q23</span>Stabilité</h3><div class="dem"><p>Exprimer le moment supplémentaire ΔM dû à δR<sub>z</sub> par rapport à (G, y⃗) et en déduire, par son signe, l'influence sur la stabilité.</p></div><div class="corr"><p>δR<sub>z</sub> s'applique au foyer F, en arrière de G à la distance d : <span class="res"><span class="fx">ΔM = −δR<sub>z</sub>·d</span></span></p>
+<p><span class="fx">ΔM &lt; 0</span> : ce moment s'oppose à la rotation positive due à la perturbation. <span class="res">L'avion est stable</span> en tangage : il revient de lui-même à l'équilibre.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q24</span>Structure en treillis</h3><div class="dem"><p>Justifier, à partir des résultats précédents, le choix d'une structure en treillis.</p></div><div class="corr"><p>Pour une résistance identique, le treillis pèse 180 kg, soit <span class="fx">(300 − 180)/300 = 40 %</span> de moins que la poutre. La figure 20 montre aussi qu'il fléchit moins : il est <span class="res">plus léger et plus rigide</span>. C'est essentiel pour un avion solaire.</p></div></section>
+
+<h2>Partie 6 – Conclusion</h2>
+
+<section class="q"><h3><span class="num">Question Q25</span>Choix clés et perspectives</h3><div class="dem"><p>Indiquer les principaux choix qui ont permis le succès du projet, puis préciser ses perspectives pour le développement durable.</p></div><div class="corr"><ul>
+<li>Vol à niveau variable, avec un stockage gravitaire qui évite environ 185 kg de batteries.</li>
+<li>Masse minimale : composites, structure en treillis, un seul pilote.</li>
+<li>Chaîne d'énergie à haut rendement (cellules à 22,7 %, MPPT, moteurs brushless, η = 0,77) et météo choisie (juillet).</li>
+</ul>
+<p>Perspectives : le vol <span class="res">sans carburant ni émission directe</span> est possible. Ces technologies (stockage, allègement, rendement) servent au transport et à l'habitat de demain.</p></div></section>
+
+</main>
+</body>
+</html>

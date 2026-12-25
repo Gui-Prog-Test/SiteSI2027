@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Transporteur « NINO » (Métropole 2022 — sujet 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Transporteur « NINO », Métropole 2022 — sujet 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2022 — sujet 1 (partie sciences de l'ingénieur)</div>
+<h1>Transporteur « NINO »</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-metropole-sujet1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Stabilité et sécurité (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Image moderne et valorisante</h3><div class="dem"><p>Donner deux arguments montrant que le NINO satisfait l'exigence « le produit doit donner une image moderne et valorisante ».</p></div><div class="corr"><ul>
+<li>Son principe de propulsion est celui des engins urbains modernes (gyropode, hoverboard), pas celui d'un fauteuil médical.</li>
+<li>Son design soigné (formes, couleurs, matériaux) rompt avec l'image du fauteuil roulant classique.</li>
+<li>Il est connecté : l'application Ninedroid affiche la charge de la batterie, la distance parcourue, etc.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Valeur finale de β</h3><div class="dem"><p>À l'aide de la figure 3, donner la valeur finale de l'angle β pour respecter l'exigence Id.1.1.</p></div><div class="corr"><p>Selon Id.1.1, le siège doit rester parallèle à la route. L'inclinaison du châssis doit donc revenir à <span class="res">β<sub>final</sub> = 0°</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Choix du réglage du correcteur</h3><div class="dem"><p>À l'aide de la figure 6, déterminer le ou les réglages qui satisfont l'exigence Id.1.1.1, en justifiant.</p></div><div class="corr"><p>Critères d'Id.1.1.1 pour α = −30° : temps de rejet &lt; 0,1 s ; dépassement &lt; 10 % de |α|, soit <span class="fx">0,10 × 30 = 3°</span> ; erreur statique nulle.</p>
+<ul>
+<li>Réglage 1 : dépassement ≈ 5° > 3° ✗</li>
+<li>Réglage 2 : il reste un écart d'environ 1° après 0,1 s, donc l'erreur statique n'est pas nulle ✗</li>
+<li>Réglage 3 : dépassement ≈ 2° &lt; 3°, et β revient à 0 en moins de 0,1 s ✓</li>
+</ul>
+<p><span class="res">Seul le réglage 3 convient.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Nature du mouvement et accélération</h3><div class="dem"><p>Indiquer la nature du mouvement du NINO puis calculer A pour α = 30° (freinage d'urgence).</p></div><div class="corr"><p>A est constante quand α est constant, donc le mouvement est <span class="res">rectiligne uniformément varié</span> (ici décéléré).</p>
+<p>Conversion : <span class="fx">α = 30 × π / 180 = 0,524 rad</span>.</p>
+<p><span class="res"><span class="fx">A = −2,1·α</span></span> <span class="nw">→ <span class="fx">A = −2,1 × 0,524 ≈ −1,10 m·s<sup>−2</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Durée et distance de freinage</h3><div class="dem"><p>Déterminer la durée puis la distance de freinage depuis 10 km·h<sup>−1</sup>, et conclure sur l'exigence Id.1.4.</p></div><div class="corr"><p><span class="fx">V<sub>0</sub> = 10 / 3,6 = 2,78 m·s<sup>−1</sup></span></p>
+<p>Mouvement uniformément décéléré jusqu'à l'arrêt, avec <span class="fx">V(t) = V<sub>0</sub> + A·t = 0</span> :</p>
+<p><span class="res"><span class="fx">Δt = V<sub>0</sub> / |A|</span></span> <span class="nw">→ <span class="fx">Δt = 2,78 / 1,10 ≈ 2,53 s</span></span></p>
+<p><span class="res"><span class="fx">d = V<sub>0</sub>·Δt / 2</span></span> (équivalent à <span class="fx">V<sub>0</sub>² / (2|A|)</span>) <span class="nw">→ <span class="fx">d = 2,78 × 2,53 / 2 ≈ 3,51 m</span></span></p>
+<p><span class="fx">3,51 m &lt; 4 m</span> : <span class="res">l'exigence Id.1.4 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Interprétation des courbes lors du transfert</h3><div class="dem"><p>Interpréter β(t) et x(t) quand la personne agit sur la poignée, puis conclure.</p></div><div class="corr"><p>β(t) : le pic ne dépasse pas ≈ 3·10<sup>−3</sup>° et β revient à 0 en ≈ 0,3 s. La perturbation est bien rejetée et le siège reste horizontal.</p>
+<p>x(t) : pour compenser, le transporteur recule. Il a déjà parcouru ≈ 7,5 cm à 0,5 s et continue de s'éloigner.</p>
+<p>Conclusion : la stabilité angulaire (Id.1.1) est assurée, mais <span class="res">l'exigence Id.2.3 (« ne pas se déplacer pendant le transfert ») n'est pas respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Nécessité des béquilles</h3><div class="dem"><p>En déduire pourquoi l'auto-balancement doit être désactivé lors du transfert et pourquoi il faut des béquilles.</p></div><div class="corr"><p>Tant qu'il est actif, l'asservissement garde l'équilibre en <b>déplaçant</b> les roues, ce qui fait fuir le fauteuil sous la personne au moment où elle s'assoit ou se lève. On le désactive donc. Le transporteur n'a alors plus que deux roues et doit être stabilisé statiquement par deux appuis supplémentaires : <span class="res">les béquilles</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix A) – Validation de la solution de béquille</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Course et vitesse du vérin</h3><div class="dem"><p>Déterminer y<sub>A</sub> maximal, la course c correspondante, puis la vitesse minimale de la tige pour une manœuvre en 5 s au plus.</p></div><div class="corr"><p>La béquille doit toucher le sol sans soulever les roues : A descend jusqu'au niveau du sol, soit au rayon de la roue sous l'axe.</p>
+<p><span class="res"><span class="fx">y<sub>A max</sub> = R<sub>roue</sub> = D / 2 = 390 / 2 = 195 mm</span></span></p>
+<p>La relation de la figure 11 donne <span class="res">c ≈ 54,3 mm</span>.</p>
+<p>Mouvement uniforme : <span class="res"><span class="fx">v<sub>min</sub> = c / t<sub>max</sub></span></span> <span class="nw">→ <span class="fx">v<sub>min</sub> = 54,3 / 5 ≈ 10,9 mm·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Raccordement du capteur de vitesse</h3><div class="dem"><p>Indiquer à quel repère raccorder le capteur logiciel de vitesse, en justifiant.</p></div><div class="corr"><p>On veut la vitesse de <b>translation</b> de la tige. C'est en sortie du système vis/écrou, dans le domaine mécanique de translation, que se trouve la tige : <span class="res">repère 5</span>. Les repères 3 et 4 sont en rotation, et le repère 2 est électrique.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Tension et rapport cyclique</h3><div class="dem"><p>Relever la tension moteur pour 11 mm·s<sup>−1</sup> et en déduire le rapport cyclique du hacheur.</p></div><div class="corr"><p>Figure 13 : la caractéristique est linéaire (≈ 22,7 mm·s<sup>−1</sup> à 55 V). Pour 11 mm·s<sup>−1</sup> : <span class="res">U ≈ 26,8 V</span>.</p>
+<p><span class="fx">U = α·U<sub>bat</sub></span>, d'où <span class="res"><span class="fx">α = U / U<sub>bat</sub></span></span> <span class="nw">→ <span class="fx">α = 26,8 / 55 ≈ 0,49 = 49 %</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Actions mécaniques et symétrie (DR1)</h3><div class="dem"><p>Représenter les actions extérieures sur (S) et montrer que ‖A<sub>(0→S)</sub>‖ = ‖B<sub>(0→S)</sub>‖.</p></div><div class="corr"><p>Actions extérieures : le poids <b>P⃗</b> en G (vertical, vers le bas), et trois actions du sol verticales vers le haut : <b>A⃗</b><sub>(0→S)</sub>, <b>B⃗</b><sub>(0→S)</sub> et <b>E⃗</b><sub>(0→S)</sub> = 2·<b>C⃗</b><sub>(0→S)</sub>.</p>
+<p>Moment en E, avec E et G sur le même axe vertical (G, y⃗<sub>0</sub>), qui est l'axe de symétrie des béquilles :</p>
+<p><span class="fx">‖B⃗‖·EB − ‖A⃗‖·AE = 0</span>, et comme <span class="fx">AE = EB</span> : <span class="res"><span class="fx">‖A⃗<sub>(0→S)</sub>‖ = ‖B⃗<sub>(0→S)</sub>‖</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Poids total et efforts sur les roues (DR1)</h3><div class="dem"><p>Calculer le poids total pour les 3 chargements, puis l'effort en C (ou D).</p></div><div class="corr"><p><span class="res"><span class="fx">P = m·g</span></span>, avec g = 9,81 m·s<sup>−2</sup>.</p>
+<p>PFS, résultante verticale : <span class="fx">2·C + 2·A − P = 0</span>, d'où <span class="res"><span class="fx">C = (P − 2·A) / 2</span></span> avec A = 180 N.</p>
+<table>
+<tr><th></th><th>Transporteur seul (48 kg)</th><th>+ passager 40 kg (88 kg)</th><th>+ passager 90 kg (138 kg)</th></tr>
+<tr><td>P (N)</td><td><span class="fx">48 × 9,81 ≈ 471</span></td><td><span class="fx">88 × 9,81 ≈ 863</span></td><td><span class="fx">138 × 9,81 ≈ 1 354</span></td></tr>
+<tr><td>Effort en A ou B (N)</td><td>180</td><td>180</td><td>180</td></tr>
+<tr><td>Effort en C ou D (N)</td><td><span class="fx">(471 − 360)/2 ≈ 55</span></td><td><span class="fx">(863 − 360)/2 ≈ 252</span></td><td><span class="fx">(1 354 − 360)/2 = 497</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Pourcentages et conclusion (DR1)</h3><div class="dem"><p>Calculer le pourcentage du poids repris par chaque appui et conclure sur l'exigence Id.2.2.1.</p></div><div class="corr"><p><span class="res"><span class="fx">%<sub>A</sub> = A / P × 100</span></span> et <span class="fx">%<sub>C</sub> = C / P × 100</span></p>
+<table>
+<tr><th></th><th>48 kg</th><th>88 kg</th><th>138 kg</th></tr>
+<tr><td>% en A ou B</td><td><span class="fx">180/471 = 38,2 %</span></td><td><span class="fx">180/863 = 20,9 %</span></td><td><span class="fx">180/1 354 = 13,3 %</span></td></tr>
+<tr><td>% en C ou D</td><td><span class="fx">55/471 = 11,8 %</span></td><td><span class="fx">252/863 = 29,1 %</span></td><td><span class="fx">497/1 354 = 36,7 %</span></td></tr>
+</table>
+<p>L'appui le moins chargé porte au minimum 11,8 % (roues, fauteuil seul) ou 13,3 % (béquilles, passager de 90 kg). Les deux sont ≥ 10 % : <span class="res">l'exigence de stabilité Id.2.2.1 est respectée dans tous les cas</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix B) – Prédiction d'autonomie</h2>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Précision des mesures GPX</h3><div class="dem"><p>Indiquer la précision des mesures d'élévation, de longitude et de latitude, et expliquer pourquoi une telle précision angulaire est nécessaire.</p></div><div class="corr"><p>Élévation : <span class="res">1 m</span>. Latitude et longitude : <span class="res">10<sup>−6</sup> degré</span> (6 décimales).</p>
+<p>Le rayon terrestre est grand (6 371 km) : 1° d'arc représente plus de 100 km au sol. Pour situer des points distants de quelques mètres, il faut donc une très grande précision angulaire (10<sup>−6</sup>° ≈ 0,1 m).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Dénivelé, pente et distance réelle (DR2)</h3><div class="dem"><p>Exprimer denivele[i], pente[i] et distance_reelle[i], puis les calculer pour le tronçon 1→2.</p></div><div class="corr"><p><span class="res"><span class="fx">denivele[i] = elevation[i+1] − elevation[i]</span></span></p>
+<p><span class="res"><span class="fx">pente[i] = 100 × denivele[i] / distance_projetee[i]</span></span> (pente = 100·tan λ)</p>
+<p><span class="res"><span class="fx">distance_reelle[i] = √(distance_projetee[i]² + denivele[i]²)</span></span> (théorème de Pythagore)</p>
+<p>Tronçon 1→2 : <span class="fx">denivele = 89 − 87 = 2 m</span></p>
+<p><span class="fx">pente = 100 × 2 / 17,47 ≈ 11,45 %</span></p>
+<p><span class="fx">distance_reelle = √(17,47² + 2²) ≈ 17,58 m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Fonction Python de puissance absorbée (DR2)</h3><div class="dem"><p>Compléter la fonction calc_P_absorbee puis calculer la puissance pour le tronçon 174→175.</p></div><div class="corr"><pre>def calc_P_absorbee(pente):
+    if pente > 0 :
+        P_absorbee = 0.5*pente**2 + 27.7*pente + 53
+    else :
+        P_absorbee = 53
+    return P_absorbee</pre>
+<p>Tronçon 174→175, pente = 12,24 % :</p>
+<p><span class="res"><span class="fx">P = 0,5·p² + 27,7·p + 53</span></span> <span class="nw">→ <span class="fx">P = 0,5 × 12,24² + 27,7 × 12,24 + 53 = 74,9 + 339,0 + 53 ≈ 467 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Temps et énergie du dernier tronçon (DR2)</h3><div class="dem"><p>Calculer t[174], E_conso[174] et E_conso_totale.</p></div><div class="corr"><p><span class="fx">v = 6 / 3,6 ≈ 1,67 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">t[i] = distance_reelle[i] / v</span></span> <span class="nw">→ <span class="fx">t[174] = 49,4 / 1,67 ≈ 29,6 s</span></span></p>
+<p><span class="res"><span class="fx">E_conso[i] = P_absorbee[i] × t[i] / 3 600</span></span> <span class="nw">→ <span class="fx">E = 467 × 29,6 / 3 600 ≈ 3,8 Wh</span></span></p>
+<p><span class="fx">E_conso_totale = 150 + 3,8 = 153,8 Wh</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Caractéristiques de la batterie</h3><div class="dem"><p>Déterminer la tension nominale, la capacité et l'énergie E_bat100%.</p></div><div class="corr"><p>Un pack contient 15 éléments en série : <span class="res"><span class="fx">U<sub>bat</sub> = 15 × 3,6 = 54 V</span></span>.</p>
+<p>Il y a 4 packs en parallèle : <span class="res"><span class="fx">Q = 4 × 2,9 = 11,6 Ah</span></span>.</p>
+<p><span class="res"><span class="fx">E<sub>bat100%</sub> = U<sub>bat</sub>·Q</span></span> <span class="nw">→ <span class="fx">E = 54 × 11,6 ≈ 626 Wh</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>État de charge en fin de parcours</h3><div class="dem"><p>Déterminer le SOC à la fin du parcours et conclure (marge minimale de 30 %).</p></div><div class="corr"><p>La batterie est pleine au départ : E<sub>init</sub> = 620 Wh.</p>
+<p><span class="res"><span class="fx">SOC = (E<sub>init</sub> − E<sub>conso_totale</sub>) / E<sub>bat100%</sub> × 100</span></span> <span class="nw">→ <span class="fx">SOC = (620 − 155) / 620 × 100 = 75 %</span></span></p>
+<p><span class="fx">75 % > 30 %</span> : <span class="res">la promenade est réalisable avec la marge de sécurité</span>.</p></div></section>
+
+</main>
+</body>
+</html>

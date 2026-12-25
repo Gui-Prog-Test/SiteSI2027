@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 19 – Trottinette électrique de location</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 19 de Première sciences de l'ingénieur (Trottinette électrique de location) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 19 – Trottinette électrique de location</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03641-sujet19.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-19">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : aller-retour sur le trajet t1</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Force motrice et puissance</h3><div class="dem"><p>Déterminer la norme de la force motrice qui vainc les 3 forces résistantes, puis la puissance du moteur (pente 3 %, V = 5,38 m·s<sup>−1</sup>).</p></div><div class="corr"><p>Mouvement à vitesse constante (principe fondamental de la statique en projection sur la pente) : <span class="fx">F<sub>motrice</sub> = F<sub>traînée</sub> + F<sub>roulement</sub> + F<sub>poids</sub></span>.</p>
+<p><span class="fx">F<sub>motrice</sub> = 9,2 + 12,21 + 24,5 = 45,91 N</span> → <span class="res">F<sub>motrice</sub> ≈ 45,9 N</span></p>
+<p><span class="fx">P = F<sub>motrice</sub> · V = 45,91 × 5,38 ≈ 247 W</span> → <span class="res">P ≈ 247 W</span> (inférieure aux 350 W du moteur).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Blocs du modèle multi-physique</h3><div class="dem"><p>Identifier les blocs modélisant F<sub>traînée</sub>, F<sub>roulement</sub> et F<sub>poids</sub>, puis justifier C = 0,27 dans le bloc 3.</p></div><div class="corr"><ul>
+<li><span class="res">Bloc 1 = F<sub>poids</sub></span> : il reçoit la pente en %, calcule <span class="fx">α = arctan(pente/100)</span>, puis <span class="fx">m · g · sin α</span>.</li>
+<li><span class="res">Bloc 2 = F<sub>roulement</sub></span> : il calcule <span class="fx">Cr · m · g</span> (coefficient de roulement × masse × 9,81).</li>
+<li><span class="res">Bloc 3 = F<sub>traînée</sub></span> : il calcule <span class="fx">C · V²</span>.</li>
+</ul>
+<p>Par identification avec <span class="fx">F<sub>traînée</sub> = ½ · ρ · S · C<sub>x</sub> · V²</span> : <span class="fx">C = ½ · ρ · (S · C<sub>x</sub>) = 0,5 × 1,2 × 0,45 = 0,27 kg·m<sup>−1</sup></span> → <span class="res">C = 0,27</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Chaîne de puissance</h3><div class="dem"><p>Pour les repères 2 à 4, donner le domaine physique et les variables d'effort et de flux.</p></div><div class="corr"><table>
+<tr><th>Repère</th><th>Domaine physique</th><th>Variable d'effort</th><th>Variable de flux</th></tr>
+<tr><td>1</td><td>Électrique</td><td>Tension (V)</td><td>Courant (A)</td></tr>
+<tr><td>2</td><td>Électrique (variateur → moteur)</td><td>Tension U (V)</td><td>Courant I (A)</td></tr>
+<tr><td>3</td><td>Mécanique de rotation (moteur → roue)</td><td>Couple C (N·m)</td><td>Vitesse angulaire ω (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>4</td><td>Mécanique de translation (roue → sol)</td><td>Force F (N)</td><td>Vitesse V (m·s<sup>−1</sup>)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Énergie sur le trajet t1</h3><div class="dem"><p>Compléter le DR2 pour la pente de 0 %, puis calculer l'énergie totale du trajet t1 et la part consommée dans les pentes de la Croix-Rousse.</p></div><div class="corr"><p>Lecture de la figure 4, en régime établi : <span class="res">I<sub>bat</sub> ≈ 4,2 A</span> et <span class="res">V ≈ 6,4 m·s<sup>−1</sup></span>.</p>
+<p><span class="fx">P<sub>bat</sub> = U<sub>bat</sub> · I<sub>bat</sub> = 36 × 4,2 ≈ 150 W</span></p>
+<p><span class="fx">t = d / V = 4 500 / 6,4 ≈ 703 s</span></p>
+<p><span class="fx">E<sub>bat</sub> = P<sub>bat</sub> · t = 150 × 703 ≈ 105 500 J ≈ 105 kJ</span></p>
+<table>
+<tr><th>Pente</th><th>Distance (km)</th><th>Courant (A)</th><th>Vitesse (m·s<sup>−1</sup>)</th><th>P<sub>bat</sub> (W)</th><th>Durée (s)</th><th>E<sub>bat</sub> (kJ)</th></tr>
+<tr><td>0 %</td><td>4,5</td><td><strong>4,2</strong></td><td><strong>6,4</strong></td><td><strong>150</strong></td><td><strong>703</strong></td><td><strong>105</strong></td></tr>
+<tr><td>5,3 %</td><td>1,5</td><td>10,8</td><td>4,15</td><td>400</td><td>362</td><td>144,8</td></tr>
+<tr><td>0,6 %</td><td>0,5</td><td>4,35</td><td>6,18</td><td>159,21</td><td>81</td><td>12,8</td></tr>
+</table>
+<p><span class="fx">E<sub>t1</sub> = 105 + 144,8 + 12,8 ≈ 263 kJ</span> → <span class="res">E<sub>t1</sub> ≈ 263 kJ</span></p>
+<p><span class="fx">E<sub>%Croix-Rousse</sub> = 144,8 / 263 ≈ 0,55</span> → <span class="res">≈ 55 %</span> de l'énergie pour 23 % de la distance (1,5 km sur 6,5 km). Avec le plateau à 0,6 % : <span class="fx">(144,8 + 12,8) / 263 ≈ 60 %</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Hypothèse sur la descente</h3><div class="dem"><p>Énoncer l'hypothèse sur l'énergie consommée pendant la descente.</p></div><div class="corr"><p>Au retour, la Croix-Rousse se descend : la composante du poids devient motrice et compense la traînée et le roulement. On peut supposer que <span class="res">l'énergie consommée dans la descente est négligeable</span> (≈ 0 J, sans récupération d'énergie). Seule la partie plate est à nouveau consommée :</p>
+<p><span class="fx">E<sub>retour</sub> ≈ E<sub>totale</sub> − E<sub>Croix-Rousse</sub> = 480 − 240 = 240 kJ</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Aller-retour et autonomie réelle</h3><div class="dem"><p>Avec 80 % de l'énergie utilisable, conclure sur l'aller-retour, puis calculer l'écart avec l'autonomie annoncée.</p></div><div class="corr"><p>Énergie de la batterie : <span class="fx">E<sub>bat</sub> = U · Q = 36 × 8,8 = 316,8 W·h = 316,8 × 3 600 ≈ 1 140 kJ</span>.</p>
+<p><span class="fx">E<sub>utilisable</sub> = 0,8 × 1 140 ≈ 912 kJ</span>.</p>
+<p>Aller-retour : <span class="fx">E<sub>AR</sub> = 480 + 240 = 720 kJ < 912 kJ</span> → <span class="res">l'aller-retour est possible</span> (marge ≈ 192 kJ, soit 21 %).</p>
+<p>Autonomie réelle sur ce type de trajet : 13 km pour 720 kJ, donc <span class="fx">d<sub>réelle</sub> = 13 × 912 / 720 ≈ 16,5 km</span>.</p>
+<p><span class="fx">Écart = (30 − 16,5) / 30 ≈ 45 %</span> → <span class="res">autonomie réelle ≈ 16,5 km, soit 45 % de moins que les 30 km annoncés</span> (relief, démarrages fréquents, réserve de 20 %).</p></div></section>
+
+<h2>Partie II – Commande : limitation de vitesse en zone piétonne</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Fréquence de rotation et tension à 8 km/h</h3><div class="dem"><p>Déterminer la fréquence de rotation de la roue à 8 km·h<sup>−1</sup>, puis la tension de commande V<sub>v</sub> correspondante.</p></div><div class="corr"><p><span class="fx">V = 8 / 3,6 ≈ 2,22 m·s<sup>−1</sup></span> ; rayon de la roue <span class="fx">R = 0,2286 / 2 = 0,1143 m</span>.</p>
+<p><span class="fx">ω = V / R = 2,22 / 0,1143 ≈ 19,4 rad·s<sup>−1</sup></span> ; <span class="fx">N = 60 · ω / (2π) = 60 × 19,4 / (2π) ≈ 186 tr·min<sup>−1</sup></span> → <span class="res">N ≈ 186 tr·min<sup>−1</sup></span></p>
+<p>Figure 8 : droite de 0 tr·min<sup>−1</sup> à 0,85 V jusqu'à 650 tr·min<sup>−1</sup> à 4,2 V, soit une pente <span class="fx">650 / (4,2 − 0,85) ≈ 194 tr·min<sup>−1</sup>·V<sup>−1</sup></span>.</p>
+<p><span class="fx">V<sub>v</sub> = 0,85 + 186 / 194 ≈ 1,8 V</span> → <span class="res">V<sub>v 8 km/h</sub> ≈ 1,8 V</span> (la figure 10 donne environ 1,9 V : écart de lecture).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Consigne N_v et trame UART</h3><div class="dem"><p>Calculer N<sub>v</sub> pour 8 km·h<sup>−1</sup>, puis représenter la trame transmise sur le DR3.</p></div><div class="corr"><p><span class="fx">N<sub>v</sub> = 255 / 5 × V<sub>v</sub> = 51 × 1,8 = 91,8</span> → <span class="res">N<sub>v</sub> = 92 = 0101 1100<sub>2</sub></span> (avec 1,9 V : 97).</p>
+<p>Nombre de 1 : 4 (pair), donc en parité impaire <span class="res">bit de parité = 1</span>. Les bits sont envoyés poids faible en tête :</p>
+<table>
+<tr><th>Repos</th><th>Start</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>Parité</th><th>Stop</th></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Conversion à 40°</h3><div class="dem"><p>Déterminer la valeur binaire donnée par le CAN pour un angle de 40°, puis représenter les 10 bits sur le DR4.</p></div><div class="corr"><p>Figure 7 : à α = 40°, <span class="res">V<sub>c</sub> ≈ 2,8 V</span>.</p>
+<p><span class="fx">α<sub>num</sub> = 1 024 / 5 × V<sub>c</sub> = 204,8 × 2,8 ≈ 573</span> → <span class="res">α<sub>num</sub> = 573 = 10 0011 1101<sub>2</sub></span></p>
+<p>Vérification : <span class="fx">512 + 32 + 16 + 8 + 4 + 1 = 573</span>.</p>
+<table>
+<tr><th>b9</th><th>b8</th><th>b7</th><th>b6</th><th>b5</th><th>b4</th><th>b3</th><th>b2</th><th>b1</th><th>b0</th></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+</table>
+<p>Ces niveaux apparaissent sur le bus entre les étapes ❷ et ❸ ; EOC passe à 1 à l'étape ❸ pour valider la donnée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Tableau DR5 et loi N_v</h3><div class="dem"><p>Compléter les colonnes α<sub>num</sub>, N<sub>v</sub> et V<sub>v</sub> du DR5, puis établir l'algorithme de calcul de N<sub>v</sub> pour Z<sub>p</sub> = 1.</p></div><div class="corr"><p>Relations : <span class="fx">α<sub>num</sub> = 204,8 · V<sub>c</sub></span>, <span class="fx">N<sub>v</sub> = 0,25 · α<sub>num</sub></span>, <span class="fx">V<sub>v</sub> = 5/255 · N<sub>v</sub></span> (donc V<sub>v</sub> ≈ V<sub>c</sub>). La vitesse se lit sur la figure 10.</p>
+<table>
+<tr><th></th><th>V<sub>c</sub> (V)</th><th>α<sub>num</sub></th><th>N<sub>v</sub></th><th>V<sub>v</sub> (V)</th><th>V (km·h<sup>−1</sup>)</th></tr>
+<tr><td rowspan="3">Z<sub>p</sub> = 0</td><td>0,8</td><td>164</td><td>41</td><td>0,8</td><td>0</td></tr>
+<tr><td>2,2</td><td>450</td><td>112</td><td>2,2</td><td>≈ 10</td></tr>
+<tr><td>4,3</td><td>880</td><td>220</td><td>4,3</td><td>25 (max)</td></tr>
+<tr><td rowspan="5">Z<sub>p</sub> = 1</td><td>0,8</td><td>164</td><td>41</td><td>0,8</td><td>0</td></tr>
+<tr><td>1,7</td><td>348</td><td>87</td><td>1,7</td><td>≈ 6,5</td></tr>
+<tr><td>1,9</td><td>389</td><td>97</td><td>1,9</td><td>8</td></tr>
+<tr><td>2,2</td><td>450</td><td>97</td><td>1,9</td><td>8</td></tr>
+<tr><td>4,3</td><td>880</td><td>97</td><td>1,9</td><td>8</td></tr>
+</table>
+<pre>SI αnum < 389 ALORS
+   Nv ← 0,25 × αnum
+SINON
+   Nv ← 97
+FIN SI</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>N_v maximal et algorigramme DR6</h3><div class="dem"><p>Déterminer la valeur N<sub>v</sub> à ne pas dépasser en zone piétonne, puis compléter l'algorigramme du DR6.</p></div><div class="corr"><p>8 km·h<sup>−1</sup> est atteint pour <span class="fx">V<sub>v</sub> ≈ 1,9 V</span>, soit <span class="fx">N<sub>v,max</sub> = 51 × 1,9 ≈ 97</span> → <span class="res">N<sub>v,max</sub> = 97</span> (<span class="fx">α<sub>num</sub> = 97 / 0,25 ≈ 389</span>).</p>
+<pre>Zp = 1 ?
+  OUI → αnum < 389 ?
+           OUI → Nv = 0,25 × αnum
+           NON → Nv = 97
+  NON → Nv = 0,25 × αnum
+Écrire Nv → retour au début</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure sur la conformité de la solution vis-à-vis de la problématique.</p></div><div class="corr"><p>Le GPS indique si la trottinette est en zone piétonne (Z<sub>p</sub>). Hors zone, la consigne suit le bouton accélérateur jusqu'à 25 km·h<sup>−1</sup>. En zone piétonne, le programme écrête la consigne à N<sub>v</sub> = 97, ce qui donne au plus 8 km·h<sup>−1</sup>, quelle que soit la rotation du bouton. <span class="res">La solution répond à la problématique.</span> Ses limites : la précision du GPS en limite de zone, et le fait que la vitesse réelle dépend aussi de la pente (pas de régulation en boucle fermée).</p></div></section>
+
+</main>
+</body>
+</html>

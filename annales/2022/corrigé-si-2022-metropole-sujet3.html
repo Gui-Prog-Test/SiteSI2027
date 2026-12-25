@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot d'assistance opérationnelle Colossus (Métropole 2022 — sujet 3 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot d'assistance opérationnelle Colossus, Métropole 2022 — sujet 3 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2022 — sujet 3 (partie sciences de l'ingénieur)</div>
+<h1>Robot d'assistance opérationnelle Colossus</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-metropole-sujet3.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Fiabilité des échanges d'informations (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Besoin d'échanges à distance</h3><div class="dem"><p>Donner au moins trois raisons justifiant de nombreux échanges d'informations à distance entre les pompiers et le robot.</p></div><div class="corr"><ul>
+<li>Piloter le robot à distance pour garder le pilote hors de la zone dangereuse.</li>
+<li>Commander à distance les équipements (canon à eau, tourelle vidéo).</li>
+<li>Recevoir la vidéo (caméra, caméra thermique) pour piloter et observer le sinistre.</li>
+<li>Recevoir des informations sur l'environnement et l'état du robot (température, autonomie…).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Taille d'image et débit vidéo</h3><div class="dem"><p>Calculer la taille d'une image thermique non compressée, puis vérifier que le flux vidéo respecte 3 Mo·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">T<sub>image</sub> = N<sub>pixels</sub> × 3 octets</span></span> <span class="nw">→ <span class="fx">T = 1 024 × 768 × 3 = 2 359 296 octets = 2 304 ko</span></span></p>
+<p><span class="res"><span class="fx">D = T<sub>image</sub> × f<sub>images</sub> / ratio</span></span> <span class="nw">→ <span class="fx">D = 2 304 × 25 / 20 = 2 880 ko·s<sup>−1</sup></span></span></p>
+<p><span class="fx">2 880 / 1 024 ≈ 2,81 Mo·s<sup>−1</sup> &lt; 3 Mo·s<sup>−1</sup></span> : <span class="res">le débit maximal est respecté</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Pertes de propagation</h3><div class="dem"><p>Calculer les pertes à 500 m pour 2 450 MHz et 5 200 MHz, puis conclure (limite 120 dB).</p></div><div class="corr"><p><span class="res"><span class="fx">A = 32,45 + 20·log f<sub>MHz</sub> + 20·log d<sub>km</sub></span></span></p>
+<p>2 450 MHz : <span class="fx">A = 32,45 + 20 log 2 450 + 20 log 0,5 = 32,45 + 67,78 − 6,02 ≈ 94,2 dB</span></p>
+<p>5 200 MHz : <span class="fx">A = 32,45 + 74,32 − 6,02 ≈ 100,7 dB</span></p>
+<p>Les deux valeurs sont inférieures à 120 dB : <span class="res">la liaison reste de bonne qualité à 500 m sur les deux fréquences</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Codes ASCII de « 3h27m » (DR1)</h3><div class="dem"><p>Compléter les codes binaires (7 bits) manquants.</p></div><div class="corr"><table>
+<tr><th>Caractère</th><th>3</th><th>h</th><th>2</th><th>7</th><th>m</th></tr>
+<tr><td>Hex</td><td>33</td><td>68</td><td>32</td><td>37</td><td>6D</td></tr>
+<tr><td>Binaire 7 bits</td><td><b>0110011</b></td><td>1101000</td><td><b>0110010</b></td><td>0110111</td><td><b>1101101</b></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Bits VRC et octet LRC (DR1)</h3><div class="dem"><p>Compléter les bits de parité VRC (parité paire) et l'octet LRC du message.</p></div><div class="corr"><p>VRC : on ajoute 1 si le nombre de 1 du code est impair.</p>
+<table>
+<tr><th>Car.</th><th>Code</th><th>Nombre de 1</th><th>VRC</th><th>Octet transmis</th></tr>
+<tr><td>3</td><td>0110011</td><td>4</td><td>0</td><td>0 0110011</td></tr>
+<tr><td>h</td><td>1101000</td><td>3</td><td>1</td><td>1 1101000</td></tr>
+<tr><td>2</td><td>0110010</td><td>3</td><td>1</td><td>1 0110010</td></tr>
+<tr><td>7</td><td>0110111</td><td>5</td><td>1</td><td>1 0110111</td></tr>
+<tr><td>m</td><td>1101101</td><td>5</td><td>1</td><td>1 1101101</td></tr>
+</table>
+<p>LRC : parité paire de chaque colonne des 5 octets, colonne VRC comprise. Nombres de 1 par colonne : 4, 2, 5, 3, 2, 2, 3, 3. On obtient <span class="res">LRC = 0011 0011</span>.</p>
+<p>Message transmis : <span class="res">00110011 00110011 11101000 10110010 10110111 11101101</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Coût du contrôle de parité</h3><div class="dem"><p>Calculer le pourcentage de bits ajoutés et conclure.</p></div><div class="corr"><p>Bits ajoutés : 5 bits VRC + 8 bits LRC = 13 bits. Message complet : 6 octets, soit 48 bits.</p>
+<p><span class="res"><span class="fx">taux = N<sub>contrôle</sub> / N<sub>total</sub></span></span> <span class="nw">→ <span class="fx">taux = 13 / 48 ≈ 27 %</span></span></p>
+<p><span class="fx">27 % &lt; 30 %</span> : <span class="res">le contrôle VRC + LRC détecte et corrige une erreur (ligne et colonne connues) en restant sous la limite de 30 %</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix A) – Déplacement en milieu difficile</h2>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Composantes de P et F (DR1)</h3><div class="dem"><p>Tracer les projections P<sub>x</sub>, P<sub>y</sub>, F<sub>x</sub>, F<sub>y</sub> dans le repère (G, x⃗, y⃗) lié à la pente.</p></div><div class="corr"><p><b>P⃗</b> est vertical vers le bas. Sa composante <b>P⃗<sub>x</sub></b> est parallèle à la pente, vers le bas de la pente. Sa composante <b>P⃗<sub>y</sub></b> est perpendiculaire à la pente, vers le sol.</p>
+<p><b>F⃗<sub>y</sub></b> est normale à la pente, vers le haut, et opposée à P⃗<sub>y</sub>. <b>F⃗<sub>x</sub></b> est tangente à la pente et s'oppose au glissement du robot, qui est tiré vers le haut : elle est donc orientée vers le bas de la pente.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Expression de Px</h3><div class="dem"><p>Exprimer ‖P<sub>x</sub>‖ en fonction de α, M<sub>Totale</sub> et g.</p></div><div class="corr"><p><span class="res"><span class="fx">‖P⃗<sub>x</sub>‖ = M<sub>Totale</sub>·g·sin α</span></span> (et <span class="fx">‖P⃗<sub>y</sub>‖ = M<sub>Totale</sub>·g·cos α</span>)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Valeur de Px</h3><div class="dem"><p>Calculer ‖P<sub>x</sub>‖ pour 1 050 kg et 50°.</p></div><div class="corr"><p><span class="fx">‖P⃗<sub>x</sub>‖ = 1 050 × 9,81 × sin 50° ≈ 7 890 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Bloc de Px dans le modèle (DR2)</h3><div class="dem"><p>Compléter le bloc manquant du modèle qui donne P<sub>x</sub>.</p></div><div class="corr"><p>L'angle α (en radians) entre dans un bloc <span class="res">« sinus »</span>. On multiplie ensuite sa sortie par le poids <span class="fx">M<sub>Totale</sub>·g</span> avec un bloc <span class="res">« produit »</span>, ce qui donne <span class="fx">P<sub>x</sub> = M·g·sin α</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Expression du coefficient de frottement</h3><div class="dem"><p>Montrer avec le PFS que C<sub>f</sub> = (‖T‖ − ‖P‖·sin α) / (‖P‖·cos α).</p></div><div class="corr"><p>Le robot est en équilibre sous trois forces : <span class="fx">P⃗ + F⃗ + T⃗ = 0⃗</span>.</p>
+<p>Sur x⃗ (le long de la pente, vers le haut) : <span class="fx">T − P·sin α − F<sub>x</sub> = 0</span>, d'où <span class="fx">F<sub>x</sub> = T − P·sin α</span>.</p>
+<p>Sur y⃗ (normale) : <span class="fx">F<sub>y</sub> − P·cos α = 0</span>, d'où <span class="fx">F<sub>y</sub> = P·cos α</span>.</p>
+<p><span class="res"><span class="fx">C<sub>f</sub> = ‖F<sub>x</sub>‖ / ‖F<sub>y</sub>‖ = (‖T⃗‖ − ‖P⃗‖·sin α) / (‖P⃗‖·cos α)</span></span></p>
+<p>Application (corrigé officiel, C<sub>f</sub> = 0,1) : <span class="fx">T = C<sub>f</sub>·M·g·cos α + M·g·sin α = 0,1 × 1 050 × 9,81 × cos 50° + 7 890 ≈ 8 853 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Blocs de frottement (DR2)</h3><div class="dem"><p>Compléter les blocs liés au frottement le long du plan.</p></div><div class="corr"><p>Il faut calculer <span class="fx">F<sub>x</sub> = C<sub>f</sub>·M·g·cos α</span> :</p>
+<ul>
+<li>un bloc <b>cosinus</b> de α ;</li>
+<li>un bloc <b>produit</b> par le poids M·g, qui donne F<sub>y</sub> ;</li>
+<li>un bloc <b>produit</b> par C<sub>f</sub>, qui donne F<sub>x</sub> ;</li>
+<li>un bloc <b>addition</b> de F<sub>x</sub> et P<sub>x</sub>, qui donne l'effort résistant total sur les chenilles.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Vitesse simulée</h3><div class="dem"><p>Relever la vitesse maximale simulée et la comparer à l'exigence.</p></div><div class="corr"><p>Lecture en régime établi : <span class="res">v<sub>sim</sub> ≈ 0,98 m·s<sup>−1</sup></span>.</p>
+<p>Exigence : <span class="fx">3,5 km·h<sup>−1</sup> = 3,5 / 3,6 ≈ 0,972 m·s<sup>−1</sup></span>.</p>
+<p><span class="res"><span class="fx">écart = (v<sub>sim</sub> − v<sub>exig</sub>) / v<sub>exig</sub></span></span> <span class="nw">→ <span class="fx">écart = (0,98 − 0,972)/0,972 ≈ 0,8 %</span></span></p>
+<p>L'écart est inférieur à 1 % : <span class="res">le modèle est validé, et la vitesse annoncée est atteinte même dans les conditions extrêmes</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix B) – Portée du canon à eau</h2>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Flèche et portée relevées (DR2)</h3><div class="dem"><p>Identifier la flèche ΔY et la portée ΔX sur le relevé à 24 m·s<sup>−1</sup> et 45°.</p></div><div class="corr"><p>La flèche est la hauteur maximale du jet : <span class="res">ΔY ≈ 16 m</span>. La portée est la distance horizontale au point de chute : <span class="res">ΔX ≈ 60 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Valeurs théoriques et écarts</h3><div class="dem"><p>Calculer ΔY et ΔX théoriques et quantifier les écarts.</p></div><div class="corr"><p><span class="res"><span class="fx">ΔY = v<sub>0</sub>²·sin²α / (2g)</span></span> <span class="nw">→ <span class="fx">ΔY = 24² × sin²45° / (2 × 9,81) = 576 × 0,5 / 19,62 ≈ 14,7 m</span></span></p>
+<p><span class="res"><span class="fx">ΔX = v<sub>0</sub>²·sin(2α) / g</span></span> <span class="nw">→ <span class="fx">ΔX = 576 × 1 / 9,81 ≈ 58,7 m</span></span></p>
+<p>Écarts : <span class="fx">(16 − 14,7)/14,7 ≈ +9 %</span> sur la flèche et <span class="fx">(60 − 58,7)/58,7 ≈ +2,2 %</span> sur la portée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Hauteurs initiales (DR3)</h3><div class="dem"><p>Relever les hauteurs initiales des trois essais et expliquer les écarts.</p></div><div class="corr"><p>Hauteurs initiales : <span class="res">1,75 m à 45°, 1,60 m à 35°, 1,40 m à 25°</span>.</p>
+<p>Les formules supposent un départ à altitude nulle. Or le canon est à ≈ 1,5 m du sol : la flèche est donc plus haute d'environ cette hauteur, et le jet tombe plus loin. Les valeurs expérimentales sont donc supérieures aux valeurs théoriques.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Angles pour une cible à 30 m</h3><div class="dem"><p>Déterminer les angles les plus précis pour 17 m·s<sup>−1</sup> et pour 24 m·s<sup>−1</sup>.</p></div><div class="corr"><p>Figure 19 : <span class="res">35° pour v<sub>0</sub> = 17 m·s<sup>−1</sup></span>. Figure 20 : <span class="res">13° pour v<sub>0</sub> = 24 m·s<sup>−1</sup></span>.</p>
+<p>Vérification sans hauteur initiale : <span class="fx">sin 2α = g·ΔX / v<sub>0</sub>²</span>. Pour 17 m·s<sup>−1</sup> : <span class="fx">9,81 × 30 / 289 = 1,02</span>, à la limite de la portée maximale ; la hauteur initiale du canon permet d'atteindre 30 m. Pour 24 m·s<sup>−1</sup> : <span class="fx">9,81 × 30 / 576 = 0,51</span>, soit α ≈ 15°, ramené à ≈ 13° grâce à la hauteur initiale.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Valeurs numériques de commande</h3><div class="dem"><p>Convertir α<sub>17</sub> et α<sub>24</sub> en valeurs numériques (0 à 1 023 pour 0 à 45°).</p></div><div class="corr"><p><span class="res"><span class="fx">N = α × 1 023 / 45</span></span></p>
+<p><span class="fx">N<sub>17</sub> = 35 × 1 023 / 45 ≈ 796</span></p>
+<p><span class="fx">N<sub>24</sub> = 13 × 1 023 / 45 ≈ 296</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Programme Python (DR3)</h3><div class="dem"><p>Compléter le sous-programme Reglage_tir_30m.</p></div><div class="corr"><pre>def Reglage_tir_30m():
+    if Vitesse_17 == True:
+        angle_canon.write_analog(796)
+    elif Vitesse_24 == True:
+        angle_canon.write_analog(296)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Programme généralisé</h3><div class="dem"><p>Indiquer les paramètres d'entrée et la grandeur à contrôler pour un réglage libre de la portée.</p></div><div class="corr"><p>Entrées : <span class="res">la vitesse initiale de l'eau v<sub>0</sub></span> (17 ou 24 m·s<sup>−1</sup>) et <span class="res">la portée demandée ΔX</span>.</p>
+<p>Grandeur à contrôler : <span class="res">l'angle d'inclinaison α du canon</span>, envoyé au servomoteur sous la forme d'une valeur 0–1 023.</p></div></section>
+
+</main>
+</body>
+</html>

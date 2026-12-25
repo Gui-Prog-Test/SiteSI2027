@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Gyrolift (fauteuil verticalisateur sur gyropode) (Nouvelle-Calédonie 2022 — sujet 3 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Gyrolift (fauteuil verticalisateur sur gyropode), Nouvelle-Calédonie 2022 — sujet 3 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Nouvelle-Calédonie 2022 — sujet 3 (partie sciences de l'ingénieur)</div>
+<h1>Gyrolift (fauteuil verticalisateur sur gyropode)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-nouvelle-caledonie-sujet3.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Étude fonctionnelle, stabilité et autonomie (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Intérêt du produit</h3><div class="dem"><p>Justifier l'intérêt du Gyrolift par rapport aux autres dispositifs.</p></div><div class="corr"><p>Grâce au gyropode, le Gyrolift passe sur tous les terrains, gravit des pentes jusqu'à 41 % et franchit des marches de 7 cm, ce que ne fait pas un fauteuil classique.</p>
+<p>Surtout, <span class="res">c'est le seul à verticaliser l'utilisateur (position debout) même en roulant</span>. Les fauteuils verticalisateurs ne le font qu'à l'arrêt. L'iBot élève la personne mais la laisse assise, sans les bienfaits physiologiques de la station debout.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Nombre de cycles</h3><div class="dem"><p>Indiquer le nombre de cycles possibles avec la batterie.</p></div><div class="corr"><p>Diagramme des exigences : <span class="res">160 cycles</span> montée + descente par jour, soit 10 cycles par heure pendant 16 h.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Constituants du module élévateur (DR1)</h3><div class="dem"><p>Indiquer les constituants réalisant chaque fonction.</p></div><div class="corr"><ul>
+<li>Alimenter : batterie 24 V – 7,5 Ah.</li>
+<li>Moduler : variateur ou carte de puissance (hacheur).</li>
+<li>Convertir : moteur à courant continu.</li>
+<li>Transmettre : réducteur, système vis-écrou, piston du vérin, puis mécanisme à 4 barres.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Grandeurs de flux et d'effort (DR1)</h3><div class="dem"><p>Indiquer flux et effort en sortie d'Alimenter, Moduler, Convertir et Transmettre, avec leurs unités.</p></div><div class="corr"><ul>
+<li>Alimenter et Moduler : effort = tension U (V) ; flux = intensité I (A).</li>
+<li>Convertir : effort = couple C (N·m) ; flux = vitesse angulaire ω (rad·s<sup>−1</sup>).</li>
+<li>Transmettre (sortie du vérin) : effort = force F (N) ; flux = vitesse V (m·s<sup>−1</sup>).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Mouvement de 5/0</h3><div class="dem"><p>Nommer le mouvement de 5/0 et l'exigence qu'il satisfait.</p></div><div class="corr"><p>Le dossier 5 est porté par un parallélogramme déformable. <span class="res">Son mouvement est une translation circulaire (curviligne)</span>. Le dossier garde donc la même orientation : il reste vertical, ce qui satisfait l'exigence 1.2.6 « maintenir le dos vertical ».</p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Déplacement de G selon x</h3><div class="dem"><p>Déterminer la variation de position de G selon x⃗ et conclure sur Id1.2.2.</p></div><div class="corr"><p>Lecture sur la figure 7 : <span class="res">Δx ≈ 300 mm</span>, bien au-delà de la tolérance de ± 70 mm.</p>
+<p><span class="res">Sans correction, Id1.2.2 n'est pas respectée</span> : le gyropode réagirait en avançant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Actionneur de correction</h3><div class="dem"><p>Identifier l'actionneur qui maintient G dans la tolérance.</p></div><div class="corr"><p><span class="res">Le vérin horizontal (vérin 1)</span> recule le siège pendant l'élévation pour garder G au-dessus de l'axe des roues.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Défaut de la réponse</h3><div class="dem"><p>Indiquer le principal défaut de la réponse de la figure 10.</p></div><div class="corr"><p><span class="res">La réponse est oscillante</span> : la position de G oscille longtemps autour de la consigne, avec de forts dépassements.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Performances de l'asservissement corrigé</h3><div class="dem"><p>Conclure sur la stabilité de l'utilisateur (exigence 1.2.4).</p></div><div class="corr"><p>Après réglage (figure 11), la réponse est peu oscillante et l'écart revient vers 0 rapidement. <span class="res">G reste dans la marge des ± 7 cm, et le gyropode n'est pas perturbé pendant la verticalisation.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Consommation en descente</h3><div class="dem"><p>Expliquer pourquoi les vérins consomment beaucoup moins en descente.</p></div><div class="corr"><p>En descente, <span class="res">le poids de l'utilisateur va dans le sens du mouvement</span>. Les moteurs n'ont qu'à le retenir, alors qu'en montée ils doivent fournir l'énergie potentielle <span class="fx">m·g·h</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Bilan de charge de la batterie</h3><div class="dem"><p>Vérifier la limite de 80 % de la capacité et calculer le nombre de cycles possibles par heure.</p></div><div class="corr"><p>Conversion : <span class="fx">1 A·h = 3 600 A·s</span>.</p>
+<p>Consommation d'un cycle : <span class="fx">Q<sub>cycle</sub> = 74 + 9 + 24,5 = 107,5 A·s ≈ 0,0299 A·h</span></p>
+<p>Consommation en une heure, pour 10 cycles : <span class="fx">Q<sub>h</sub> = 10 × 0,0299 + 0,12 × 1 ≈ 0,299 + 0,12 = 0,419 A·h</span></p>
+<p>Sur 16 h : <span class="fx">Q<sub>16h</sub> = 16 × 0,419 ≈ 6,7 A·h</span></p>
+<p>Limite : <span class="fx">0,8 × 7,5 = 6,0 A·h</span>. On a <span class="fx">6,7 A·h > 6,0 A·h</span>, soit ≈ 89 % de la capacité : <span class="res">la contrainte des 80 % n'est pas respectée</span>. La batterie reste suffisante en capacité brute (6,7 &lt; 7,5 A·h).</p>
+<p>Nombre de cycles par heure compatible avec 80 % : <span class="res"><span class="fx">n = (Q<sub>max</sub>/16 − I<sub>élec</sub>·1 h) / Q<sub>cycle</sub></span></span> <span class="nw">→ <span class="fx">n = (6,0/16 − 0,12) / 0,0299 = (0,375 − 0,12) / 0,0299 ≈ 8,5</span></span>, soit <span class="res">8 cycles par heure</span>.</p>
+<p>Le corrigé officiel conclut que la batterie est « bien dimensionnée » sans comparer à 80 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Paramétrage du modèle</h3><div class="dem"><p>Indiquer dans quels blocs saisir le pas et le rapport de réduction.</p></div><div class="corr"><p>Le <span class="res">pas (5 mm)</span> va dans le bloc « vis-écrou ». Le <span class="res">rapport de réduction (71)</span> va dans le bloc « réducteur ».</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Validation du modèle</h3><div class="dem"><p>Calculer l'écart entre consommation mesurée et simulée pour un vérin, et conclure.</p></div><div class="corr"><p>Mesure pour un vérin : <span class="fx">74 / 2 = 37 A·s</span>. Simulation : 36,5 A·s.</p>
+<p><span class="res"><span class="fx">écart = |Q<sub>mes</sub> − Q<sub>sim</sub>| / Q<sub>mes</sub></span></span> <span class="nw">→ <span class="fx">écart = 0,5 / 37 ≈ 1,4 %</span></span></p>
+<p>L'écart est faible : <span class="res">le modèle est validé</span>.</p></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Soulèvement de l'utilisateur</h2>
+
+<section class="q"><h3><span class="num">Question 14</span>Direction de l'action de 8 sur 6</h3><div class="dem"><p>En isolant le vérin (6, 7), donner la direction de l'action de 8 sur 6 et justifier le torseur proposé.</p></div><div class="corr"><p>Le vérin (6, 7), de poids négligé, est soumis à deux actions seulement (en A et en B). À l'équilibre, <span class="res">ces deux forces sont opposées et portées par la droite (AB)</span>, l'axe du vérin, incliné de α = 9° par rapport à la verticale.</p>
+<p>Ses composantes sont donc <span class="fx">X = −F<sub>V</sub>·sin α</span> et <span class="fx">Y = F<sub>V</sub>·cos α</span>, avec un moment nul en B.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Bilan des actions sur la barre 8</h3><div class="dem"><p>Faire le bilan des actions mécaniques sur la barre inférieure (8).</p></div><div class="corr"><ul>
+<li>En F, action du dossier 5 : <span class="fx">X<sub>5→8</sub> = −253 N</span> et <span class="fx">Y = 0</span> (connue).</li>
+<li>En C, pivot avec le bâti 9 : X<sub>9→8</sub> et Y<sub>9→8</sub> inconnues.</li>
+<li>En B, action du vérin : <span class="fx">(−F<sub>V</sub>·sin 9°, F<sub>V</sub>·cos 9°)</span>, F<sub>V</sub> inconnue.</li>
+</ul>
+<p>Il y a 3 inconnues pour 3 équations du PFS plan : le problème est soluble.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 16</span>Effort du vérin</h3><div class="dem"><p>Appliquer le théorème du moment statique en C pour déterminer F<sub>V</sub>.</p></div><div class="corr"><p>Le moment en C de l'action en C est nul. Avec les coordonnées de la figure (en mm) :</p>
+<p><span class="res"><span class="fx">F<sub>V</sub>·(74·sin 9° − 65·cos 9°) + 253 × 396 = 0</span></span></p>
+<p><span class="fx">F<sub>V</sub> = −253 × 396 / (74 × 0,156 − 65 × 0,988) = −100 188 / (11,6 − 64,2) ≈ 1 904 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 17</span>Validation des vérins ANT-38-1200N</h3><div class="dem"><p>Conclure sur le choix des vérins.</p></div><div class="corr"><p><span class="fx">1 904 N > 1 200 N</span> : l'effort maximal dépasse la charge nominale. Il reste inférieur à l'effort de blocage (2 à 3 fois la charge nominale, soit 2 400 à 3 600 N).</p>
+<p>Ce pic n'existe que dans une position de la montée, donc le vérin ne bloque pas. <span class="res">Le choix est acceptable pour un fonctionnement bref</span>. Le corrigé officiel le valide. Le vérin de 2 300 N donnerait plus de marge, mais il est deux fois plus lent (2,5 mm·s<sup>−1</sup>).</p></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Synchronisme des vérins de levage</h2>
+
+<section class="q"><h3><span class="num">Question 18</span>Comptage des impulsions (DR2)</h3><div class="dem"><p>Compléter le tableau d'état des variables.</p></div><div class="corr"><p>Le compteur s'incrémente sur un front montant : Din1A = 1 alors que memoire = 0.</p>
+<table>
+<tr><th>t</th><th>t1</th><th>t2</th><th>t3</th><th>t4</th><th>t5</th><th>t6</th><th>t7</th><th>t8</th></tr>
+<tr><td>Din1A</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>memoire</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>NbrimpV2</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question 19</span>Impulsions pour 10 mm et précision</h3><div class="dem"><p>Calculer le nombre d'impulsions sur une voie pour 10 mm, puis la précision en µm.</p></div><div class="corr"><p>Vis : <span class="fx">n<sub>vis</sub> = 10 / 5 = 2 tours</span>. Moteur : <span class="fx">n<sub>mot</sub> = 2 × 71 = 142 tours</span>.</p>
+<p><span class="res"><span class="fx">N = n<sub>mot</sub> × 6</span></span> <span class="nw">→ <span class="fx">N = 142 × 6 = 852 impulsions</span></span></p>
+<p><span class="res"><span class="fx">résolution = d / N</span></span> <span class="nw">→ <span class="fx">10 / 852 ≈ 0,0117 mm ≈ 11,7 µm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 20</span>Algorithme de gestion du levage (DR2)</h3><div class="dem"><p>Compléter les lignes 16 à 29.</p></div><div class="corr"><pre>16. SI NbrimpV2 − NbrimpV3 >= 852 ALORS
+17.     CMDmotV2 = 0          # STOP vérin 2 (en avance)
+18. SI NbrimpV3 − NbrimpV2 >= 852 ALORS
+19.     CMDmotV3 = 0          # STOP vérin 3
+21. SI CaptFCV2 = 1 ALORS
+22.     CMDmotV2 = 0
+23. SI CaptFCV3 = 1 ALORS
+24.     CMDmotV3 = 0
+26. SI CMDmotV2 = 0 ET CaptFCV2 = 0 ET NbrimpV2 = NbrimpV3 ALORS
+27.     CMDmotV2 = 1
+28. SI CMDmotV3 = 0 ET CaptFCV3 = 0 ET NbrimpV2 = NbrimpV3 ALORS
+29.     CMDmotV3 = 1</pre>
+<p>On peut écrire « > 851 » ou « >= 852 » pour un décalage d'au moins 10 mm. La boucle reste « TANT QUE CaptFCV2 = 0 OU CaptFCV3 = 0 » : on continue tant qu'un des deux vérins n'est pas en fin de course. Le corrigé officiel la remplace par ET, ce qui arrêterait la boucle dès qu'un seul vérin arrive.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 21</span>Conclusion sur les encodeurs</h3><div class="dem"><p>Conclure sur cette conception et sur la possibilité d'arrêts intermédiaires.</p></div><div class="corr"><p>Avec une résolution d'environ 12 µm, le décalage de 10 mm est détecté très finement : <span class="res">le synchronisme est garanti et l'arc-boutement évité</span>.</p>
+<p>Le nombre d'impulsions donne aussi la position absolue de chaque vérin depuis la position basse. <span class="res">On peut donc commander des arrêts en position intermédiaire</span>, sans capteur supplémentaire.</p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 49 – Bras robotisé d'assistance</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 49 de Première sciences de l'ingénieur (Bras robotisé d'assistance) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 49 – Bras robotisé d'assistance</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03736-sujet49.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-49">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : ouvrir une bouteille</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Pas du filet</h3><div class="dem"><p>Déterminer le pas p de la bague, puis la translation suivant y obtenue avec deux tours de bouchon.</p></div><div class="corr"><p>Avec <span class="fx">tan α = p / (π·d)</span> :</p>
+<p><span class="res"><span class="fx">p = π · d · tan α</span></span></p>
+<p><span class="fx">p = π × 31,8 × tan 3° = 99,9 × 0,0524 ≈ 5,24 mm</span> → <span class="res">p ≈ 5,2 mm</span></p>
+<p><span class="res"><span class="fx">Δy = 2 · p</span></span></p>
+<p><span class="fx">Δy = 2 × 5,24 ≈ 10,5 mm</span> → <span class="res">Δy ≈ 10 mm</span> pour deux tours.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Schéma plan</h3><div class="dem"><p>Justifier que J1, J3, J5 et J7 ne figurent plus sur le schéma de la figure 1-6, puis compléter le schéma plan du DR1 avec le nom, le point et la direction de chaque liaison.</p></div><div class="corr"><p>Les axes de J1, J3, J5 et J7 ne sont pas perpendiculaires au plan (x, y). Leurs rotations feraient sortir le bras du plan d'étude, donc elles restent bloquées pendant le mouvement plan. On les supprime du modèle.</p>
+<table>
+<tr><th>Articulation</th><th>Nom</th><th>Point</th><th>Direction</th></tr>
+<tr><td>J2</td><td>Pivot</td><td>A</td><td>z</td></tr>
+<tr><td>J4</td><td>Pivot</td><td>B</td><td>z</td></tr>
+<tr><td>J6</td><td>Pivot</td><td>C</td><td>z</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Nouvelle position C', B' et θ<sub>2</sub></h3><div class="dem"><p>Déterminer les nouvelles positions C' et B', puis la valeur de θ<sub>2</sub> correspondant à la nouvelle position de la pince.</p></div><div class="corr"><p>La pince se translate de 100 mm suivant y : P → P', donc <span class="res">C' = C + 100 mm suivant y</span> (translation de la pince).</p>
+<p>B' est l'intersection de deux cercles :</p>
+<ul>
+<li>le cercle de centre A et de rayon AB = L<sub>1</sub>, trajectoire de B ∈ segment 1 par rapport à la base ;</li>
+<li>le cercle de centre C' et de rayon BC = L<sub>2</sub>.</li>
+</ul>
+<p>On mesure ensuite au rapporteur l'angle entre y et AB' : <span class="res">θ<sub>2</sub> ≈ 49°</span>, contre 60° au départ.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Vérification par le calcul</h3><div class="dem"><p>Relever θ<sub>2</sub> et θ<sub>4</sub> au début de la simulation et pour une élévation de 100 mm, puis vérifier avec les coordonnées de AP que l'élévation obtenue est cohérente.</p></div><div class="corr"><p>Figure 1-7 : 100 mm d'élévation correspond à la position 50.</p>
+<ul>
+<li>Début : <span class="res">θ<sub>2</sub> = 60°</span>, <span class="res">θ<sub>4</sub> = 95°</span>.</li>
+<li>Élévation de 100 mm : <span class="res">θ<sub>2</sub> ≈ 49°</span>, <span class="res">θ<sub>4</sub> ≈ 96°</span>.</li>
+</ul>
+<p><span class="res"><span class="fx">y<sub>P</sub> = cos θ<sub>2</sub> · L<sub>1</sub> + cos(θ<sub>2</sub> + θ<sub>4</sub>) · L<sub>2</sub> − h<sub>0</sub></span></span></p>
+<p>Début : <span class="fx">y<sub>P</sub> = 0,500 × 420,8 + cos 155° × 314,3 − 50 = 210,4 − 284,9 − 50 ≈ −124,5 mm</span></p>
+<p>Après : <span class="fx">y<sub>P</sub> = cos 49° × 420,8 + cos 145° × 314,3 − 50 = 276,1 − 257,5 − 50 ≈ −31,4 mm</span></p>
+<p><span class="fx">Δy = −31,4 − (−124,5) ≈ 93 mm</span></p>
+<p>On obtient ≈ 93 mm pour 100 mm visés. L'écart d'environ 7 % vient de la lecture des angles : un degré de plus sur θ<sub>2</sub> change Δy de plusieurs millimètres. <span class="res">Le résultat est cohérent.</span></p>
+<p>En x : <span class="fx">x<sub>P</sub> = sin 60° × 420,8 + sin 155° × 314,3 ≈ 497 mm</span>, puis <span class="fx">sin 49° × 420,8 + sin 145° × 314,3 ≈ 498 mm</span>. La position horizontale reste constante : la trajectoire est bien verticale.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Non-basculement</h3><div class="dem"><p>Relever la tolérance liée au non-basculement de la bouteille pendant l'ouverture, puis justifier avec la figure 1-8 si ce critère est respecté.</p></div><div class="corr"><p>Exigence 1.3.1.2 : déplacement uniquement vertical, avec une <span class="res">tolérance horizontale de ± 5 mm</span>.</p>
+<p>La figure 1-8 montre un écart horizontal d'environ −2,8 mm, à peu près constant entre 0 et 10 mm d'élévation.</p>
+<p><span class="fx">|−2,8| mm < 5 mm</span> → <span class="res">critère respecté</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Conclusion cinématique</h3><div class="dem"><p>Conclure sur la capacité cinématique du bras à ouvrir un bouchon vissé : dévisser, dégager le bouchon, éviter le basculement de la bouteille.</p></div><div class="corr"><ul>
+<li>Dévissage : 2 tours combinés à une translation de 10 mm, conforme au pas calculé (≈ 10,5 mm).</li>
+<li>Dégagement : translation verticale de 100 mm, réalisable par une combinaison de θ<sub>2</sub>, θ<sub>4</sub> et θ<sub>6</sub> (vérifié en I-4).</li>
+<li>Basculement : écart horizontal de 2,8 mm, inférieur à 5 mm.</li>
+</ul>
+<p><span class="res">Le bras est cinématiquement capable d'ouvrir la bouteille.</span></p></div></section>
+
+<h2>Partie II – Commande : mode d'approche pas à pas</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Actionneurs à piloter</h3><div class="dem"><p>Déterminer les actionneurs à piloter pour passer de la position 1 à la position 2 puis à la position 3, et justifier que la position 3 est la plus contraignante pour l'exigence.</p></div><div class="corr"><p>Les angles en A, B et C changent : il faut piloter <span class="res">les actionneurs 2 (épaule), 4 (coude) et 6 (poignet)</span>.</p>
+<p>En position 3, le bras est complètement tendu à l'horizontale : la distance entre l'axe de l'actionneur 2 et la pince est maximale. Pour un même angle de rotation, le déplacement de la pince vaut <span class="fx">s = r·θ</span> et il est alors le plus grand. <span class="res">C'est la situation la plus contraignante</span> pour limiter le pas à 5 mm.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Nature des informations</h3><div class="dem"><p>Préciser la nature du flux d'information (analogique, logique ou numérique) pour chaque flèche numérotée de la figure 2-4.</p></div><div class="corr"><ul>
+<li>Flèche 1, mouvement de l'actionneur : <span class="res">analogique</span>, c'est une grandeur physique continue.</li>
+<li>Flèche 2, sortie du codeur : <span class="res">logique</span>, un signal tout ou rien en créneaux.</li>
+<li>Flèche 3, sortie du compteur : <span class="res">numérique</span>, un nombre codé en binaire.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Résolution du codeur</h3><div class="dem"><p>Retrouver sur le bdd la résolution des codeurs incrémentaux, puis calculer leur précision angulaire en degrés.</p></div><div class="corr"><p>Le bdd indique pour le codeur : <span class="res">4 000 points par tour</span>.</p>
+<p><span class="res"><span class="fx">q = 360° / 4 000</span></span></p>
+<p><span class="fx">q = 0,09°</span> → <span class="res">précision = 0,09° par impulsion</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Pas de 5 mm</h3><div class="dem"><p>Calculer l'angle de rotation de l'actionneur 2 pour un déplacement de 5 mm sur [BC] et le nombre d'impulsions correspondant, sans dépasser 5 mm, puis compléter l'algorithme du DR2.</p></div><div class="corr"><p>On prend AB ≈ 900,6 mm, la portée maximale de la figure 2-6. Le triangle ABC est rectangle en B :</p>
+<p><span class="res"><span class="fx">tan θ = BC / AB</span></span></p>
+<p><span class="fx">θ = arctan(5 / 900,6) ≈ 0,318°</span> → <span class="res">θ ≈ 0,32°</span></p>
+<p><span class="fx">N = 0,318 / 0,09 ≈ 3,5</span>. On ne doit pas dépasser 5 mm, donc on arrondit à l'entier inférieur : <span class="res">N = 3 impulsions</span>.</p>
+<pre>DEBUT
+TANT QUE ROT+ = 1 OU ROT- = 1
+|   Cpas ← 0
+|   TANT QUE Cpas &lt; 3
+|   |   SI ↑S2 = 1 ALORS
+|   |   |   Cpas ← Cpas + 1
+|   |   FIN SI
+|   FIN TANT QUE
+|   ROT+ ← 0
+|   ROT- ← 0
+FIN TANT QUE
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Déplacement réel</h3><div class="dem"><p>Avec 3 impulsions correspondant à une rotation de 0,27°, déterminer l'amplitude réelle du déplacement de la pince, puis l'écart avec l'exigence de 5 mm ± 10 %.</p></div><div class="corr"><p>3 impulsions donnent <span class="fx">3 × 0,09° = 0,27°</span>.</p>
+<p><span class="res"><span class="fx">d = AB · tan θ</span></span></p>
+<p><span class="fx">d = 900,6 × tan 0,27° = 900,6 × 0,00471 ≈ 4,24 mm</span> → <span class="res">d ≈ 4,2 mm</span></p>
+<p>Exigence : 5 mm ± 10 %, soit une plage de 4,5 à 5,5 mm.</p>
+<p><span class="fx">Écart = 4,24 − 5 = −0,76 mm</span>, soit <span class="fx">−15 %</span>. On est sous la borne basse de <span class="fx">4,5 − 4,24 = 0,26 mm</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Conformité et amélioration</h3><div class="dem"><p>Conclure sur la conformité de l'amplitude du déplacement, puis proposer une évolution matérielle ou logicielle qui satisfasse l'exigence de précision.</p></div><div class="corr"><p><span class="res">L'exigence n'est pas respectée</span>, car l'écart de −15 % dépasse les ±10 % tolérés. La résolution du codeur (0,09°, soit environ 1,4 mm par impulsion en bout de bras) est trop grossière.</p>
+<p>Évolutions possibles :</p>
+<ul>
+<li><em>Logicielle</em> : compter les fronts montants et descendants des deux voies A et B (comptage ×4). On obtient <span class="fx">0,0225°</span> par impulsion, donc <span class="fx">N = 0,318 / 0,0225 ≈ 14</span> impulsions, soit <span class="fx">900,6 × tan(14 × 0,0225°) ≈ 4,95 mm</span> ✓.</li>
+<li><em>Matérielle</em> : prendre un codeur plus résolu, par exemple 10 000 pts/tr (0,036°) : 8 impulsions donnent ≈ 4,5 mm et 9 impulsions ≈ 5,1 mm ✓.</li>
+<li>Adapter le nombre d'impulsions à la configuration du bras (rayon réel), et non au seul cas le plus défavorable.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

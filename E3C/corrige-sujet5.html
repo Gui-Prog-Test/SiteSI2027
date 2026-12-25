@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 5 – Monture équatoriale motorisée de télescope</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 5 de Première sciences de l'ingénieur (Monture équatoriale motorisée de télescope) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 5 – Monture équatoriale motorisée de télescope</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03207-sujet5.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-5">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : arrêt après un déplacement rapide</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Vitesse de la Terre et écart de vitesse</h3><div class="dem"><p>Déterminer la vitesse de rotation de la Terre (1 tour en 24 h), puis l'écart entre la vitesse rapide théorique (800 fois celle de la Terre) et la vitesse mesurée ω<sub>max</sub> = 0,0604 rad·s<sup>−1</sup>, en pourcentage.</p></div><div class="corr"><p>Vitesse angulaire de la Terre : <span class="fx">ω<sub>T</sub> = 2π / T</span> avec <span class="fx">T = 24 × 3 600 = 86 400 s</span>.</p>
+<p><span class="fx">ω<sub>T</sub> = 2π / 86 400 ≈ 7,27 × 10<sup>−5</sup> rad·s<sup>−1</sup></span> → <span class="res">ω<sub>T</sub> ≈ 7,27 × 10<sup>−5</sup> rad·s<sup>−1</sup></span></p>
+<p>Vitesse rapide théorique : <span class="fx">ω<sub>th</sub> = 800 · ω<sub>T</sub> = 800 × 7,272 × 10<sup>−5</sup> ≈ 0,0582 rad·s<sup>−1</sup></span>.</p>
+<p>Écart relatif : <span class="fx">ε = (ω<sub>max</sub> − ω<sub>th</sub>) / ω<sub>th</sub> = (0,0604 − 0,0582) / 0,0582 ≈ 0,038</span>, soit <span class="res">ε ≈ 3,8 %</span> (la vitesse mesurée est un peu supérieure à la vitesse théorique).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Les deux phases du graphe</h3><div class="dem"><p>Caractériser les deux phases du graphe des vitesses.</p></div><div class="corr"><ul>
+<li><strong>Phase 1</strong> (de 0 à t<sub>1</sub> = 0,22 s, temps de réaction de l'opérateur) : vitesse constante <span class="fx">ω = ω<sub>max</sub></span> → <span class="res">mouvement de rotation uniforme</span>.</li>
+<li><strong>Phase 2</strong> (de t<sub>1</sub> = 0,22 s à t<sub>2</sub> = 0,57 s) : la vitesse décroît linéairement jusqu'à 0, décélération constante → <span class="res">mouvement de rotation uniformément décéléré</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Déplacements angulaires</h3><div class="dem"><p>Calculer θ<sub>1</sub> et θ<sub>2</sub>, puis le déplacement angulaire total θ.</p></div><div class="corr"><p>Le déplacement angulaire est l'aire sous la courbe <span class="fx">ω(t)</span>.</p>
+<p>Phase 1 (rectangle) : <span class="fx">θ<sub>1</sub> = ω<sub>max</sub> · t<sub>1</sub> = 0,0604 × 0,22 ≈ 1,33 × 10<sup>−2</sup> rad</span>.</p>
+<p>Phase 2 (triangle) : <span class="fx">θ<sub>2</sub> = ½ · ω<sub>max</sub> · (t<sub>2</sub> − t<sub>1</sub>) = 0,5 × 0,0604 × (0,57 − 0,22) = 0,5 × 0,0604 × 0,35 ≈ 1,06 × 10<sup>−2</sup> rad</span>.</p>
+<p>Total : <span class="fx">θ = θ<sub>1</sub> + θ<sub>2</sub> = 1,33 × 10<sup>−2</sup> + 1,06 × 10<sup>−2</sup> ≈ 2,39 × 10<sup>−2</sup> rad</span>.</p>
+<p>En degrés : <span class="fx">θ = 2,39 × 10<sup>−2</sup> × 180 / π ≈ 1,37°</span> → <span class="res">θ ≈ 2,39 × 10<sup>−2</sup> rad ≈ 1,37°</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Comparaison avec le champ visuel</h3><div class="dem"><p>Comparer θ avec l'angle maximal de 1° au-delà duquel l'astre sort du champ.</p></div><div class="corr"><p><span class="fx">θ ≈ 1,37° > 1°</span> : le télescope tourne encore de 1,37° après la première vision de l'astre, soit <span class="fx">1,37 − 1 = 0,37°</span> de trop.</p>
+<p><span class="res">L'astronome perd l'astre de vue</span> : il doit revenir en arrière à vitesse plus lente. C'est surtout le temps de réaction (θ<sub>1</sub>, 56 % du total) qui en est responsable.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Compatibilité du moteur</h3><div class="dem"><p>Le télescope tourne à ω<sub>max</sub> = 0,0604 rad·s<sup>−1</sup> ; calculer la vitesse du moteur (r = 1/909) et conclure (vitesse limite 560 tr·min<sup>−1</sup>).</p></div><div class="corr"><p>Rapport de réduction : <span class="fx">r = ω<sub>t</sub> / ω<sub>m</sub></span>, donc <span class="fx">ω<sub>m</sub> = ω<sub>t</sub> / r = ω<sub>t</sub> × 909</span>.</p>
+<p><span class="fx">ω<sub>m</sub> = 0,0604 × 909 ≈ 54,9 rad·s<sup>−1</sup></span>.</p>
+<p>Conversion en tr·min<sup>−1</sup> : <span class="fx">N<sub>m</sub> = ω<sub>m</sub> × 60 / (2π) = 54,9 × 60 / (2π) ≈ 524 tr·min<sup>−1</sup></span>.</p>
+<p><span class="fx">524 tr·min<sup>−1</sup> < 560 tr·min<sup>−1</sup></span> : <span class="res">le moteur est compatible</span>, avec une marge faible de <span class="fx">(560 − 524) / 560 ≈ 6 %</span>.</p></div></section>
+
+<h2>Partie II – Commande et autonomie de la monture</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Blocs participant au réglage de la déclinaison</h3><div class="dem"><p>Expliquer le rôle des blocs qui participent au réglage de la déclinaison.</p></div><div class="corr"><ul>
+<li><strong>Batterie</strong> (12 V, 12 Ah) : alimente en énergie, en toute autonomie, la raquette et la motorisation.</li>
+<li><strong>Raquette</strong> : traite les informations ; elle communique avec l'utilisateur, mémorise les 42 200 objets et envoie les consignes de position à la motorisation.</li>
+<li><strong>Motorisation</strong> (de l'axe de déclinaison) : met en mouvement et positionne l'axe avec précision (précision de pointage meilleure qu'une minute d'arc) et sans à-coup.</li>
+</ul>
+<p>L'<strong>instrumentation</strong> (télescope) est la charge déplacée : elle ne participe pas au réglage lui-même.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Mémoire nécessaire</h3><div class="dem"><p>Calculer le nombre d'octets nécessaires pour stocker les 42 200 objets (12 caractères + 2 flottants de 32 bits), puis indiquer le rôle de la mémoire restante (capacité 1 Go).</p></div><div class="corr"><p>Taille d'un objet : <span class="fx">t<sub>obj</sub> = 12 × 1 + 2 × (32 / 8) = 12 + 8 = 20 octets</span>.</p>
+<p>Taille totale : <span class="fx">T = N × t<sub>obj</sub> = 42 200 × 20 = 844 000 octets ≈ 0,844 Mo</span> → <span class="res">T = 844 000 octets</span></p>
+<p>Part de la mémoire occupée : <span class="fx">T / C = 844 000 / 10<sup>9</sup> ≈ 0,084 %</span>.</p>
+<p>L'espace restant (≈ 999 Mo) sert au <strong>programme</strong> de la raquette (gestion des menus, calcul des trajectoires et du suivi), aux paramètres de réglage et d'alignement, aux objets ajoutés par l'utilisateur et aux mises à jour.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Algorigramme de réglage</h3><div class="dem"><p>Compléter l'algorigramme DR1 du réglage du clavier et de l'écran.</p></div><div class="corr"><ol>
+<li>Rectangle 2 : « Utiliser les touches de défilement pour sélectionner <em>LED Backlight</em>, puis les flèches Gauche et Droite pour régler l'intensité du rétroéclairage du <strong>clavier</strong> ».</li>
+<li>Rectangle 3 : « Utiliser les touches de défilement pour sélectionner <em>LCD Backlight</em>, puis les flèches Gauche et Droite pour régler l'intensité du rétroéclairage de l'<strong>écran</strong> ».</li>
+<li>Losange : « La touche ESC est-elle actionnée ? » ; NON → retour au réglage du contraste ; OUI → « Fin du réglage ».</li>
+</ol></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Autonomie annoncée par le constructeur</h3><div class="dem"><p>Donner la capacité de la batterie et vérifier si elle permet 3 nuits de 6 h avec une consommation de 2 A.</p></div><div class="corr"><p>Capacité de la batterie (bdd) : <span class="res">Q<sub>bat</sub> = 12 Ah</span> sous 12 V.</p>
+<p>Charge nécessaire : <span class="fx">Q = I · t = 2 × (3 × 6) = 2 × 18 = 36 Ah</span>.</p>
+<p><span class="fx">36 Ah > 12 Ah</span> : <span class="res">capacité insuffisante</span> pour 3 nuits. Avec 2 A, l'autonomie ne serait que <span class="fx">t = Q<sub>bat</sub> / I = 12 / 2 = 6 h</span>, soit une seule nuit.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Courant moyen mesuré</h3><div class="dem"><p>Calculer le courant moyen consommé d'après les mesures et justifier le choix de la batterie.</p></div><div class="corr"><p>Un cycle dure <span class="fx">T = 3,5 + 15 = 18,5 min</span> : 3,5 min à 638 mA puis 15 min à 212 mA.</p>
+<p>Courant moyen : <span class="fx">I<sub>moy</sub> = (I<sub>1</sub> · t<sub>1</sub> + I<sub>2</sub> · t<sub>2</sub>) / (t<sub>1</sub> + t<sub>2</sub>) = (638 × 3,5 + 212 × 15) / 18,5 = (2 233 + 3 180) / 18,5 ≈ 293 mA</span>.</p>
+<p><span class="res">I<sub>moy</sub> ≈ 293 mA ≈ 0,29 A</span></p>
+<p>Charge pour 3 nuits de 6 h : <span class="fx">Q = I<sub>moy</sub> · t = 0,293 × 18 ≈ 5,3 Ah</span>.</p>
+<p><span class="fx">5,3 Ah < 12 Ah</span> : la batterie convient, avec une marge (<span class="fx">12 / 5,3 ≈ 2,3</span> fois la charge nécessaire) qui tient compte du froid et du vieillissement. La valeur de 2 A annoncée était bien surévaluée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure sur la capacité à offrir des nuits d'observation pour toutes les déclinaisons et ascensions.</p></div><div class="corr"><p>La raquette stocke largement tous les objets (moins de 0,1 % de la mémoire), le moteur atteint la vitesse rapide (524 tr·min<sup>−1</sup> < 560 tr·min<sup>−1</sup>) et la batterie assure 3 nuits (5,3 Ah < 12 Ah). <span class="res">L'ensemble raquette et monture convient</span>. Seul point faible : à vitesse rapide, l'arrêt fait dépasser l'astre (1,37° > 1°) ; il faut ralentir avant d'arriver sur l'objet ou utiliser le pointage automatique.</p></div></section>
+
+</main>
+</body>
+</html>

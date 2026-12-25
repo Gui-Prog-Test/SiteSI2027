@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 40 – Grand Éléphant des Machines de l'île</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 40 de Première sciences de l'ingénieur (Grand Éléphant des Machines de l'île) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 40 – Grand Éléphant des Machines de l'île</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03662-sujet40.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-40">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : patte avant et autonomie</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Liaison épaule</h3><div class="dem"><p>Indiquer le nom de la liaison entre les pièces 1 et 2 et sa ou ses mobilités.</p></div><div class="corr"><p><span class="res">Liaison pivot d'axe (O, z)</span> : une seule mobilité, la rotation R<sub>z</sub> autour de l'axe (O, z).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Couple maximal</h3><div class="dem"><p>Expliquer pourquoi le couple est maximal à t = 5 s et donner sa valeur.</p></div><div class="corr"><p>Le couple moteur en O équilibre surtout le moment du poids de la patte : <span class="fx">C = Σ m<sub>i</sub> · g · d<sub>i</sub></span>, où d<sub>i</sub> est la distance horizontale entre O et G<sub>i</sub>.</p>
+<p>À t = 0, la patte est verticale : G2, G3 et G4 sont presque à l'aplomb de O et les bras de levier sont quasi nuls. À t = 5 s, la patte est inclinée au maximum (45°) : les bras de levier <span class="fx">d = OG · sin 45°</span> sont les plus grands. Ensuite, la patte revient.</p>
+<p><span class="res">C<sub>max</sub> ≈ 5 020 N·m</span> à t = 5 s.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Choix du moto-réducteur hydraulique</h3><div class="dem"><p>Indiquer si le moto-réducteur est adapté en couple et en vitesse, et justifier.</p></div><div class="corr"><p>Couple : <span class="fx">5 020 N·m < 6 675 N·m</span> ✓, avec une marge de <span class="fx">(6 675 − 5 020) / 6 675 ≈ 25 %</span>.</p>
+<p>Vitesse : 45° en 5 s.</p>
+<p><span class="fx">N = (45/360) / 5 × 60 = 1,5 tr·min<sup>−1</sup> ≪ 140 tr·min<sup>−1</sup></span> ✓</p>
+<p><span class="res">Le moto-réducteur est adapté</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Vitesse sur les phases 1 et 3</h3><div class="dem"><p>Vérifier que l'éléphant avance bien à 3 km·h<sup>−1</sup> pendant les phases 1 et 3.</p></div><div class="corr"><p>La figure 8 donne : phase 1 de 0 à 3 min (I = 50 A), phase 2 de 3 à 23 min (I = 15 A), phase 3 de 23 à 24 min (I = 50 A).</p>
+<p><span class="res"><span class="fx">V = d / t</span></span></p>
+<p>Phase 1 : <span class="fx">V = 150 / 180 ≈ 0,833 m·s<sup>−1</sup> = 3 km·h<sup>−1</sup></span> ✓</p>
+<p>Phase 3 : <span class="fx">V = 50 / 60 ≈ 0,833 m·s<sup>−1</sup> = 3 km·h<sup>−1</sup></span> ✓</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Quantité d'électricité sous les Nefs</h3><div class="dem"><p>Calculer la quantité d'électricité consommée sous les Nefs, en A·h.</p></div><div class="corr"><p><span class="res"><span class="fx">Q = Σ I<sub>k</sub> · Δt<sub>k</sub></span></span></p>
+<p><span class="fx">Q = 50 × 4/60 + 15 × 20/60 = 3,33 + 5,00 ≈ 8,33 A·h</span> → <span class="res">Q ≈ 8,3 A·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Autonomie journalière</h3><div class="dem"><p>Indiquer si la capacité des batteries suffit pour une journée (4 parcours et état « réveillé »), et justifier.</p></div><div class="corr"><p>4 parcours : <span class="fx">Q<sub>1</sub> = 4 × 8,33 ≈ 33,3 A·h</span>.</p>
+<p>5 h à l'arrêt en état réveillé : <span class="fx">Q<sub>2</sub> = 15 × 5 = 75 A·h</span>.</p>
+<p><span class="fx">Q<sub>jour</sub> = 33,3 + 75 ≈ 108,3 A·h</span></p>
+<p><span class="fx">108,3 A·h < 144 A·h</span>, soit environ 75 % de la capacité : <span class="res">les batteries suffisent</span>, avec une marge d'environ 36 A·h.</p></div></section>
+
+<h2>Partie II – Commande : contrôle de la vitesse des roues</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Impulsions par seconde</h3><div class="dem"><p>Déterminer le nombre d'impulsions N<sub>imp</sub> délivrées par le capteur en une seconde à 3 km·h<sup>−1</sup>.</p></div><div class="corr"><p><span class="fx">n<sub>roue</sub> = 11,37 / 60 ≈ 0,1895 tr·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">N<sub>imp</sub> = 360 · n<sub>roue</sub></span></span></p>
+<p><span class="fx">N<sub>imp</sub> = 360 × 0,1895 ≈ 68,2</span> → <span class="res">N<sub>imp</sub> ≈ 68 impulsions par seconde</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Impulsions pour 150 m</h3><div class="dem"><p>Déterminer le nombre d'impulsions N<sub>valeurFinale</sub> à la fin d'un déplacement de 150 m en ligne droite.</p></div><div class="corr"><p><span class="fx">n<sub>tours</sub> = d / (π · D) = 150 / (π × 1,4) ≈ 34,1 tours</span></p>
+<p><span class="fx">N<sub>valeurFinale</sub> = 34,1 × 360 ≈ 12 278</span> → <span class="res">N<sub>valeurFinale</sub> ≈ 12 280 impulsions</span></p>
+<p>Vérification : 180 s × 68,2 imp/s ≈ 12 276 ✓.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Bornes ±5 %</h3><div class="dem"><p>Déterminer le nombre d'impulsions par seconde à 3 km·h<sup>−1</sup> +5 % et à 3 km·h<sup>−1</sup> −5 %.</p></div><div class="corr"><p><span class="fx">N<sub>imp+5%</sub> = 1,05 × 68,2 ≈ 71,6</span> → <span class="res">≈ 72 imp·s<sup>−1</sup></span></p>
+<p><span class="fx">N<sub>imp−5%</sub> = 0,95 × 68,2 ≈ 64,8</span> → <span class="res">≈ 65 imp·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Algorithme de contrôle</h3><div class="dem"><p>Compléter l'algorithme du DR1 qui contrôle la vitesse de la roue droite sur 150 m à 3 km·h<sup>−1</sup>.</p></div><div class="corr"><pre>Fd ← 44,7
+Nimp ← 68
+Nimp-5% ← 65
+Nimp+5% ← 72
+NvaleurFinale ← 12278
+CompteurAvance ← 0
+Début
+Répéter
+   attendre 1 s
+   CompteurAvance ← CompteurAvance + ComptageCapteurDroit()
+   CompteurDroit ← ComptageCapteurDroit()
+   RAZComptageCapteurDroit()
+   Si CompteurDroit &lt; Nimp-5%            # roue trop lente
+      alors écartD ← (Nimp − CompteurDroit) / Nimp
+            Fd ← Fd × (1 + écartD)
+   sinon Si CompteurDroit > Nimp+5%      # roue trop rapide
+            écartD ← (CompteurDroit − Nimp) / Nimp
+            Fd ← Fd × (1 − écartD)
+   FinSi
+Tant Que (CompteurAvance &lt; NvaleurFinale)</pre>
+<p>Exemple : la roue donne 62 impulsions, soit 9 % de moins que prévu. On a <span class="fx">écartD = (68 − 62) / 68 ≈ 0,088</span>, donc <span class="fx">Fd = 44,7 × 1,088 ≈ 48,6 Hz</span>.</p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 33 – Phare moto iZ-Night</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 33 de Première sciences de l'ingénieur (Phare moto iZ-Night) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 33 – Phare moto iZ-Night</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03655-sujet33.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-33">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : zone d'éclairement</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Champ visuel et vitesse</h3><div class="dem"><p>Tracer, sur le DR1, l'angle du champ visuel en fonction de la vitesse, puis en déduire l'intérêt du kit en ligne droite.</p></div><div class="corr"><table>
+<tr><th>Vitesse (km·h<sup>−1</sup>)</th><th>0</th><th>40</th><th>70</th><th>100</th><th>130</th></tr>
+<tr><td>Champ visuel (°)</td><td>120</td><td>100</td><td>75</td><td>45</td><td>30</td></tr>
+</table>
+<p>La courbe est décroissante et presque linéaire : le champ perd environ <span class="fx">(120 − 30) / 130 ≈ 0,7°</span> par km·h<sup>−1</sup>.</p>
+<p>En ligne droite, la moto ne s'incline pas, donc le kit iZ-Night n'oriente aucun faisceau sur le côté. À vitesse élevée, le pilote ne regarde de toute façon que la zone centrale, déjà éclairée par le phare principal. <span class="res">L'intérêt du kit en ligne droite est faible</span> : il peut seulement mieux éclairer les bas-côtés, là où un piéton ou un véhicule pourrait surgir.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Angles d'éclairage en virage</h3><div class="dem"><p>Représenter, sur le DR2, l'angle d'éclairage d'un phare classique et celui du module droit d'iZ-Night (lacet de 0 à 45°).</p></div><div class="corr"><p>Le phare classique éclaire un faisceau de 5 m de large à 15 m devant la moto (figure 3) :</p>
+<p><span class="fx">β/2 = arctan(2,5 / 15) ≈ 9,5°</span> → <span class="res">β ≈ 19°</span>, centré sur l'axe de la moto (zone bleue).</p>
+<p>Le module droit d'iZ-Night couvre de 0 à 45° vers l'intérieur du virage, à partir de l'axe de la moto (zone verte). Le regard du pilote est à 50° de cet axe.</p>
+<p>La zone verte va donc jusqu'à <span class="res">5° du regard du pilote</span>, alors que le phare classique s'arrête à environ 9,5°, soit à ≈ 40° du regard.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Intérêt en virage</h3><div class="dem"><p>En déduire l'intérêt du kit iZ-Night dans un virage.</p></div><div class="corr"><p>En virage, le phare classique éclaire tout droit, vers l'extérieur du virage, et non la zone que regarde le pilote. Le module iZ-Night oriente l'éclairage jusqu'à 45° vers l'intérieur et couvre presque la direction du regard. <span class="res">Le kit est très utile en virage</span> : il éclaire la trajectoire réelle.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Identification des modèles isolux</h3><div class="dem"><p>Indiquer, pour chaque modèle isolux, le scénario étudié.</p></div><div class="corr"><ul>
+<li><span class="res">Modèle 1 → scénario 1</span> : phare principal seul (1 650 lm). Zone éclairée réduite et peu intense devant la moto.</li>
+<li><span class="res">Modèle 2 → scénario 2</span> : phare latéral droit seul (7 500 lm). La zone s'étend davantage, notamment vers le côté.</li>
+<li><span class="res">Modèle 3 → scénario 3</span> : les deux phares (9 150 lm). La zone est la plus large et la plus uniforme ; elle couvre la largeur de la route, de la ligne médiane à l'accotement.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Conclusion sur l'éclairement</h3><div class="dem"><p>Conclure sur l'utilité du kit au regard des modèles d'éclairement.</p></div><div class="corr"><p>Avec le kit, le flux total passe de 1 650 lm à <span class="fx">1 650 + 7 500 = 9 150 lm</span>, soit environ 5,5 fois plus. Les isolux montrent une zone éclairée plus large, qui atteint l'accotement droit. <span class="res">Le kit iZ-Night améliore nettement la détection d'un danger latéral</span>.</p></div></section>
+
+<h2>Partie II – Commande : mesure de l'angle de roulis</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Lecture de la figure 8</h3><div class="dem"><p>Indiquer la nature des virages et les angles de roulis extrêmes de la figure 8, puis les comparer au cahier des charges (±45°).</p></div><div class="corr"><p>On reprend la convention du tableau des conditions du sujet jumeau (sujet 34) : un roulis positif correspond à une inclinaison à gauche.</p>
+<ul>
+<li>t ≈ 5 à 15 s : ≈ +8°, léger virage à gauche.</li>
+<li>t ≈ 30 à 60 s : minimum ≈ <span class="res">−22°</span>, virage à droite.</li>
+<li>t ≈ 80 à 105 s : maximum ≈ <span class="res">+35°</span>, virage à gauche.</li>
+</ul>
+<p><span class="fx">|−22°|</span> et <span class="fx">35°</span> sont inférieurs à 45° : les inclinaisons restent <span class="res">dans la plage du cahier des charges</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Résolution de la mesure</h3><div class="dem"><p>Donner la résolution due à la numérisation, puis conclure sur la capacité du système à suivre les mouvements de la moto.</p></div><div class="corr"><p><span class="res"><span class="fx">r = 360° / 2<sup>8</sup></span></span></p>
+<p><span class="fx">r = 360 / 256 ≈ 1,41°</span> → <span class="res">r ≈ 1,4°</span></p>
+<p><span class="fx">1,4° < 2,5°</span> : la résolution est suffisante. Sur la plage ±45°, on dispose d'environ 64 niveaux. <span class="res">Le système peut suivre les mouvements de la moto</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Analyse des mesures brutes du gyroscope</h3><div class="dem"><p>Analyser les valeurs brutes de la figure 9 (moto verticale et fixe), puis proposer un protocole de correction.</p></div><div class="corr"><p>La moto est immobile, donc la vitesse angulaire réelle est nulle. Le gyroscope indique pourtant environ <span class="res">−3,8 °/s</span>, avec un bruit d'environ ±0,3 °/s.</p>
+<p>C'est un <strong>décalage (offset)</strong>. Une fois intégré, il produit une dérive de l'angle d'environ 3,8° par seconde, soit plus de 200° en une minute : inacceptable.</p>
+<p>Protocole de correction :</p>
+<ul>
+<li>moto verticale et immobile, acquérir N mesures, par exemple 2 000 ;</li>
+<li>calculer leur moyenne, qui donne l'offset ;</li>
+<li>soustraire cet offset à chaque mesure ultérieure ;</li>
+<li>filtrer le bruit, par exemple par une moyenne glissante.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Algorithme de calibrage</h3><div class="dem"><p>Compléter l'algorithme de calibrage du DR3.</p></div><div class="corr"><pre>Compteur ← 0
+Val_moy ← 0
+répéter
+   Lire Gyro_X
+   Val_moy ← Val_moy + Gyro_X
+   Compteur ← Compteur + 1
+jusqu'à Compteur = 2000
+Val_moy ← Val_moy / 2000
+Offset_X ← Val_moy</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Accéléromètre seul</h3><div class="dem"><p>Commenter la figure 11 et conclure sur l'utilisation de l'accéléromètre seul.</p></div><div class="corr"><p>À l'arrêt (figure 10), l'accéléromètre donne une courbe propre, de +37° à −39°. Moteur en marche (figure 11), la tendance est la même, mais un bruit d'environ ±8 à 10° s'y ajoute, dû aux vibrations du moteur.</p>
+<p>Ce bruit est bien plus grand que la résolution souhaitée (2,5°). <span class="res">L'accéléromètre seul ne convient pas</span> : la matrice de LED « tremblerait ».</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Fusion des deux capteurs</h3><div class="dem"><p>Compléter l'algorithme du DR4, puis conclure sur les avantages et inconvénients de chaque capteur et l'intérêt de les coupler.</p></div><div class="corr"><pre>Lire angle_roulis_gyro
+Lire angle_roulis_acc
+angle_roulis ← 0,8 × angle_roulis_gyro + 0,2 × angle_roulis_acc</pre>
+<table>
+<tr><th>Capteur</th><th>Avantage</th><th>Inconvénient</th></tr>
+<tr><td>Gyroscope</td><td>peu sensible aux vibrations, réponse rapide et lisse</td><td>dérive dans le temps (offset intégré)</td></tr>
+<tr><td>Accéléromètre</td><td>pas de dérive : référence absolue (la gravité)</td><td>très bruité par les vibrations</td></tr>
+</table>
+<p>Le couplage, appelé <strong>filtre complémentaire</strong>, garde la stabilité à court terme du gyroscope (80 %). L'accéléromètre (20 %) corrige en permanence la dérive. <span class="res">On obtient un angle à la fois stable et juste</span>.</p></div></section>
+
+</main>
+</body>
+</html>

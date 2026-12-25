@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot Jupiter (Nouvelle-Calédonie — novembre 2019)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot Jupiter, Nouvelle-Calédonie — novembre 2019. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Nouvelle-Calédonie — novembre 2019</div>
+<h1>Robot Jupiter</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2019-nouvelle-caledonie.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie 2 – Performances en traction</h2>
+
+<section class="q"><h3><span class="num">Question Q1</span>Remplacer quatre pompiers</h3><div class="dem"><p>Déterminer si le robot Jupiter version 1 peut remplacer au moins quatre pompiers pour tracter le tuyau.</p></div><div class="corr"><p>Un pompier debout, qui tire avec tout le corps, ne doit pas dépasser 225 N (figure 1).</p>
+<p><span class="res"><span class="fx">F<sub>4 pompiers</sub> = 4·F<sub>pompier</sub></span></span> <span class="nw">→ <span class="fx">F = 4 × 225 = 900 N</span></span></p>
+<p>Le robot cale à 793 N en moyenne : <span class="fx">793 N &lt; 900 N</span>. <span class="res">La version 1 ne remplace pas quatre pompiers.</span></p></div></section>
+
+<h2>Partie 3 – Longueur maximale de tuyau</h2>
+
+<section class="q"><h3><span class="num">Question Q2</span>Chute de pression admissible</h3><div class="dem"><p>Déterminer la chute de pression maximale admissible Δp entre l'entrée et la sortie du tuyau, en bars puis en pascals.</p></div><div class="corr"><p>Pour un tuyau de 70 mm, la pompe délivre 50 bars (figure 3). La lance exige au moins 7 bars.</p>
+<p><span class="res"><span class="fx">Δp = P<sub>A</sub> − P<sub>B</sub></span></span> <span class="nw">→ <span class="fx">Δp = 50 − 7 = 43 bar</span></span></p>
+<p><span class="fx">1 bar = 10<sup>5</sup> Pa</span> → <span class="res">Δp = 4,3·10<sup>6</sup> Pa</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q3</span>Expression de la longueur maximale</h3><div class="dem"><p>Écrire les relations entre V<sub>A</sub> et V<sub>B</sub>, puis entre Z<sub>A</sub> et Z<sub>B</sub>. En déduire, avec le théorème de Bernoulli généralisé, l'expression de la longueur maximale du tuyau en fonction de Δp.</p></div><div class="corr"><ul>
+<li>Le débit et la section sont constants : <span class="fx">V = Q / S</span>, donc <span class="res">V<sub>A</sub> = V<sub>B</sub></span>.</li>
+<li>Le tuyau est posé sur un sol horizontal : <span class="res">Z<sub>A</sub> = Z<sub>B</sub></span>.</li>
+</ul>
+<p>Les deux premiers termes de l'équation s'annulent. Avec <span class="fx">P<sub>B</sub> − P<sub>A</sub> = −Δp</span>, il reste :</p>
+<p><span class="fx">−Δp = −(8·ξ·ρ<sub>eau</sub>·L·Q²) / (π²·D<sub>i</sub><sup>5</sup>)</span></p>
+<p><span class="res"><span class="fx">L<sub>max</sub> = Δp·π²·D<sub>i</sub><sup>5</sup> / (8·ξ·ρ<sub>eau</sub>·Q²)</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q4</span>Longueur maximale hydraulique</h3><div class="dem"><p>Calculer la longueur maximale du tuyau et conclure sur le rayon d'action du cahier des charges.</p></div><div class="corr"><p>Diamètre intérieur : <span class="fx">D<sub>i</sub> = D<sub>e</sub> − 2·e = 70 − 2 × 2,5 = 65 mm = 0,065 m</span>.</p>
+<p><span class="fx">L<sub>max</sub> = 4,3·10<sup>6</sup> × π² × 0,065<sup>5</sup> / (8 × 0,007 × 1 000 × 0,05²) = 49,2 / 0,14 ≈ 352 m</span></p>
+<p><span class="fx">352 m > 300 m</span> : <span class="res">les pertes de charge ne limitent pas le rayon d'action de 300 m.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q5</span>Sollicitation et section</h3><div class="dem"><p>Indiquer la sollicitation subie par le tuyau quand le robot avance en ligne droite, puis calculer sa section.</p></div><div class="corr"><p>Le robot tire le tuyau dans son axe : <span class="res">c'est de la traction</span>.</p>
+<p>La section résistante est une couronne : <span class="res"><span class="fx">S = π·(D<sub>e</sub>² − D<sub>i</sub>²) / 4</span></span> <span class="nw">→ <span class="fx">S = π × (70² − 65²) / 4 = π × 675 / 4 ≈ 530 mm²</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q6</span>Effort maximal admissible</h3><div class="dem"><p>Déterminer l'effort maximal que peut supporter le tuyau.</p></div><div class="corr"><p>Condition de résistance : <span class="fx">σ = F / S ≤ R<sub>e</sub> / s</span>.</p>
+<p><span class="res"><span class="fx">F<sub>max</sub> = S·R<sub>e</sub> / s</span></span> <span class="nw">→ <span class="fx">F<sub>max</sub> = 530 × 36,5 / 2 ≈ 9 670 N</span></span> (mm² × MPa = N)</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q7</span>Actions extérieures sur le tuyau</h3><div class="dem"><p>Représenter sur le DR1 les actions mécaniques extérieures sur S = {tuyau + eau}.</p></div><div class="corr"><ul>
+<li><b>Poids</b> P⃗ en G, vertical vers le bas.</li>
+<li><b>Action du sol</b>, répartie. Sa composante normale N⃗ est vers le haut. Sa composante tangentielle T⃗ s'oppose au glissement : elle est dirigée vers l'arrière, à l'opposé du déplacement.</li>
+<li><b>Action du robot</b> F⃗<sub>robot→tuyau</sub>, horizontale, dans le sens du déplacement.</li>
+<li><b>Action du camion</b> F⃗<sub>camion→tuyau</sub>, horizontale vers l'arrière, négligée par la suite.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q8</span>Poids du tuyau rempli</h3><div class="dem"><p>Établir l'expression littérale de la résultante de pesanteur sur le tuyau rempli d'eau.</p></div><div class="corr"><p>Masse du tuyau vide : <span class="fx">m<sub>l</sub>·L</span>. Masse de l'eau : <span class="fx">ρ<sub>eau</sub>·(π·D<sub>i</sub>²/4)·L</span>.</p>
+<p><span class="res"><span class="fx">P = g·L·(m<sub>l</sub> + ρ<sub>eau</sub>·π·D<sub>i</sub>²/4)</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q9</span>Théorème de la résultante dynamique</h3><div class="dem"><p>Appliquer le théorème de la résultante dynamique à S, en projection sur x⃗ et y⃗.</p></div><div class="corr"><p>Le tuyau glisse à vitesse constante, donc <span class="fx">ΣF⃗<sub>ext</sub> = m·a⃗ = 0⃗</span>. On néglige l'effort du camion.</p>
+<ul>
+<li>Sur x⃗ : <span class="res"><span class="fx">F<sub>robot→tuyau</sub> − T<sub>sol→tuyau</sub> = 0</span></span></li>
+<li>Sur y⃗ : <span class="res"><span class="fx">N<sub>sol→tuyau</sub> − P = 0</span></span></li>
+</ul>
+<p>Le tuyau glisse, donc la loi de Coulomb s'applique : <span class="fx">T = f·N</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q10</span>Longueur maximale mécanique</h3><div class="dem"><p>Calculer la longueur maximale du tuyau pour qu'il résiste mécaniquement, puis conclure sur le rayon d'action.</p></div><div class="corr"><p>On combine les relations : <span class="fx">F<sub>robot</sub> = T = f·N = f·P = f·g·L·(m<sub>l</sub> + ρ<sub>eau</sub>·π·D<sub>i</sub>²/4)</span>.</p>
+<p><span class="res"><span class="fx">L<sub>max</sub> = F<sub>max</sub> / (f·g·(m<sub>l</sub> + ρ<sub>eau</sub>·π·D<sub>i</sub>²/4))</span></span></p>
+<p>Masse linéique : <span class="fx">m<sub>l</sub> + ρ·π·D<sub>i</sub>²/4 = 0,4 + 1 000 × π × 0,065² / 4 = 0,4 + 3,32 = 3,72 kg·m<sup>−1</sup></span></p>
+<p><span class="fx">L<sub>max</sub> = 9 670 / (0,3 × 9,81 × 3,72) = 9 670 / 10,9 ≈ 884 m</span></p>
+<p><span class="fx">884 m > 300 m</span> : <span class="res">la résistance du tuyau ne limite pas le rayon d'action.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q11</span>Résistance des raccords</h3><div class="dem"><p>Déterminer si tous les matériaux possibles résistent aux sollicitations envisagées.</p></div><div class="corr"><p>Contrainte maximale simulée (figure 4) : <span class="fx">σ<sub>max</sub> ≈ 96,1 MPa</span>.</p>
+<p>Condition : <span class="res"><span class="fx">σ<sub>max</sub> ≤ R<sub>e</sub> / s</span></span>. Le matériau le moins résistant est le bronze (R<sub>e</sub> = 206 MPa) : <span class="fx">206 / 2 = 103 MPa</span>.</p>
+<p><span class="fx">96,1 MPa ≤ 103 MPa</span>, et l'aluminium (135 MPa) et l'inox (175 MPa) ont une marge plus grande : <span class="res">les trois matériaux conviennent</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q12</span>Conclusion sur le tuyau</h3><div class="dem"><p>Conclure sur la capacité du tuyau actuel à équiper la version 2, au regard des contraintes hydrauliques et mécaniques.</p></div><div class="corr"><p>Les pertes de charge autorisent 352 m, la résistance du tuyau 884 m, et les raccords résistent tous à 300 m. <span class="res">Le tuyau actuel convient pour la version 2.</span> C'est la pression hydraulique qui limite le plus.</p></div></section>
+
+<h2>Partie 4 – Vitesse de déplacement</h2>
+
+<section class="q"><h3><span class="num">Question Q13</span>Chaîne d'énergie</h3><div class="dem"><p>Compléter la chaîne d'énergie du DR1 avec les composants et les grandeurs d'effort et de flux, en unités SI.</p></div><div class="corr"><table><tr><th>Bloc</th><th>Composant</th><th>Grandeurs en sortie (effort / flux)</th></tr>
+<tr><td>Alimenter</td><td>Batterie</td><td>tension U (V) / courant I (A)</td></tr>
+<tr><td>Distribuer</td><td>Hacheur</td><td>tension U (V) / courant I (A)</td></tr>
+<tr><td>Convertir</td><td>Moteur électrique</td><td>couple C (N·m) / vitesse ω (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Transmettre</td><td>Réducteur du moteur</td><td>couple (N·m) / vitesse (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Transmettre</td><td>Pignons-chaîne</td><td>couple (N·m) / vitesse (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Transmettre</td><td>Barbotin + chenille</td><td>force F (N) / vitesse V (m·s<sup>−1</sup>)</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question Q14</span>Pertes dans les chenilles</h3><div class="dem"><p>Déterminer la puissance dissipée par chaque modèle de chenille à 2,3 km·h<sup>−1</sup>, puis choisir le modèle.</p></div><div class="corr"><p>La puissance dissipée par la chenille est la différence entre l'essai avec chenille et l'essai 2, sans chenille : <span class="res"><span class="fx">P<sub>chenille</sub> = P<sub>essai</sub> − P<sub>essai 2</sub></span></span>.</p>
+<ul>
+<li>BETA : <span class="fx">312 − 36 = 276 W</span></li>
+<li>TECDRON : <span class="fx">189 − 36 = 153 W</span></li>
+</ul>
+<p><span class="res">On choisit TECDRON</span> : elle dissipe 45 % de puissance en moins.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q15</span>Pertes à 3,5 km·h<sup>−1</sup></h3><div class="dem"><p>Vérifier que la puissance dissipée par un ensemble pignons-chaîne + barbotin + chenille vaut 270 W à 3,5 km·h<sup>−1</sup>.</p></div><div class="corr"><p>À 2,3 km·h<sup>−1</sup>, on retire le moto-réducteur seul (essai 1) : <span class="fx">P = 189 − 12 = 177 W</span>.</p>
+<p>La puissance perdue est proportionnelle à la vitesse : <span class="res"><span class="fx">P<sub>transmission</sub> = P<sub>2,3</sub> × V<sub>2</sub> / V<sub>1</sub></span></span></p>
+<p><span class="fx">P<sub>transmission</sub> = 177 × 3,5 / 2,3 ≈ 269 W</span>, soit <span class="res">≈ 270 W</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q16</span>Puissance des deux moteurs</h3><div class="dem"><p>Exprimer T<sub>sol→robot</sub> en fonction de F<sub>tuyau→robot</sub>, F<sub>lance→robot</sub> et α, puis exprimer et calculer la puissance P<sub>2m</sub> des deux moto-réducteurs à 3,5 km·h<sup>−1</sup>.</p></div><div class="corr"><p>Le robot avance à vitesse constante : la somme des forces horizontales est nulle. L'effort de la lance est incliné de α, seule sa composante horizontale compte.</p>
+<p><span class="res"><span class="fx">T<sub>sol→robot</sub> = F<sub>tuyau→robot</sub> + F<sub>lance→robot</sub>·cos α</span></span> <span class="nw">→ <span class="fx">T = 3 000 + 1 400 × cos 35° ≈ 4 147 N</span></span></p>
+<p>Les moteurs fournissent la puissance d'avance et compensent les pertes des deux transmissions :</p>
+<p><span class="res"><span class="fx">P<sub>2m</sub> = T<sub>sol→robot</sub>·V<sub>av</sub> + 2·P<sub>transmission</sub></span></span></p>
+<p><span class="fx">V<sub>av</sub> = 3,5 / 3,6 ≈ 0,972 m·s<sup>−1</sup></span> <span class="nw">→ <span class="fx">P<sub>2m</sub> = 4 147 × 0,972 + 2 × 270 ≈ 4 032 + 540 ≈ 4 570 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q17</span>Choix du moteur</h3><div class="dem"><p>Choisir le moteur le mieux adapté.</p></div><div class="corr"><p>Puissance par moteur : <span class="fx">P<sub>m</sub> = P<sub>2m</sub> / 2 ≈ 2 290 W</span>.</p>
+<p>Le pack fournit 48 V, donc on regarde la colonne 48 V – 3 000 tr·min<sup>−1</sup>. Le V 88.38 (2,2 kW) est insuffisant. <span class="res">On choisit le V 88.57 (3,3 kW sous 48 V).</span></p></div></section>
+
+<h2>Partie 5 – Pack batteries</h2>
+
+<section class="q"><h3><span class="num">Question Q18</span>Paramètres des blocs 3 et 4</h3><div class="dem"><p>Proposer, à l'aide de la figure 5 et du DT2, les paramètres et leurs valeurs pour les blocs 3 et 4.</p></div><div class="corr"><ul>
+<li>Bloc 3, pignons-chaîne : <span class="res"><span class="fx">rapport = Z<sub>moteur</sub> / Z<sub>barbotin</sub> = 13 / 70 ≈ 0,186</span></span></li>
+<li>Bloc 4, barbotin-chenille : <span class="res"><span class="fx">rayon primitif = 160 / 2 = 80 mm</span></span>, qui convertit la rotation en translation.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q19</span>Écart mesure / simulation</h3><div class="dem"><p>Commenter l'écart entre le courant mesuré et le courant simulé (figure 10).</p></div><div class="corr"><p>Les deux courbes sont des droites <span class="res">parallèles</span> : même pente, ordonnées à l'origine différentes. L'écart est <span class="res">constant</span> quelle que soit la longueur de tuyau : le modèle sous-estime une perte indépendante de la charge.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q20</span>Paramètre à corriger</h3><div class="dem"><p>Déterminer le paramètre du modèle à modifier pour annuler l'écart.</p></div><div class="corr"><p>Le couple est proportionnel au courant (<span class="fx">C = k·I</span>). Un écart de courant constant correspond donc à un écart de couple constant. Il faut augmenter le <span class="res">couple résistant constant (frottement sec) de la transmission</span>, en le doublant environ, pour passer d'environ 3,5 A à 7 A à vide.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q21</span>Énergie et capacité de la mission</h3><div class="dem"><p>Calculer l'énergie consommée par un moteur à l'aller, l'énergie totale de la mission, puis la capacité minimale du pack sous 48 V.</p></div><div class="corr"><p>Figure 11 : la puissance décroît de façon à peu près linéaire de 2 500 W à 0 sur 300 s (aire d'un triangle), en plus d'un fond constant de 250 W.</p>
+<p><span class="res"><span class="fx">E<sub>aller, 1 moteur</sub> = ½·P<sub>max</sub>·t + P<sub>0</sub>·t</span></span> <span class="nw">→ <span class="fx">E = ½ × 2 500 × 300 + 250 × 300 = 375 000 + 75 000 = 450 000 J</span></span></p>
+<p><span class="fx">E = 450 000 / 3 600 = 125 W·h</span></p>
+<p>Deux moteurs, à l'aller et au retour, plus la lance :</p>
+<p><span class="res"><span class="fx">E<sub>mission</sub> = 2 × 2 × E<sub>aller, 1 moteur</sub> + E<sub>lance</sub></span></span> <span class="nw">→ <span class="fx">E<sub>mission</sub> = 4 × 125 + 216 = 716 W·h</span></span></p>
+<p><span class="res"><span class="fx">Q = E / U</span></span> <span class="nw">→ <span class="fx">Q = 716 / 48 ≈ 14,9 A·h</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q22</span>Constitution du pack</h3><div class="dem"><p>Indiquer comment associer les batteries, en déterminer le nombre, vérifier le courant maximal, puis conclure sur l'autonomie de 2 h.</p></div><div class="corr"><p>Pour additionner les tensions, il faut les associer <span class="res">en série</span> : <span class="fx">n = U<sub>pack</sub> / U<sub>cellule</sub> = 48 / 3,3 ≈ 14,5</span>, donc <span class="res">15 batteries</span>, soit 49,5 V nominal.</p>
+<p>En série, la capacité du pack est celle d'une cellule : 40 A·h, ce qui est bien supérieur à 14,9 A·h. Énergie du pack : <span class="fx">15 × 3,3 × 40 = 1 980 W·h</span>, soit environ 2,7 fois le besoin.</p>
+<p>Courant : la figure 11 donne au plus environ 60 A par moteur, uniquement au démarrage. Le pic total (≈ 120 A) reste dans les limites des cellules (120 A pendant 15 min, 400 A pendant 5 s) : <span class="res">le pack fournit le courant demandé</span>.</p>
+<p>La marge d'énergie (≈ 1 260 W·h) laisse du temps pour lutter contre le feu sur site : <span class="res">l'autonomie de 2 h est réaliste</span>.</p></div></section>
+
+<h2>Partie 6 – Niveau de charge</h2>
+
+<section class="q"><h3><span class="num">Question Q23</span>Pont diviseur</h3><div class="dem"><p>Vérifier que le pont diviseur de tension est adapté.</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>conv</sub> = U<sub>pack</sub> × R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span></span> = <span class="fx">U<sub>pack</sub> × 1 / 12</span></p>
+<p>Tension maximale du pack (figure 13) : environ 57,5 V, d'où <span class="fx">U<sub>conv</sub> = 57,5 / 12 ≈ 4,8 V</span>. Même à 60 V (15 × 4 V), on obtient 5 V.</p>
+<p><span class="fx">U<sub>conv</sub> ≤ 5 V</span> : <span class="res">le pont est adapté</span> au convertisseur alimenté en 5 V.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q24</span>Seuils de tension et valeurs de N</h3><div class="dem"><p>Indiquer sur le DR2 les seuils de U<sub>pack</sub> issus de la figure 13, puis déterminer U<sub>conv</sub> et N en décimal.</p></div><div class="corr"><p>Convertisseur 10 bits sous 5 V : <span class="res"><span class="fx">N = U<sub>conv</sub> × 1 023 / 5</span></span>.</p>
+<table><tr><th>Seuil</th><th>U<sub>pack</sub></th><th>U<sub>conv</sub> = U<sub>pack</sub>/12</th><th>N</th></tr>
+<tr><td>40 %</td><td>51 V</td><td>4,25 V</td><td><span class="res">870</span></td></tr>
+<tr><td>20 %</td><td>48,75 V</td><td>4,06 V</td><td><span class="res">831</span></td></tr></table>
+<p>Charge normale : N ≥ 870. Charge faible : 831 &lt; N &lt; 870. Batterie déchargée : N ≤ 831.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q25</span>Algorithme des voyants</h3><div class="dem"><p>Compléter l'algorithme de commande des voyants sur le DR2.</p></div><div class="corr"><pre>Début
+N ← acquérir la tension d'entrée
+SI N ≥ 870 ALORS
+    voyant_charge_normale ← 1 ; voyant_charge_faible ← 0 ; voyant_batterie_déchargée ← 0
+SINON SI N > 831 ALORS
+    voyant_charge_normale ← 0 ; voyant_charge_faible ← 1 ; voyant_batterie_déchargée ← 0
+SINON
+    voyant_charge_normale ← 0 ; voyant_charge_faible ← 0 ; voyant_batterie_déchargée ← 1
+FIN SI
+Fin</pre></div></section>
+
+<h2>Partie 7 – Synthèse</h2>
+
+<section class="q"><h3><span class="num">Question Q26</span>Respect du cahier des charges</h3><div class="dem"><p>Conclure sur le respect du cahier des charges de la version 2.</p></div><div class="corr"><ul>
+<li>Traction : la version 1 (793 N) ne remplace pas 4 pompiers (900 N). La version 2, avec ses moteurs plus puissants, doit l'assurer.</li>
+<li>Rayon d'action de 300 m : possible avec le même tuyau et les mêmes raccords (limites de 352 m et 884 m).</li>
+<li>Vitesse de 3,5 km·h<sup>−1</sup> : chenilles TECDRON et deux moteurs V 88.57 sous 48 V (≈ 4,6 kW au total).</li>
+<li>Autonomie : 15 cellules de 40 A·h en série, soit environ 1 980 W·h pour un besoin de 716 W·h hors intervention.</li>
+<li>Information de l'opérateur : trois voyants commandés par N (seuils 870 et 831).</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

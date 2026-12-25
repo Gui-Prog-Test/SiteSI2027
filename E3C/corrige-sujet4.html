@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 4 – Télescope Stellina</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 4 de Première sciences de l'ingénieur (Télescope Stellina) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 4 – Télescope Stellina</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03206-sujet4.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-4">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : précision du pointage</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Décalage maximal et angle α</h3><div class="dem"><p>Relever la valeur maximale de h qui respecte le critère de décalage, exprimer α en fonction de h et F, puis calculer α pour F = 400 mm.</p></div><div class="corr"><p>L'image de l'astre ne doit pas sortir de la cellule élémentaire (un pixel) sur laquelle elle est projetée : le décalage maximal est la taille d'une cellule, <span class="res">h<sub>max</sub> = 2,4 µm</span>.</p>
+<p>Dans le triangle rectangle formé par l'axe, le rayon passant par le centre de la lentille et le capteur (figure 3, d ≈ F) :</p>
+<p><span class="res"><span class="fx">tan α = h / F</span>, donc <span class="fx">α = arctan(h / F)</span></span></p>
+<p>Application numérique, unités cohérentes (h et F en mètres) : <span class="fx">h / F = 2,4 × 10<sup>−6</sup> / 0,400 = 6,0 × 10<sup>−6</sup></span>.</p>
+<p><span class="fx">α = arctan(6,0 × 10<sup>−6</sup>) ≈ 6,0 × 10<sup>−6</sup> rad</span> (petit angle).</p>
+<p>En degrés : <span class="fx">α = 6,0 × 10<sup>−6</sup> × 180 / π ≈ 3,4 × 10<sup>−4</sup> °</span>, soit <span class="res">α ≈ 0,00034°</span> (arrondi à 0,00035° pour la suite).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Rapports de réduction</h3><div class="dem"><p>Calculer les rapports de réduction r<sub>az</sub> et r<sub>al</sub>.</p></div><div class="corr"><p>Pour un système roue et vis sans fin : <span class="fx">r = ω<sub>roue</sub> / ω<sub>vis</sub> = n<sub>filets</sub> / Z<sub>roue</sub></span>.</p>
+<ul>
+<li>Chaîne azimutale : <span class="fx">r<sub>az</sub> = 1 / 200 = 0,005</span> → <span class="res">r<sub>az</sub> = 5 × 10<sup>−3</sup></span> ;</li>
+<li>Chaîne altitudinale : <span class="fx">r<sub>al</sub> = 1 / 130 ≈ 0,00769</span> → <span class="res">r<sub>al</sub> ≈ 7,69 × 10<sup>−3</sup></span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Pas angulaire moteur nécessaire</h3><div class="dem"><p>Calculer le pas angulaire maximal en sortie du moteur pour obtenir α = 0,00035° sur chaque chaîne, puis comparer au pas du moteur.</p></div><div class="corr"><p>L'angle de sortie vaut <span class="fx">θ<sub>sortie</sub> = r · θ<sub>moteur</sub></span>, donc le pas moteur maximal est <span class="fx">θ<sub>m,max</sub> = α / r</span>.</p>
+<ul>
+<li>Azimut : <span class="fx">θ<sub>m,az</sub> = 0,00035 / 0,005 = 0,07°</span> → <span class="res">0,07°</span> ;</li>
+<li>Altitude : <span class="fx">θ<sub>m,al</sub> = 0,00035 / (1/130) = 0,00035 × 130 = 0,0455°</span> → <span class="res">≈ 0,046°</span>.</li>
+</ul>
+<p>Pas du moteur (200 pas par tour) : <span class="fx">θ<sub>pas</sub> = 360° / 200 = 1,8°</span>.</p>
+<p><span class="fx">1,8° ≫ 0,07°</span> et <span class="fx">1,8° ≫ 0,046°</span> : en pas entiers, <span class="res">le moteur n'est pas assez fin</span> (il faudrait un pas environ <span class="fx">1,8 / 0,0455 ≈ 40</span> fois plus petit pour l'altitude).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Angle minimal en micro-pas</h3><div class="dem"><p>Calculer l'angle minimal de l'arbre moteur commandé en 256<sup>e</sup> de pas.</p></div><div class="corr"><p><span class="fx">θ<sub>µpas</sub> = θ<sub>pas</sub> / 256 = 1,8 / 256 ≈ 0,00703°</span>, soit <span class="res">θ<sub>µpas</sub> ≈ 7,03 × 10<sup>−3</sup> °</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Écart entre précision attendue et obtenue</h3><div class="dem"><p>Caractériser l'écart entre la précision demandée et celle obtenue, puis discuter de la capacité de la chaîne de pointage.</p></div><div class="corr"><p>Précision obtenue en sortie : <span class="fx">θ<sub>sortie</sub> = r · θ<sub>µpas</sub></span>.</p>
+<ul>
+<li>Azimut : <span class="fx">θ<sub>az</sub> = 0,005 × 0,00703 ≈ 3,5 × 10<sup>−5</sup> °</span> ;</li>
+<li>Altitude : <span class="fx">θ<sub>al</sub> = 0,00703 / 130 ≈ 5,4 × 10<sup>−5</sup> °</span>.</li>
+</ul>
+<p>Comparaison avec <span class="fx">α = 3,5 × 10<sup>−4</sup> °</span> :</p>
+<ul>
+<li>Azimut : <span class="fx">α / θ<sub>az</sub> = 3,5 × 10<sup>−4</sup> / 3,5 × 10<sup>−5</sup> ≈ 10</span> ;</li>
+<li>Altitude : <span class="fx">α / θ<sub>al</sub> = 3,5 × 10<sup>−4</sup> / 5,4 × 10<sup>−5</sup> ≈ 6,5</span>.</li>
+</ul>
+<p>La chaîne est <span class="res">6,5 à 10 fois plus précise que nécessaire</span> : grâce au micro-pas et au réducteur, le pointage permet un traitement de l'image satisfaisant. Il faut nuancer : les jeux de l'engrenage roue et vis, les déformations et la précision réelle du micro-pas (moins bonne que la théorie) réduisent cette marge.</p></div></section>
+
+<h2>Partie II – Transmission de l'image et mise au point automatique</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Taille d'une image brute</h3><div class="dem"><p>Calculer le poids en mégaoctets d'une image brute du capteur (3 096 × 2 080 pixels, 3 octets par pixel).</p></div><div class="corr"><p>Nombre de pixels : <span class="fx">N<sub>px</sub> = L × H = 3 096 × 2 080 = 6 439 680 pixels</span>.</p>
+<p>Taille : <span class="fx">T = N<sub>px</sub> × 3 = 6 439 680 × 3 = 19 319 040 octets</span>.</p>
+<p>Avec <span class="fx">1 Mo = 10<sup>6</sup> octets</span> : <span class="fx">T = 19 319 040 / 10<sup>6</sup> ≈ 19,3 Mo</span>, soit <span class="res">T ≈ 19,3 Mo</span> (ou <span class="fx">19 319 040 / 1 048 576 ≈ 18,4 Mio</span> si l'on compte en puissances de 2).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Durée d'envoi d'une image compressée</h3><div class="dem"><p>Déterminer le temps moyen d'envoi d'une image compressée de 3,5 Mo en Bluetooth 4.1 et en Wi-Fi 802.11n.</p></div><div class="corr"><p>Taille en bits : <span class="fx">T = 3,5 Mo × 8 = 3,5 × 10<sup>6</sup> × 8 = 28 × 10<sup>6</sup> bits = 28 Mbit</span>.</p>
+<p>Durée d'envoi : <span class="fx">t = T / D</span> (D : débit).</p>
+<ul>
+<li>Bluetooth 4.1, <span class="fx">D = 3 Mbit/s</span> : <span class="fx">t<sub>BT</sub> = 28 / 3 ≈ 9,3 s</span> → <span class="res">t<sub>BT</sub> ≈ 9,3 s</span> ;</li>
+<li>Wi-Fi 802.11n, <span class="fx">D = 40 Mbit/s</span> : <span class="fx">t<sub>WiFi</sub> = 28 / 40 = 0,7 s</span> → <span class="res">t<sub>WiFi</sub> = 0,7 s</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Choix du Wi-Fi et cahier des charges</h3><div class="dem"><p>Comparer les deux durées, justifier le choix du Wi-Fi et conclure sur le cahier des charges (image transmise en moins d'une seconde).</p></div><div class="corr"><p>Rapport des durées : <span class="fx">t<sub>BT</sub> / t<sub>WiFi</sub> = 9,3 / 0,7 ≈ 13</span> : le Wi-Fi est environ 13 fois plus rapide (et sa portée, 250 m, est bien supérieure aux 10 m du Bluetooth).</p>
+<ul>
+<li>Bluetooth : <span class="fx">9,3 s > 1 s</span> → exigence <strong>non respectée</strong> ;</li>
+<li>Wi-Fi : <span class="fx">0,7 s < 1 s</span> → exigence <strong>respectée</strong>.</li>
+</ul>
+<p>Le constructeur choisit le Wi-Fi : <span class="res">c'est la seule technologie qui respecte le cahier des charges</span>, avec une marge de <span class="fx">1 − 0,7 = 0,3 s</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Algorithme de mise au point</h3><div class="dem"><p>Compléter les lignes 13 et 14 de l'algorithme.</p></div><div class="corr"><p>Rappels : <span class="fx">avance(4)</span> et <span class="fx">recule(4)</span> déplacent le capteur de <span class="fx">4 / 10 = 0,4 mm</span>. Au début d'un tour, le capteur est en P1 ; on mesure m1, on avance en P2 (m2), on avance en P3 (m3), puis la ligne 12 ramène le capteur en P2.</p>
+<ul>
+<li><strong>Courbe montante</strong> (m1 &lt; m2 &lt; m3) : l'optimum est à une distance plus faible. D'après la figure 7, le nouveau P1 est l'ancien P1 décalé de −0,4 mm, soit <span class="fx">P2 − 0,4 − 0,4 = P2 − 0,8 mm</span> : il faut reculer de 0,8 mm, donc <span class="fx">recule(8)</span>.</li>
+<li><strong>Courbe descendante</strong> : le nouveau P1 est l'ancien P2, où se trouve déjà le capteur : aucune action.</li>
+<li><strong>Courbe en V</strong> : la boucle s'arrête, le capteur reste en P2, position optimale.</li>
+</ul>
+<pre>13. SI (m1 &lt; m2 ET m2 &lt; m3) ALORS      # courbe montante
+14.     recule(8)                       # nouveau P1 = ancien P1 − 0,4 mm</pre>
+<p>(La condition simplifiée <span class="fx">m3 &gt; m1</span> est aussi acceptée.)</p></div></section>
+
+</main>
+</body>
+</html>

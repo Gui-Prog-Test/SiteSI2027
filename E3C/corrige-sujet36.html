@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 36 – GOBLOX – collecteur de gobelets réutilisables</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 36 de Première sciences de l'ingénieur (GOBLOX – collecteur de gobelets réutilisables) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 36 – GOBLOX – collecteur de gobelets réutilisables</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03658-sujet36.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-36">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : basculement du support en moins de 0,7 s</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Vitesse angulaire moyenne</h3><div class="dem"><p>Déterminer la vitesse de rotation moyenne de l'ensemble « gobelet + support 4 » pour parcourir 56° en 0,7 s.</p></div><div class="corr"><p><span class="res"><span class="fx">ω<sub>moy</sub> = Δθ / Δt</span></span></p>
+<p><span class="fx">ω<sub>moy</sub> = 56 / 0,7 = 80 °·s<sup>−1</sup></span>, soit <span class="fx">80 × π / 180 ≈ 1,40 rad·s<sup>−1</sup></span> → <span class="res">ω<sub>moy</sub> ≈ 1,4 rad·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Temps d'inclinaison à 0,03 m/s</h3><div class="dem"><p>Déterminer, sur la figure 4, le temps d'inclinaison pour V<sub>C3/2</sub> = 0,03 m·s<sup>−1</sup>, puis conclure sur le cahier des charges.</p></div><div class="corr"><p>Sur la courbe à 0,03 m·s<sup>−1</sup>, 56° est atteint vers <span class="res">t ≈ 0,78 s</span> : on lit 51,5° à 0,7 s et 57,5° à 0,8 s.</p>
+<p><span class="fx">0,78 s > 0,7 s</span> : <span class="res">ce réglage ne respecte pas le cahier des charges</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Vitesse de tige convenable</h3><div class="dem"><p>Déterminer une valeur de V<sub>C3/2</sub> qui respecte le cahier des charges.</p></div><div class="corr"><p>Courbe à 0,035 m·s<sup>−1</sup> : 56° est atteint vers t ≈ 0,67 s (51,5° à 0,6 s, 58,5° à 0,7 s), donc moins de 0,7 s.</p>
+<p><span class="res">V<sub>C3/2</sub> = 0,035 m·s<sup>−1</sup></span> convient, avec une marge faible. Avec 0,04 m·s<sup>−1</sup>, la marge est plus large : t ≈ 0,57 s.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Vitesse de sortie de tige</h3><div class="dem"><p>Déterminer la vitesse de sortie de la tige à partir de la structure interne du vérin, puis conclure sur ses performances en vitesse.</p></div><div class="corr"><p><span class="fx">N<sub>vis</sub> = N<sub>mot</sub> · Z<sub>1</sub> / Z<sub>2</sub> = 2 800 × 15 / 70 = 600 tr·min<sup>−1</sup> = 10 tr·s<sup>−1</sup></span></p>
+<p>Un tour de vis fait avancer l'écrou d'un pas :</p>
+<p><span class="res"><span class="fx">V<sub>C3/2</sub> = N<sub>vis</sub> · p</span></span></p>
+<p><span class="fx">V<sub>C3/2</sub> = 10 × 3,5·10<sup>−3</sup> = 0,035 m·s<sup>−1</sup></span> → <span class="res">V<sub>C3/2</sub> = 0,035 m·s<sup>−1</sup></span></p>
+<p>Cette valeur est exactement celle qui permet un basculement en ≈ 0,67 s : <span class="res">le vérin convient en vitesse</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Effort et puissance du vérin</h3><div class="dem"><p>Proposer un protocole pour mesurer l'effort du vérin, puis calculer la puissance qu'il doit fournir (effort mesuré : 13 N).</p></div><div class="corr"><p>Protocole :</p>
+<ul>
+<li>désaccoupler le vérin ;</li>
+<li>accrocher un dynamomètre, ou un capteur de force, au point C, dans l'axe BC ;</li>
+<li>relever en continu l'effort nécessaire pour faire basculer lentement le support chargé d'un gobelet de 0 à 56° ;</li>
+<li>garder la valeur maximale.</li>
+</ul>
+<p>On peut aussi mesurer le courant absorbé par le moteur et en déduire l'effort.</p>
+<p><span class="res"><span class="fx">P<sub>vérin</sub> = F<sub>vérin</sub> · V<sub>C3/2</sub></span></span></p>
+<p><span class="fx">P<sub>vérin</sub> = 13 × 0,035 ≈ 0,46 W</span> → <span class="res">P<sub>vérin</sub> ≈ 0,46 W</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Choix du vérin M10</h3><div class="dem"><p>Conclure, avec la documentation du vérin (figure 7), sur sa capacité à répondre au cahier des charges en vitesse et en puissance.</p></div><div class="corr"><table>
+<tr><th>Critère</th><th>Besoin</th><th>Vérin M10</th></tr>
+<tr><td>Vitesse</td><td>0,035 m·s<sup>−1</sup></td><td>≤ 0,05 m·s<sup>−1</sup> ✓</td></tr>
+<tr><td>Effort</td><td>13 N</td><td>≤ 150 N ✓</td></tr>
+<tr><td>Puissance</td><td>0,46 W</td><td>≤ 20 W ✓</td></tr>
+</table>
+<p><span class="res">Le vérin électrique convient largement</span>.</p></div></section>
+
+<h2>Partie II – Commande : restitution de la consigne en 1 s</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Chronogrammes du rendeur de monnaie</h3><div class="dem"><p>Dessiner, sur le DR1, les chronogrammes du rendeur de monnaie lors d'une demande de restitution.</p></div><div class="corr"><ul>
+<li>Moteur : passe à 1 à l'appui de l'utilisateur, reste à 1 pendant un tour de plateau, puis repasse à 0 dès que le fin de course est de nouveau appuyé (fin de cycle).</li>
+<li>Capteur de fin de course : il vaut 1 au repos, car le plateau est en position initiale. Il passe à 0 peu après le démarrage, quand le galet quitte l'encoche, et reste à 0 pendant la rotation. Il revient à 1 après un tour, ce qui provoque l'arrêt du moteur.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Rapport de réduction, vitesse du plateau et impulsions</h3><div class="dem"><p>Calculer, à partir des simulations, le rapport de réduction, la vitesse du plateau et le nombre d'impulsions du codeur pour un tour.</p></div><div class="corr"><p>Relevés : <span class="fx">ω<sub>mot</sub> = 82,6 rad·s<sup>−1</sup></span> et <span class="fx">ω<sub>red</sub> = 6,28 rad·s<sup>−1</sup></span>.</p>
+<p><span class="res"><span class="fx">r = ω<sub>red</sub> / ω<sub>mot</sub></span></span></p>
+<p><span class="fx">r = 6,28 / 82,6 ≈ 0,076 ≈ 1/13,2</span> → <span class="res">r ≈ 1/13,2</span></p>
+<p>Vitesse du plateau : <span class="fx">6,28 rad·s<sup>−1</sup> = 1 tr·s<sup>−1</sup></span> → <span class="res">60 tr·min<sup>−1</sup></span>. Le mouvement dure de 0,2 s à 1,2 s, soit 1 s pour un tour.</p>
+<p>Pour un tour de plateau, le moteur fait <span class="fx">1 / r ≈ 13,15</span> tours.</p>
+<p><span class="fx">N<sub>imp</sub> = 13,15 × 100 ≈ 1 315 impulsions</span> → <span class="res">≈ 1 315 impulsions</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Algorithme de restitution</h3><div class="dem"><p>Recopier et compléter les lignes 7 à 18 de l'algorithme.</p></div><div class="corr"><pre>7.  # Début du programme
+8.  FAIRE A L'INFINI
+9.     Moteur_Arrêt
+10.    J ← Demande_Consigne
+11.    K ← 0
+12.    SI J = 1 ALORS
+13.       Moteur_Marche
+14.       TANT QUE K &lt; Nb_Impulsions_Max      # ≈ 1315
+15.          K ← Calcul_Impulsions()
+16.       FIN DE TANT QUE
+17.       Moteur_Arrêt
+18.    FIN SI</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Tension moyenne en MLI</h3><div class="dem"><p>Donner la tension moyenne pendant le ralentissement, puis la nouvelle vitesse du moteur.</p></div><div class="corr"><p><span class="fx">α = t<sub>on</sub> / T = 0,25 / 1 = 0,25</span></p>
+<p><span class="res"><span class="fx">U<sub>moy</sub> = α · U</span></span></p>
+<p><span class="fx">U<sub>moy</sub> = 0,25 × 12 = 3 V</span> → <span class="res">U<sub>moy</sub> = 3 V</span></p>
+<p>La vitesse est proportionnelle à la tension moyenne :</p>
+<p><span class="fx">ω' = α · ω<sub>mot</sub> = 0,25 × 82,6 ≈ 20,7 rad·s<sup>−1</sup></span> → <span class="res">ω' ≈ 20,7 rad·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Algorithme avec ralentissement</h3><div class="dem"><p>Recopier et compléter les lignes 13 à 22 du nouvel algorithme.</p></div><div class="corr"><pre>13. TANT QUE K &lt; 0,75 × Nb_Impulsions_Max    # ≈ 986 impulsions
+14.    K ← Calcul_Impulsions()
+15. FIN DE TANT QUE
+16. TANT QUE K &lt; Nb_Impulsions_Max
+17.    Moteur_Marche
+18.    Pause 0,25 ms
+19.    Moteur_Arrêt
+20.    Pause 0,75 ms
+21.    K ← Calcul_Impulsions()
+22. FIN DE TANT QUE</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion et proposition</h3><div class="dem"><p>Conclure sur l'exigence de restitution en moins d'1 s, puis proposer une modification qui la satisfasse.</p></div><div class="corr"><p>À pleine vitesse, le plateau fait 1 tr·s<sup>−1</sup>.</p>
+<ul>
+<li>75 % du tour à pleine vitesse : <span class="fx">t<sub>1</sub> = 0,75 / 1 = 0,75 s</span> ;</li>
+<li>25 % du tour à vitesse/4 : <span class="fx">t<sub>2</sub> = 0,25 / 0,25 = 1 s</span>.</li>
+</ul>
+<p><span class="fx">t = 0,75 + 1 = 1,75 s > 1 s</span> → <span class="res">l'exigence n'est plus respectée</span>. Elle ne l'était déjà que de justesse sans ralentissement : 1 s pile.</p>
+<p>Propositions :</p>
+<ul>
+<li>un plateau à <strong>deux encoches</strong>, qui rend une pièce par demi-tour : <span class="fx">0,375 + 0,5 = 0,875 s</span> ;</li>
+<li>ou un motoréducteur plus rapide ;</li>
+<li>ou un ralentissement plus tardif (à 90 %) et moins fort (α = 0,5) : <span class="fx">0,9 + 0,2 = 1,1 s</span>. Il faut alors aussi augmenter la vitesse nominale.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

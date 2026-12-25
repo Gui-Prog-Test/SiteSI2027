@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot humanoïde Reachy (Pollen Robotics) (Centres étrangers 2025 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot humanoïde Reachy (Pollen Robotics), Centres étrangers 2025 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2025 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Robot humanoïde Reachy (Pollen Robotics)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2025-centres-etrangers-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Mouvoir la tête avec naturel</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Interactivité de la tête</h3><div class="dem"><p>Citer trois éléments de la tête qui contribuent à l'interactivité.</p></div><div class="corr"><ul><li>Deux caméras qui figurent des yeux : reconnaissance faciale ou d'objets, téléopération en réalité virtuelle.</li>
+<li>Des antennes mobiles qui traduisent un état émotionnel.</li>
+<li>Le cou motorisé Orbita, dont les mouvements évoquent ceux d'un humain.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Accélération et fluidité (DR1)</h3><div class="dem"><p>Tracer φ̈<sub>tête</sub>(t) pour la loi ① et dire si chaque loi est fluide.</p></div><div class="corr"><p>La loi ① a un profil de vitesse trapézoïdal, avec ω<sub>max</sub> = 4,7 rad·s<sup>−1</sup>.</p>
+<p>De 0 à 0,3 s : <span class="res"><span class="fx">φ̈ = Δω / Δt = 4,7 / 0,3 ≈ 15,7 rad·s<sup>−2</sup></span></span></p>
+<p>De 0,3 à 0,6 s : ω est constante, donc <span class="fx">φ̈ = 0</span>.</p>
+<p>De 0,6 à 0,9 s : <span class="fx">φ̈ = −4,7 / 0,3 ≈ −15,7 rad·s<sup>−2</sup></span>.</p>
+<p>Contrôle : <span class="fx">Δφ = 4,7 × (0,9 − 0,3) = 2,82 rad ≈ 160°</span> (aire du trapèze).</p>
+<p>Loi ① : l'accélération fait des sauts à 0 ; 0,3 ; 0,6 et 0,9 s, donc <span class="res">le mouvement n'est pas fluide</span>. Loi ② : l'accélération varie sans discontinuité, donc <span class="res">le mouvement est fluide</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Frottements visqueux et secs</h3><div class="dem"><p>Montrer que k<sub>f</sub>/k = 0,001 A·s·rad<sup>−1</sup> et C<sub>sec</sub>/k = 0,04 A, puis en déduire k<sub>f</sub> et C<sub>sec</sub>.</p></div><div class="corr"><p>De <span class="fx">k·I<sub>m</sub> − k<sub>f</sub>·ω<sub>m</sub> − C<sub>sec</sub> = 0</span>, on tire <span class="res"><span class="fx">I<sub>m</sub> = (k<sub>f</sub>/k)·ω<sub>m</sub> + C<sub>sec</sub>/k</span></span>.</p>
+<p>On identifie avec la tendance <span class="fx">I<sub>m</sub> = 0,001·ω<sub>m</sub> + 0,04</span> : <span class="fx">k<sub>f</sub>/k = 0,001 A·s·rad<sup>−1</sup></span> et <span class="fx">C<sub>sec</sub>/k = 0,04 A</span>.</p>
+<p><span class="fx">k<sub>f</sub> = 0,001 × 0,4 = 4·10<sup>−4</sup> N·m·s·rad<sup>−1</sup></span></p>
+<p><span class="fx">C<sub>sec</sub> = 0,04 × 0,4 = 0,016 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Choix du réglage</h3><div class="dem"><p>Quel réglage satisfait les exigences 1.1.3 (précision) et 1.1.4 (sans oscillation) ?</p></div><div class="corr"><ul><li>Réglage 1 : l'erreur oscille, donc le réglage est rejeté.</li>
+<li>Réglage 3 : l'erreur finale dépasse 2°, donc le réglage est rejeté.</li>
+<li><b>Réglage 2</b> : l'erreur finale est inférieure à 2° et il n'y a pas d'oscillation, donc <span class="res">le réglage convient</span>.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Conclusion sur la tête</h3><div class="dem"><p>Conclure sur les exigences 1.1.2 à 1.1.4.</p></div><div class="corr"><p>La loi ② donne un mouvement fluide (1.1.2). Le réglage 2 donne un mouvement précis (1.1.3) et sans oscillation (1.1.4). <span class="res">La solution est validée.</span></p></div></section>
+
+<h2>Sous-partie 2 – Saisir et maintenir des objets</h2>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Chaîne de puissance de la pince (DR2)</h3><div class="dem"><p>Compléter les puissances, efforts et flux.</p></div><div class="corr"><p>Alimentation vers servomoteur : puissance électrique (effort U en V, flux I en A).</p>
+<p>Servomoteur vers pignon (1), puis pignon vers doigt (2) : puissance mécanique de rotation (effort C en N·m, flux ω en rad·s<sup>−1</sup>).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Débattement et ouverture</h3><div class="dem"><p>Montrer que α = 71° et h<sub>pince</sub> = 96,5 mm, puis conclure sur l'exigence 1.2.3 (au moins 90 mm).</p></div><div class="corr"><p>Engrenage pignon/secteur : <span class="res"><span class="fx">α = θ<sub>servo</sub> × d / D</span></span> <span class="nw">→ <span class="fx">α = 142 × 18 / 36 = 71°</span></span></p>
+<p>Cotes de la figure 10 : <span class="res"><span class="fx">h = 84,9·sin 31,4° + 82·sin(71° − 31,4°)</span></span> <span class="nw">→ <span class="fx">h = 44,2 + 52,3 ≈ 96,5 mm</span></span></p>
+<p><span class="fx">96,5 mm ≥ 90 mm</span> : <span class="res">l'exigence 1.2.3 est satisfaite</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Effort de serrage</h3><div class="dem"><p>Déterminer ‖A⃗(S→2)‖ par le moment statique en O<sub>1</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">O<sub>1</sub>A⃗ ∧ A⃗ + O<sub>1</sub>I⃗ ∧ D⃗ = 0⃗</span></span>. F⃗(0→2) passe par O<sub>1</sub>, donc son moment est nul.</p>
+<p>Avec <span class="fx">O<sub>1</sub>A⃗ = (49,23 ; 2,11)</span> mm et <span class="fx">A⃗ = (A cos 76° ; −A sin 76°)</span> :</p>
+<p><span class="fx">M<sub>A</sub> = 49,23 × (−A sin 76°) − 2,11 × A cos 76° = −48,28·A</span></p>
+<p>Avec <span class="fx">O<sub>1</sub>I⃗ = (−18 ; 0)</span> et <span class="fx">D⃗ = (14,8 ; −40,7)</span> : <span class="fx">M<sub>D</sub> = (−18) × (−40,7) − 0 = 732,6 N·mm</span></p>
+<p><span class="fx">−48,28·A + 732,6 = 0</span> ⇒ <span class="fx">A ≈ 15,2 N</span>. Par les actions mutuelles, <span class="res">‖A⃗(2→S)‖ = 15,2 N</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Quantum et seuil numérique</h3><div class="dem"><p>Calculer q et N<sub>max</sub> pour F = 5 N.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>PE</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 3 / 2<sup>24</sup> = 3 / 16 777 216 ≈ 1,79·10<sup>−7</sup> V</span></span></p>
+<p><span class="fx">U<sub>d</sub> = k<sub>capteur</sub>·F = 3,14·10<sup>−4</sup> × 5 = 1,57·10<sup>−3</sup> V</span></p>
+<p><span class="fx">U = A<sub>d</sub>·U<sub>d</sub> = 128 × 1,57·10<sup>−3</sup> ≈ 0,201 V</span></p>
+<p><span class="res"><span class="fx">N<sub>max</sub> = E(U / q)</span></span> <span class="nw">→ <span class="fx">N<sub>max</sub> = 0,200 96 / 1,788·10<sup>−7</sup> ≈ 1 123 850</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Validation de la pince</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>Ouverture de 96,5 mm ≥ 90 mm, serrage jusqu'à 15,2 N, et limitation logicielle de l'effort à 5 N grâce à un CAN 24 bits très fin. <span class="res">La pince peut saisir des objets courants sans les endommager.</span></p></div></section>
+
+<h2>Sous-partie 3 – Éviter les collisions</h2>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Lecture de la carte lidar</h3><div class="dem"><p>Relever θ[687] et r[687].</p></div><div class="corr"><p><span class="res">θ[687] ≈ 195°</span> et <span class="res">r[687] ≈ 1,01 m</span>, mesuré avec l'échelle de 0,25 m par graduation.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Décodage des trames</h3><div class="dem"><p>Relever θ_code et r_code, puis calculer θ et r.</p></div><div class="corr"><p>Les bits sont émis du poids faible au poids fort. On lit :</p>
+<p>Octet 2 (B6…B0) : 101 1100. Octet 3 (B14…B7) : 1010 0110. Donc <span class="fx">θ_code = 101 0011 0101 1100<sub>2</sub> = 166 × 128 + 92 = 21 340</span>.</p>
+<p>Octet 4 (b7…b0) : 0110 0001. Octet 5 (b15…b8) : 0000 0101. Donc <span class="fx">r_code = 0000 0101 0110 0001<sub>2</sub> = 0x0561 = 1 377</span>.</p>
+<p><span class="res"><span class="fx">θ = 360 − θ_code / 64</span></span> <span class="nw">→ <span class="fx">θ = 360 − 333,44 ≈ 26,6°</span></span></p>
+<p><span class="res"><span class="fx">r = r_code / 4 000</span></span> <span class="nw">→ <span class="fx">r = 1 377 / 4 000 ≈ 0,344 m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Points par tour et intervalle</h3><div class="dem"><p>Calculer n et Δt.</p></div><div class="corr"><p><span class="res"><span class="fx">n = 360 / R<sub>lidar</sub></span></span> <span class="nw">→ <span class="fx">n = 360 / 0,24 = 1 500 points</span></span></p>
+<p>Un tour dure <span class="fx">60 / 600 = 0,1 s</span>. <span class="res"><span class="fx">Δt = 60 / (n × N<sub>lidar</sub>)</span></span> <span class="nw">→ <span class="fx">Δt = 0,1 / 1 500 ≈ 6,67·10<sup>−5</sup> s</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Durée d'un paquet</h3><div class="dem"><p>Calculer la durée d'émission d'un paquet et conclure.</p></div><div class="corr"><p>Chaque octet est envoyé en 8N1, soit 10 bits (start + 8 + stop). Un paquet fait 5 octets, donc 50 bits.</p>
+<p><span class="res"><span class="fx">t = N<sub>bits</sub> / D</span></span> <span class="nw">→ <span class="fx">t = 50 / 10<sup>6</sup> = 5·10<sup>−5</sup> s</span></span></p>
+<p><span class="fx">5·10<sup>−5</sup> s &lt; 6,67·10<sup>−5</sup> s</span> : <span class="res">chaque paquet part avant la mesure suivante, le débit est compatible</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Tri des points (DR3)</h3><div class="dem"><p>Compléter l'algorithme et valider.</p></div><div class="corr"><pre>while i &lt; n :
+   if dist[i] &lt; 0.55 :          # zone critique
+       ...
+   elif dist[i] &lt; 0.70 :        # zone proche
+       ...</pre>
+<p>Le lidar voit 1 500 points par tour, 10 fois par seconde. L'algorithme isole en tête de liste les points critiques, ce qui permet d'adapter VT<sub>x</sub>, VT<sub>y</sub> et VR<sub>z</sub> rapidement. <span class="res">Les solutions matérielle et logicielle sont validées.</span></p></div></section>
+
+</main>
+</body>
+</html>

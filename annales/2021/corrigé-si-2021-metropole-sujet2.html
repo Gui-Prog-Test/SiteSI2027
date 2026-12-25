@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Véhicule prototype ÉcoDark (Challenge ÉducÉco) (Métropole — 10 septembre 2021, sujet 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Véhicule prototype ÉcoDark (Challenge ÉducÉco), Métropole — 10 septembre 2021, sujet 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole — 10 septembre 2021, sujet 2 (partie sciences de l'ingénieur)</div>
+<h1>Véhicule prototype ÉcoDark (Challenge ÉducÉco)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2021-metropole-sujet2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Présentation du prototype (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Énergie, exigences, affichage</h3><div class="dem"><p>À partir des figures 2 et 3, indiquer le type d'énergie, les exigences de vitesse et de pente maximale, et les données à afficher au pilote.</p></div><div class="corr"><ul>
+<li>Énergie : <span class="res">électrique, stockée dans une batterie</span> chargée sur le réseau national.</li>
+<li>Exigences : <span class="res">vitesse de 22 à 50 km/h</span> et <span class="res">pente maximale de 10 %</span>.</li>
+<li>Affichage : énergie consommée (J ou kJ), distance parcourue (m) et vitesse (km/h).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Chaîne de puissance (DR1)</h3><div class="dem"><p>Compléter la chaîne de puissance du DR1 avec la nature et l'unité des grandeurs de flux et d'effort.</p></div><div class="corr"><table><tr><th>Liaison</th><th>Puissance</th><th>Effort</th><th>Flux</th></tr>
+<tr><td>Batterie → variateur</td><td>électrique continue</td><td>tension U (V)</td><td>courant I (A)</td></tr>
+<tr><td>Variateur → moteur</td><td>électrique modulée</td><td>U (V)</td><td>I (A)</td></tr>
+<tr><td>Moteur → transmission</td><td>mécanique de rotation</td><td>C<sub>m</sub> (N·m)</td><td>ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Transmission → roue</td><td>mécanique de rotation</td><td>C<sub>r</sub> (N·m)</td><td>ω<sub>r</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Roue → véhicule</td><td>mécanique de translation</td><td>F (N)</td><td>V (m·s<sup>−1</sup>)</td></tr></table></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Consommation énergétique</h2>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Composantes du poids</h3><div class="dem"><p>Calculer les composantes P<sub>x1</sub> et P<sub>y1</sub> du poids et les représenter sur le DR2.</p></div><div class="corr"><p><span class="fx">P = m·g = 120 × 9,81 = 1 177,2 N</span></p>
+<p><span class="res"><span class="fx">P<sub>x1</sub> = −m·g·sin α</span></span> <span class="nw">→ <span class="fx">P<sub>x1</sub> = −1 177,2 × sin 1,146° ≈ −23,5 N</span></span></p>
+<p><span class="res"><span class="fx">P<sub>y1</sub> = −m·g·cos α</span></span> <span class="nw">→ <span class="fx">P<sub>y1</sub> = −1 177,2 × cos 1,146° ≈ −1 177 N</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Actions du sol</h3><div class="dem"><p>Représenter sur le DR2 les composantes N<sub>B</sub>, N<sub>C</sub> et T<sub>C</sub>.</p></div><div class="corr"><p>N<sub>B</sub> en B et N<sub>C</sub> en C sont perpendiculaires à la pente, dirigées vers le haut (+y⃗<sub>1</sub>). <span class="res">T<sub>C</sub> est en C, dans le sens de la montée (+x⃗<sub>1</sub>)</span> : c'est l'effort moteur transmis par la roue arrière.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Traînée aérodynamique</h3><div class="dem"><p>Calculer F<sub>A</sub> à 22 km/h et la représenter sur le DR2.</p></div><div class="corr"><p><span class="fx">V = 22 / 3,6 ≈ 6,11 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">F<sub>A</sub> = ½·ρ·S·C<sub>x</sub>·V²</span></span> <span class="nw">→ <span class="fx">F<sub>A</sub> = 0,5 × 1,292 × 0,25 × 0,4 × 6,11² ≈ 2,41 N</span></span></p>
+<p>On la représente en A, selon −x⃗<sub>1</sub>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Résistance au roulement</h3><div class="dem"><p>Choisir le coefficient C<sub>rr</sub>, calculer F<sub>R</sub> pour 3 roues et la représenter en G.</p></div><div class="corr"><p>Pneus spéciaux du challenge : <span class="res">C<sub>rr</sub> = 0,0025</span>.</p>
+<p><span class="res"><span class="fx">F<sub>R</sub> = n·C<sub>rr</sub>·m·g</span></span> <span class="nw">→ <span class="fx">F<sub>R</sub> = 3 × 0,0025 × 120 × 9,81 ≈ 8,83 N</span></span>, appliquée en G selon −x⃗<sub>1</sub>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Effort moteur T_C</h3><div class="dem"><p>Écrire, avec le PFD, l'équation de la résultante sur x⃗<sub>1</sub>, puis en déduire T<sub>C</sub>.</p></div><div class="corr"><p>À vitesse constante, <span class="fx">ΣF<sub>x1</sub> = m·a = 0</span> : <span class="fx">T<sub>C</sub> − F<sub>R</sub> − F<sub>A</sub> + P<sub>x1</sub> = 0</span>.</p>
+<p><span class="res"><span class="fx">T<sub>C</sub> = m·g·sin α + F<sub>A</sub> + F<sub>R</sub></span></span> <span class="nw">→ <span class="fx">T<sub>C</sub> = 23,5 + 2,41 + 8,83 ≈ 34,8 N</span></span>, soit environ 35 N.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Puissance motrice</h3><div class="dem"><p>Calculer la puissance motrice P<sub>m</sub> nécessaire, avec un rendement de transmission η<sub>gt</sub> = 0,95.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>m</sub> = T<sub>C</sub>·V / η<sub>gt</sub></span></span> <span class="nw">→ <span class="fx">P<sub>m</sub> = 35 × 6,11 / 0,95 ≈ 225 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Pente maximale du circuit</h3><div class="dem"><p>Calculer la pente en % entre N et O (tracé linéaire), puis valider l'hypothèse d'une pente maximale de 2 %.</p></div><div class="corr"><p><span class="res"><span class="fx">p = Δz / Δx × 100</span></span> <span class="nw">→ <span class="fx">p = (67,5 − 66,75) / (816,2 − 769,1) × 100 ≈ 1,6 %</span></span></p>
+<p><span class="fx">1,6 % &lt; 2 %</span> : <span class="res">l'hypothèse de calcul est validée</span>, et elle va dans le sens de la sécurité.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Choix du pignon</h3><div class="dem"><p>Choisir Z<sub>B</sub> pour réduire au maximum l'énergie d'un tour (t = 210 ± 10 s), puis calculer le gain d'énergie en %.</p></div><div class="corr"><p>Figure 10, dans la plage de temps imposée : le minimum est obtenu pour <span class="res">Z<sub>B</sub> = 26 dents</span>, soit environ 78 kJ, contre environ 100 kJ avec 36 dents.</p>
+<p><span class="res"><span class="fx">Gain = (E<sub>36</sub> − E<sub>26</sub>) / E<sub>36</sub></span></span> <span class="nw">→ <span class="fx">(100 − 78) / 100 = 22 %</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Relevés modèle et constructeur</h3><div class="dem"><p>Compléter le tableau du DR2 avec les maxima simulés (t > 20 s) et les valeurs du constructeur au rendement optimal.</p></div><div class="corr"><table><tr><th></th><th>Modèle (max)</th><th>Constructeur (η optimal ≈ 84,5 %)</th></tr>
+<tr><td>N<sub>m</sub> (tr/min)</td><td>800</td><td>1 000</td></tr>
+<tr><td>C<sub>m</sub> (N·m)</td><td>2,4</td><td>5,3</td></tr>
+<tr><td>I<sub>m</sub> (A)</td><td>9,4</td><td>14,7</td></tr>
+<tr><td>P<sub>m</sub> (W)</td><td>190</td><td>560</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Écarts et choix du moteur</h3><div class="dem"><p>Calculer les écarts relatifs par rapport au constructeur et conclure sur le moteur BLT-500 W – 48 V.</p></div><div class="corr"><p><span class="res"><span class="fx">ε = (X<sub>const</sub> − X<sub>mod</sub>) / X<sub>const</sub></span></span></p>
+<ul>
+<li>N : <span class="fx">(1 000 − 800) / 1 000 = 20 %</span> ; C : <span class="fx">(5,3 − 2,4) / 5,3 ≈ 55 %</span></li>
+<li>I : <span class="fx">(14,7 − 9,4) / 14,7 ≈ 36 %</span> ; P : <span class="fx">(560 − 190) / 560 ≈ 66 %</span></li>
+</ul>
+<p>Le moteur peut réaliser la tâche, mais il est <span class="res">surdimensionné</span> : il travaille loin de son rendement optimal (environ 72 % au lieu de 84,5 %). Un moteur plus petit consommerait moins.</p></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Informations du pilote</h2>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Caractéristique I = f(Ni)</h3><div class="dem"><p>Tracer l'allure de I<sub>mesuré</sub> en fonction de Ni et préciser ses points particuliers.</p></div><div class="corr"><p>C'est une droite croissante : <span class="res">Ni = 0 → −30 A</span> ; <span class="res">Ni ≈ 511 → 0 A</span> ; <span class="res">Ni = 1 023 → +30 A</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Calcul de la variable intensite</h3><div class="dem"><p>Donner la relation qui calcule la variable intensite à partir de Ni.</p></div><div class="corr"><p><span class="res"><span class="fx">intensite = (60 / 1 023)·Ni − 30 ≈ 0,0586·Ni − 30</span></span> (en A)</p>
+<p>Attention : la sensibilité annoncée (66 mV/A) ne correspond pas à la figure 16 (5 V pour 60 A, soit 83 mV/A). On suit ici la figure, comme le corrigé officiel.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Sonde de tension</h3><div class="dem"><p>Exprimer U<sub>v</sub> en fonction de U<sub>bat</sub> et des résistances, puis la relation qui calcule la variable tension à partir de Nv.</p></div><div class="corr"><p>Diviseur de tension, avec I<sub>s</sub> ≈ 0 : <span class="res"><span class="fx">U<sub>v</sub> = U<sub>bat</sub>·3 / (27 + 3) = U<sub>bat</sub> / 10</span></span></p>
+<p><span class="fx">U<sub>v</sub> = 5·Nv / 1 023</span>, donc <span class="res"><span class="fx">tension = 10 × 5 × Nv / 1 023 ≈ 0,0489·Nv</span></span> (en V)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Puissance et énergie par seconde</h3><div class="dem"><p>Donner l'expression de la puissance instantanée P<sub>i</sub>, puis celle de l'énergie E<sub>1s</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>i</sub> = U<sub>bat</sub>·I<sub>bat</sub></span></span> (W) ; <span class="res"><span class="fx">E<sub>1s</sub> = P<sub>i</sub> × 1 s = U<sub>bat</sub>·I<sub>bat</sub></span></span> (J)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Algorithme mesure énergie (DR2)</h3><div class="dem"><p>Compléter l'algorithme du DR2 : intensite, tension, energie_par_seconde et energie_cumulée.</p></div><div class="corr"><pre>Toutes les 1 s FAIRE
+    LIRE Ni ; LIRE Nv
+    intensite ← 0,0586 × Ni − 30
+    tension ← 0,0489 × Nv
+    energie_par_seconde ← intensite × tension × 1
+    energie_cumulee ← energie_cumulee + energie_par_seconde
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Distance par impulsion</h3><div class="dem"><p>Calculer la distance parcourue pour un tour de l'arbre moteur, puis la précision dl pour une impulsion du codeur.</p></div><div class="corr"><p>Un tour de roue : <span class="fx">π·D = π × 0,475 ≈ 1,492 m</span>.</p>
+<p>Un tour moteur : <span class="res"><span class="fx">d = π·D·r</span></span> <span class="nw">→ <span class="fx">d = 1,492 × 9/26 ≈ 0,517 m</span></span></p>
+<p><span class="res"><span class="fx">dl = d / 200</span></span> <span class="nw">→ <span class="fx">dl = 0,517 / 200 ≈ 2,58·10<sup>−3</sup> m = 2,58 mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Algorithme de distance (DR3)</h3><div class="dem"><p>Compléter l'algorithme du DR3 : incrémenter nb_impulsion à chaque front montant et calculer distance.</p></div><div class="corr"><pre>À chaque front montant sur INT FAIRE
+    nb_impulsion ← nb_impulsion + 1
+    distance ← nb_impulsion × 0,00258
+FIN</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Séquence calcul_energies (DR3)</h3><div class="dem"><p>Compléter la séquence Python calcul_energies du DR3.</p></div><div class="corr"><pre>if distance >= 1263 :
+    energie_au_tour = round(energie_cumulee / 1000, 2)      # kJ
+    energie_au_km = round(energie_au_tour / 1.263, 2)       # kJ/km
+    zone_texte_n8.config(text = str(energie_au_tour) + ' kJ')
+    zone_texte_n10.config(text = str(energie_au_km) + ' kJ')
+    energie_cumulee = 0 ; distance = 0 ; nb_impulsion = 0 ; distance_test = 100
+elif distance >= distance_test :
+    energie_inst_km = round((energie_cumulee / distance_test) * 1000)
+    zone_texte_n4.config(text = str(energie_inst_km) + ' J')
+    distance_test += 100</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.21</span>Écart avec le joulemètre</h3><div class="dem"><p>Calculer l'écart relatif entre l'énergie au km mesurée (valeur optimale) et celle du joulemètre officiel, puis proposer des améliorations de la chaîne d'acquisition.</p></div><div class="corr"><p>Meilleure valeur mesurée : 74,2 kJ/km. Joulemètre officiel : 78,5 kJ/km.</p>
+<p><span class="res"><span class="fx">ε = (E<sub>off</sub> − E<sub>mes</sub>) / E<sub>off</sub></span></span> <span class="nw">→ <span class="fx">ε = (78,5 − 74,2) / 78,5 ≈ 5,5 %</span></span> (le corrigé officiel annonce 8 % par erreur).</p>
+<p>Améliorations : capteurs de courant et de tension plus précis, CAN de plus de 10 bits, acquisition plus fréquente qu'une fois par seconde, codeur de plus haute résolution.</p></div></section>
+
+</main>
+</body>
+</html>

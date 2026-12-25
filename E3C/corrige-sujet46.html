@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 46 – Gyropode « hoverboard »</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 46 de Première sciences de l'ingénieur (Gyropode « hoverboard ») : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 46 – Gyropode « hoverboard »</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03672-sujet46.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-46">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Exercice 1 – Étude d'une performance : vitesse maximale</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Service attendu et exigence de vitesse</h3><div class="dem"><p>Donner le service attendu en complétant le diagramme de cas d'utilisation (DR1), puis l'exigence qui définit la vitesse maximale et la valeur qui la satisfait.</p></div><div class="corr"><p>Cas d'utilisation, entre l'utilisateur et le sol : <span class="res">« Se déplacer aisément »</span>.</p>
+<p>Exigence « Vitesse maximale » (Id 1.5) : <span class="res">la vitesse maximale doit être de 15 km·h<sup>−1</sup></span>.</p>
+<p>Elle est satisfaite par le bloc « Moteur brushless », de puissance 350 W par moteur.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Puissance en sortie du moteur</h3><div class="dem"><p>D'après l'ibd (DT3), indiquer la nature et l'unité des grandeurs de flux et d'effort de la puissance en sortie du moteur brushless.</p></div><div class="corr"><p>En sortie du moteur, la puissance est <span class="res">mécanique de rotation</span> : <span class="fx">P = C · ω</span>.</p>
+<p>Effort : <span class="res">couple C en N·m</span>. Flux : <span class="res">vitesse angulaire ω en rad·s<sup>−1</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Vitesse maximale simulée</h3><div class="dem"><p>Relever sur la fig. 1 la vitesse de rotation des roues à la vitesse maximale, en déduire la vitesse de translation et la comparer à la valeur du constructeur.</p></div><div class="corr"><p>La fig. 1 donne en régime établi : <span class="res">ω ≈ 48 rad·s<sup>−1</sup></span>.</p>
+<p>Roulement sans glissement : <span class="res"><span class="fx">V = ω · D / 2</span></span></p>
+<p><span class="fx">V = 48 × 0,1651 / 2 ≈ 3,96 m·s<sup>−1</sup></span> ; <span class="fx">3,96 × 3,6 ≈ 14,3 km·h<sup>−1</sup></span> → <span class="res">V ≈ 14,3 km·h<sup>−1</sup></span></p>
+<p><span class="fx">ε = (15 − 14,3) / 15 ≈ 5 %</span></p>
+<p>La vitesse simulée est légèrement inférieure aux 15 km·h<sup>−1</sup> annoncés, mais proche. L'exigence est quasiment satisfaite, et le constructeur précise que la valeur dépend du poids de l'utilisateur.</p>
+<p>Vérification avec la distance : <span class="fx">0,7 m / 0,2 s = 3,5 m·s<sup>−1</sup></span> en moyenne, ce qui tient compte de la phase d'accélération.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Signal du capteur à effet Hall</h3><div class="dem"><p>Indiquer la nature du signal du capteur à effet Hall, puis en déduire la vitesse de rotation de la roue en rad·s<sup>−1</sup>.</p></div><div class="corr"><p>C'est un <span class="res">signal logique (tout ou rien), rectangulaire et périodique</span>.</p>
+<p>Sur la fig. 2, on relève 7 périodes entre 0 et 63 ms, d'où :</p>
+<p><span class="fx">T = 63 / 7 = 9 ms</span></p>
+<p>Une période correspond au passage d'une paire de pôles (un + et un −). Le rotor en compte 15, donc un tour dure :</p>
+<p><span class="res"><span class="fx">T<sub>tour</sub> = 15 · T</span></span> → <span class="fx">T<sub>tour</sub> = 15 × 9 = 135 ms</span></p>
+<p><span class="res"><span class="fx">ω = 2π / T<sub>tour</sub></span></span></p>
+<p><span class="fx">ω = 2π / 0,135 ≈ 46,5 rad·s<sup>−1</sup></span> → <span class="res">ω ≈ 46,5 rad·s<sup>−1</sup></span>, soit environ 444 tr·min<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Vitesse de translation mesurée</h3><div class="dem"><p>Calculer la vitesse de translation atteinte pendant l'essai, en km·h<sup>−1</sup>, la comparer aux données du constructeur et commenter les écarts.</p></div><div class="corr"><p><span class="res"><span class="fx">V = ω · D / 2</span></span></p>
+<p><span class="fx">V = 46,5 × 0,08255 ≈ 3,84 m·s<sup>−1</sup></span> ; <span class="fx">3,84 × 3,6 ≈ 13,8 km·h<sup>−1</sup></span> → <span class="res">V ≈ 13,8 km·h<sup>−1</sup></span></p>
+<table>
+<tr><th>Source</th><th>V (km·h<sup>−1</sup>)</th><th>Écart / 15 km·h<sup>−1</sup></th></tr>
+<tr><td>Constructeur</td><td>15</td><td>–</td></tr>
+<tr><td>Simulation</td><td>14,3</td><td>−5 %</td></tr>
+<tr><td>Mesure (essai)</td><td>13,8</td><td>−8 %</td></tr>
+</table>
+<p>Les 15 km·h<sup>−1</sup> du constructeur sont une valeur maximale « selon le poids de l'utilisateur ».</p>
+<p>La vitesse réelle est un peu plus faible, pour plusieurs raisons :</p>
+<ul>
+<li>la masse de l'utilisateur ;</li>
+<li>la résistance au roulement et les frottements ;</li>
+<li>la tension de la batterie ;</li>
+<li>la lecture approchée du chronogramme ;</li>
+<li>l'écrasement du pneu, qui réduit le rayon effectif.</li>
+</ul>
+<p>La vitesse reste <span class="res">inférieure à 15 km·h<sup>−1</sup></span> : la limite est respectée pour la circulation.</p></div></section>
+
+<h2>Exercice 2 – Modification du comportement : batterie faible</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Plage de tension de la batterie</h3><div class="dem"><p>Relever sur la fig. 3 la tension de la batterie chargée à 99 %, puis déchargée de 90 %.</p></div><div class="corr"><p>Chargée à 99 %, soit 99 % de charge restante : <span class="res">V_bat ≈ 35,7 V</span>.</p>
+<p>Déchargée de 90 %, soit 10 % de charge restante : <span class="res">V_bat ≈ 34,0 V</span>.</p>
+<p>La plage utile à mesurer va donc d'environ 34 V à 36 V, sur une courbe très plate. Le capteur doit être précis, de l'ordre de 0,1 V.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Temps et distance d'arrêt</h3><div class="dem"><p>Avec l'algorigramme de la fig. 4, définir le temps d'arrêt et le type de mouvement, puis la distance parcourue avant l'arrêt depuis la vitesse maximale.</p></div><div class="corr"><p>Chaque tour de boucle dure 100 ms. CTR passe de 0 à 10 (10 tours), puis au 11<sup>e</sup> tour la vitesse diminue de 1 km·h<sup>−1</sup> et CTR repasse à 0.</p>
+<p><span class="res"><span class="fx">Δt<sub>palier</sub> = 11 × 100 ms = 1,1 s</span></span></p>
+<p>Il faut 15 décréments pour passer de 15 à 0 km·h<sup>−1</sup> : <span class="fx">t<sub>arrêt</sub> = 15 × 1,1 = 16,5 s</span> → <span class="res">t<sub>arrêt</sub> ≈ 16,5 s</span></p>
+<p>Le mouvement est rectiligne et ralenti par paliers. En moyenne, c'est un <span class="res">mouvement rectiligne uniformément décéléré</span> :</p>
+<p><span class="fx">a ≈ (15/3,6) / 16,5 ≈ 0,25 m·s<sup>−2</sup></span></p>
+<p>Distance, en sommant les paliers (15, 14, …, 1 km·h<sup>−1</sup>, chacun pendant 1,1 s) :</p>
+<p><span class="fx">d = 1,1 × (15 + 14 + … + 1) / 3,6 = 1,1 × 120 / 3,6 ≈ 36,7 m</span> → <span class="res">d ≈ 37 m</span></p>
+<p>Avec le modèle uniformément décéléré : <span class="fx">d = V<sub>0</sub>·t/2 = 4,17 × 16,5 / 2 ≈ 34 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Arrêt en 3 s</h3><div class="dem"><p>Réécrire la partie de l'algorigramme à modifier pour que l'hoverboard s'arrête en 3 s.</p></div><div class="corr"><p><span class="fx">Δt<sub>palier</sub> = 3 s / 15 = 0,2 s = 200 ms</span>, soit 2 tours de 100 ms.</p>
+<p>On remplace le test « CTR = 10 » par <span class="res">« CTR = 1 »</span> : un tour pour incrémenter, un tour pour décrémenter la vitesse, soit <span class="fx">2 × 100 ms = 0,2 s</span>.</p>
+<p><span class="fx">t = 15 × 0,2 = 3 s</span> ✓</p>
+<p>Autre solution : garder « CTR = 10 » et remplacer « Attendre 100 ms » par « Attendre 18 ms », car <span class="fx">11 × 18 ms ≈ 0,2 s</span>.</p>
+<p>La distance d'arrêt devient <span class="fx">d ≈ 4,17 × 3 / 2 ≈ 6,25 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Gestion des LEDs</h3><div class="dem"><p>Compléter l'algorigramme « Gestion des LEDs » du DR4 : LED bleue au-dessus de 99 % de charge, rouge à 90 % de décharge, orange sinon.</p></div><div class="corr"><pre>Début
+  Lire V_bat
+  Si V_bat ≥ 35,7 alors              # charge ≥ 99 %
+      L_Bleu ← 1 ; L_Orange ← 0 ; L_Rouge ← 0
+  Sinon Si V_bat ≤ 34,0 alors        # déchargée à 90 %
+      L_Bleu ← 0 ; L_Orange ← 0 ; L_Rouge ← 1
+  Sinon
+      L_Bleu ← 0 ; L_Orange ← 1 ; L_Rouge ← 0
+  FinSi
+Fin</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>bdd complété</h3><div class="dem"><p>Compléter le diagramme de définition de blocs du DR5 en ajoutant les cartes à LEDs.</p></div><div class="corr"><p>On ajoute un sous-système <span class="res">« Informer / Signaler »</span>, relié au bloc Hoverboard par une composition. Il est composé du bloc <span class="res">« Carte LEDs »</span>, de multiplicité 2 (une carte à l'avant de chaque plateforme).</p>
+<p>On peut aussi rattacher les cartes LEDs au sous-système « Traiter / Communiquer / Distribuer ».</p></div></section>
+
+</main>
+</body>
+</html>

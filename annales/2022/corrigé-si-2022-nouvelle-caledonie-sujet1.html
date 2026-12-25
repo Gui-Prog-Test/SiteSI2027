@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Hydrolienne fluviale (projet Urabaila, estuaire de la Gironde) (Nouvelle-Calédonie 2022 — sujet 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Hydrolienne fluviale (projet Urabaila, estuaire de la Gironde), Nouvelle-Calédonie 2022 — sujet 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Nouvelle-Calédonie 2022 — sujet 1 (partie sciences de l'ingénieur)</div>
+<h1>Hydrolienne fluviale (projet Urabaila, estuaire de la Gironde)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-nouvelle-caledonie-sujet1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Production énergétique et communication (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Énergie et puissance des hydroliennes</h3><div class="dem"><p>Calculer l'énergie que doivent fournir les hydroliennes (10 % de 1,5 TWh) et la puissance moyenne, pour 310 jours de 24 h.</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>hyd</sub> = 10 % × E<sub>besoin</sub></span></span> <span class="nw">→ <span class="fx">E<sub>hyd</sub> = 0,10 × 1,5·10<sup>12</sup> = 1,5·10<sup>11</sup> Wh = 150 GWh</span></span></p>
+<p><span class="res"><span class="fx">P<sub>hyd</sub> = E<sub>hyd</sub> / t<sub>fonct</sub></span></span> <span class="nw">→ <span class="fx">P = 1,5·10<sup>11</sup> / (24 × 310) = 1,5·10<sup>11</sup> / 7 440 ≈ 20,2·10<sup>6</sup> W ≈ 20 MW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Énergie et surface photovoltaïques</h3><div class="dem"><p>Calculer l'énergie photovoltaïque annuelle (20 %) et la surface de panneaux (229 kWh·m<sup>−2</sup>·an<sup>−1</sup>).</p></div><div class="corr"><p><span class="fx">E<sub>PV</sub> = 0,20 × 1,5·10<sup>12</sup> = 3·10<sup>11</sup> Wh = 300 GWh = 3·10<sup>8</sup> kWh</span></p>
+<p><span class="res"><span class="fx">S = E<sub>PV</sub> / e<sub>surf</sub></span></span> <span class="nw">→ <span class="fx">S = 3·10<sup>8</sup> / 229 ≈ 1,31·10<sup>6</sup> m² ≈ 1,31 km²</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Émissions de CO2 et gain</h3><div class="dem"><p>Calculer les émissions annuelles (t eq CO<sub>2</sub>) des deux cas, puis le gain.</p></div><div class="corr"><p><span class="res"><span class="fx">m<sub>CO2</sub> = E (kWh) × e<sub>GES</sub> (g/kWh)</span></span>, avec 1 t = 10<sup>6</sup> g.</p>
+<p>Cas 1 :</p>
+<ul>
+<li>PV : <span class="fx">3·10<sup>8</sup> × 32 = 9,6·10<sup>9</sup> g = 9 600 t</span></li>
+<li>Hydrolien : <span class="fx">1,5·10<sup>8</sup> × 14 = 2,1·10<sup>9</sup> g = 2 100 t</span></li>
+<li>Nucléaire : <span class="fx">1,05·10<sup>9</sup> × 66 = 6,93·10<sup>10</sup> g = 69 300 t</span></li>
+</ul>
+<p><span class="fx">m<sub>1</sub> = 9 600 + 2 100 + 69 300 = 81 000 t eq CO<sub>2</sub></span></p>
+<p>Cas 2 : <span class="fx">m<sub>2</sub> = 1,5·10<sup>9</sup> × 66 = 9,9·10<sup>10</sup> g = 99 000 t eq CO<sub>2</sub></span></p>
+<p><span class="res"><span class="fx">gain = (m<sub>2</sub> − m<sub>1</sub>) / m<sub>2</sub></span></span> <span class="nw">→ <span class="fx">gain = (99 000 − 81 000) / 99 000 ≈ 18,2 %</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Respect des exigences Id1.4</h3><div class="dem"><p>Conclure sur les exigences environnementales et évaluer le pourcentage d'hydrolien possible.</p></div><div class="corr"><p>Le mix atteint 30 % de renouvelable et réduit les émissions de 18 %, proche des −20 % visés : l'objectif renouvelable est respecté et l'objectif d'émissions est presque atteint.</p>
+<p>Potentiel de l'estuaire (Id 1.5) : 100 MW. Avec ≈ 20 MW pour 10 % : <span class="fx">100 / 20 × 10 % ≈ 50 %</span>. <span class="res">L'hydrolien pourrait couvrir environ 50 % du besoin</span>, et donc à lui seul l'objectif de 30 % de renouvelable.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Énergies du diagramme de blocs internes (DR1)</h3><div class="dem"><p>Compléter les énergies manquantes.</p></div><div class="corr"><p>Courant marin : <span class="res">énergie hydraulique (cinétique de l'eau)</span>. Pales et rotor : <span class="res">énergie mécanique de rotation</span>. Multiplicateur : <span class="res">énergie mécanique de rotation</span>. Génératrice : <span class="res">énergie électrique</span>, envoyée au convertisseur puis au réseau.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Puissance cinétique et puissance de la génératrice</h3><div class="dem"><p>Calculer P<sub>Cin</sub>, exprimer P<sub>Gen</sub> et conclure sur le choix de la génératrice (9 kW).</p></div><div class="corr"><p>Surface d'un module : <span class="fx">S<sub>pales</sub> = ∅<sub>M</sub> × H<sub>P</sub> = 1,5 × 0,75 = 1,125 m²</span></p>
+<p><span class="res"><span class="fx">P<sub>Cin</sub> = ½·ρ·S·v³</span></span> → par module : <span class="fx">P = 0,5 × 1 025 × 1,125 × 2,5³ ≈ 9,0 kW</span></p>
+<p>Hydrolienne à 4 modules (S = 4,5 m²) : <span class="fx">P<sub>Cin</sub> ≈ 36 kW</span>.</p>
+<p>La puissance traverse en série l'hydrolienne, le multiplicateur et la génératrice (figure 4) :</p>
+<p><span class="res"><span class="fx">P<sub>Gen</sub> = P<sub>Cin</sub> · η<sub>H</sub> · η<sub>M</sub> · η<sub>G</sub></span></span> <span class="nw">→ <span class="fx">P<sub>Gen</sub> ≈ 9 kW</span></span>. Le corrigé officiel trouve cette valeur avec un produit des rendements de la figure 4 ≈ 0,25.</p>
+<p><span class="res">La génératrice de 9 kW par hydrolienne convient.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Nombre de barges</h3><div class="dem"><p>En déduire le nombre de barges pour 20 MW et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>hyd</sub> = P<sub>besoin</sub> / P<sub>Gen</sub></span></span> <span class="nw">→ <span class="fx">N = 20·10<sup>6</sup> / 9·10<sup>3</sup> ≈ 2 222 hydroliennes</span></span>, soit <span class="res">≈ 1 111 barges</span> de 2 hydroliennes.</p>
+<p>Ce nombre est irréaliste : l'estuaire serait encombré et la navigation fortement gênée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Fréquence d'échanges sur le bus CAN</h3><div class="dem"><p>Calculer F<sub>ec</sub> (requête + réponse, 2 octets de données) et conclure sur les 20 Hz exigés.</p></div><div class="corr"><p>Une trame = 44 bits fixes + 2 × 8 bits de données + 3 bits d'intermission = 63 bits. Un échange = 2 trames = 126 bits.</p>
+<p><span class="res"><span class="fx">F<sub>ec</sub> = D / N<sub>bits échange</sub></span></span> <span class="nw">→ <span class="fx">F<sub>ec</sub> = 125 000 / 126 ≈ 992 échanges·s<sup>−1</sup></span></span></p>
+<p>Avec N<sub>s</sub> = 40 données sensibles : <span class="res"><span class="fx">F<sub>r</sub> = F<sub>ec</sub> / N<sub>s</sub></span></span> <span class="nw">→ <span class="fx">F<sub>r</sub> = 992 / 40 ≈ 24,8 Hz</span></span></p>
+<p><span class="fx">24,8 Hz > 20 Hz</span> : <span class="res">l'exigence Id1.3 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Décodage de la trame CAN (DR1)</h3><div class="dem"><p>Repérer les bits de stuffing, extraire identifiant et données et donner la signification.</p></div><div class="corr"><p>Après chaque suite de 5 bits identiques, le bit suivant (de valeur opposée) est un bit S. On le retire avant de lire la trame (2 bits S ici).</p>
+<p>Identifiant (11 bits) : <span class="fx">001 0101 1001</span> = <span class="res">0x159</span>, la réponse « vitesse du moulinet Seba ».</p>
+<p>Données (16 bits) : <span class="fx">0000 0001 0000 0011</span> = <span class="res">0x0103</span></p>
+<p><span class="res"><span class="fx">V = 1 × 256 + 3 = 259 cm·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Cohérence du relevé</h3><div class="dem"><p>Conclure sur la cohérence du relevé (259 contre 260 cm·s<sup>−1</sup>) et sur la fréquence de transmission.</p></div><div class="corr"><p><span class="fx">écart = (260 − 259) / 260 ≈ 0,4 % &lt; 1 %</span> : <span class="res">la mesure respecte Id 1.2.1</span>.</p>
+<p>La donnée est rafraîchie à 24,8 Hz > 20 Hz : <span class="res">Id 1.3 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Synthèse (DR2)</h3><div class="dem"><p>Compléter le tableau de synthèse.</p></div><div class="corr"><ul>
+<li>Production avec moins de GES (Q3, Q4) : −18 % de CO<sub>2</sub> pour le mix. Le potentiel hydrolien (≈ 50 %) suffirait aux 30 % de renouvelable.</li>
+<li>Mise en œuvre dans l'estuaire (Q6, Q7) : il faudrait ≈ 1 100 barges, ce qui est peu réaliste. Il faut d'autres sources ou des machines plus puissantes.</li>
+<li>Communication (Q8 à Q10) : le bus CAN transmet les données sensibles à 24,8 Hz avec une précision &lt; 1 %.</li>
+</ul></div></section>
+
+<h2>Sous-partie 2 (choix 1) – Chaîne de sécurité</h2>
+
+<section class="q"><h3><span class="num">Question 12</span>Choix de l'hélice du moulinet</h3><div class="dem"><p>Choisir l'hélice couvrant 0 à 3 m·s<sup>−1</sup> avec la meilleure précision.</p></div><div class="corr"><p>On écarte les hélices dont la vitesse maximale est inférieure à 3 m·s<sup>−1</sup>. Parmi les autres, la résolution vaut un pas par impulsion : on prend le pas le plus fin. <span class="res">Hélice de pas 250 mm</span> (V<sub>max</sub> = 3,5 m·s<sup>−1</sup>).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Coefficients k, Δ et fréquence maximale</h3><div class="dem"><p>Calculer k et Δ de l'équation V = k·n + Δ, puis n à 3 m·s<sup>−1</sup>.</p></div><div class="corr"><p>Documentation : <span class="res"><span class="fx">V = 0,25·n + 0,025</span></span> (V en m·s<sup>−1</sup>, n en impulsions par seconde), soit k = 0,25 m (le pas) et Δ = 0,025 m·s<sup>−1</sup>.</p>
+<p><span class="res"><span class="fx">n = (V − Δ) / k</span></span> <span class="nw">→ <span class="fx">n = (3 − 0,025) / 0,25 = 11,9 Hz</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Période de mesure</h3><div class="dem"><p>Calculer T<sub>p</sub> pour observer 100 impulsions (précision 1 %).</p></div><div class="corr"><p>Une erreur d'une impulsion sur 100 représente 1 %.</p>
+<p><span class="res"><span class="fx">T<sub>p</sub> = 100 / n<sub>max</sub></span></span> <span class="nw">→ <span class="fx">T<sub>p</sub> = 100 / 11,9 ≈ 8,4 s</span></span></p>
+<p>Elle reste inférieure à la période d'appel de Gérer_sécurité() (10 s). Aux vitesses plus faibles, il faudrait une période plus longue pour garder 1 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Fonction Gérer_sécurité() (DR3)</h3><div class="dem"><p>Compléter l'algorigramme et écrire le programme Python.</p></div><div class="corr"><pre>def Gerer_securite():
+    global Alerte
+    if V_cm_s > 300 :            # 3 m/s = 300 cm/s
+        Alerte = Alerte + 1
+        if Alerte >= 4 :
+            Mettre_En_Securite()
+    else :
+        Alerte = 0</pre>
+<p>Avec un appel toutes les 10 s, il faut 4 dépassements consécutifs, soit ≈ 40 s de survitesse, pour déclencher la mise en sécurité.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 16</span>Diagramme d'états de Mettre_en_sécurité() (DR4)</h3><div class="dem"><p>Compléter le diagramme d'états.</p></div><div class="corr"><ol>
+<li>État « Déverrouillage » : entrée / Déverrouiller_Hydro = 1.</li>
+<li>Transition [Verrou_Hydro = 0] vers l'état « Remontée » : Déverrouiller_Hydro = 1, Treuil_Remonter = 1.</li>
+<li>Transition [FdC_Hydro_PH = 1] vers l'état « Position de sécurité » : Treuil_Remonter = 0 et Déverrouiller_Hydro = 0, le ressort reverrouille.</li>
+<li>Transition [Verrou_Hydro = 1] vers l'état final.</li>
+</ol></div></section>
+
+<h2>Sous-partie 3 (choix 2) – Remontée de l'hydrolienne</h2>
+
+<section class="q"><h3><span class="num">Question 17</span>Actions mécaniques en A, G1 et O (DR5)</h3><div class="dem"><p>Représenter les actions en A, G1 et O.</p></div><div class="corr"><ul>
+<li>G1 : poids de la génératrice, vertical vers le bas, 2 400 N.</li>
+<li>A : action du câble, dirigée selon le câble vers la poulie de renvoi (≈ 42° d'après DR5), norme inconnue.</li>
+<li>O : action de la liaison pivot, de direction et norme inconnues (composantes Y<sub>O</sub> et Z<sub>O</sub>).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 18</span>Efforts hydrodynamiques</h3><div class="dem"><p>Calculer F<sub>Hydro_S</sub> et F<sub>Hydro_H</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">F<sub>Hydro</sub> = ½·ρ·S·v²·K</span></span></p>
+<p><span class="fx">F<sub>Hydro_S</sub> = 0,5 × 1 025 × 1 × 2,5² × 1 ≈ 3 203 N</span></p>
+<p><span class="fx">F<sub>Hydro_H</sub> = 0,5 × 1 025 × 4,5 × 2,5² × 0,27 ≈ 3 892 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 19</span>Effort dans le câble</h3><div class="dem"><p>Écrire le théorème du moment statique en O sur x⃗ et calculer F<sub>câble</sub> (F<sub>Hydro_S</sub> = 3 200 N, F<sub>Hydro_H</sub> = 4 000 N).</p></div><div class="corr"><p>L'action en O n'a pas de moment en O. Les poids agissent à y = 0,8 m, et les efforts de l'eau (selon −y⃗) aux profondeurs 2,175 m et 2,85 m :</p>
+<p><span class="res"><span class="fx">−0,8·(P<sub>G</sub> + P<sub>S</sub> + P<sub>H</sub>) + 1,6·F<sub>câble</sub>·sin 42° − 2,175·F<sub>Hydro_S</sub> − 2,85·F<sub>Hydro_H</sub> = 0</span></span></p>
+<p><span class="fx">F<sub>câble</sub> = (0,8 × 5 350 + 2,175 × 3 200 + 2,85 × 4 000) / (1,6 × sin 42°)</span></p>
+<p><span class="fx">F<sub>câble</sub> = (4 280 + 6 960 + 11 400) / 1,071 ≈ 21 150 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 20</span>Allure de l'effort pendant la remontée</h3><div class="dem"><p>Commenter la courbe de la figure 14 et expliquer la diminution de l'effort.</p></div><div class="corr"><p>L'effort est maximal au départ, à la position verticale (≈ 21 275 N, cohérent avec 21 150 N trouvé), puis il décroît quand l'angle augmente.</p>
+<p>En se relevant, la structure sort de l'eau : les efforts hydrodynamiques, qui sont les plus grands, et leurs bras de levier diminuent. L'orientation du câble devient aussi plus favorable. Cela compense largement l'effet des poids.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 21</span>Choix du treuil</h3><div class="dem"><p>Choisir le treuil avec un coefficient de sécurité de 1,2.</p></div><div class="corr"><p><span class="res"><span class="fx">F<sub>treuil</sub> = s × F<sub>max</sub></span></span> <span class="nw">→ <span class="fx">F = 1,2 × 21 275 ≈ 25 530 N ≈ 2 553 daN</span></span></p>
+<p>Warn DC 4700 : 2 130 daN au maximum (couche 1), insuffisant, et il ne tiendrait même pas l'effort sans marge.</p>
+<p>Warn 9.5 CTI : de 4 310 daN (couche 1) à 3 359 daN (couche 4), toujours > 2 553 daN quel que soit l'enroulement. <span class="res">On choisit le Warn 9.5 CTI.</span></p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 41 – Mini robot de prises de vues (Yelangu L4)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 41 de Première sciences de l'ingénieur (Mini robot de prises de vues (Yelangu L4)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 41 – Mini robot de prises de vues (Yelangu L4)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03663-sujet41.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-41">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : rayon de giration</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Apport du robot</h3><div class="dem"><p>Indiquer en quoi ce robot améliore la qualité des prises de vues faites à la main.</p></div><div class="corr"><p>Le robot déplace l'appareil à <span class="res">vitesse constante et réglable</span>, sur une <span class="res">trajectoire régulière et reproductible</span> (droite ou cercle). Il n'y a ni tremblements ni à-coups de la main, et on peut refaire exactement la même prise.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Liaisons du schéma cinématique</h3><div class="dem"><p>Compléter le schéma cinématique du DR1 avec les trois liaisons manquantes, les nommer et préciser leurs axes.</p></div><div class="corr"><ul>
+<li>Roue folle / bras articulé : <span class="res">liaison pivot d'axe (F, FE)</span>, c'est-à-dire l'axe de la roue folle dirigé vers O<sub>1</sub>.</li>
+<li>Bras articulé / corps : <span class="res">liaison pivot d'axe (J, z)</span>, axe vertical, perpendiculaire au plan de la figure. C'est le réglage de l'angle α.</li>
+<li>Roue motrice / corps : <span class="res">liaison pivot d'axe (D, x)</span>, c'est-à-dire l'axe DH.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Réglages des bras différents</h3><div class="dem"><p>Indiquer ce qui se passerait si les deux bras n'étaient pas réglés au même angle.</p></div><div class="corr"><p>Les axes des trois roues ne concourent plus en un même point O<sub>1</sub>. Il n'existe alors pas de centre de rotation commun : <span class="res">les roues glissent ou patinent</span>, la trajectoire n'est plus un cercle propre et l'image saute.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Expression de R<sub>g</sub></h3><div class="dem"><p>Établir HK, FK et KO<sub>1</sub> à partir de la figure 4, puis en déduire R<sub>g</sub> = DO<sub>1</sub> en fonction de l, m, n et α.</p></div><div class="corr"><p>Le bras JF fait l'angle α avec la verticale :</p>
+<p><span class="res"><span class="fx">HK = n · sin α</span></span> ; <span class="res"><span class="fx">FK = HJ + (projection verticale de JF) = m + n · cos α</span></span></p>
+<p>Dans le triangle FKO<sub>1</sub>, rectangle en K, l'angle en O<sub>1</sub> vaut α, donc <span class="fx">tan α = FK / KO<sub>1</sub></span> :</p>
+<p><span class="res"><span class="fx">KO<sub>1</sub> = FK / tan α</span></span></p>
+<p>D'où :</p>
+<p><span class="res"><span class="fx">R<sub>g</sub> = DH + HK + KO<sub>1</sub> = l + n · sin α + (m + n · cos α) / tan α</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Valeurs de R<sub>g</sub></h3><div class="dem"><p>Calculer R<sub>g</sub> pour α = 90° et α = 45°, puis indiquer la trajectoire pour α = 0.</p></div><div class="corr"><p>α = 90° : <span class="fx">R<sub>g</sub> = 93,5 + 29 × 1 + (33 + 0) / ∞ = 122,5 mm</span> → <span class="res">R<sub>g</sub> ≈ 122,5 mm</span></p>
+<p>α = 45° : <span class="fx">R<sub>g</sub> = 93,5 + 29 × 0,707 + (33 + 29 × 0,707) / 1 = 93,5 + 20,5 + 53,5 ≈ 167,5 mm</span> → <span class="res">R<sub>g</sub> ≈ 167,5 mm</span></p>
+<p>α = 0 : <span class="fx">tan 0 = 0</span>, donc R<sub>g</sub> → ∞. Les axes sont parallèles et la trajectoire est une <span class="res">translation rectiligne</span> (travelling).</p>
+<p>Ces deux valeurs concordent avec la courbe simulée de la figure 5 (≈ 123 mm et ≈ 167 mm).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Écart simulation / mesure</h3><div class="dem"><p>Quantifier l'écart maximal entre les deux courbes de la figure 5 et proposer une explication.</p></div><div class="corr"><p>L'écart le plus grand apparaît à α = 15° : simulé ≈ 330 mm, mesuré ≈ 298 mm.</p>
+<p><span class="fx">Δ = 330 − 298 ≈ 32 mm</span> ; <span class="fx">ε = 32 / 330 ≈ 10 %</span> → <span class="res">écart maximal ≈ 32 mm, soit environ 10 %</span></p>
+<p>Explication : le réglage de α se fait à l'œil sur des graduations, donc il est approximatif. Près de α = 15°, R<sub>g</sub> varie très vite avec α : une erreur d'un ou deux degrés change R<sub>g</sub> de plusieurs centimètres. S'y ajoutent les jeux des articulations et le glissement des roues.</p></div></section>
+
+<h2>Partie II – Commande : mode panoramique</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Vitesse de la roue à 28 mm/s</h3><div class="dem"><p>Calculer la fréquence de rotation de la roue motrice pour la vitesse maximale en translation, en tr·min<sup>−1</sup> et en rad·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">ω = V / R</span></span></p>
+<p><span class="fx">ω = 28 / 18,5 ≈ 1,51 rad·s<sup>−1</sup></span> → <span class="res">ω ≈ 1,51 rad·s<sup>−1</sup></span></p>
+<p><span class="fx">N = 60 · ω / (2π) = 60 × 1,514 / (2π) ≈ 14,5 tr·min<sup>−1</sup></span> → <span class="res">N ≈ 14,5 tr·min<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Panoramique sur 120°</h3><div class="dem"><p>Déterminer la longueur de l'arc (D, D'), en déduire la vitesse de D et la fréquence de rotation de la roue, puis conclure sur l'exigence 1.2.1.</p></div><div class="corr"><p><span class="res"><span class="fx">L = R<sub>g</sub> · θ</span></span>, avec <span class="fx">θ = 120° = 2π/3 rad</span>.</p>
+<p><span class="fx">L = 20 × 2,094 ≈ 41,9 mm</span> → <span class="res">L ≈ 41,9 mm</span></p>
+<p><span class="fx">V(D,2/1) = L / Δt = 41,9 / 5 ≈ 8,4 mm·s<sup>−1</sup></span> → <span class="res">V ≈ 8,4 mm·s<sup>−1</sup></span></p>
+<p><span class="fx">ω = 8,38 / 18,5 ≈ 0,453 rad·s<sup>−1</sup></span> ; <span class="fx">N = 0,453 × 60 / (2π) ≈ 4,3 tr·min<sup>−1</sup></span></p>
+<p>L'exigence 1.2.1 ne prévoit que 24, 26 et 28 mm·s<sup>−1</sup> (± 1 mm·s<sup>−1</sup>). 8,4 mm·s<sup>−1</sup> n'est pas disponible : <span class="res">le robot d'origine ne permet pas ce panoramique</span>. Il faut une vitesse plus faible, d'où la reprogrammation.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Hacheur LB1938FA</h3><div class="dem"><p>Donner la fonction du hacheur LB1938FA et compléter le raccordement pour un déplacement en marche avant, piloté par la sortie PD3.</p></div><div class="corr"><p>Fonction : <span class="res">moduler (distribuer) l'énergie électrique</span> fournie au moteur. C'est un pont en H : il règle la tension moyenne en MLI et peut inverser le sens de rotation.</p>
+<p>Raccordement : <span class="res">PD3 → In1</span> et <span class="res">In2 → GND</span> (niveau L).</p>
+<p>Quand PD3 = H, la table de vérité donne Out1 = H et Out2 = L, donc U<sub>moteur</sub> = +3,4 V. Quand PD3 = L, U<sub>moteur</sub> = 0 V. On a bien <span class="fx">U<sub>moy</sub> = 3,4 · α<sub>H</sub> > 0</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Vitesses pour 10 mm/s</h3><div class="dem"><p>À partir de la vitesse de déplacement, de la roue et du réducteur, calculer ω<sub>roue</sub>, N<sub>roue</sub> et N<sub>moteur</sub>.</p></div><div class="corr"><p><span class="fx">ω<sub>roue</sub> = V / R = 10 / 18,5 ≈ 0,541 rad·s<sup>−1</sup></span> → <span class="res">ω<sub>roue</sub> ≈ 0,54 rad·s<sup>−1</sup></span></p>
+<p><span class="fx">N<sub>roue</sub> = 0,541 × 60 / (2π) ≈ 5,16 tr·min<sup>−1</sup></span> → <span class="res">N<sub>roue</sub> ≈ 5,2 tr·min<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">N<sub>moteur</sub> = N<sub>roue</sub> / r</span></span></p>
+<p><span class="fx">N<sub>moteur</sub> = 5,16 × 290 ≈ 1 497 tr·min<sup>−1</sup></span> → <span class="res">N<sub>moteur</sub> ≈ 1 500 tr·min<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Relation N(U)</h3><div class="dem"><p>Déterminer la relation entre N<sub>moteur</sub> et U<sub>moteur</sub>, puis la tension à appliquer pour 10 mm·s<sup>−1</sup>.</p></div><div class="corr"><p>Les points de la figure 12 sont alignés sur une droite qui passe par l'origine, de pente environ <span class="fx">4 100 / 3,5 ≈ 1 170 tr·min<sup>−1</sup>·V<sup>−1</sup></span>.</p>
+<p><span class="res"><span class="fx">N<sub>moteur</sub> ≈ 1 170 · U<sub>moteur</sub></span></span>, avec N en tr·min<sup>−1</sup> et U en V.</p>
+<p><span class="fx">U<sub>moteur</sub> = 1 497 / 1 170 ≈ 1,28 V</span> → <span class="res">U<sub>moteur</sub> ≈ 1,3 V</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Rapport cyclique et algorithme</h3><div class="dem"><p>Calculer le rapport cyclique α<sub>H</sub> et la valeur de la consigne, puis compléter l'algorithme du DR3.</p></div><div class="corr"><p><span class="res"><span class="fx">α<sub>H</sub> = U<sub>moy</sub> / 3,4</span></span></p>
+<p><span class="fx">α<sub>H</sub> = 1,28 / 3,4 ≈ 0,376</span> → <span class="res">α<sub>H</sub> ≈ 38 %</span></p>
+<p>D'après la remarque, <span class="fx">U<sub>sortie</sub> = 0,0125 × valeur</span>, donc :</p>
+<p><span class="fx">consigne = 1,28 / 0,0125 ≈ 102</span> → <span class="res">consigne = 102</span></p>
+<pre>DEBUT
+   initialiser la sortie en MLI sur la patte 3
+   TANT QUE 1=1 FAIRE
+      consigne ← 102
+      Set_duty_cycle(consigne)
+   FIN TANT QUE
+FIN</pre></div></section>
+
+</main>
+</body>
+</html>

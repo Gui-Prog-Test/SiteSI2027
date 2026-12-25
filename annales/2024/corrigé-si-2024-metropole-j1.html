@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Siège de relevage de personnes (Métropole 2024 — jour 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Siège de relevage de personnes, Métropole 2024 — jour 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2024 — jour 1 (partie sciences de l'ingénieur)</div>
+<h1>Siège de relevage de personnes</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2024-metropole-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Capacité de levage à charge maximale</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Exigence de masse</h3><div class="dem"><p>Identifier l'exigence relative à la masse soulevée.</p></div><div class="corr"><p>Exigence <span class="res">Id 1.1 « Masse de la personne soulevée » : 150 kg au maximum</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Actions sur S (DR1)</h3><div class="dem"><p>Représenter la direction et le sens des actions extérieures sur S.</p></div><div class="corr"><p>Poids <b>P⃗</b> en G, vertical vers le bas. Actions du sol A⃗<sub>0→2</sub> en A et B⃗<sub>0→1</sub> en B : verticales vers le haut, car le contact est sans frottement d'après les torseurs donnés.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Équations du PFS</h3><div class="dem"><p>Écrire la résultante sur y⃗ et le moment en A sur z⃗.</p></div><div class="corr"><p><span class="fx">P = M·g = 150 × 10 = 1 500 N</span></p>
+<p>Résultante sur y⃗ : <span class="res"><span class="fx">Y<sub>A</sub> − M·g + Y<sub>B</sub> = 0</span></span></p>
+<p>Moment en A sur z⃗ (cotes du DR1 : G à 0,329 m de A, B à 0,763 m de A) : <span class="res"><span class="fx">−M·g × 0,329 + Y<sub>B</sub> × 0,763 = 0</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Valeurs de YA et YB</h3><div class="dem"><p>Montrer que Y<sub>A</sub> = 853 N et Y<sub>B</sub> = 647 N, puis tracer A⃗<sub>0→2</sub>.</p></div><div class="corr"><p><span class="fx">Y<sub>B</sub> = 1 500 × 0,329 / 0,763 = 493,5 / 0,763 ≈ 647 N</span></p>
+<p><span class="fx">Y<sub>A</sub> = 1 500 − 647 = 853 N</span></p>
+<p>À l'échelle 1 cm pour 200 N : flèche verticale vers le haut de <span class="fx">853 / 200 ≈ 4,3 cm</span> en A.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Couple sur les pieds motorisés</h3><div class="dem"><p>Calculer C<sub>pm</sub> avec le moment en O sur l'ensemble 2.</p></div><div class="corr"><p>2 est soumis à A⃗<sub>0→2</sub> et au couple moteur C<sub>pm</sub>. Le bras de levier de A par rapport à O vaut 0,403 m (DR1).</p>
+<p><span class="res"><span class="fx">C<sub>pm</sub> − Y<sub>A</sub> × 0,403 = 0</span></span> <span class="nw">→ <span class="fx">C<sub>pm</sub> = 853 × 0,403 ≈ 344 N·m</span></span>, soit environ 172 N·m par pied.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Couple moteur</h3><div class="dem"><p>Exprimer C<sub>moteur</sub> en fonction de C<sub>pm1</sub>, η<sub>global</sub> et R<sub>global</sub>, puis le calculer.</p></div><div class="corr"><p>Avec <span class="fx">R = ω<sub>pm1</sub> / ω<sub>moteur</sub></span> et <span class="fx">η = C<sub>pm1</sub>·ω<sub>pm1</sub> / (C<sub>moteur</sub>·ω<sub>moteur</sub>)</span> : <span class="res"><span class="fx">C<sub>moteur</sub> = C<sub>pm1</sub> × R<sub>global</sub> / η<sub>global</sub></span></span></p>
+<p><span class="fx">R<sub>global</sub> = (1/190) × (12/40) × (10/50) ≈ 3,16·10<sup>−4</sup></span> ; <span class="fx">η<sub>global</sub> = 0,6 × 0,97 × 0,9 ≈ 0,524</span></p>
+<p><span class="fx">C<sub>moteur</sub> = 172 × 3,16·10<sup>−4</sup> / 0,524 ≈ 0,104 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Capacité du moteur</h3><div class="dem"><p>Conclure avec la fiche du moteur.</p></div><div class="corr"><p><span class="fx">0,104 N·m &lt; 0,11 N·m</span> (couple nominal) : <span class="res">le moteur peut relever 150 kg</span>, avec une marge faible d'environ 5 %.</p></div></section>
+
+<h2>Sous-partie 2 – Autonomie à mi-charge</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Paramétrage du modèle (DR2)</h3><div class="dem"><p>Relever C<sub>pm1</sub> maximal et placer les paramètres.</p></div><div class="corr"><p>Figure 10 : <span class="res">C<sub>pm1 max</sub> ≈ 86 N·m</span>, soit la moitié de 172 N·m pour 75 kg.</p>
+<p>DR2 : batterie (U = 12 V, Q = 5 Ah) ; moteur (K<sub>c</sub> = 0,021 N·m·A<sup>−1</sup>, C<sub>frottement</sub> = 6·10<sup>−4</sup> N·m) ; réducteurs (1/190 avec η = 60 %, 12/40 avec 97 %, 10/50 avec 90 %).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Résultats de simulation</h3><div class="dem"><p>Relever I<sub>moteur1</sub> maximal simulé et t<sub>montée</sub> simulé.</p></div><div class="corr"><p>Figure 12 : <span class="res">I ≈ 2,7 A</span> et <span class="res">t<sub>montée</sub> ≈ 27 s</span>.</p>
+<p>Contrôle : <span class="fx">C<sub>moteur</sub> ≈ 86 × 3,16·10<sup>−4</sup> / 0,524 ≈ 0,052 N·m</span> ; <span class="fx">I ≈ (0,052 + 0,000 6) / 0,021 ≈ 2,5 A</span>, du même ordre.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Courant réel</h3><div class="dem"><p>Relever I<sub>batterie</sub> maximal et en déduire I<sub>moteur1</sub> réel.</p></div><div class="corr"><p>Figure 13 : <span class="res">I<sub>batterie</sub> ≈ 5,7 A</span>. La batterie alimente les deux moteurs : <span class="fx">I<sub>moteur1</sub> = 5,7 / 2 ≈ 2,85 A</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Validité du modèle</h3><div class="dem"><p>Relever t<sub>montée</sub> réel, calculer les écarts et conclure.</p></div><div class="corr"><p>Figure 13 : t<sub>montée réel</sub> ≈ 27,5 s.</p>
+<p>Écart sur le courant : <span class="fx">(2,85 − 2,7) / 2,85 ≈ 5,3 %</span>. Écart sur le temps : <span class="fx">(27,5 − 27) / 27,5 ≈ 1,8 %</span>.</p>
+<p>Ces écarts sont faibles : <span class="res">le modèle est valide</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Durée d'un cycle</h3><div class="dem"><p>Déterminer t<sub>total</sub> d'un cycle et conclure sur Id 1.3.</p></div><div class="corr"><p><span class="fx">t<sub>total</sub> = t<sub>montée</sub> + t<sub>descente</sub> = 30 + 25 = 55 s</span></p>
+<p><span class="fx">55 s &lt; 1 min</span> à mi-charge : <span class="res">l'exigence Id 1.3 est satisfaite</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Quantité d'électricité par cycle</h3><div class="dem"><p>Calculer Q<sub>montée</sub>, Q<sub>descente</sub> et montrer que Q<sub>totale</sub> ≈ 0,042 Ah.</p></div><div class="corr"><p><span class="res"><span class="fx">Q = I<sub>moy</sub> × t</span></span></p>
+<p>Montée : <span class="fx">4,5 × 30 = 135 A·s = 135 / 3 600 = 0,037 5 Ah</span></p>
+<p>Descente : <span class="fx">0,6 × 25 = 15 A·s ≈ 0,004 2 Ah</span></p>
+<p><span class="fx">Q<sub>totale</sub> = 0,037 5 + 0,004 2 ≈ 0,042 Ah</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Nombre de cycles</h3><div class="dem"><p>Calculer le nombre de cycles avec 90 % de la batterie et conclure sur Id 4.1.</p></div><div class="corr"><p><span class="fx">Q<sub>dispo</sub> = 0,9 × 5 = 4,5 Ah</span></p>
+<p><span class="res"><span class="fx">n = Q<sub>dispo</sub> / Q<sub>totale</sub></span></span> <span class="nw">→ <span class="fx">n = 4,5 / 0,042 ≈ 107 cycles</span></span></p>
+<p><span class="fx">107 > 80</span> cycles exigés à mi-charge : <span class="res">l'exigence Id 4.1 est respectée</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Indicateur de charge et conditions de montée</h2>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Pont diviseur (DR3)</h3><div class="dem"><p>Déterminer R<sub>1</sub> pour U<sub>test</sub> = U<sub>batt</sub>/3, puis compléter U<sub>test</sub>.</p></div><div class="corr"><p><span class="fx">R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>) = 1/3</span> ⇒ <span class="res"><span class="fx">R<sub>1</sub> = 2·R<sub>2</sub> = 24 kΩ</span></span></p>
+<p>U<sub>test</sub> : 60 % : <span class="fx">12,24 / 3 = 4,08 V</span> ; 20 % : <span class="fx">11,66 / 3 ≈ 3,89 V</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Quantum</h3><div class="dem"><p>Calculer q.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>ref</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 1 024 ≈ 4,88·10<sup>−3</sup> V</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Valeurs numériques (DR3)</h3><div class="dem"><p>Calculer N pour 60 % et 20 %.</p></div><div class="corr"><p><span class="res"><span class="fx">N = U<sub>test</sub> / q</span></span></p>
+<p>60 % : <span class="fx">4,08 / 0,004 883 ≈ 835,6</span>, soit <span class="res">835</span>. 20 % : <span class="fx">3,887 / 0,004 883 ≈ 795,9</span>, soit <span class="res">795</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Gestion des LED (DR3)</h3><div class="dem"><p>Compléter le programme.</p></div><div class="corr"><pre>elif valeur > 835 :           # > 60 %
+    controle_leds([0,1,1,1,1,0])
+...
+elif valeur > 795 :           # > 20 %
+    controle_leds([0,1,1,0,0,0])
+...
+else :                        # ≤ 10 % : la LED rouge clignote (période 1 s)
+    controle_leds([1,0,0,0,0,0])
+    sleep(500)
+    controle_leds([0,0,0,0,0,0])
+    sleep(500)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Équation de montée</h3><div class="dem"><p>Écrire l'équation logique montee en Python.</p></div><div class="corr"><pre>montee = montage_correct and cordon_urgence and not position_haute and (cde_montee_siege or cde_montee_telecommande)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Bilan sécurité et affichage</h3><div class="dem"><p>Conclure sur Id 3.1, 3.2 et 4.3.</p></div><div class="corr"><p>La montée exige le montage complet (Id 3.1) et la présence du cordon d'arrêt d'urgence (Id 3.2). L'indicateur à 5 LED vertes et 1 LED rouge clignotante suit les seuils de 80, 60, 40, 20 et 10 % (Id 4.3). <span class="res">Les trois exigences sont satisfaites.</span></p></div></section>
+
+</main>
+</body>
+</html>

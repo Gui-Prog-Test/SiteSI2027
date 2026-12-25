@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Hydrolienne de canalisations d'eau (Portland) (Centres étrangers 2025 — jour 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Hydrolienne de canalisations d'eau (Portland), Centres étrangers 2025 — jour 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Centres étrangers 2025 — jour 1 (partie sciences de l'ingénieur)</div>
+<h1>Hydrolienne de canalisations d'eau (Portland)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2025-centres-etrangers-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Production d'électricité (exigence Id 1)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Vitesse relative du fluide</h3><div class="dem"><p>Exprimer V<sub>r</sub> et V<sub>θ</sub> en fonction de θ et V<sub>0</sub>, puis W⃗ dans la base tournante.</p></div><div class="corr"><p>Avec θ = (x⃗, e⃗<sub>r</sub>), on a <span class="fx">x⃗ = cos θ·e⃗<sub>r</sub> − sin θ·e⃗<sub>θ</sub></span>. Donc :</p>
+<p><span class="res"><span class="fx">V<sub>r</sub> = V<sub>0</sub>·cos θ</span></span> (selon e⃗<sub>r</sub>) et <span class="res"><span class="fx">V<sub>θ</sub> = V<sub>0</sub>·sin θ</span></span> (selon −e⃗<sub>θ</sub>)</p>
+<p><span class="res"><span class="fx">W⃗ = V<sub>r</sub>·e⃗<sub>r</sub> − (R·ω + V<sub>θ</sub>)·e⃗<sub>θ</sub></span></span></p>
+<p><i>Remarque : le corrigé officiel inverse cos et sin (V<sub>θ</sub> = V<sub>0</sub> cos θ). Avec θ = (x⃗, e⃗<sub>r</sub>), la projection sur e⃗<sub>r</sub> est bien V<sub>0</sub> cos θ. La forme de W⃗ reste la même.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Composante motrice et couple d'une pale</h3><div class="dem"><p>Identifier la composante qui crée le couple et exprimer C.</p></div><div class="corr"><p>F<sub>r</sub> est radiale : elle passe par l'axe et ne crée pas de moment. C'est <span class="res">F<sub>θ</sub></span>, tangentielle, qui entraîne la turbine.</p>
+<p><span class="res"><span class="fx">C = R·F<sub>θ</sub></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Vitesse d'écoulement et couple à 72° (DR1)</h3><div class="dem"><p>Montrer que V<sub>0</sub> ≈ 1,97 m·s<sup>−1</sup> et calculer C pour θ = 72°.</p></div><div class="corr"><p><span class="fx">Q = 216 000 / (24 × 3 600) = 2,5 m<sup>3</sup>·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">V<sub>0</sub> = Q / S = Q / (π·D²/4)</span></span> <span class="nw">→ <span class="fx">V<sub>0</sub> = 2,5 / (π × 1,27² / 4) = 2,5 / 1,267 ≈ 1,97 m·s<sup>−1</sup></span></span></p>
+<p><span class="fx">C<sub>72°</sub> = R·F<sub>θ</sub> = 0,635 × (−7 302,7) ≈ −4 637,2 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Couple total et puissance mécanique</h3><div class="dem"><p>Calculer C<sub>total</sub> et montrer que P<sub>m</sub> ≈ 32,8 kW (λ = 4π/5).</p></div><div class="corr"><p><span class="res"><span class="fx">C<sub>tot</sub> = Σ C<sub>i</sub></span></span> <span class="nw">→ <span class="fx">C<sub>tot</sub> = 244,1 − 4 637,2 − 1 663,8 + 2 635,9 + 7 629,1 ≈ 4 208 N·m</span></span></p>
+<p><span class="res"><span class="fx">ω = λ·V<sub>0</sub> / R</span></span> <span class="nw">→ <span class="fx">ω = (4π/5) × 1,97 / 0,635 ≈ 7,80 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">P<sub>m</sub> = C<sub>tot</sub>·ω</span></span> <span class="nw">→ <span class="fx">P<sub>m</sub> = 4 208 × 7,80 ≈ 32,8·10<sup>3</sup> W = 32,8 kW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Chaîne de puissance (DR1)</h3><div class="dem"><p>Compléter la chaîne et calculer P<sub>T</sub> et P<sub>e</sub>.</p></div><div class="corr"><p>Multiplicateur : entrée et sortie mécaniques (couple en N·m, vitesse en rad·s<sup>−1</sup>). Génératrice : entrée mécanique, sortie électrique (tension en V, courant en A).</p>
+<p><span class="res"><span class="fx">P<sub>T</sub> = η<sub>1</sub>·P<sub>m</sub></span></span> <span class="nw">→ <span class="fx">P<sub>T</sub> = 0,9 × 32,8 ≈ 29,5 kW</span></span></p>
+<p><span class="res"><span class="fx">P<sub>e</sub> = η<sub>2</sub>·P<sub>T</sub></span></span> <span class="nw">→ <span class="fx">P<sub>e</sub> = 0,97 × 29,5 ≈ 28,6 kW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Énergie annuelle et nombre de foyers</h3><div class="dem"><p>Calculer E pour quatre turbines et conclure sur Id 1 (1,1 GWh, environ 150 foyers).</p></div><div class="corr"><p><span class="res"><span class="fx">E = 4·P<sub>e</sub>·Δt</span></span> <span class="nw">→ <span class="fx">E = 4 × 28,6 × 365 × 24 ≈ 1,00·10<sup>6</sup> kWh ≈ 1,0 GWh</span></span></p>
+<p><span class="res"><span class="fx">n = E / E<sub>f</sub></span></span> <span class="nw">→ <span class="fx">n = 1,0·10<sup>6</sup> / 8 000 ≈ 125 foyers</span></span></p>
+<p>On a <span class="fx">1,0 GWh &lt; 1,1 GWh</span> et <span class="fx">125 &lt; 150</span> foyers : <span class="res">l'exigence Id 1 n'est pas satisfaite</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Optimisation de la production</h2>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Vitesse spécifique optimale</h3><div class="dem"><p>Relever λ à l'efficacité maximale et justifier l'asservissement.</p></div><div class="corr"><p>Figure 6 : <span class="res">λ ≈ 4</span>. λ dépend de ω et de V<sub>0</sub>, qui varie avec le débit. Asservir ω permet de garder λ ≈ 4 quel que soit l'écoulement, donc de rester à l'efficacité maximale.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Erreur statique sans correcteur</h3><div class="dem"><p>Calculer l'erreur statique (figure 9) et conclure.</p></div><div class="corr"><p>Le régime permanent est d'environ 5 rad·s<sup>−1</sup> pour une consigne de 10 rad·s<sup>−1</sup>.</p>
+<p><span class="res"><span class="fx">ε<sub>s</sub> = (ω<sub>c</sub> − ω<sub>∞</sub>) / ω<sub>c</sub></span></span> <span class="nw">→ <span class="fx">ε<sub>s</sub> = (10 − 5) / 10 = 50 % > 12 %</span></span> : <span class="res">non conforme</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Choix du correcteur (DR2)</h3><div class="dem"><p>Indiquer les performances des trois réglages et choisir.</p></div><div class="corr"><table><tr><th>Solution</th><th>Erreur</th><th>Vitesse max</th><th>Retenue</th></tr>
+<tr><td>1</td><td>0 %</td><td>15,5 rad·s<sup>−1</sup> > 10,1</td><td>non</td></tr>
+<tr><td>2</td><td>10 % &lt; 12 %</td><td>9 rad·s<sup>−1</sup></td><td><b>oui</b></td></tr>
+<tr><td>3</td><td>0 %</td><td>10,5 rad·s<sup>−1</sup> > 10,1</td><td>non</td></tr></table>
+<p><span class="res">La solution 2</span> est la seule qui respecte l'erreur et la vitesse maximale.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Décélération nécessaire</h3><div class="dem"><p>Montrer que dω/dt ≈ −0,62 rad·s<sup>−2</sup> (λ de 10 à 4 en 30 s).</p></div><div class="corr"><p><span class="fx">ω<sub>max</sub> = λ<sub>max</sub>·V<sub>0</sub> / R = 10 × 1,97 / 0,635 ≈ 31,0 rad·s<sup>−1</sup></span></p>
+<p><span class="fx">ω<sub>opt</sub> = 4 × 1,97 / 0,635 ≈ 12,4 rad·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">dω/dt = (ω<sub>opt</sub> − ω<sub>max</sub>) / t<sub>e</sub></span></span> <span class="nw">→ <span class="fx">dω/dt = (12,4 − 31,0) / 30 ≈ −0,62 rad·s<sup>−2</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Couple de freinage</h3><div class="dem"><p>Exprimer C<sub>f</sub> par le théorème du moment dynamique et conclure (C<sub>f max</sub> = 4 250 N·m).</p></div><div class="corr"><p>Génératrice isolée. Actions : couple du fluide <span class="fx">+C·z⃗</span>, couple de frein <span class="fx">−C<sub>f</sub>·z⃗</span>, pivot sans frottement.</p>
+<p><span class="res"><span class="fx">C − C<sub>f</sub> = J·dω/dt</span></span> ⇒ <span class="res"><span class="fx">C<sub>f</sub> = C − J·dω/dt</span></span></p>
+<p><span class="fx">C<sub>f</sub> = 4 200 − 25 × (−0,62) = 4 215,5 N·m &lt; 4 250 N·m</span> : <span class="res">le frein convient</span>, avec une faible marge.</p></div></section>
+
+<h2>Sous-partie 3 – Instrumentation du tunnel hydraulique</h2>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Choix d'Ethernet filaire</h3><div class="dem"><p>Justifier le bus Ethernet plutôt que le WiFi ou le Bluetooth.</p></div><div class="corr"><p>Le béton armé bloque le WiFi et le Bluetooth. Ethernet offre aussi le plus grand débit (400 Gb·s<sup>−1</sup>) et une consommation négligeable. <span class="res">Le bus filaire est le seul choix fiable sous terre.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Taille du sous-réseau</h3><div class="dem"><p>Calculer le nombre d'appareils connectables (masque 255.255.255.192).</p></div><div class="corr"><p>Dernier octet du masque : <span class="fx">192 = 1100 0000<sub>2</sub></span>, donc 6 bits pour les hôtes.</p>
+<p><span class="res"><span class="fx">N = 2<sup>6</sup> − 2 = 62 hôtes</span></span> (on retire l'adresse réseau et l'adresse de diffusion)</p>
+<p><span class="fx">62 ≥ 35</span> : <span class="res">le réseau est compatible</span>.</p>
+<p><i>Le corrigé officiel écrit 66 par erreur de frappe. Le bon résultat est 62.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Adresses IP (DR3)</h3><div class="dem"><p>Attribuer des adresses à la vanne, au capteur de débit et au capteur de pression.</p></div><div class="corr"><p>Adresse réseau : 192.168.10.0 (ET logique avec le masque). Diffusion : 192.168.10.63.</p>
+<p>Il faut une adresse 192.168.10.c avec <span class="res">1 ≤ c ≤ 62</span>, non déjà utilisée. Par exemple 192.168.10.1, 192.168.10.2 et 192.168.10.3.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Accélération et codage</h3><div class="dem"><p>Calculer a pour U = 22 mV et donner son codage binaire.</p></div><div class="corr"><p><span class="res"><span class="fx">a = U / s</span></span> <span class="nw">→ <span class="fx">a = 22 / 100 = 0,22 m·s<sup>−2</sup></span></span></p>
+<p>La résolution est de 1 mV, on transmet donc 22 : <span class="res"><span class="fx">22<sub>10</sub> = 0001 0110<sub>2</sub></span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Taille de trame</h3><div class="dem"><p>Déterminer le nombre d'octets de données et montrer qu'une trame fait 5 octets.</p></div><div class="corr"><p>L'étendue [0 ; 200] mV avec un pas de 1 mV donne 201 valeurs. Or <span class="fx">201 ≤ 2<sup>8</sup> = 256</span>, donc <span class="res">1 octet de données</span>.</p>
+<p><span class="res"><span class="fx">N = 1 (adresse) + 1 (fonction) + 1 (données) + 2 (contrôle) = 5 octets</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Débit nécessaire</h3><div class="dem"><p>Calculer le débit en octet·s<sup>−1</sup> puis en Mo·s<sup>−1</sup> et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">D = f<sub>acq</sub> × N</span></span> <span class="nw">→ <span class="fx">D = 250 000 × 5 = 1 250 000 octets·s<sup>−1</sup></span></span>, soit 1,25 Mo·s<sup>−1</sup> (ou 1,19 Mio·s<sup>−1</sup>).</p>
+<p>C'est au-dessus du 1 Mo·s<sup>−1</sup> demandé, et Ethernet le permet largement : <span class="res">le contrôle en temps réel est assuré</span>.</p></div></section>
+
+</main>
+</body>
+</html>

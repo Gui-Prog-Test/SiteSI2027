@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 69 – Surf électrique (e-foil)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 69 de Première sciences de l'ingénieur (Surf électrique (e-foil)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 69 – Surf électrique (e-foil)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03842-sujet69.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-69">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude des performances du e-surf</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Masse et poids</h3><div class="dem"><p>Calculer la masse totale de l'ensemble surfeur-planche-batterie, puis en déduire son poids.</p></div><div class="corr"><p><span class="res"><span class="fx">m = m<sub>surfeur</sub> + m<sub>surf</sub></span></span> → <span class="fx">m = 85 + 26,7 = 111,7 kg</span></p>
+<p><span class="res"><span class="fx">P = m · g</span></span> → <span class="fx">P = 111,7 × 9,81 ≈ 1 096 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Portance à 0°</h3><div class="dem"><p>Calculer la portance F<sub>z</sub> pour un angle de 0°, puis conclure sur la capacité du foil à soulever l'ensemble.</p></div><div class="corr"><p><span class="fx">V = 35 / 3,6 ≈ 9,72 m·s<sup>−1</sup></span> ; <span class="fx">V² ≈ 94,5 m²·s<sup>−2</sup></span></p>
+<p><span class="res"><span class="fx">F<sub>z</sub> = ½ · C<sub>z</sub> · ρ · S · V²</span></span> → <span class="fx">F<sub>z</sub> = 0,5 × 0,05 × 1 025 × 0,08 × 94,5 ≈ 194 N</span></p>
+<p><span class="fx">194 N ≪ 1 096 N</span> : <span class="res">à 0°, le foil ne peut pas soulever l'ensemble</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Incidence minimale</h3><div class="dem"><p>Déterminer avec le tableau 5 l'angle d'incidence minimal α<sub>minimum</sub> qui permet de soulever l'ensemble.</p></div><div class="corr"><p>Il faut <span class="fx">F<sub>z</sub> ≥ P</span>, donc :</p>
+<p><span class="res"><span class="fx">C<sub>z,min</sub> = 2·P / (ρ·S·V²)</span></span> → <span class="fx">C<sub>z,min</sub> = 2 × 1 096 / (1 025 × 0,08 × 94,5) ≈ 0,283</span></p>
+<p>Tableau 5 : C<sub>z</sub>(8°) = 0,25 &lt; 0,283 &lt; C<sub>z</sub>(10°) = 0,30.</p>
+<p><span class="res">α<sub>minimum</sub> ≈ 10°</span> parmi les valeurs du tableau. L'interpolation donne environ 9,3°.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Rendement arbre moteur → hélice</h3><div class="dem"><p>Calculer le rendement entre l'arbre moteur et l'hélice, puis commenter ce résultat.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>hélice</sub> = F<sub>p</sub> · V</span></span> → <span class="fx">P<sub>hélice</sub> = 500 × 9,72 ≈ 4 861 W</span></p>
+<p><span class="res"><span class="fx">η = P<sub>hélice</sub> / P<sub>m</sub></span></span> → <span class="fx">η = 4 861 / 8 970 ≈ 0,54</span> → <span class="res">η ≈ 54 %</span></p>
+<p>Commentaire : près de la moitié de la puissance de l'arbre est perdue dans l'eau (turbulences, traînée des pales, glissement de l'hélice). Le rendement est médiocre, ce qui réduit l'autonomie de la batterie.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Cavitation</h3><div class="dem"><p>Préciser si la cavitation existe à 3 000 tr·min<sup>−1</sup>, puis évaluer avec la figure 8 à partir de quelle fréquence de rotation elle apparaît.</p></div><div class="corr"><p>Figure 8 : à 3 000 tr·min<sup>−1</sup>, la dépression vaut environ 116 000 Pa, ce qui dépasse la limite de 100 617 Pa. <span class="res">La cavitation existe.</span></p>
+<p>Par interpolation entre 2 750 tr·min<sup>−1</sup> (≈ 92 000 Pa) et 3 000 tr·min<sup>−1</sup> (≈ 116 000 Pa) :</p>
+<p><span class="fx">N ≈ 2 750 + 250 × (100 617 − 92 000)/(116 000 − 92 000) ≈ 2 840 tr·min<sup>−1</sup></span> → <span class="res">la cavitation apparaît vers 2 800 – 2 850 tr·min<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Conclusion et améliorations</h3><div class="dem"><p>Conclure sur la capacité de l'engin à respecter le cahier des charges, puis proposer des solutions techniques pour améliorer ses performances.</p></div><div class="corr"><p>Bilan :</p>
+<ul>
+<li>le foil ne soulève le surfeur de 85 kg à 35 km·h<sup>−1</sup> qu'avec une incidence d'environ 10° ;</li>
+<li>le groupe propulseur fournit la poussée, mais avec un rendement de seulement 54 % ;</li>
+<li>à 3 000 tr·min<sup>−1</sup>, l'hélice <span class="res">cavite</span>, ce qui entraîne usure, bruit, vibrations et perte de poussée. La fiabilité exigée n'est donc pas garantie.</li>
+</ul>
+<p>Pistes d'amélioration :</p>
+<ul>
+<li>augmenter la surface S du foil, pour soulever l'ensemble avec une incidence plus faible ;</li>
+<li>utiliser une hélice de plus grand diamètre ou à plus de pales, tournant moins vite, éventuellement avec un réducteur, pour rester sous environ 2 800 tr·min<sup>−1</sup> ;</li>
+<li>immerger l'hélice plus profondément ;</li>
+<li>optimiser le profil des pales.</li>
+</ul></div></section>
+
+<h2>Partie II – Modification du comportement : surfeur du groupe 1</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Durée du parcours et démarrages</h3><div class="dem"><p>Déterminer la durée du parcours de la figure 9, puis le nombre de démarrages du e-surf en une heure, avec une pause de 10 minutes entre deux parcours.</p></div><div class="corr"><p>Longueur du parcours : <span class="fx">L = 12 + 6 + 6 + 6 + 6 = 36 m</span></p>
+<p><span class="fx">V = 1 / 3,6 ≈ 0,278 m·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">t = L / V</span></span> → <span class="fx">t = 36 / 0,278 ≈ 129,6 s</span> → <span class="res">t ≈ 2 min 10 s</span></p>
+<p>Un cycle parcours + pause dure <span class="fx">129,6 + 600 = 729,6 s</span>. Les départs ont lieu à 0, 730, 1 459, 2 189 et 2 918 s. Le 5<sup>e</sup> parcours se termine à 3 048 s, avant 3 600 s.</p>
+<p><span class="res">5 démarrages en une heure</span> (<span class="fx">3 600 / 729,6 ≈ 4,9</span> cycles).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>DEL du pictogramme 1</h3><div class="dem"><p>Indiquer les DEL de la matrice qui s'allument pour le pictogramme du parcours 1, puis les lignes et colonnes à activer pour allumer DEL 13 et DEL 21.</p></div><div class="corr"><p>Lecture du pictogramme du parcours 1, ligne par ligne :</p>
+<ul>
+<li>L1 : DEL 1, 2, 3 ;</li>
+<li>L2 : DEL 6, 8 ;</li>
+<li>L3 : DEL 11, 13, 14, 15 ;</li>
+<li>L4 : DEL 16, 20 ;</li>
+<li>L5 : DEL 21, 25.</li>
+</ul>
+<p>DEL 13 : ligne <span class="res">L3</span> et colonne <span class="res">C3</span>. DEL 21 : ligne <span class="res">L5</span> et colonne <span class="res">C1</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Nombre de sorties</h3><div class="dem"><p>Déterminer le nombre de sorties du microcontrôleur disponibles pour l'affichage, puis compléter le tableau du DR1 pour valider le choix du constructeur.</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>dispo</sub> = 2 ports × 8 bits = 16 sorties</span></span></p>
+<p>Le parcours 2 utilise aussi toutes les colonnes et toutes les lignes : L1 complète ; C2 et C4 en L2 et L4 ; C3 en L3 ; C1 et C5 en L5.</p>
+<p><span class="fx">N<sub>c</sub> = 5</span> ; <span class="fx">N<sub>l</sub> = 5</span> ; <span class="fx">N<sub>t</sub> = N<sub>c</sub> + N<sub>l</sub> = 10</span></p>
+<p><span class="fx">10 ≤ 16</span> : <span class="res">le choix est validé</span>, et 6 sorties restent libres.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Rapport cyclique et valeur PWM</h3><div class="dem"><p>Compléter le tableau du DR2 : rapport cyclique α et valeur PWM (entier arrondi à la valeur supérieure).</p></div><div class="corr"><p><span class="res"><span class="fx">α = V / V<sub>max</sub> = V / 20</span></span> ; <span class="res"><span class="fx">PWM = ⌈255 · α⌉</span></span>. On vérifie avec 10 km·h<sup>−1</sup> : <span class="fx">255 × 0,5 = 127,5</span>, arrondi à 128.</p>
+<table>
+<tr><th>V (km·h<sup>−1</sup>)</th><th>α</th><th>PWM</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td><span class="fx">1/20 = 0,05</span> (5 %)</td><td><span class="fx">12,75</span> → <span class="res">13</span></td></tr>
+<tr><td>5</td><td><span class="fx">0,25</span> (25 %)</td><td><span class="fx">63,75</span> → <span class="res">64</span></td></tr>
+<tr><td>10</td><td>0,5</td><td>128</td></tr>
+<tr><td>Vitesse B : <span class="fx">0,75 × 20 =</span> <span class="res">15</span></td><td>0,75</td><td><span class="fx">191,25</span> → <span class="res">192</span></td></tr>
+<tr><td>20</td><td>1</td><td>255</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Palier PWM</h3><div class="dem"><p>Relever la valeur du palier PWM correspondant à 1 km·h<sup>−1</sup>.</p></div><div class="corr"><p>Un incrément de 1 km·h<sup>−1</sup> correspond à <span class="fx">255 / 20 = 12,75</span>.</p>
+<p><span class="res">Palier PWM = 13</span>, c'est-à-dire la valeur trouvée pour 1 km·h<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Limiteur de vitesse</h3><div class="dem"><p>Compléter l'algorigramme du DR3 pour créer la variable N_vitesse en tenant compte de la limitation de vitesse.</p></div><div class="corr"><p>Pour le parcours 2, la consigne de 5 km·h<sup>−1</sup> correspond à PWM 64.</p>
+<pre>PWM
+Si N_vitesse > 64 ?                       (limite = consigne de 5 km/h)
+   Oui → N_vitesse = 64                   (on bloque à la consigne)
+   Non → N_vitesse = N_vitesse + 13       (palier d'1 km/h à chaque appui sur BP+)</pre>
+<p>De façon générale, on peut écrire « Si N_vitesse &gt; N_consigne alors N_vitesse = N_consigne ». Comme le test précède l'incrément, la valeur peut dépasser 64 d'un palier au plus, puis elle est ramenée à 64 au passage suivant.</p></div></section>
+
+</main>
+</body>
+</html>

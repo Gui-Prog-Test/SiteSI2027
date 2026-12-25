@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 29 – Distributeur de nourriture Surefeed</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 29 de Première sciences de l'ingénieur (Distributeur de nourriture Surefeed) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 29 – Distributeur de nourriture Surefeed</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03651-sujet29.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-29">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : ouverture de la trappe</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Analyse des mouvements</h3><div class="dem"><p>Caractériser les mouvements 1/0, 2/1 et 2/0, puis les trajectoires T<sub>B,2/1</sub> et T<sub>C,1/0</sub>.</p></div><div class="corr"><ul>
+<li>Mouvement de 1/0 : <span class="res">rotation d'axe (A, z)</span>. C'est l'axe du moteur.</li>
+<li>Mouvement de 2/1 : <span class="res">rotation d'axe (C, z)</span>.</li>
+<li>Mouvement de 2/0 : <span class="res">mouvement plan quelconque</span> dans le plan (x, y). C'est une rotation combinée à une translation : B glisse sur le bâti pendant que C décrit un cercle.</li>
+</ul>
+<p>T<sub>B,2/1</sub> : <span class="res">arc de cercle de centre C et de rayon CB</span>.</p>
+<p>T<sub>C,1/0</sub> : <span class="res">arc de cercle de centre A et de rayon AC</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Chaîne de puissance</h3><div class="dem"><p>Placer les grandeurs effort et flux sur le DR1, puis donner les expressions des puissances P<sub>e</sub>, P<sub>m</sub> et P<sub>r</sub>.</p></div><div class="corr"><table>
+<tr><th>Liaison</th><th>Effort</th><th>Flux</th><th>Puissance</th></tr>
+<tr><td>Alimentation → moteur</td><td>tension U (V)</td><td>courant I (A)</td><td><span class="res"><span class="fx">P<sub>e</sub> = U · I</span></span> (W)</td></tr>
+<tr><td>Moteur → réducteur</td><td>couple C<sub>m</sub> (N·m)</td><td>vitesse ω<sub>m</sub> (rad·s<sup>−1</sup>)</td><td><span class="res"><span class="fx">P<sub>m</sub> = C<sub>m</sub> · ω<sub>m</sub></span></span> (W)</td></tr>
+<tr><td>Réducteur → trappe</td><td>couple C<sub>r</sub> (N·m)</td><td>vitesse ω<sub>r</sub> (rad·s<sup>−1</sup>)</td><td><span class="res"><span class="fx">P<sub>r</sub> = C<sub>r</sub> · ω<sub>r</sub></span></span> (W)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Graphe des liaisons et schéma cinématique</h3><div class="dem"><p>Compléter le graphe des liaisons et le schéma cinématique du DR1.</p></div><div class="corr"><ul>
+<li>1–0 : <span class="res">liaison pivot d'axe (A, z)</span>.</li>
+<li>1–2 : <span class="res">liaison pivot d'axe (C, z)</span>. Sur le schéma, c'est le sommet commun aux deux demi-toits.</li>
+<li>2–0 : <span class="res">liaison linéaire rectiligne (ou ponctuelle) en B, de normale y</span>. L'extrémité B du demi-toit 2 glisse sur le bâti.</li>
+</ul>
+<p>Le graphe forme une boucle fermée 0 → 1 → 2 → 0.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Rapport de réduction et choix du motoréducteur</h3><div class="dem"><p>Vérifier le rapport de réduction du constructeur, puis justifier que le motoréducteur convient en couple et en vitesse.</p></div><div class="corr"><p><span class="fx">r = (Z<sub>1</sub>/Z<sub>2</sub>) · (Z<sub>3</sub>/Z<sub>4</sub>) · (Z<sub>5</sub>/Z<sub>6</sub>) · (Z<sub>7</sub>/Z<sub>8</sub>) = (1/30) × (10/50) × (10/50) × (10/40) = 1/3 000</span> → <span class="res">r = 1/3 000</span>, conforme à la donnée « 3000:1 ».</p>
+<p>Vitesse : il faut 90° en 6 s, soit <span class="fx">¼ tr / 6 s</span>.</p>
+<p><span class="fx">N<sub>trappe</sub> = 0,25 / 6 × 60 = 2,5 tr·min<sup>−1</sup></span> : <span class="res">égal à la vitesse du motoréducteur sous 12 V</span>. Le moteur tourne alors à <span class="fx">2,5 × 3 000 = 7 500 tr·min<sup>−1</sup></span>.</p>
+<p>Couple : le couple résistant maximal vaut ≈ 0,46 N·m (à t = 0).</p>
+<p><span class="fx">0,46 N·m < 0,6 N·m</span> → <span class="res">le couple est suffisant</span> (marge d'environ 30 %).</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Écart entre expérience et simulation</h3><div class="dem"><p>Calculer l'écart absolu et l'écart relatif au couple maximal, puis analyser l'écart.</p></div><div class="corr"><p>À t = 0 : C<sub>exp</sub> ≈ 0,50 N·m et C<sub>simu</sub> ≈ 0,46 N·m.</p>
+<p><span class="fx">Δ = C<sub>exp</sub> − C<sub>simu</sub> = 0,50 − 0,46 = 0,04 N·m</span> → <span class="res">écart absolu ≈ 0,04 N·m</span></p>
+<p><span class="fx">ε = Δ / C<sub>exp</sub> = 0,04 / 0,50 = 8 %</span> → <span class="res">écart relatif ≈ 8 %</span></p>
+<p>Causes possibles :</p>
+<ul>
+<li>le modèle suppose des liaisons parfaites, alors qu'il existe des frottements dans les pivots et au glissement en B ;</li>
+<li>il y a des jeux ;</li>
+<li>les masses ou les positions des centres de gravité diffèrent de la maquette réelle ;</li>
+<li>le couple est mesuré en B pour l'expérience et en A pour la simulation ;</li>
+<li>les capteurs ont leur propre incertitude.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Conclusion générale</h3><div class="dem"><p>Conclure sur les performances : temps d'ouverture et choix du motoréducteur.</p></div><div class="corr"><p>Temps d'ouverture : 90° à 2,5 tr·min<sup>−1</sup> donne <span class="res">6 s</span>, dans la tolérance de 6 s +/− 10 %.</p>
+<p>Couple : même le couple expérimental (0,50 N·m) reste inférieur aux 0,6 N·m disponibles. <span class="res">Le motoréducteur convient</span>, avec une marge réduite à environ 17 % une fois les frottements réels pris en compte.</p></div></section>
+
+<h2>Partie II – Commande : seul le chat autorisé se nourrit</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Technologie du tag RFID</h3><div class="dem"><p>Indiquer la technologie du tag (passive ou active) et les supports retenus, puis justifier.</p></div><div class="corr"><p><span class="res">Tag passif</span> : il n'a ni pile ni batterie. Il est alimenté par le champ radio du lecteur quand le chat passe la tête dans le portique, d'où une portée très courte.</p>
+<p>Supports : <span class="res">le médaillon fourni, porté sur le collier, ou la puce électronique d'identification implantée sous la peau</span> (mode enregistrement).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Algorigramme du mode normal</h3><div class="dem"><p>Compléter l'algorigramme du DR2 pour le fonctionnement en mode normal.</p></div><div class="corr"><ul>
+<li>Le test de fin de boucle devient <span class="res">« i = 5 ? »</span>. Le code compte 5 octets, d'indices 0 à 4. Tant que i ≠ 5, on revient à la comparaison suivante. Si i = 5, les 5 octets sont identiques et le distributeur s'ouvre.</li>
+<li>La branche « code différent » fait clignoter la LED 3 fois à 1 Hz (période 1 s) :
+<pre>i ← 0
+répéter
+   allumage_led
+   temporisation 0,5 s
+   extinction_led
+   temporisation 0,5 s
+   i ← i + 1
+jusqu'à i = 3
+retour au test « RFID présent ? »</pre></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Consigne de temporisation</h3><div class="dem"><p>Calculer les valeurs manquantes de U<sub>cons_tempo</sub> et N<sub>cons_tempo</sub> pour les trois positions de SW1.</p></div><div class="corr"><p>Les quatre résistances de 10 kΩ forment un diviseur de tension. Sur la prise placée au-dessus de k résistances (comptées depuis la masse) :</p>
+<p><span class="fx">U = V<sub>cc</sub> · k·R / (4R) = 5 × k/4</span>.</p>
+<p>Quantum du CAN 8 bits : <span class="fx">q = V<sub>cc</sub> / 2<sup>8</sup> = 5 / 256 ≈ 19,53 mV</span>.</p>
+<p><span class="fx">N = U / q = U × 256 / 5</span>.</p>
+<table>
+<tr><th>Position</th><th>U<sub>cons_tempo</sub> (V)</th><th>N<sub>cons_tempo</sub></th></tr>
+<tr><td>1 (k = 1)</td><td>5 × 1/4 = 1,25</td><td>1,25 × 256 / 5 = 64</td></tr>
+<tr><td>2 (k = 2)</td><td>5 × 2/4 = 2,5</td><td>128</td></tr>
+<tr><td>3 (k = 3)</td><td>5 × 3/4 = 3,75</td><td>3,75 × 256 / 5 = 192</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Tension dans la position du schéma</h3><div class="dem"><p>Calculer U<sub>cons_tempo</sub> dans la position du schéma et vérifier qu'elle est conforme.</p></div><div class="corr"><p>Sur le schéma, SW1 est en position 1 : AN0 est relié au point commun entre R7 et R8.</p>
+<p>Le courant pris par AN0 est négligeable, donc on applique la formule du diviseur avec <span class="fx">R<sub>2</sub> = R8</span> et <span class="fx">R<sub>1</sub> = R5 + R6 + R7</span> :</p>
+<p><span class="fx">U<sub>cons_tempo</sub> = R8 / (R5 + R6 + R7 + R8) · V<sub>cc</sub> = 10 / 40 × 5 = 1,25 V</span> → <span class="res">U<sub>cons_tempo</sub> = 1,25 V</span></p>
+<p>Cette valeur correspond bien à la position 1 du tableau : elle est conforme.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Blocs internes du module électronique</h3><div class="dem"><p>Compléter le nom et la nature de chaque lien du schéma de blocs internes du module électronique (DR2).</p></div><div class="corr"><table>
+<tr><th>Lien</th><th>Nom</th><th>Nature</th></tr>
+<tr><td>mode_réapprovisionnement → µC</td><td>mode_R</td><td>I → L</td></tr>
+<tr><td>mode_apprentissage → µC</td><td>mode_A</td><td>I → L</td></tr>
+<tr><td>mode_enregistrement → µC</td><td>mode_E</td><td>I → L</td></tr>
+<tr><td>consigne tempo → µC</td><td>temps ouverture (U<sub>cons_tempo</sub>)</td><td>I → ∩</td></tr>
+<tr><td>piles → amplification (et µC)</td><td>énergie électrique</td><td>E</td></tr>
+<tr><td>µC → amplification</td><td>vitesse</td><td>I → ∩ (MLI)</td></tr>
+<tr><td>µC → amplification</td><td>sens O/F</td><td>I → L</td></tr>
+<tr><td>amplification → moteur</td><td>rotation moteur</td><td>E (énergie électrique commutée)</td></tr>
+<tr><td>µC → lecteur RFID</td><td>ordres</td><td>I → #</td></tr>
+<tr><td>lecteur RFID → µC</td><td>code RFID</td><td>I → #</td></tr>
+<tr><td>lecteur → puce RFID</td><td>champ radio (énergie)</td><td>E</td></tr>
+<tr><td>puce RFID → lecteur</td><td>code_UID</td><td>I → #</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion</h3><div class="dem"><p>Conclure : le Surefeed permet-il au seul chat autorisé de se nourrir ?</p></div><div class="corr"><p>La trappe ne s'ouvre que si les 5 octets du code lu sont identiques au code enregistré. Sinon, la LED signale un refus et la trappe reste fermée. La durée de maintien en ouverture est réglable avec SW1, et le motoréducteur ouvre la trappe en 6 s. <span class="res">Le Surefeed répond bien à la problématique</span> en mode normal. Les modes R et A, qui laissent la trappe ouverte, sont réservés au propriétaire.</p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 9 – Lanceur de balles RoboPro Junior</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 9 de Première sciences de l'ingénieur (Lanceur de balles RoboPro Junior) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 9 – Lanceur de balles RoboPro Junior</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03211-sujet9.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-9">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Exercice 1 : étude d'une performance du lanceur</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Nécessité de l'orientation et angle de balayage</h3><div class="dem"><p>Justifier la nécessité d'un système d'orientation, puis calculer l'angle maximal de balayage θ.</p></div><div class="corr"><p>L'exigence 1.3.2 impose d'envoyer les balles sur toute la zone de 1 525 mm × 1 170 mm (toute la largeur de la demi-table du pongiste). Le lanceur est fixe, au centre O de l'autre bout de la table : sans rotation de la tourelle, les balles partiraient toujours dans l'axe x. <span class="res">Une orientation de la tourelle est donc nécessaire.</span></p>
+<p>Le coin le plus « ouvert » de la zone est le plus proche du lanceur : à <span class="fx">x = l<sub>1</sub> − 1 170 = 2 590 − 1 170 = 1 420 mm</span> et à <span class="fx">y = l<sub>3</sub> / 2 = 1 525 / 2 = 762,5 mm</span> de l'axe.</p>
+<p>Demi-angle : <span class="fx">tan(θ/2) = (l<sub>3</sub>/2) / (l<sub>1</sub> − 1 170)</span>, donc <span class="fx">θ/2 = arctan(762,5 / 1 420) ≈ arctan(0,537) ≈ 28,2°</span>.</p>
+<p>Angle total de balayage : <span class="fx">θ = 2 × 28,2 ≈ 56,4°</span> → <span class="res">θ ≈ 56°</span> (de −28° à +28°).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Écart avec la mesure</h3><div class="dem"><p>Conclure sur le respect du cahier des charges par un calcul d'écart, sachant que le débattement mesuré est de 29°.</p></div><div class="corr"><p><span class="fx">ε = (θ<sub>souhaité</sub> − θ<sub>mesuré</sub>) / θ<sub>souhaité</sub> = (56 − 29) / 56 ≈ 0,48</span> → <span class="res">ε ≈ 48 %</span></p>
+<p>Le lanceur ne balaie qu'environ la moitié de l'angle nécessaire : <span class="res">le cahier des charges n'est pas respecté</span> ; les bords de la zone d'envoi ne sont jamais atteints.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Constituants du système d'orientation</h3><div class="dem"><p>Préciser les éléments du système d'orientation et nommer leurs grandeurs flux et effort d'entrée et de sortie.</p></div><div class="corr"><table>
+<tr><th>Élément</th><th>Entrée (effort / flux)</th><th>Sortie (effort / flux)</th></tr>
+<tr><td>Moteur auxiliaire (à courant continu)</td><td>tension U (V) / courant I (A)</td><td>couple C<sub>m</sub> (N·m) / vitesse angulaire ω<sub>m</sub> (rad·s<sup>−1</sup>)</td></tr>
+<tr><td>Train d'engrenages 2</td><td>C<sub>m</sub> (N·m) / ω<sub>m</sub> (rad·s<sup>−1</sup>)</td><td>C<sub>2</sub> (N·m) / ω<sub>2</sub> (rad·s<sup>−1</sup>) de la manivelle S2</td></tr>
+<tr><td>Système bielle-manivelle (S2, S3)</td><td>C<sub>2</sub> (N·m) / ω<sub>2</sub> (rad·s<sup>−1</sup>), rotation continue</td><td>couple C<sub>1</sub> (N·m) / vitesse angulaire ω<sub>1/0</sub> (rad·s<sup>−1</sup>) de la tourelle S1, rotation alternative</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Liaison tourelle / bâti</h3><div class="dem"><p>Proposer un modèle de liaison entre la tourelle S1 et le bâti S0 et compléter le schéma DR1.</p></div><div class="corr"><p>La tourelle ne fait que tourner autour de l'axe vertical passant par O (perpendiculaire au plan du schéma) ; aucune translation, ni d'autre rotation n'est possible.</p>
+<p><span class="res">Liaison pivot d'axe (O, z)</span>, représentée en O par un cercle (axe vu de bout) relié d'un côté au bâti S0 et de l'autre à la tourelle S1.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Angle balayé par le modèle</h3><div class="dem"><p>Relever sur la figure 7 l'angle total balayé et conclure sur la validité du modèle.</p></div><div class="corr"><p>Lecture graphique, par rapport à la position médiane (trait horizontal) et en tenant compte du facteur ×10<sup>2</sup> de l'axe : valeur maxi ≈ +51°, valeur mini ≈ −45°.</p>
+<p><span class="fx">θ<sub>modèle</sub> = θ<sub>max</sub> − θ<sub>min</sub> ≈ 51 − (−45) = 96°</span> → <span class="res">θ<sub>modèle</sub> ≈ 96°</span> (lecture imprécise : le graphe du sujet est petit).</p>
+<p>Écart par rapport à l'angle souhaité : <span class="fx">ε = (θ<sub>modèle</sub> − θ<sub>souhaité</sub>) / θ<sub>souhaité</sub> = (96 − 56) / 56 ≈ 71 %</span>. Par rapport au débattement réel (29°), l'écart est encore plus grand.</p>
+<p>Le modèle, tel qu'il est paramétré, <span class="res">ne représente pas fidèlement le lanceur réel</span> : il faut ajuster ses paramètres géométriques (longueurs CB, OA et excentration e), ce que propose la question suivante.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Excentration de la manivelle</h3><div class="dem"><p>À l'aide de la courbe de tendance θ = 3,7061·e + 0,6115, calculer l'excentration e qui garantit θ = 56°, puis conclure.</p></div><div class="corr"><p>On isole e : <span class="fx">θ = 3,7061 · e + 0,6115</span>, donc <span class="fx">e = (θ − 0,6115) / 3,7061</span>.</p>
+<p><span class="fx">e = (56 − 0,6115) / 3,7061 = 55,39 / 3,7061 ≈ 14,9 mm</span> → <span class="res">e ≈ 15 mm</span></p>
+<p>Il suffit de porter l'excentration de la manivelle de 12,5 mm à environ 15 mm (CB = 55 mm et OA = 35 mm restant inchangés) : <span class="res">l'objectif est atteint</span>, la tourelle balaie alors toute la zone d'envoi.</p></div></section>
+
+<h2>Partie II – Exercice 2 : commande du lanceur</h2>
+
+<section class="q"><h3><span class="num">Question 2.1</span>Allers-retours par tour de manivelle</h3><div class="dem"><p>Déterminer le nombre d'allers-retours de la tourelle pour un tour de la manivelle S2.</p></div><div class="corr"><p>Les trois vignettes du DR1 montrent qu'au cours d'un tour de manivelle, la tourelle va d'une position extrême à l'autre puis revient. <span class="res">Un tour de manivelle = 1 aller-retour</span> de la tourelle.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2.2</span>Balles par tour et vitesse du disque</h3><div class="dem"><p>Déterminer le nombre de balles libérées par tour du disque ajouré, puis calculer les vitesses angulaires extrêmes du disque (fréquence d'envoi de 0,5 Hz à 2 Hz).</p></div><div class="corr"><p>Le disque possède une seule encoche : <span class="res">1 balle libérée par tour</span>. La fréquence de rotation du disque (tr/s) est donc égale à la fréquence d'envoi des balles.</p>
+<p><span class="fx">ω = 2π · f</span></p>
+<ul>
+<li><span class="fx">ω<sub>min</sub> = 2π × 0,5 ≈ 3,14 rad·s<sup>−1</sup></span> → <span class="res">ω<sub>min</sub> ≈ 3,14 rad·s<sup>−1</sup></span></li>
+<li><span class="fx">ω<sub>max</sub> = 2π × 2 ≈ 12,6 rad·s<sup>−1</sup></span> → <span class="res">ω<sub>max</sub> ≈ 12,6 rad·s<sup>−1</sup></span></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 2.3</span>Modèle électrique du solénoïde</h3><div class="dem"><p>Représenter le modèle équivalent, puis calculer le courant et la puissance sous la tension nominale (5 V, 4,5 Ω).</p></div><div class="corr"><p>Modèle : une <strong>résistance R = 4,5 Ω</strong> alimentée par la source de tension U = 5 V (courant I dans la résistance, tension U à ses bornes, convention récepteur).</p>
+<p>Loi d'Ohm : <span class="fx">I = U / R = 5 / 4,5 ≈ 1,11 A</span> → <span class="res">I ≈ 1,11 A</span></p>
+<p>Puissance : <span class="fx">P = U · I = U<sup>2</sup> / R = 5<sup>2</sup> / 4,5 ≈ 5,56 W</span> → <span class="res">P ≈ 5,6 W</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 2.4</span>Consommation de la nouvelle solution</h3><div class="dem"><p>Calculer la consommation de la solution à solénoïde dans les mêmes conditions (35 min de fonctionnement par heure, 15 W·h au total dont 10 % pour le disque), puis la surconsommation.</p></div><div class="corr"><p>Consommation actuelle du disque : <span class="fx">E<sub>disque</sub> = 0,10 × 15 = 1,5 W·h</span>.</p>
+<p>Solénoïde (cas le plus défavorable, alimenté pendant tout le fonctionnement) : <span class="fx">E<sub>sol</sub> = P · t = 5,56 × (35 / 60) ≈ 3,24 W·h</span> → <span class="res">E<sub>sol</sub> ≈ 3,2 W·h</span></p>
+<p>Nouvelle consommation totale : <span class="fx">E' = 15 − 1,5 + 3,24 ≈ 16,7 W·h</span>.</p>
+<p>Surconsommation : <span class="fx">ΔE = E' − E = 16,74 − 15 ≈ 1,74 W·h</span>, soit <span class="fx">1,74 / 15 ≈ 12 %</span> → <span class="res">environ +1,7 W·h (+12 %)</span>, ce qui reste acceptable pour un appareil branché sur le secteur. En pratique, le solénoïde n'étant alimenté que par impulsions, la surconsommation réelle serait plus faible.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2.5</span>Intervalles entre lancers et nombre de réglages</h3><div class="dem"><p>Calculer Tmax et Tmin, puis en déduire le nombre de réglages possibles avec l'algorigramme DR2.</p></div><div class="corr"><p><span class="fx">T = 1 / f</span></p>
+<ul>
+<li><span class="fx">T<sub>max</sub> = 1 / f<sub>min</sub> = 1 / 0,5 = 2 s</span> → <span class="res">T<sub>max</sub> = 2 s</span></li>
+<li><span class="fx">T<sub>min</sub> = 1 / f<sub>max</sub> = 1 / 2 = 0,5 s</span> → <span class="res">T<sub>min</sub> = 0,5 s</span></li>
+</ul>
+<p>L'algorigramme modifie T par pas de 0,5 s : <span class="fx">N = (T<sub>max</sub> − T<sub>min</sub>) / 0,5 + 1 = (2 − 0,5) / 0,5 + 1 = 4</span> → <span class="res">4 réglages</span> (0,5 s ; 1 s ; 1,5 s ; 2 s).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2.6</span>Branche de décrémentation et lancer aléatoire</h3><div class="dem"><p>Compléter la branche de l'algorigramme DR2 avec un pas de décrémentation identique, puis conclure sur le caractère aléatoire du lancer.</p></div><div class="corr"><p>Branche à placer sous « Lire BPmoins » (symétrique de la branche BPplus) :</p>
+<ol>
+<li>Test « ↑BPmoins » : NON → retour à « Lire BPplus » ;</li>
+<li>OUI → test « T &gt; Tmin » : NON → retour au début (on reste à la limite) ;</li>
+<li>OUI → <strong>T = T − 0,5</strong>, puis FIN.</li>
+</ol>
+<p>Remarque : dans le DR2, la branche BPplus (« augmentation vitesse ») augmente T, ce qui diminue la fréquence ; le sens des boutons est inversé dans l'énoncé, mais la structure de la réponse reste la même.</p>
+<p>Le solénoïde libère une balle toutes les T secondes, indépendamment de la position de la tourelle. La période de lancer n'est pas synchronisée avec la période d'oscillation : chaque balle part dans une direction différente. <span class="res">Le lancer se fait dans une position pseudo-aléatoire</span>, ce qui rend la trajectoire moins prévisible pour le joueur.</p></div></section>
+
+</main>
+</body>
+</html>

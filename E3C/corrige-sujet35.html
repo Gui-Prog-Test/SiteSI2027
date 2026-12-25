@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 35 – GOBLOX – collecteur de gobelets réutilisables</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 35 de Première sciences de l'ingénieur (GOBLOX – collecteur de gobelets réutilisables) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 35 – GOBLOX – collecteur de gobelets réutilisables</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03657-sujet35.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-35">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : stocker un millier de gobelets</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Capacité théorique et réelle</h3><div class="dem"><p>Calculer le nombre théorique de gobelets récupérables, puis le nombre réel si le rangement n'est pas maîtrisé.</p></div><div class="corr"><p><span class="res"><span class="fx">V<sub>cont</sub> = π · R<sub>cont</sub>² · h<sub>cont</sub></span></span></p>
+<p><span class="fx">V<sub>cont</sub> = π × 25² × 75 ≈ 147 262 cm³</span></p>
+<p><span class="fx">N<sub>th</sub> = V<sub>cont</sub> / V<sub>gobelet</sub> = 147 262 / 370 ≈ 398</span> → <span class="res">N<sub>théorique</sub> ≈ 398 gobelets</span></p>
+<p><span class="fx">N<sub>réel</sub> = 0,59 × 398 ≈ 235</span> → <span class="res">N<sub>réel</sub> ≈ 235 gobelets</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Capacité avec empilements ordonnés</h3><div class="dem"><p>Calculer le nombre de gobelets par empilement, puis dans le container rempli de 30 empilements, et conclure sur l'intérêt d'un rangement ordonné.</p></div><div class="corr"><p>Le premier gobelet mesure 117,5 mm, et chaque gobelet ajouté rehausse la pile de 20 mm :</p>
+<p><span class="fx">h(n) = 117,5 + 20 · (n − 1) ≤ 750 mm</span> ⇔ <span class="fx">n − 1 ≤ (750 − 117,5) / 20 = 31,6</span></p>
+<p>Donc <span class="res">n = 32 gobelets par empilement</span> (hauteur <span class="fx">117,5 + 31 × 20 = 737,5 mm</span>).</p>
+<p><span class="fx">N = 30 × 32 = 960</span> → <span class="res">N ≈ 960 gobelets</span></p>
+<p>Le rangement ordonné stocke <span class="fx">960 / 235 ≈ 4</span> fois plus de gobelets que le vrac. On atteint presque le millier visé : <span class="res">le rangement ordonné est pertinent</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Rapport de réduction global</h3><div class="dem"><p>Calculer le rapport de réduction global du système de mise en rotation du container.</p></div><div class="corr"><p><span class="res"><span class="fx">k<sub>global</sub> = k<sub>réd</sub> · k<sub>roue-vis</sub> · (Z<sub>pignon</sub> / Z<sub>roue</sub>)</span></span></p>
+<p><span class="fx">k<sub>global</sub> = (1/36) × (1/30) × (9/30) = 9 / 32 400 = 1/3 600</span> → <span class="res">k<sub>global</sub> = 1/3 600</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Nombre de tours du moteur</h3><div class="dem"><p>À partir du plus grand angle à parcourir (figure 5), déterminer le nombre maximal de tours du moteur.</p></div><div class="corr"><p>Le plus grand angle est celui de la couronne intérieure : 4 empilements, soit <span class="fx">360 / 4 = 90° = ¼ tour</span> de container.</p>
+<p><span class="fx">N<sub>moteur</sub> = θ<sub>container</sub> / k<sub>global</sub> = 0,25 × 3 600 = 900 tours</span> → <span class="res">900 tours moteur</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Durée maximale d'un changement d'empilement</h3><div class="dem"><p>Déterminer la durée maximale pour créer un nouvel empilement.</p></div><div class="corr"><p>Les phases d'accélération et de décélération font chacune 50 tours en 0,5 s.</p>
+<p>Le reste se fait à vitesse nominale : <span class="fx">900 − 50 − 50 = 800 tours</span>.</p>
+<p><span class="fx">N<sub>nom</sub> = 12 000 tr·min<sup>−1</sup> = 200 tr·s<sup>−1</sup></span> → <span class="fx">t<sub>const</sub> = 800 / 200 = 4 s</span>.</p>
+<p><span class="fx">t = 0,5 + 4 + 0,5 = 5 s</span> → <span class="res">t<sub>max</sub> = 5 s</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Conclusion sur l'attente</h3><div class="dem"><p>Conclure sur le critère d'attente entre deux gobelets, et préciser si cette attente maximale revient souvent.</p></div><div class="corr"><p><span class="fx">5 s < 6 s</span> : <span class="res">le critère d'attente est respecté</span>.</p>
+<p>Cette attente maximale ne se produit qu'au changement d'empilement de la couronne intérieure (90°), donc une fois tous les 32 gobelets et seulement 4 fois au total. Sur les couronnes intermédiaire (36°) et extérieure (22,5°), la rotation est plus courte. Le reste du temps, il n'y a aucune rotation entre deux dépôts. <span class="res">Cette attente maximale est rare</span>.</p></div></section>
+
+<h2>Partie II – Commande progressive du carrousel</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Chaîne de puissance ou d'information</h3><div class="dem"><p>Indiquer, pour chaque bloc de la figure 7, s'il appartient à la chaîne de puissance ou à la chaîne d'information.</p></div><div class="corr"><table>
+<tr><th>Bloc</th><th>Chaîne</th></tr>
+<tr><td>Hacheur</td><td>puissance (moduler)</td></tr>
+<tr><td>Motoréducteur</td><td>puissance (convertir, transmettre)</td></tr>
+<tr><td>Plateau rotatif</td><td>puissance (agir)</td></tr>
+<tr><td>Codeur incrémental</td><td>information (acquérir)</td></tr>
+<tr><td>Carte microcontrôleur</td><td>information (traiter)</td></tr>
+<tr><td>Adaptateur de communication</td><td>information (communiquer)</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Codage de l'angle</h3><div class="dem"><p>Déterminer le nombre de bits pour coder 360° en dixièmes de degré, puis justifier le nombre d'octets retenu.</p></div><div class="corr"><p>360° = 3 600 dixièmes de degré, et <span class="fx">2<sup>11</sup> = 2 048 < 3 600 ≤ 2<sup>12</sup> = 4 096</span>.</p>
+<p>Il faut donc <span class="res">12 bits</span>. Un octet ne suffit pas (8 bits), d'où <span class="res">2 octets</span> de données, dont 4 bits restent inutilisés.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Durée de la trame</h3><div class="dem"><p>Déterminer le nombre de bits à transmettre pour l'ordre et la durée de transmission, puis comparer aux 6 s.</p></div><div class="corr"><p>La trame contient 3 octets : le destinataire $4D puis 2 octets d'angle. Chaque octet occupe <span class="fx">1 start + 8 données + 1 stop = 10 bits</span>.</p>
+<p><span class="fx">N = 3 × 10 = 30 bits</span> → <span class="res">30 bits</span></p>
+<p><span class="fx">t = N / D = 30 / 9 600 ≈ 3,1·10<sup>−3</sup> s</span> → <span class="res">t ≈ 3,1 ms</span></p>
+<p>C'est négligeable devant 6 s : moins de 0,1 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Réduction minimale et impulsions</h3><div class="dem"><p>Indiquer la réduction minimale pour une précision d'un dixième de degré sur le carrousel, puis le nombre d'impulsions pour changer d'empilement sur la couronne intérieure.</p></div><div class="corr"><p>Le capteur donne une impulsion par tour moteur. Pour 0,1° par impulsion sur le carrousel, il faut <span class="fx">360 / 0,1 = 3 600</span> tours moteur par tour de carrousel.</p>
+<p>La réduction minimale est donc <span class="res">k = 1/3 600</span>, exactement la valeur du système.</p>
+<p><span class="fx">N<sub>imp</sub> = 90° / 0,1° = 900 impulsions</span> → <span class="res">900 impulsions</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Accélération et décélération</h3><div class="dem"><p>Montrer que la phase d'accélération respecte T<sub>a</sub>, puis compléter les lignes 22 à 27 (décélération).</p></div><div class="corr"><p>Vit passe de 0 à 255 par pas de 5, avec une attente de 10 ms à chaque pas :</p>
+<p><span class="fx">n = 255 / 5 = 51 pas</span> ; <span class="fx">T<sub>a</sub> = 51 × 10 ms = 510 ms ≈ 0,5 s</span> → <span class="res">T<sub>a</sub> ≈ 0,5 s</span></p>
+<p>Cette valeur est conforme, aux 10 ms de la dernière temporisation près.</p>
+<pre>22. // Décélération de ωn à ωn/4
+23.    TANT QUE Vit > 64          // 255/4 ≈ 64
+24.        SPEED(Vit)            // Réglage vitesse
+25.        Attendre(10ms)        // Temporisation
+26.        Vit = Vit − 5         // Modification vitesse
+27.    Fin TANT QUE</pre>
+<p>La décélération a la même pente que l'accélération : <span class="fx">(255 − 64) / 5 × 10 ms ≈ 0,38 s ≤ 0,5 s</span>.</p>
+<p><em>Remarque : à la sortie de la boucle d'accélération, SPEED(255) n'est jamais appelé. Il faudrait l'ajouter avant la ligne 18.</em></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Durée totale de rotation</h3><div class="dem"><p>Avec T<sub>a</sub> = T<sub>d</sub> = 0,5 s et le même nombre de tours dans ces deux phases, conclure sur le respect des 6 s pour la couronne intérieure.</p></div><div class="corr"><p>Vitesse nominale : <span class="fx">N<sub>n</sub> = 12 000 / 60 = 200 tr·s<sup>−1</sup></span>.</p>
+<p>Accélération de 0 à 200 tr·s<sup>−1</sup> en 0,5 s : <span class="fx">n<sub>a</sub> = ½ × 200 × 0,5 = 50 tours</span>.</p>
+<p>La décélération commence à 90 % de 900 tours, soit 810 tours :</p>
+<ul>
+<li>palier : <span class="fx">810 − 50 = 760 tours</span>, donc <span class="fx">t<sub>2</sub> = 760 / 200 = 3,8 s</span> ;</li>
+<li>décélération : 50 tours en 0,5 s, on atteint 860 tours ;</li>
+<li>fin à ω<sub>n</sub>/4 = 50 tr·s<sup>−1</sup> : <span class="fx">t<sub>4</sub> = (900 − 860) / 50 = 0,8 s</span>.</li>
+</ul>
+<p><span class="fx">T = 0,5 + 3,8 + 0,5 + 0,8 = 5,6 s</span> → <span class="res">T ≈ 5,6 s &lt; 6 s</span></p>
+<p><span class="res">La contrainte de 6 s est respectée</span>, et la commande progressive évite le basculement des piles.</p></div></section>
+
+</main>
+</body>
+</html>

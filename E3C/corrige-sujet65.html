@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 65 – Trains autonomes NExTEO (RER E)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 65 de Première sciences de l'ingénieur (Trains autonomes NExTEO (RER E)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 65 – Trains autonomes NExTEO (RER E)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03837-sujet65.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-65">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : odomètre et usure des roues</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Liaison pivot</h3><div class="dem"><p>Représenter sur le DR1 la liaison pivot d'axe (A, z) entre le bogie et la roue, puis modéliser le torseur cinématique associé dans le repère (A, x, y, z).</p></div><div class="corr"><p>On dessine en A le symbole de la liaison pivot d'axe z, entre le bogie (0) et la roue (1).</p>
+<p>La seule mobilité est la rotation autour de z :</p>
+<p><span class="res"><span class="fx">{V<sub>1/0</sub>} = { Ω<sub>1/0</sub> = ω<sub>z</sub>·z ; V(A,1/0) = 0 }<sub>A</sub></span></span>, soit sous forme de tableau <span class="fx">{0 0 ; 0 0 ; ω<sub>z</sub> 0}<sub>A,(x,y,z)</sub></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Action du rail sur la roue</h3><div class="dem"><p>Représenter sur le DR1 l'action de contact ponctuel B<sub>2/1</sub> entre le rail et la roue.</p></div><div class="corr"><p>Il s'agit d'une force appliquée en B, le point de contact. Elle est dirigée <span class="res">vers le haut, selon +y</span>, du rail vers la roue.</p>
+<p>Avec un roulement sans glissement, une composante tangentielle selon x, l'adhérence, peut aussi exister : <span class="res"><span class="fx">B<sub>2/1</sub> = T·x + N·y</span></span> avec N &gt; 0.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Entrées / sorties de l'odomètre</h3><div class="dem"><p>Caractériser sur le document réponse les grandeurs d'entrée et de sortie de l'odomètre, et préciser la nature de l'information de sortie.</p></div><div class="corr"><ul>
+<li>Entrée : la <span class="res">rotation de la roue</span>, c'est-à-dire sa position et sa vitesse angulaire ω (rad·s<sup>−1</sup>).</li>
+<li>Sorties : <span class="res">deux signaux électriques A et B</span>, des tensions 0 / 1 V en quadrature.</li>
+<li>Nature : <span class="res">information logique</span> (tout ou rien). Le nombre d'impulsions comptées donne ensuite une information numérique.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>États détectables et précision</h3><div class="dem"><p>Déterminer avec la figure I-4 le nombre d'états détectables grâce aux 2 capteurs, puis la précision de l'odomètre en mm pour une roue neuve de 900 mm de diamètre.</p></div><div class="corr"><p>Les deux signaux sont décalés d'un quart de période. Ils donnent <span class="res">4 états</span> par encoche : (A,B) = (0,1), (1,1), (1,0), (0,0).</p>
+<p><span class="fx">N<sub>états/tour</sub> = 80 × 4 = 320</span></p>
+<p><span class="res"><span class="fx">p = π · D / 320</span></span> → <span class="fx">p = π × 900 / 320 ≈ 8,84 mm</span> → <span class="res">p ≈ 8,8 mm</span></p>
+<p>Avec une roue usée, la précision est de 8,5 mm, ce qui correspond à <span class="fx">D = 8,5 × 320 / π ≈ 866 mm</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Ordre de grandeur de la vitesse</h3><div class="dem"><p>Prévoir avec la figure I-4 l'ordre de grandeur de la vitesse mesurée par l'odomètre.</p></div><div class="corr"><p>Figure I-4 : la période du signal A vaut environ T ≈ 1,08 ms, soit un état toutes les 0,27 ms.</p>
+<p><span class="res"><span class="fx">V = π·D / (80·T)</span></span> → <span class="fx">V = π × 0,9 / (80 × 1,08·10<sup>−3</sup>) ≈ 32,7 m·s<sup>−1</sup></span></p>
+<p><span class="res">V ≈ 33 m·s<sup>−1</sup> ≈ 118 km·h<sup>−1</sup></span>, soit environ 120 km·h<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Écart de vitesse</h3><div class="dem"><p>Quantifier l'écart entre la vitesse attendue (120 km·h<sup>−1</sup>) et la vitesse mesurée (112 km·h<sup>−1</sup>), puis valider ou non la nécessité d'un asservissement.</p></div><div class="corr"><p><span class="res"><span class="fx">ε = (V<sub>consigne</sub> − V<sub>mesurée</sub>) / V<sub>consigne</sub></span></span> → <span class="fx">ε = (120 − 112) / 120 ≈ 6,7 %</span>, soit 8 km·h<sup>−1</sup>.</p>
+<p>L'usure de la roue (environ 900 → 866 mm, −3,8 %) et les perturbations (pente, charge) font varier la vitesse réelle pour une même commande du moteur.</p>
+<p><span class="res">Un asservissement de vitesse est nécessaire.</span> Il compare la vitesse mesurée à la consigne et corrige la commande du moteur, en tenant compte du diamètre réel de la roue.</p></div></section>
+
+<h2>Partie II – Commande : communication GSM-R entre train et intelligence centrale</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Choix du tunnel ovale</h3><div class="dem"><p>Valider le choix du tunnel ovale en fonction de l'atténuation acceptable de −70 dB et de la contrainte de réalisation.</p></div><div class="corr"><p>On place 30 balises sur 14 km :</p>
+<p><span class="res"><span class="fx">d<sub>balises</sub> = L / n</span></span> → <span class="fx">d = 14 000 / 30 ≈ 467 m</span></p>
+<p>Un train est donc toujours à moins d'environ 470 m d'une balise.</p>
+<p>Figure II-2 : à 470 m, le tunnel ovale atténue d'environ −65 dB, ce qui reste supérieur à −70 dB. La limite de −70 dB n'est atteinte que vers 900 m. Le tunnel rectangulaire atteint −70 dB dès environ 500 m : il est moins bon.</p>
+<p>De plus, le tunnelier creuse une section circulaire de 10,6 m, ce qui donne naturellement une forme ovale de base 10,6 m. <span class="res">Le tunnel ovale est validé.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Vitesses transmises</h3><div class="dem"><p>Déterminer en m·s<sup>−1</sup> les deux vitesses transmises à l'intelligence centrale, puis vérifier que leur écart reste sous 5 % de part et d'autre de la vitesse réelle de 13 m·s<sup>−1</sup>.</p></div><div class="corr"><p>Vitesse 1 : <span class="fx">30<sub>16</sub> = 3×16 + 0 = 48 km·h<sup>−1</sup></span>, puis <span class="fx">48 / 3,6 ≈ 13,33 m·s<sup>−1</sup></span>.</p>
+<p>Vitesse 2 : <span class="fx">2E<sub>16</sub> = 2×16 + 14 = 46 km·h<sup>−1</sup></span>, puis <span class="fx">46 / 3,6 ≈ 12,78 m·s<sup>−1</sup></span>.</p>
+<p><span class="res"><span class="fx">ε = (V<sub>i</sub> − V<sub>réelle</sub>) / V<sub>réelle</sub></span></span> → <span class="fx">ε<sub>1</sub> = +2,6 %</span> et <span class="fx">ε<sub>2</sub> = −1,7 %</span></p>
+<p>Les deux écarts sont dans ±5 % : <span class="res">c'est vérifié</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Nombre de bits</h3><div class="dem"><p>Déterminer le nombre de bits d'un User Data, puis le nombre de bits de la trame d'un time slot.</p></div><div class="corr"><p>Composition du User Data :</p>
+<ul>
+<li>actualisation : 1 bit (0 ou 1) ;</li>
+<li>vitesse 1 : 8 bits ;</li>
+<li>vitesse 2 : 8 bits ;</li>
+<li>odomètre (4 octets) : 32 bits ;</li>
+<li>voie : 8 bits.</li>
+</ul>
+<p><span class="fx">N<sub>UD</sub> = 1 + 8 + 8 + 32 + 8 = 57 bits</span> → <span class="res">User Data = 57 bits</span></p>
+<p>Time slot : <span class="fx">3 + (57 + 1) + 26 + (1 + 57) + 3 = 148 bits</span> → <span class="res">148 bits</span>, sans compter les délais de garde, qui ne portent aucun bit.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Débits</h3><div class="dem"><p>Calculer en kbit·s<sup>−1</sup> le débit brut sur la durée d'émission d'un time slot, puis le débit utile sur la durée d'une trame TDMA, et vérifier qu'ils correspondent à la norme.</p></div><div class="corr"><p><span class="res"><span class="fx">D<sub>brut</sub> = N<sub>slot</sub> / t<sub>émission</sub></span></span> → <span class="fx">D<sub>brut</sub> = 148 / 546,5·10<sup>−6</sup> ≈ 270,8·10<sup>3</sup> bit·s<sup>−1</sup></span> → <span class="res">≈ 271 kbit·s<sup>−1</sup></span> ✓</p>
+<p>Débit utile : 2 User Data par trame de 4,615 ms.</p>
+<p><span class="res"><span class="fx">D<sub>utile</sub> = 2·N<sub>UD</sub> / T<sub>trame</sub></span></span> → <span class="fx">D<sub>utile</sub> = 114 / 4,615·10<sup>−3</sup> ≈ 24,7 kbit·s<sup>−1</sup></span> ✓</p>
+<p><span class="res">Les deux valeurs sont conformes à la norme GSM-R.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>Distance minimale et algorithme</h3><div class="dem"><p>Déterminer avec la figure II-4 la distance minimale entre les trains A et B, puis la nouvelle consigne de vitesse en hexadécimal (50 % de vitesse0) en km·h<sup>−1</sup>, et compléter l'algorithme du DR2.</p></div><div class="corr"><p>Figure II-4 : l'écart vertical le plus faible entre l'arrière de A et l'avant de B apparaît vers t ≈ 1 420 – 1 425 s. Il vaut <span class="res">d<sub>min</sub> ≈ 70 m</span> (lecture approximative).</p>
+<p>Nouvelle consigne :</p>
+<p><span class="fx">V = 0,5 × 13 = 6,5 m·s<sup>−1</sup></span> ; <span class="fx">6,5 × 3,6 = 23,4 km·h<sup>−1</sup> ≈ 23 km·h<sup>−1</sup></span></p>
+<p><span class="fx">23 = 1×16 + 7</span>, donc <span class="res">consigne = 17<sub>16</sub></span></p>
+<pre>Début
+   positions[0] = input(position_train_A)
+   positions[1] = input(position_train_B)
+   Si Abs(positions[0] − positions[1]) &lt; distance minimale
+       Alors vitesse0 = 0,5 × vitesse0     (6,5 m/s, soit 17 en hexadécimal en km/h)
+   Fin Si
+Fin</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-6</span>Graduations de l'IHM</h3><div class="dem"><p>Compléter les fonctions range() du DR2 pour la nouvelle graduation de l'IHM, puis conclure sur la validité de la communication et du traitement des informations.</p></div><div class="corr"><p>On veut des grandes graduations tous les 20 km·h<sup>−1</sup>, des moyennes à mi-chemin, et des petites tous les 5 km·h<sup>−1</sup> entre les deux :</p>
+<pre>for i in range(0, 200, 20):  draw.line_large(i)    # 0, 20, …, 180
+for i in range(10, 200, 20): draw.line_medium(i)   # 10, 30, …, 190
+for i in range(5, 200, 10):  draw.line_short(i)    # 5, 15, …, 195</pre>
+<p>Conclusion : le tunnel garantit l'atténuation, les vitesses transmises sont fiables à 5 % près, les débits respectent la norme GSM-R, et la sécurité de l'espacement est gérée par l'algorithme. <span class="res">La communication et le traitement « vitesse, position, balise » sont validés.</span></p></div></section>
+
+</main>
+</body>
+</html>

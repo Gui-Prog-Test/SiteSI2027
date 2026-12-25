@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 25 – Stepper connecté</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 25 de Première sciences de l'ingénieur (Stepper connecté) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 25 – Stepper connecté</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03647-sujet25.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-25">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : augmenter le débattement des pédales</h2>
+
+<section class="q"><h3><span class="num">Question 1-1</span>Exigence d'angle</h3><div class="dem"><p>Citer l'exigence concernant l'angle de rotation de la pédale par rapport au châssis.</p></div><div class="corr"><p>Exigence Id 7 « Reproduction d'une hauteur de marche » : <span class="res">angle de rotation de la pédale par rapport au châssis égal à 30°</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-2</span>Liaisons du schéma cinématique</h3><div class="dem"><p>Compléter le tableau du DR1 : nom et caractéristique géométrique de chaque liaison.</p></div><div class="corr"><table>
+<tr><th>Liaison</th><th>Nom et caractéristique</th></tr>
+<tr><td>L01 : corps 1 / châssis 0</td><td><span class="res">Pivot d'axe (A, z<sub>0</sub>)</span></td></tr>
+<tr><td>L12 : tige 2 / corps 1</td><td><span class="res">Pivot glissant d'axe (C, x<sub>1</sub>)</span></td></tr>
+<tr><td>L23 : pédale 3 / tige 2</td><td><span class="res">Pivot d'axe (B, z<sub>0</sub>)</span></td></tr>
+<tr><td>L03 : pédale 3 / châssis 0</td><td><span class="res">Pivot d'axe (O, z<sub>0</sub>)</span></td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question 1-3</span>Paramètres et fermeture géométrique</h3><div class="dem"><p>Identifier les paramètres d'entrée et de sortie, puis écrire la fermeture géométrique passant par O, A et B.</p></div><div class="corr"><p>Entrée : <span class="res">α<sub>3</sub>(t)</span> (rotation de la pédale imposée par le sportif). Sortie : <span class="res">λ(t)</span> (longueur du vérin amortisseur).</p>
+<p>Relation de Chasles : <span class="fx">OA + AB + BO = 0</span>, soit <span class="res"><span class="fx">x<sub>A</sub>·x<sub>0</sub> + y<sub>A</sub>·y<sub>0</sub> + λ·x<sub>1</sub> − x<sub>B</sub>·x<sub>3</sub> − y<sub>B</sub>·y<sub>3</sub> = 0</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-4</span>Loi d'entrée-sortie</h3><div class="dem"><p>Projeter la relation sur x<sub>0</sub> et y<sub>0</sub> pour retrouver λ(α<sub>3</sub>).</p></div><div class="corr"><p>On remplace x<sub>1</sub>, x<sub>3</sub> et y<sub>3</sub> par leurs expressions dans la base 0.</p>
+<p>Sur x<sub>0</sub> : <span class="fx">x<sub>A</sub> + λ·cos α<sub>1</sub> − x<sub>B</sub>·cos α<sub>3</sub> + y<sub>B</sub>·sin α<sub>3</sub> = 0</span>, donc <span class="fx">λ·cos α<sub>1</sub> = x<sub>B</sub>·cos α<sub>3</sub> − y<sub>B</sub>·sin α<sub>3</sub> − x<sub>A</sub></span>.</p>
+<p>Sur y<sub>0</sub> : <span class="fx">y<sub>A</sub> + λ·sin α<sub>1</sub> − x<sub>B</sub>·sin α<sub>3</sub> − y<sub>B</sub>·cos α<sub>3</sub> = 0</span>, donc <span class="fx">λ·sin α<sub>1</sub> = x<sub>B</sub>·sin α<sub>3</sub> + y<sub>B</sub>·cos α<sub>3</sub> − y<sub>A</sub></span>.</p>
+<p>On élève au carré et on additionne (<span class="fx">cos² α<sub>1</sub> + sin² α<sub>1</sub> = 1</span>, ce qui élimine α<sub>1</sub>) :</p>
+<p><span class="res"><span class="fx">λ = √[(x<sub>B</sub>·cos α<sub>3</sub> − y<sub>B</sub>·sin α<sub>3</sub> − x<sub>A</sub>)² + (x<sub>B</sub>·sin α<sub>3</sub> + y<sub>B</sub>·cos α<sub>3</sub> − y<sub>A</sub>)²]</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1-5</span>Course nécessaire du vérin</h3><div class="dem"><p>Déterminer la course nécessaire pour −10° &lt; α<sub>3</sub> &lt; +20°, puis conclure (course maximale du vérin : 80 mm).</p></div><div class="corr"><p>Figure 5 : <span class="fx">λ(−10°) ≈ 218 mm</span> et <span class="fx">λ(+20°) ≈ 278 mm</span>.</p>
+<p><span class="fx">c = λ<sub>max</sub> − λ<sub>min</sub> = 278 − 218 = 60 mm</span> → <span class="res">course nécessaire ≈ 60 mm</span></p>
+<p><span class="fx">60 mm < 80 mm</span> : <span class="res">la modification est possible</span> en gardant les vérins actuels (marge de 20 mm).</p></div></section>
+
+<h2>Partie II – Modification : stepper connecté</h2>
+
+<section class="q"><h3><span class="num">Question 2-1</span>ILS, courant et tension</h3><div class="dem"><p>Indiquer l'état de l'ILS en position entrée et en position sortie, puis calculer I<sub>em</sub> et V<sub>em</sub> dans les deux cas.</p></div><div class="corr"><p>Position <strong>entrée</strong> : l'aimant du piston est face à l'ILS → <span class="res">ILS fermé</span>. L'entrée D0 est court-circuitée à la masse.</p>
+<p><span class="fx">V<sub>em</sub> = 0 V</span> ; <span class="fx">I<sub>em</sub> = V<sub>p</sub> / R<sub>T</sub> = 3 / 10<sup>6</sup> = 3·10<sup>−6</sup> A</span> → <span class="res">I<sub>em</sub> = 3 µA ; V<sub>em</sub> = 0 V</span></p>
+<p>Position <strong>sortie</strong> : l'aimant est éloigné → <span class="res">ILS ouvert</span>. R<sub>T</sub> et R<sub>z</sub> sont en série.</p>
+<p><span class="fx">I<sub>em</sub> = V<sub>p</sub> / (R<sub>T</sub> + R<sub>z</sub>) = 3 / (11·10<sup>6</sup>) ≈ 0,273 µA</span></p>
+<p><span class="fx">V<sub>em</sub> = R<sub>z</sub> · I<sub>em</sub> = 10·10<sup>6</sup> × 0,273·10<sup>−6</sup> ≈ 2,73 V</span> → <span class="res">I<sub>em</sub> ≈ 0,27 µA ; V<sub>em</sub> ≈ 2,73 V</span> (niveau logique 1).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2-2</span>Graphe d'états</h3><div class="dem"><p>Compléter les conditions de transition en pointillé du graphe d'états (DR2).</p></div><div class="corr"><ul>
+<li>Attendre → RAZ : <span class="res">[i1 == 1]</span> (appui sur remise à zéro)</li>
+<li>RAZ → Attendre : <span class="res">[i1 == 0]</span></li>
+<li>Attendre → comptage : <span class="res">[i0 == 1]</span> (une marche détectée)</li>
+<li>comptage → Attendre : <span class="res">[i0 == 0]</span> (retour de la pédale : on ne compte qu'une fois par marche)</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 2-3</span>Identifiant 45 et trame</h3><div class="dem"><p>Convertir 45 en binaire sur 8 bits, puis compléter le chronogramme du début de trame (DR2).</p></div><div class="corr"><p><span class="fx">45 = 32 + 8 + 4 + 1</span> → <span class="res">45<sub>10</sub> = 0010 1101<sub>2</sub></span></p>
+<p>Envoi poids faible en premier, sans parité, à 9 600 Bd (<span class="fx">T<sub>bit</sub> = 1 / 9 600 ≈ 104 µs</span>) :</p>
+<table>
+<tr><th>Start</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>Stop</th></tr>
+<tr><td>0 V</td><td>3 V</td><td>0 V</td><td>3 V</td><td>3 V</td><td>0 V</td><td>3 V</td><td>0 V</td><td>0 V</td><td>3 V</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question 2-4</span>Consommation annuelle</h3><div class="dem"><p>Calculer la quantité d'électricité consommée en un an (C), puis conclure sur l'autonomie.</p></div><div class="corr"><p>Activité : <span class="fx">t<sub>a</sub> = 15 × 60 = 900 s/jour</span> ; veille : <span class="fx">t<sub>v</sub> = 86 400 − 900 = 85 500 s/jour</span>.</p>
+<p><span class="fx">Q<sub>jour</sub> = I<sub>a</sub>·t<sub>a</sub> + I<sub>v</sub>·t<sub>v</sub> = 9·10<sup>−3</sup> × 900 + 10·10<sup>−6</sup> × 85 500 = 8,1 + 0,855 = 8,955 C</span></p>
+<p><span class="fx">Q<sub>an</sub> = 365 × 8,955 ≈ 3 269 C</span> → <span class="res">Q<sub>an</sub> ≈ 3 270 C</span></p>
+<p>Capacité des piles (deux piles en série : la capacité ne s'additionne pas) : <span class="fx">Q<sub>piles</sub> = 1,25 A·h = 1,25 × 3 600 = 4 500 C</span>.</p>
+<p><span class="fx">3 270 C < 4 500 C</span> → <span class="res">autonomie respectée</span> : <span class="fx">4 500 / 8,955 ≈ 502 jours ≈ 1,4 an</span>.</p></div></section>
+
+</main>
+</body>
+</html>

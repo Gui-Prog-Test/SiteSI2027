@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Simulateur dynamique de pilotage GUEPARD 2X (Antilles-Guyane 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Simulateur dynamique de pilotage GUEPARD 2X, Antilles-Guyane 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Antilles-Guyane 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel</div>
+<h1>Simulateur dynamique de pilotage GUEPARD 2X</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2026-antilles-guyane-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Architecture permettant les mouvements</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Amplitude du roulis (DR1)</h3><div class="dem"><p>Pour α = +60° et −60° sur l'excentrique droit, déterminer graphiquement les roulis extrêmes et conclure sur l'exigence 1.4.1.1 ([−18° ; +18°]).</p></div><div class="corr"><p>Méthode : on place B sur sa trajectoire T<sub>B∈3/0</sub>, qui est un cercle de centre C et de rayon CB = 85 mm, aux positions α = ±60°. La bielle 2<sub>D</sub> est indéformable, donc A se trouve sur le cercle de centre B et de rayon AB. Ce cercle coupe la trajectoire T<sub>A∈1/0</sub> (cercle de centre O et de rayon OA) en un point A'. On mesure alors l'angle AOA' au rapporteur.</p>
+<p>J'ai vérifié par le calcul en reprenant les cotes du DR1. On trouve <span class="res">φ ≈ +19° pour α = +60°</span> et <span class="res">φ ≈ −20° pour α = −60°</span>. Le mécanisme n'est pas symétrique, car A est un peu plus bas que O.</p>
+<p><span class="fx">Δφ ≈ 19 + 20 ≈ 39°</span>. La plage [−20° ; +19°] contient [−18° ; +18°] : <span class="res">l'exigence 1.4.1.1 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Amplitude du tangage</h3><div class="dem"><p>Conclure sur l'exigence 1.4.1.2 ([−12° ; +12°]).</p></div><div class="corr"><p>Figure 6, pour α = ±60° : <span class="fx">θ ≈ ±13°</span>. La plage [−13° ; +13°] contient [−12° ; +12°] : <span class="res">l'exigence 1.4.1.2 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Sens de commande (DR1)</h3><div class="dem"><p>Compléter le tableau.</p></div><div class="corr"><table><tr><th></th><th>Roulis +</th><th>Roulis −</th><th>Tangage +</th><th>Tangage −</th></tr>
+<tr><td>MR<sub>G</sub></td><td>+</td><td>−</td><td>+</td><td>−</td></tr>
+<tr><td>MR<sub>D</sub></td><td>+</td><td>−</td><td>−</td><td>+</td></tr></table>
+<p>Les deux sens « + » sont définis en miroir (figure 7). Deux commandes de même signe font monter une bielle et descendre l'autre : c'est le roulis. Deux commandes de signes opposés font monter ou descendre les deux bielles ensemble : c'est le tangage. <i>L'attribution de « + » ou « − » au tangage positif dépend du sens de θ sur la figure 5. Seule l'opposition des signes est certaine.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Loi de commande en trapèze</h3><div class="dem"><p>Montrer que l'angle parcouru vaut environ 19,5°, en déduire le roulis et vérifier t<sub>min</sub>.</p></div><div class="corr"><p>L'aire d'un trapèze donne le déplacement angulaire : <span class="res"><span class="fx">Δα = ω<sub>max</sub> × (t<sub>total</sub> + t<sub>palier</sub>) / 2</span></span></p>
+<p><span class="fx">Δα = 1,03 × (0,5 + (0,33 − 0,17)) / 2 = 1,03 × 0,33 ≈ 0,340 rad</span></p>
+<p><span class="fx">Δα = 0,340 × 180 / π ≈ 19,5°</span></p>
+<p>On vérifie l'accélération : <span class="fx">ω̇ = 1,03 / 0,17 ≈ 6,06 rad·s<sup>−2</sup></span> ✓.</p>
+<p>Par proportionnalité (8° de roulis pour 20° d'excentrique) : <span class="res"><span class="fx">φ = 19,5 × 8 / 20 ≈ 7,8°</span></span></p>
+<p>La durée du mouvement est <span class="fx">0,5 s = t<sub>min</sub></span> pour environ 8° de roulis : <span class="res">l'exigence 1.7.1 est respectée</span>, à la limite.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Conclusion physiologique</h3><div class="dem"><p>Conclure sur les chaînes de puissance.</p></div><div class="corr"><p>Les amplitudes de roulis (±18° et plus) et de tangage (±12° et plus) sont atteintes. La loi de commande impose au moins 0,5 s pour 8° de roulis. <span class="res">Les mouvements sont transmis dans des conditions physiologiques satisfaisantes, sans risque de nausée.</span></p></div></section>
+
+<h2>Sous-partie 2 – Dynamique du simulateur</h2>
+
+<section class="q"><h3><span class="num">Question 6</span>Effort dans la bielle droite</h3><div class="dem"><p>Montrer que Z<sub>B</sub> = (2/3)·m·g·h·sin φ / b et le calculer.</p></div><div class="corr"><p>On écrit le théorème du moment statique en O, en projection sur x⃗<sub>0</sub>. Le point B est en <span class="fx">−b·y⃗<sub>0</sub></span> et reçoit <span class="fx">Z<sub>B</sub>·z⃗<sub>0</sub></span>. Le point E est en <span class="fx">+b·y⃗<sub>0</sub></span> et reçoit <span class="fx">−Z<sub>E</sub>·z⃗<sub>0</sub></span>. La pivot en O ne donne aucun moment.</p>
+<p><span class="fx">m·g·h·sin φ + (−b)·Z<sub>B</sub> + b·(−Z<sub>E</sub>) = 0</span>. Avec <span class="fx">Z<sub>E</sub> = Z<sub>B</sub>/2</span>, on obtient <span class="fx">m·g·h·sin φ = (3/2)·b·Z<sub>B</sub></span>.</p>
+<p><span class="res"><span class="fx">Z<sub>B</sub> = (2/3) × m·g·h·sin φ / b</span></span></p>
+<p><span class="fx">Z<sub>B</sub> = (2/3) × 170 × 9,81 × 0,300 × sin 18° / 0,183 = (2/3) × 154,6 / 0,183 ≈ 563 N</span>. C'est cohérent avec les 570 N utilisés ensuite.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Couple sur l'excentrique (DR2)</h3><div class="dem"><p>Décomposer R⃗(2D→3D) dans (y⃗<sub>3</sub>, z⃗<sub>3</sub>) et montrer que C = L·R·cos 60°.</p></div><div class="corr"><p>À α = 60°, l'excentrique fait 60° avec l'horizontale, donc z⃗<sub>2</sub> (vertical) fait 60° avec y⃗<sub>3</sub>.</p>
+<p><span class="fx">Y<sub>3B</sub> = −570·cos 60° = −285 N</span> : composante perpendiculaire à CB, qui crée le couple.</p>
+<p><span class="fx">Z<sub>3B</sub> = −570·sin 60° ≈ −494 N</span> : composante dirigée suivant CB, sans moment en C.</p>
+<p><span class="res"><span class="fx">C<sub>exc</sub> = L<sub>exc</sub> × ‖R⃗‖ × cos 60°</span></span> <span class="nw">→ <span class="fx">C<sub>exc</sub> = 0,085 × 570 × 0,5 ≈ 24,2 N·m</span></span></p>
+<p><span class="fx">24,2 N·m ≪ 1 170 N·m</span> : <span class="res">le motoréducteur est largement dimensionné</span>, pour environ 2 % de sa capacité.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Grandeurs de flux et d'effort (DR2)</h3><div class="dem"><p>Compléter le diagramme de blocs internes.</p></div><div class="corr"><ul><li>Contrôleur → moteur : puissance électrique, effort = tension U (V), flux = courant I (A).</li>
+<li>Moteur → réducteur : puissance mécanique de rotation, effort = couple C<sub>m</sub> (N·m), flux = vitesse angulaire ω<sub>m</sub> (rad·s<sup>−1</sup>).</li>
+<li>Réducteur → excentrique : puissance mécanique de rotation, effort = couple C<sub>exc</sub> (N·m), flux = vitesse angulaire ω<sub>exc</sub> (rad·s<sup>−1</sup>).</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Temps de roulis complet</h3><div class="dem"><p>Déterminer t<sub>roulis_simu</sub> et le comparer aux 2 s de l'exigence 1.4.2.1.</p></div><div class="corr"><p>Figure 12 : l'excentrique quitte +60° vers t ≈ 1,5 s et atteint −60° vers t ≈ 3,6 s. Donc <span class="res"><span class="fx">t<sub>roulis_simu</sub> ≈ 2,1 s</span></span>.</p>
+<p>On vérifie par le calcul. Au palier, <span class="fx">ω<sub>exc</sub> = 3 000 / 305 ≈ 9,84 tr·min<sup>−1</sup> = 9,84 × 360 / 60 ≈ 59 °·s<sup>−1</sup></span>. Alors <span class="fx">t ≈ 120 / 59 ≈ 2,0 s</span>, plus les phases d'accélération et de décélération.</p>
+<p><span class="fx">2,1 s</span> est légèrement supérieur à <span class="fx">2 s</span> : à charge maximale, l'exigence est tout juste atteinte, avec un dépassement d'environ 5 %. Pour une charge plus faible, ou un roulis de jeu bien inférieur à 120°, <span class="res">la performance dynamique est satisfaisante</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Initialisation et communication</h2>
+
+<section class="q"><h3><span class="num">Question 10</span>Nombre de fronts</h3><div class="dem"><p>Montrer que N<sub>inc</sub> = 1 694,5 × α (α en degrés).</p></div><div class="corr"><p><span class="fx">θ<sub>moteur</sub> = 305 × α</span> et 1 tour = 360° donne 2 000 incréments.</p>
+<p><span class="res"><span class="fx">N<sub>inc</sub> = 2 000 × θ<sub>moteur</sub> / 360 = 2 000 × 305 × α / 360</span></span></p>
+<p><span class="fx">N<sub>inc</sub> = (610 000 / 360) × α ≈ 1 694,4 × α</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Résolution sur l'excentrique</h3><div class="dem"><p>En déduire R<sub>résolution</sub> et N<sub>inc</sub> pour 3,6°.</p></div><div class="corr"><p><span class="res"><span class="fx">R = 1 / 1 694,5 ≈ 5,9·10<sup>−4</sup> °</span></span></p>
+<p><span class="fx">N<sub>inc</sub> = 1 694,5 × 3,6 ≈ 6 100 fronts</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Résolution sur le roulis</h3><div class="dem"><p>Calculer R<sub>roulis</sub> et comparer à 0,1°.</p></div><div class="corr"><p><span class="res"><span class="fx">R<sub>roulis</sub> = 0,385 9 × R</span></span> <span class="nw">→ <span class="fx">R<sub>roulis</sub> = 0,385 9 × 5,9·10<sup>−4</sup> ≈ 2,3·10<sup>−4</sup> °</span></span></p>
+<p><span class="fx">2,3·10<sup>−4</sup> ° ≪ 0,1°</span> : <span class="res">l'exigence 1.4.1.3 est très largement respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Programme Homing (DR3)</h3><div class="dem"><p>Compléter les pointillés.</p></div><div class="corr"><pre>if Capt1.value() == 1 :
+   moteur(1,1,5000,600)
+   while (Capt0.value() == 0):     # tant que capteur 0° = 0
+         pass
+   moteur(0,0,0,0)
+moteur(1,1,5000,50)
+while (Capt0.value() == 1):        # tant que capteur 0° = 1
+      pass                         # attendre
+Ninc = 0
+while (Ninc == 0) :
+      pass
+moteur(0,0,0,0)
+Ninc = 0                           # mettre la variable Ninc à 0
+moteur(1,0,5000,50)                # sens − (sens 4) d'après l'algorigramme
+while (Ninc != 6100):              # 3,6° × 1 694,5 ≈ 6 100 fronts
+      pass
+moteur(0,0,0,0)</pre>
+<p><i>Le DR3 écrit <span class="fx">moteur(1,1,5000,50)</span> pour le dernier déplacement. L'algorigramme demande « sens − » à cet endroit, il faut donc le 2<sup>e</sup> argument à 0. Le DR3 utilise aussi « ; » au lieu de « , » dans <span class="fx">moteur(1,1,5000 ;600)</span>.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Durée et débit de la trame</h3><div class="dem"><p>Relever la durée, le nombre d'octets et de bits, et vérifier le débit.</p></div><div class="corr"><p>Figure 18 : la trame va de 0 µs à environ 13,5 µs, donc <span class="fx">Δt ≈ 13,5 µs</span>.</p>
+<p>Figure 19 : <span class="fx">4 + 1 + 1 + 12 + 2 = 20 octets</span>, soit <span class="fx">20 × 8 = 160 bits</span>.</p>
+<p><span class="res"><span class="fx">D = N<sub>bits</sub> / Δt</span></span> <span class="nw">→ <span class="fx">D = 160 / 13,5·10<sup>−6</sup> ≈ 11,9·10<sup>6</sup> bit·s<sup>−1</sup> ≈ 12 Mbit·s<sup>−1</sup></span></span> : c'est bien le débit de l'USB full speed.</p>
+<p>On peut aussi faire le calcul inverse : <span class="fx">160 / 12·10<sup>6</sup> ≈ 13,3 µs</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Exigence 1.8.1</h3><div class="dem"><p>Comparer à 100 ms et conclure.</p></div><div class="corr"><p><span class="fx">13,5 µs ≪ 100 ms</span>, soit environ 7 400 fois moins. <span class="res">La communication est largement assez rapide, et le siège réagit en phase avec le jeu.</span></p></div></section>
+
+</main>
+</body>
+</html>

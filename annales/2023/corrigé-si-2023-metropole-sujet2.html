@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot horticole Trooper (Métropole 2023 — sujet 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot horticole Trooper, Métropole 2023 — sujet 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2023 — sujet 2 (partie sciences de l'ingénieur)</div>
+<h1>Robot horticole Trooper</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2023-metropole-sujet2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Positionnement des pots en toute sécurité</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Précision attendue</h3><div class="dem"><p>Extraire la précision de déplacement du diagramme des exigences.</p></div><div class="corr"><p>Précision exigée : <span class="res">± 2 mm</span>, soit un intervalle de 4 mm.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Tours de roue et impulsions</h3><div class="dem"><p>Calculer le nombre de tours de roue pour 20 m et montrer que l'encodeur compte 9 905 impulsions.</p></div><div class="corr"><p><span class="res"><span class="fx">p = π × D</span></span> <span class="nw">→ <span class="fx">p = π × 290 ≈ 911 mm</span></span></p>
+<p><span class="res"><span class="fx">n<sub>roue</sub> = d / p</span></span> <span class="nw">→ <span class="fx">n = 20 000 / 911 ≈ 21,95 tours</span></span></p>
+<p><span class="res"><span class="fx">n<sub>moteur</sub> = n<sub>roue</sub> / i</span></span> <span class="nw">→ <span class="fx">n = 21,95 × 37,6 ≈ 825,4 tours</span></span></p>
+<p><span class="res"><span class="fx">N<sub>imp</sub> = 12 × n<sub>moteur</sub></span></span> <span class="nw">→ <span class="fx">N = 12 × 825,4 ≈ 9 905 impulsions</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Résolution du positionnement</h3><div class="dem"><p>Calculer la précision du positionnement et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">r = d / N<sub>imp</sub></span></span> <span class="nw">→ <span class="fx">r = 20 000 / 9 905 ≈ 2,02 mm</span></span> par impulsion.</p>
+<p>La résolution d'environ 2 mm permet de rester dans l'intervalle de ± 2 mm : <span class="res">l'exigence de précision est respectée</span>, mais tout juste.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Programme de déplacement (DR1)</h3><div class="dem"><p>Compléter la fonction avancer_ligne_droite(d) (1 impulsion = 2 mm).</p></div><div class="corr"><pre>def avancer_ligne_droite(d) :
+    N_impuls_d = d*1000/2            # d en m, 2 mm par impulsion
+    while pulse_g &lt; N_impuls_d :
+        if pulse_g &lt; 0.95*N_impuls_d :   # avant 95 % de d
+            Commander_RD(5)
+            Commander_RG(5)
+        else :                           # fin à 50 % de la vitesse
+            Commander_RD(2.5)
+            Commander_RG(2.5)
+    Commander_RD(0)
+    Commander_RG(0)</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Couple de freinage maximal</h3><div class="dem"><p>Exprimer C<sub>roue</sub> en fonction de C<sub>mot</sub>, η<sub>red</sub> et i, puis calculer la valeur maximale.</p></div><div class="corr"><p>Avec <span class="fx">P<sub>roue</sub> = η<sub>red</sub>·P<sub>mot</sub></span> et <span class="fx">ω<sub>roue</sub> = i·ω<sub>mot</sub></span> : <span class="res"><span class="fx">C<sub>roue</sub> = C<sub>mot</sub> × η<sub>red</sub> / i</span></span></p>
+<p><span class="fx">C<sub>roue,max</sub> = 2,57 × 0,75 × 37,6 ≈ 72,5 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Décélération par le TRD</h3><div class="dem"><p>Écrire les actions mécaniques et montrer l'expression de a<sub>Gx</sub>.</p></div><div class="corr"><p>Dans le repère de la pente : <span class="fx">P⃗ = (m<sub>T</sub>·g·sin β ; 0 ; −m<sub>T</sub>·g·cos β)</span> ; <span class="fx">N⃗<sub>A</sub> = (0 ; 0 ; N<sub>A</sub>)</span> ; <span class="fx">T⃗<sub>A</sub> = (−T<sub>A</sub> ; 0 ; 0)</span> ; <span class="fx">B⃗<sub>0→3</sub> = (0 ; 0 ; B<sub>z</sub>)</span>. Les roues arrière sont libres, donc il n'y a pas de composante tangentielle en B.</p>
+<p>TRD sur x⃗ : <span class="fx">m<sub>T</sub>·g·sin β − T<sub>A</sub> = m<sub>T</sub>·a<sub>Gx</sub></span>, d'où</p>
+<p><span class="res"><span class="fx">a<sub>Gx</sub> = (m<sub>T</sub>·g·sin β − T<sub>A</sub>) / m<sub>T</sub></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Distance d'arrêt</h3><div class="dem"><p>Montrer que d<sub>arrêt</sub> ≈ 0,11 m (a = −9 m·s<sup>−2</sup>, v<sub>i</sub> = 1,4 m·s<sup>−1</sup>, t = 0,16 s) et conclure.</p></div><div class="corr"><p>Mouvement uniformément décéléré : <span class="res"><span class="fx">d = ½·a·t² + v<sub>i</sub>·t</span></span> <span class="nw">→ <span class="fx">d = 0,5 × (−9) × 0,16² + 1,4 × 0,16 = −0,115 + 0,224 ≈ 0,11 m</span></span></p>
+<p><span class="fx">0,11 m &lt; 0,25 m</span> : <span class="res">l'exigence de freinage est respectée</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Vitesse et autonomie</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Fonctions de la chaîne de puissance</h3><div class="dem"><p>Indiquer la fonction des constituants 1 à 4 du modèle.</p></div><div class="corr"><p>Batterie : <span class="res">alimenter</span>. Hacheur : <span class="res">distribuer</span>. Moteur à courant continu : <span class="res">convertir</span>. Réducteur et roue : <span class="res">transmettre</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Vitesse simulée</h3><div class="dem"><p>Relever la vitesse simulée en régime établi.</p></div><div class="corr"><p><span class="res">V<sub>S</sub> ≈ 1,438 m·s<sup>−1</sup></span>, soit ≈ 5,2 km·h<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Exigence de vitesse</h3><div class="dem"><p>Comparer à la vitesse attendue et conclure.</p></div><div class="corr"><p>Exigence : <span class="fx">V<sub>A</sub> = 5 km·h<sup>−1</sup> = 5 / 3,6 ≈ 1,39 m·s<sup>−1</sup></span>.</p>
+<p><span class="fx">1,438 > 1,39 m·s<sup>−1</sup></span> : <span class="res">le robot atteint la vitesse exigée</span>.</p>
+<p>Le corrigé officiel écrit 1,33 m·s<sup>−1</sup>, qui correspond à 4,8 km·h<sup>−1</sup>. La conclusion reste la même.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Durée et charge du déplacement</h3><div class="dem"><p>Calculer la durée de l'aller-retour à 4,8 km·h<sup>−1</sup> et la quantité d'électricité des deux moteurs (2,5 A chacun).</p></div><div class="corr"><p><span class="fx">V = 4,8 / 3,6 ≈ 1,33 m·s<sup>−1</sup></span> ; <span class="fx">d = 2 × 20 = 40 m</span></p>
+<p><span class="res"><span class="fx">t = d / V</span></span> <span class="nw">→ <span class="fx">t = 40 / 1,333 = 30 s</span></span></p>
+<p><span class="res"><span class="fx">Q = 2 × I × t</span></span> <span class="nw">→ <span class="fx">Q = 2 × 2,5 × 30 = 150 C</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Bilan de consommation (DR2)</h3><div class="dem"><p>Compléter le tableau.</p></div><div class="corr"><table><tr><th>Poste</th><th>Unitaire</th><th>Nombre</th><th>Total</th></tr>
+<tr><td>Levage</td><td>3,5 C</td><td>12</td><td>42 C</td></tr>
+<tr><td>Rotation magasin</td><td>2 C</td><td>10</td><td>20 C</td></tr>
+<tr><td>Serrage/desserrage</td><td>2 C</td><td>12</td><td>24 C</td></tr>
+<tr><td>Déplacement M1 + M2</td><td>150 C</td><td>1</td><td>150 C</td></tr>
+<tr><td>IHM/PC/capteurs</td><td>20 C</td><td>1</td><td>20 C</td></tr>
+<tr><td colspan="3"><b>Consommation globale Q<sub>G</sub></b></td><td><b>256 C</b></td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Nombre de cycles et autonomie</h3><div class="dem"><p>Avec une batterie de 32 Ah, déterminer le nombre de cycles et le temps d'utilisation (60 s par cycle).</p></div><div class="corr"><p><span class="fx">Q<sub>bat</sub> = 32 × 3 600 = 115 200 C</span></p>
+<p><span class="res"><span class="fx">n = Q<sub>bat</sub> / Q<sub>G</sub></span></span> <span class="nw">→ <span class="fx">n = 115 200 / 256 = 450 cycles</span></span></p>
+<p><span class="res"><span class="fx">t = n × t<sub>cycle</sub></span></span> <span class="nw">→ <span class="fx">t = 450 × 60 = 27 000 s = 7 h 30 min</span></span></p>
+<p><span class="fx">7 h 30 > 7 h</span> : <span class="res">l'exigence Id 1.2 est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Validité du modèle</h3><div class="dem"><p>Comparer la consommation simulée à la mesure (Q<sub>M1</sub> = 75 C) et conclure.</p></div><div class="corr"><p>Simulation : 83,2 C pour un moteur, avec V = 1,438 m·s<sup>−1</sup> et d = 42,8 m. Expérience : 75 C pour 40 m à 1,33 m·s<sup>−1</sup>.</p>
+<p>Pour comparer à conditions égales, on ramène à la distance : <span class="fx">83,2 × 40 / 42,8 ≈ 77,8 C</span>, soit un écart d'environ 3,7 % avec 75 C.</p>
+<p>La simulation parcourt plus de distance et plus vite, donc il est normal qu'elle consomme davantage. <span class="res">Le modèle est valide</span> : les ordres de grandeur sont très proches.</p></div></section>
+
+<h2>Sous-partie 3 – Transfert du pot vers le magasin</h2>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Liaisons, mouvements, trajectoires (DR3)</h3><div class="dem"><p>Compléter le tableau.</p></div><div class="corr"><table><tr><th>Centre</th><th>Pièces</th><th>Liaison</th><th>Direction</th></tr>
+<tr><td>S</td><td>S5/S1</td><td>pivot</td><td>y⃗</td></tr>
+<tr><td>T</td><td>S6/S1</td><td>pivot</td><td>y⃗</td></tr></table>
+<p>Mouvements de S5/S1 et S6/S1 : <span class="res">rotations</span> d'axes (S, y⃗) et (T, y⃗).</p>
+<p>T<sub>U∈S5/S1</sub> : <span class="res">cercle de centre S et de rayon SU</span>. T<sub>V∈S6/S1</sub> : <span class="res">cercle de centre T et de rayon TV</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Positions U′, V′, W′ (DR3)</h3><div class="dem"><p>Tracer les trajectoires et en déduire U′, V′ et W′ après une rotation de 120°.</p></div><div class="corr"><ol>
+<li>U′ : on fait tourner U de 120° autour de S, sur le cercle de centre S.</li>
+<li>V′ : la pince S7 est indéformable, donc <span class="fx">U′V′ = UV</span>. V′ est à l'intersection du cercle de centre T et de rayon TV avec le cercle de centre U′ et de rayon UV.</li>
+<li>W′ : on reporte le triangle U V W de la pince sur U′ V′ (mêmes distances U′W′ = UW et V′W′ = VW).</li>
+</ol></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Inclinaison du pot</h3><div class="dem"><p>Conclure sur l'exigence Id 1.3.1 (inclinaison inférieure à 10°).</p></div><div class="corr"><p>Le système 4 barres est un parallélogramme : la pince reste en translation circulaire. <span class="fx">U′W′</span> reste parallèle à <span class="fx">UW</span>, colinéaire à x⃗. <span class="res">Le pot ne s'incline pas (0° &lt; 10°) : l'exigence est respectée.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Couple maximal sur S5</h3><div class="dem"><p>Relever le couple maximal sur la roue dentée.</p></div><div class="corr"><p>Figure 9 : <span class="res">C<sub>max S5</sub> ≈ 29,5 N·m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Couple du motoréducteur</h3><div class="dem"><p>Calculer C<sub>mr</sub> (i = ω<sub>S5</sub>/ω<sub>mr</sub> = 0,53, η = 1).</p></div><div class="corr"><p>Conservation de la puissance, <span class="fx">C<sub>mr</sub>·ω<sub>mr</sub> = C<sub>S5</sub>·ω<sub>S5</sub> / η</span>, donc <span class="res"><span class="fx">C<sub>mr</sub> = C<sub>S5</sub> × i / η</span></span> <span class="nw">→ <span class="fx">C<sub>mr</sub> = 29,5 × 0,53 ≈ 15,6 N·m</span></span></p>
+<p>Le corrigé officiel annonce 15,75 N·m, mais <span class="fx">29,5 × 0,53 = 15,64</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Vitesse et puissance de levage</h3><div class="dem"><p>Déterminer ω<sub>mr</sub> pour lever en 1 s (Id 1.3.1.1), la puissance correspondante, et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">ω<sub>S5</sub> = Δθ / Δt</span></span> <span class="nw">→ <span class="fx">ω<sub>S5</sub> = (120 × π / 180) / 1 ≈ 2,09 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">ω<sub>mr</sub> = ω<sub>S5</sub> / i</span></span> <span class="nw">→ <span class="fx">ω<sub>mr</sub> = 2,09 / 0,53 ≈ 3,95 rad·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">P<sub>mr</sub> = C<sub>mr</sub> × ω<sub>mr</sub></span></span> <span class="nw">→ <span class="fx">P = 15,6 × 3,95 ≈ 62 W</span></span></p>
+<p><span class="fx">15,6 N·m &lt; 17,2 N·m</span> et <span class="fx">62 W &lt; 100 W</span> : <span class="res">le robot peut soulever un pot de 10 kg en 1 s</span>.</p></div></section>
+
+</main>
+</body>
+</html>

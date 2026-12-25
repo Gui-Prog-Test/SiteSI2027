@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Arbre ALGAL (photobioréacteur à micro-algues) (Polynésie 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Arbre ALGAL (photobioréacteur à micro-algues), Polynésie 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie 2026 — jour 1 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel</div>
+<h1>Arbre ALGAL (photobioréacteur à micro-algues)</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2026-polynesie-j1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Température optimale de la cuve</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Plages de refroidissement et de chauffage</h3><div class="dem"><p>Relever les plages horaires.</p></div><div class="corr"><p>La température doit rester entre 20 °C et 25 °C. Figure 4 :</p>
+<ul><li><span class="res">refroidir</span> d'environ 12 h 45 à environ 20 h 30, quand T > 25 °C (maximum de 35 °C vers 16 h) ;</li>
+<li><span class="res">réchauffer</span> d'environ 22 h 30 à environ 9 h 30, quand T &lt; 20 °C (minimum d'environ 10 °C vers 4 h).</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Solutions technologiques</h3><div class="dem"><p>Indiquer les solutions.</p></div><div class="corr"><p>Pour refroidir : injection d'eau de ville à environ 10 °C par l'électrovanne A2 (exigences 1.2.2 et 1.2.4).</p>
+<p>Pour réchauffer : résistance électrique placée dans la gaine d'air injecté dans la cuve (exigence 1.7.2).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Gain du capteur</h3><div class="dem"><p>Déterminer K<sub>cap</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">K<sub>cap</sub> = ΔU<sub>m</sub> / ΔTEMP</span></span> <span class="nw">→ <span class="fx">K<sub>cap</sub> = 10 / 60 ≈ 0,167 V·°C<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Gain statique de la cuve</h3><div class="dem"><p>Relever ΔTEMP, calculer le gain global puis K<sub>eau</sub>.</p></div><div class="corr"><p>Figure 7 : la température passe de 20 °C à 30 °C, donc <span class="fx">ΔTEMP = 10 °C</span>.</p>
+<p><span class="res"><span class="fx">K<sub>BO</sub> = ΔTEMP / ΔU<sub>c</sub></span></span> <span class="nw">→ <span class="fx">K<sub>BO</sub> = 10 / 1 = 10 °C·V<sup>−1</sup></span></span></p>
+<p><span class="fx">K<sub>BO</sub> = K<sub>c</sub> × K<sub>r</sub> × K<sub>eau</sub></span>, donc <span class="res"><span class="fx">K<sub>eau</sub> = K<sub>BO</sub> / (K<sub>c</sub> × K<sub>r</sub>)</span></span>.</p>
+<p><span class="fx">K<sub>eau</sub> = 10 / (0,1 × 50) = 2 °C·W<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 5</span>Choix du correcteur</h3><div class="dem"><p>Justifier et conclure (20 à 25 °C, erreur statique ±0,5 °C).</p></div><div class="corr"><ul><li>Cas b (proportionnel) : il se stabilise à 19 °C, soit une erreur statique de <span class="fx">20 − 19 = 1 °C > 0,5 °C</span>. Refusé, et la température reste sous 20 °C.</li>
+<li>Cas a (proportionnel intégral) : erreur statique nulle, et le dépassement (environ 21,4 °C) reste dans la plage 20 – 25 °C.</li></ul>
+<p><span class="res">Il faut choisir le correcteur PI (cas a)</span> : le cahier des charges est validé.</p></div></section>
+
+<h2>Sous-partie 2 – Concentration en micro-algues</h2>
+
+<section class="q"><h3><span class="num">Question 6</span>Capteur LDR et CAN</h3><div class="dem"><p>Préciser les grandeurs d'entrée et de sortie, et justifier le CAN.</p></div><div class="corr"><p>L'entrée est un éclairement lumineux E<sub>t</sub> (lux), une grandeur physique. La sortie est une tension V<sub>R</sub> (V), un signal analogique.</p>
+<p>Le microcontrôleur ne traite que des nombres : <span class="res">le CAN convertit V<sub>R</sub> en une valeur numérique N</span> (ici sur 10 bits).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Diagramme d'état de la récolte (DR1)</h3><div class="dem"><p>Compléter.</p></div><div class="corr"><ul><li><b>INIT_RECOLTE</b> : VIDANGE = 0 ; REMPLISSAGE = 0.</li>
+<li>INIT → DÉBUT : [Eclairement_transmis &lt;= 35 &amp;&amp; Niveau_Stockage_Container == 0].</li>
+<li><b>DEBUT_RECOLTE</b> : VIDANGE = 1 ; REMPLISSAGE = 0.</li>
+<li>DÉBUT → FIN : [Niveau_Haut_Cuve == 0 &amp;&amp; Niveau_Bas_Cuve == 1]. Le niveau bas est atteint.</li>
+<li><b>FIN_RECOLTE</b> : VIDANGE = 0 ; REMPLISSAGE = 1.</li>
+<li>FIN → INIT : [Niveau_Haut_Cuve == 1 &amp;&amp; Niveau_Bas_Cuve == 0]. La cuve est de nouveau pleine.</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Algorithme MARCHE / ARRÊT (DR2)</h3><div class="dem"><p>Compléter pour la séquence STOP_RECOLTE → MARCHE → ARRET → MARCHE → STOP_RECOLTE.</p></div><div class="corr"><pre>SI (ON == 1) ALORS
+   DEBUT_SI
+   ARRET PREND_LA_VALEUR 0
+   MARCHE PREND_LA_VALEUR 1
+   LIRE STOP
+   SI (STOP == 1) ALORS
+      DEBUT_SI
+      MARCHE PREND_LA_VALEUR 0
+      STOP_RECOLTE PREND_LA_VALEUR 1
+      LIRE START
+   FIN_SI
+FIN_SI</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 9</span>Chaîne de puissance (DR3)</h3><div class="dem"><p>Compléter les liens 1 et 3.</p></div><div class="corr"><table><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>Puissance</td><td>électrique</td><td>mécanique</td><td>mécanique</td><td>hydraulique</td></tr>
+<tr><td>Effort</td><td>tension (V)</td><td>couple (N·m)</td><td>couple (N·m)</td><td>pression (Pa)</td></tr>
+<tr><td>Flux</td><td>courant (A)</td><td>vitesse angulaire (rad·s<sup>−1</sup>)</td><td>vitesse angulaire (rad·s<sup>−1</sup>)</td><td>débit (m³·s<sup>−1</sup>)</td></tr></table></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Couple du porte-galets</h3><div class="dem"><p>Déterminer C<sub>PG</sub>.</p></div><div class="corr"><p>F⃗ est perpendiculaire à OA, donc <span class="res"><span class="fx">C<sub>PG</sub> = ‖F⃗‖ × R</span></span>.</p>
+<p><span class="fx">C<sub>PG</sub> = 55 × 0,017 ≈ 0,935 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Puissance du moteur</h3><div class="dem"><p>Montrer que P<sub>u</sub> ≈ 4,5 W et valider le moteur.</p></div><div class="corr"><p><span class="fx">ω<sub>PG</sub> = 37 × 2π / 60 ≈ 3,87 rad·s<sup>−1</sup></span></p>
+<p><span class="fx">P<sub>PG</sub> = C<sub>PG</sub> × ω<sub>PG</sub> = 0,935 × 3,87 ≈ 3,62 W</span></p>
+<p><span class="res"><span class="fx">P<sub>u moteur</sub> = P<sub>PG</sub> / η<sub>réd</sub></span></span> <span class="nw">→ <span class="fx">P<sub>u moteur</sub> = 3,62 / 0,8 ≈ 4,5 W</span></span></p>
+<p><span class="fx">4,5 W &lt; 5 W</span> (moteur de la pompe P2) : <span class="res">le moteur convient</span> pour l'exigence 1.6.</p></div></section>
+
+<h2>Sous-partie 3 – Bilan carbone</h2>
+
+<section class="q"><h3><span class="num">Question 12</span>Bilan énergétique et carbone (DR3)</h3><div class="dem"><p>Compléter le tableau et trouver le constituant le plus énergivore.</p></div><div class="corr"><p><span class="res"><span class="fx">E = P × t</span></span>. Le système fonctionne 24 h/24 (exigence 1.1.2).</p>
+<table><tr><th>Constituant</th><th>P (W)</th><th>Durée (h)</th><th>E (kWh)</th></tr>
+<tr><td>Pompe à air de jour</td><td>897</td><td>12</td><td>10,76</td></tr>
+<tr><td>Pompe à air de nuit</td><td>448</td><td>12</td><td>5,38</td></tr>
+<tr><td>Accessoires</td><td>156</td><td>24</td><td>3,74</td></tr>
+<tr><td>Bandeaux LED</td><td>105</td><td>12</td><td>1,26</td></tr>
+<tr><td>Chauffage</td><td colspan="2">—</td><td>0,51</td></tr>
+<tr><td>Refroidissement</td><td colspan="2">—</td><td>1,70</td></tr>
+<tr><td colspan="3"><b>Total</b></td><td><b>23,35</b></td></tr></table>
+<p><span class="fx">m<sub>CO2</sub>/jour = 23,35 × 74 ≈ 1 728 g ≈ 1,73 kg</span></p>
+<p><span class="fx">m<sub>CO2</sub>/an = 1,728 × 365 ≈ 631 kg</span></p>
+<p>Le constituant <span class="res">le plus énergivore est la pompe à air</span> : <span class="fx">10,76 + 5,38 = 16,1 kWh</span>, soit environ 69 % du total.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Puissance hydraulique nécessaire</h3><div class="dem"><p>Calculer P<sub>h</sub> pour 200 000 m³ par an et Δh = 2 m.</p></div><div class="corr"><p><span class="res"><span class="fx">Q = V / Δt</span></span> <span class="nw">→ <span class="fx">Q = 200 000 / (365 × 24 × 3 600) = 200 000 / 31 536 000 ≈ 6,34·10<sup>−3</sup> m³·s<sup>−1</sup></span></span></p>
+<p><span class="res"><span class="fx">Δp = ρ·g·Δh</span></span> <span class="nw">→ <span class="fx">Δp = 1 000 × 9,81 × 2 = 19 620 Pa</span></span></p>
+<p><span class="res"><span class="fx">P<sub>h</sub> = Δp × Q</span></span> <span class="nw">→ <span class="fx">P<sub>h</sub> = 19 620 × 6,34·10<sup>−3</sup> ≈ 124 W ≈ 125 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 14</span>Choix de la pompe</h3><div class="dem"><p>Commenter.</p></div><div class="corr"><p>La pompe installée a une puissance utile nominale de 700 W, avec un débit de 30 m³·h<sup>−1</sup> (8,3·10<sup>−3</sup> m³·s<sup>−1</sup>). Le besoin est de 125 W. <span class="res">La pompe est surdimensionnée</span> d'un facteur <span class="fx">700 / 125 ≈ 5,6</span>.</p>
+<p>Elle travaille loin de son point nominal, avec un rendement dégradé, et consomme 897 W électriques de jour. Une pompe d'environ 150 à 200 W suffirait.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 15</span>Viabilité du système</h3><div class="dem"><p>Conclure et proposer des solutions.</p></div><div class="corr"><p>L'arbre capte environ 1 t de CO<sub>2</sub> par an, mais sa consommation électrique en rejette environ 0,63 t. <span class="res">Le bilan net n'est que d'environ 0,37 t par an</span> : le prototype est peu efficace.</p>
+<p>Solutions :</p>
+<ul><li>une pompe à air adaptée à 125 W, pilotée par le variateur ;</li>
+<li>une alimentation par panneaux photovoltaïques ;</li>
+<li>un éclairage LED limité aux heures sans soleil ;</li>
+<li>une meilleure isolation de la cuve pour réduire le chauffage et le refroidissement ;</li>
+<li>la récupération de l'eau de pluie.</li></ul></div></section>
+
+</main>
+</body>
+</html>

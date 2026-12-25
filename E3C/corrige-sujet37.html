@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 37 – Dérailleur avant électrique (Handibike)</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 37 de Première sciences de l'ingénieur (Dérailleur avant électrique (Handibike)) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 37 – Dérailleur avant électrique (Handibike)</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03659-sujet37.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-37">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : temps de changement de vitesse</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Angle du levier et déplacement du câble</h3><div class="dem"><p>Déterminer θ pour un déplacement de fourchette de 12 mm, puis le déplacement de câble correspondant.</p></div><div class="corr"><p>Figure 5 : pour 12 mm de déplacement de fourchette, on lit <span class="res">θ ≈ 31°</span>.</p>
+<p><span class="fx">θ = 31 × π / 180 ≈ 0,541 rad</span></p>
+<p><span class="res"><span class="fx">S = R<sub>levier1</sub> · θ</span></span> (θ en rad)</p>
+<p><span class="fx">S = 28,9 × 0,541 ≈ 15,6 mm</span> → <span class="res">S ≈ 15,6 mm</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Rayon minimal du galet</h3><div class="dem"><p>Déterminer le rayon minimal R<sub>c</sub> d'enroulement pour que le câble ne fasse pas plus de ¾ de tour sur le galet.</p></div><div class="corr"><p>Longueur enroulée en ¾ de tour : <span class="fx">L = ¾ · 2π · R<sub>c</sub> ≥ S</span>.</p>
+<p><span class="res"><span class="fx">R<sub>c,min</sub> = S / (1,5 π)</span></span></p>
+<p><span class="fx">R<sub>c,min</sub> = 15,6 / (1,5 × π) ≈ 3,31 mm</span> → <span class="res">R<sub>c</sub> ≥ 3,3 mm</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Vérification de l'enroulement</h3><div class="dem"><p>Vérifier que le galet choisi respecte la contrainte d'enroulement maximal.</p></div><div class="corr"><p>Le câble s'enroule sur le diamètre 10 mm, et l'axe du câble se trouve à un demi-diamètre de câble de la surface :</p>
+<p><span class="fx">R<sub>c</sub> = 10/2 + 1,2/2 = 5,6 mm</span></p>
+<p><span class="fx">θ<sub>galet</sub> = S / R<sub>c</sub> = 15,6 / 5,6 ≈ 2,79 rad ≈ 0,44 tour</span></p>
+<p><span class="fx">0,44 tour < 0,75 tour</span> → <span class="res">la contrainte est respectée</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Temps de déplacement de la fourchette</h3><div class="dem"><p>Calculer, avec les données de la figure 7, le temps de déplacement de la fourchette, puis conclure sur la contrainte de 0,6 s.</p></div><div class="corr"><p><span class="fx">ω<sub>galet</sub> = r · ω<sub>mot</sub> = 960 / 172 ≈ 5,58 rad·s<sup>−1</sup></span></p>
+<p><span class="fx">V<sub>câble</sub> = R<sub>c</sub> · ω<sub>galet</sub> = 5,6·10<sup>−3</sup> × 5,58 ≈ 0,0313 m·s<sup>−1</sup> = 31,3 mm·s<sup>−1</sup></span></p>
+<p><span class="res"><span class="fx">t = S / V<sub>câble</sub></span></span></p>
+<p><span class="fx">t = 15,6 / 31,3 ≈ 0,50 s</span> → <span class="res">t ≈ 0,50 s &lt; 0,6 s</span></p>
+<p>La contrainte de sécurité et de confort est respectée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Lecture du modèle multiphysique</h3><div class="dem"><p>Indiquer le bloc où spécifier le rayon d'enroulement et l'instrument qui affiche la figure 8, puis lire le temps de changement de vitesse simulé.</p></div><div class="corr"><p>Le rayon d'enroulement se règle dans le bloc <span class="res">« Galet »</span>. La figure 8 s'observe sur le scope <span class="res">« déplacement »</span>, relié au capteur Ideal Translational Motion Sensor.</p>
+<p>Figure 8 : la demande arrive à 0,10 s et le câble atteint son déplacement final vers 0,59 s.</p>
+<p><span class="fx">t<sub>simu</sub> ≈ 0,59 − 0,10 = 0,49 s</span> → <span class="res">t<sub>simu</sub> ≈ 0,49 s</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Validité du modèle</h3><div class="dem"><p>Calculer l'écart relatif entre le modèle et le produit réel, puis conclure sur le cahier des charges et la validité du modèle.</p></div><div class="corr"><p><span class="res"><span class="fx">ε = |t<sub>réel</sub> − t<sub>simu</sub>| / t<sub>réel</sub></span></span></p>
+<p><span class="fx">ε = |0,52 − 0,49| / 0,52 ≈ 5,8 %</span> → <span class="res">ε ≈ 6 %</span></p>
+<p><span class="fx">6 % < 10 %</span> : <span class="res">le modèle est validé</span>. Le réel (0,52 s) et la simulation (0,49 s) restent sous 0,6 s : <span class="res">le cahier des charges est respecté</span>.</p></div></section>
+
+<h2>Partie II – Commande du dérailleur avant</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Évolution du graphe d'état à l'enroulement</h3><div class="dem"><p>Surligner, sur le graphe d'état du DR2, l'évolution des transitions et des états quand le câble s'enroule.</p></div><div class="corr"><p>Quand le câble s'enroule, chaque front montant de A survient alors que <strong>B = 0</strong>.</p>
+<p>Le parcours est donc : <span class="res">init → (Front_A[B==0]) → FrontA_B0 → (Front_A[B==0], boucle) → FrontA_B0 → …</span>. On reste dans FrontA_B0 et la boucle se répète à chaque front.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Comptage du codeur</h3><div class="dem"><p>Compléter le graphe d'état pour que la variable codeur s'incrémente à l'enroulement et se décrémente au déroulement.</p></div><div class="corr"><ul>
+<li>État FrontA_B0 (enroulement) : <span class="res">codeur = codeur + 1</span></li>
+<li>État FrontA_B1 (déroulement : B = 1 au front montant de A) : <span class="res">codeur = codeur − 1</span></li>
+</ul>
+<p>Chaque tour moteur donne 12 périodes, et le réducteur vaut 1/172. Un tour de galet compte donc <span class="fx">12 × 172 = 2 064</span> incréments, soit une résolution d'environ 0,17° au galet.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Validation de l'appui d'1 s</h3><div class="dem"><p>Recopier et compléter la zone de la figure 11 pour ne déclencher le changement de vitesse qu'après un appui d'au moins 1 s.</p></div><div class="corr"><p>La boucle s'arrête si le bouton est relâché (BP = 0) ou si 10 × 100 ms = 1 s se sont écoulées (T = 10).</p>
+<pre>T = 10 ?   (ou : BP = 1 ?)
+   OUI → Changer vitesse petit → grand plateau → Fin
+   NON → Fin   (appui trop court : aucun changement)</pre>
+<p>Si l'on sort avec T = 10, le bouton est resté appuyé pendant 1 s : <span class="res">le changement est volontaire</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Détection de la butée</h3><div class="dem"><p>Compléter l'algorigramme de la macro de changement de vitesse (DR3), puis décrire son comportement.</p></div><div class="corr"><pre>Début
+Moteur = 1
+Imax = Mesure_Courant_moteur          # pic de démarrage
+Attendre (≈ 100 ms)                   # fin du pic de démarrage
+Imin = Mesure_Courant_moteur          # mise en tension du câble
+Iseuil = (3 × Imax + 2 × Imin) / 5
+répéter
+   Imot = Mesure_Courant_moteur
+jusqu'à Imot > Iseuil
+Moteur = 0
+Fin</pre>
+<p>Le programme lance le moteur et mémorise le pic de courant du démarrage. Il attend que le courant se stabilise, puis mémorise le courant de traction. Il calcule un seuil intermédiaire, plus proche du pic. Il surveille ensuite le courant en permanence. Quand le dérailleur arrive en butée, le moteur force et le courant dépasse le seuil : <span class="res">le moteur est coupé</span>, ce qui protège les pignons du réducteur.</p></div></section>
+
+</main>
+</body>
+</html>

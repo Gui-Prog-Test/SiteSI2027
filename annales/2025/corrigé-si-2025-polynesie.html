@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot humanoïde Reachy sur base mobile (Polynésie 2025 — jour 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot humanoïde Reachy sur base mobile, Polynésie 2025 — jour 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Polynésie 2025 — jour 2 (partie sciences de l'ingénieur)</div>
+<h1>Robot humanoïde Reachy sur base mobile</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2025-polynesie.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Fournir assez d'énergie</h2>
+
+<section class="q"><h3><span class="num">Question 1</span>Lieux d'utilisation</h3><div class="dem"><p>Citer les lieux compatibles (recharge au plus tous les 3 jours, exigence 1.1).</p></div><div class="corr"><p><span class="res">Maison, Ehpad et bureau</span> : on peut y recharger chaque jour ou tous les 2 jours, donc avant 3 jours. À l'hôpital, la recharge n'a lieu qu'une fois par mois, ce qui dépasse 3 jours.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 2</span>Blocs du déplacement autonome</h3><div class="dem"><p>Identifier les blocs nécessaires.</p></div><div class="corr"><p>La <span class="res">base mobile</span> (3 roues omnidirectionnelles, contrôleur de vitesse, centrale inertielle, lidar) et la <span class="res">batterie</span>, qui assure l'autonomie énergétique.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 3</span>Énergie d'un cycle et d'une journée</h3><div class="dem"><p>Calculer l'énergie d'un cycle et montrer que la journée consomme 139 kJ (200 cycles).</p></div><div class="corr"><p><span class="res"><span class="fx">W = Σ P<sub>i</sub>·Δt<sub>i</sub></span></span> sur la courbe simplifiée :</p>
+<p><span class="fx">W<sub>cycle</sub> = 10 × 1 + 40 × 17 + 5 × 1 = 10 + 680 + 5 = 695 J</span> (prise, déplacement, dépose)</p>
+<p><span class="fx">W<sub>jour</sub> = 200 × 695 = 139 000 J = 139 kJ</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 4</span>Jours sans recharge</h3><div class="dem"><p>Calculer le nombre de jours d'autonomie et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">W<sub>batt</sub> = U × Q</span></span> <span class="nw">→ <span class="fx">W<sub>batt</sub> = 24 × 35 = 840 Wh = 840 × 3 600 = 3,024·10<sup>6</sup> J</span></span></p>
+<p><span class="res"><span class="fx">n = W<sub>batt</sub> / W<sub>jour</sub></span></span> <span class="nw">→ <span class="fx">n = 3 024 000 / 139 000 ≈ 21,7 jours</span></span></p>
+<p><span class="fx">21,7 > 3 jours</span> : <span class="res">l'exigence 1.1 est largement validée</span>.</p></div></section>
+
+<h2>Sous-partie 2 – Équilibre en portant un objet</h2>
+
+<section class="q"><h3><span class="num">Question 5</span>Position du mât</h3><div class="dem"><p>Déterminer le cas le plus favorable contre le basculement.</p></div><div class="corr"><p>Le moment stabilisant du poids autour du point de basculement vaut P × d. Il est le plus grand pour la plus grande distance : <span class="res">position 1</span>, car d<sub>1</sub> > d<sub>3</sub> > d<sub>2</sub>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 6</span>Projection de P2</h3><div class="dem"><p>Justifier les composantes de P⃗<sub>2</sub> dans la base inclinée (α = 6,84°).</p></div><div class="corr"><p><span class="fx">‖P⃗<sub>2</sub>‖ = 2 × m<sub>bras</sub> × g = 2 × 1,670 × 9,81 ≈ 32,8 N</span></p>
+<p><span class="res"><span class="fx">P⃗<sub>2</sub> = ‖P⃗<sub>2</sub>‖·(sin α·x⃗<sub>1</sub> − cos α·y⃗<sub>1</sub>)</span></span></p>
+<p><span class="fx">P<sub>2x</sub> = 32,8 × sin 6,84° ≈ 3,9 N</span> et <span class="fx">P<sub>2y</sub> = −32,8 × cos 6,84° ≈ −32,5 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 7</span>Action en A et basculement</h3><div class="dem"><p>Montrer que Y<sub>A</sub> ≈ 5,5 N par le moment en B sur z⃗, et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">ΣM<sub>B,z</sub>(F⃗<sub>ext</sub>) = 0</span></span>. B⃗ ne crée pas de moment en B. Avec les cotes du DR1 (en mm) :</p>
+<p><span class="fx">−4 × 1 150 + 33,4 × 95 − 3,9 × 1 300 − 32,5 × 244 − 0,58 × 1 300 − 4,86 × 583 − 29,2 × 120 + 243,3 × 95 − Y<sub>A</sub> × 285 = 0</span></p>
+<p><span class="fx">−4 600 + 3 173 − 5 070 − 7 930 − 754 − 2 833 − 3 504 + 23 114 = 1 596 N·mm</span></p>
+<p><span class="fx">Y<sub>A</sub> = 1 596 / 285 ≈ 5,6 N</span></p>
+<p><span class="fx">Y<sub>A</sub> > 0</span> : <span class="res">la roue A reste en contact, le robot ne bascule pas</span>, mais la marge est faible.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 8</span>Risque de glissement</h3><div class="dem"><p>Déterminer le f le plus défavorable et conclure (|X<sub>B</sub>/Y<sub>B</sub>| = 0,12).</p></div><div class="corr"><p>Le cas le plus défavorable est le parquet mouillé : <span class="res">f = 0,2</span>.</p>
+<p>Loi de Coulomb : il n'y a pas de glissement si <span class="fx">|T| ≤ f·|N|</span>, soit <span class="fx">|X<sub>B</sub>/Y<sub>B</sub>| ≤ f</span>. Ici <span class="fx">0,12 &lt; 0,2</span> : <span class="res">pas de glissement</span>.</p>
+<p>Le robot ne bascule pas et ne glisse pas sur une rampe PMR de 12 % : <span class="res">les exigences 1.2.2 et 1.2.3 sont validées</span>.</p></div></section>
+
+<h2>Sous-partie 3 – Saisir sans écraser</h2>
+
+<section class="q"><h3><span class="num">Question 9</span>Raideur du plastique</h3><div class="dem"><p>Quel K<sub>E</sub> correspond au plastique ? Justifier l'effort maximal.</p></div><div class="corr"><p>Le plastique se déforme, donc l'ensemble est moins raide : <span class="res">K<sub>E</sub> = 500 N·m<sup>−1</sup></span>, avec une réponse plus lente. Le verre, quasi indéformable, correspond à K<sub>E</sub> = 3 000 N·m<sup>−1</sup>.</p>
+<p>En régime final, <span class="res"><span class="fx">F = K<sub>E</sub> × x</span></span>. Avec le même déplacement final d'environ 2 mm, l'effort est proportionnel à K<sub>E</sub> : plus le matériau est raide, plus l'effort est élevé.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 10</span>Valeur numérique de l'effort</h3><div class="dem"><p>Montrer que 0xA41A42 correspond à F<sub>max</sub> = 5 N.</p></div><div class="corr"><p><span class="fx">0xA41A42 = 164 × 65 536 + 26 × 256 + 66 = 10 754 626</span></p>
+<p><span class="res"><span class="fx">F = N / 2<sup>24</sup> × F<sub>PE</sub></span></span> <span class="nw">→ <span class="fx">F = 10 754 626 / 16 777 216 × 7,8 = 0,641 × 7,8 ≈ 5,0 N</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 11</span>Détection de l'effort maximal (DR2)</h3><div class="dem"><p>Compléter la fonction.</p></div><div class="corr"><pre>def detecter_effort_maximum(valeur_effort):
+    if valeur_effort >= 0xA41A42 :
+        return True
+    else :
+        return False</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 12</span>Moyenne glissante (DR2)</h3><div class="dem"><p>Compléter la fonction.</p></div><div class="corr"><pre>def calculer_moyenne_glissante(tab_valeur):
+    somme = 0
+    for i in range(100):
+        somme = somme + tab_valeur[i]
+    moyenne = somme / 100
+    return moyenne</pre></div></section>
+
+<section class="q"><h3><span class="num">Question 13</span>Exigence 1.3.3</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>L'asservissement adapte l'effort à la raideur de l'objet. Le seuil logiciel 0xA41A42 (5 N), appliqué à une mesure filtrée, coupe le serrage quel que soit le matériau. <span class="res">L'exigence 1.3.3 est validée.</span></p></div></section>
+
+</main>
+</body>
+</html>

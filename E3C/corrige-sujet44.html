@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 44 – Gyropode « hoverboard »</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 44 de Première sciences de l'ingénieur (Gyropode « hoverboard ») : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 44 – Gyropode « hoverboard »</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03668-sujet44.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-44">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Exercice 1 – Étude d'une performance : autonomie du gyropode</h2>
+
+<section class="q"><h3><span class="num">Question I-1</span>Service attendu et exigence d'autonomie</h3><div class="dem"><p>Donner le service attendu en complétant le diagramme de cas d'utilisation (DR1), puis l'exigence qui définit l'autonomie et les paramètres de batterie qui la satisfont.</p></div><div class="corr"><p>Cas d'utilisation, entre l'utilisateur et le sol : <span class="res">« Se déplacer aisément »</span>.</p>
+<p>Exigence « Autonomie » : l'hoverboard doit permettre de se déplacer pendant environ 1 h, soit environ 5 km.</p>
+<p>Elle est satisfaite par le bloc Batterie : <span class="res">36 V – 4,4 A·h</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-2</span>Phases et courants simulés</h3><div class="dem"><p>Identifier les phases 1 à 4 du parcours type sur le DR2, puis relever le courant i<sub>1</sub> sur sol horizontal et le courant i<sub>2</sub> en montée à 10°.</p></div><div class="corr"><table>
+<tr><th>Phase</th><th>Distance</th><th>Durée</th></tr>
+<tr><td>1 – plat à 6 km·h<sup>−1</sup></td><td>0 → 3 m</td><td>0 → 1,9 s (<span class="fx">3 / 1,667 ≈ 1,8 s</span>)</td></tr>
+<tr><td>2 – montée de 10° à 2,46 km·h<sup>−1</sup></td><td>3 → 4 m</td><td>1,9 → 3,3 s (<span class="fx">1 / 0,683 ≈ 1,46 s</span>)</td></tr>
+<tr><td>3 – plat à 6 km·h<sup>−1</sup></td><td>4 → 7 m</td><td>3,3 → 5,1 s</td></tr>
+<tr><td>4 – ralentissement</td><td>7 → 8 m</td><td>5,1 → 6,2 s</td></tr>
+</table>
+<p><span class="res">i<sub>1</sub> ≈ 3 A</span> ; <span class="res">i<sub>2</sub> ≈ 10,8 A</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-3</span>Validité du modèle</h3><div class="dem"><p>Comparer les courbes simulée (fig. 1) et réelle (fig. 2), ainsi que les valeurs moyennes de i<sub>1</sub> et i<sub>2</sub>, puis conclure sur la validité du modèle.</p></div><div class="corr"><p>Les deux courbes ont la même allure en quatre phases. La courbe réelle est bruitée et dure environ 5,4 s.</p>
+<p>Valeurs réelles : i<sub>1</sub> ≈ 3 à 3,5 A et i<sub>2</sub> ≈ 10,2 A.</p>
+<p><span class="fx">ε(i<sub>2</sub>) = (10,8 − 10,2) / 10,2 ≈ 6 %</span></p>
+<p>L'écart est inférieur à 10 % : <span class="res">le modèle est valide</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I-4</span>Énergie de la batterie</h3><div class="dem"><p>Calculer l'énergie nominale W<sub>bat</sub> stockée dans la batterie chargée, en W·h.</p></div><div class="corr"><p><span class="res"><span class="fx">W<sub>bat</sub> = U · Q</span></span></p>
+<p><span class="fx">W<sub>bat</sub> = 36 × 4,4 = 158,4 W·h</span> → <span class="res">W<sub>bat</sub> ≈ 158 W·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-5</span>Charge consommée</h3><div class="dem"><p>Évaluer en A·h la charge consommée pendant le parcours type (aire sous la courbe de courant), puis l'énergie consommée W<sub>conso</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">Q = ∫ i dt</span></span> : on calcule l'aire par rectangles et trapèzes.</p>
+<p><span class="fx">Q ≈ 3 × 1,9 + (3 × 1,5 + 7,8 × 1,35) + 3 × 1,7 + (3 + 0,5)/2 × 1,1 ≈ 5,7 + 15,0 + 5,1 + 1,9 ≈ 27,7 A·s</span></p>
+<p><span class="res">Q ≈ 27 A·s ≈ 7,6·10<sup>−3</sup> A·h</span></p>
+<p><span class="fx">W<sub>conso</sub> = U · Q = 36 × 27 ≈ 972 J ≈ 0,27 W·h</span> → <span class="res">W<sub>conso</sub> ≈ 0,27 W·h</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I-6</span>Autonomie</h3><div class="dem"><p>Avec 27 A·s par parcours, en déduire le nombre de parcours, l'autonomie t<sub>auto</sub> en heures et la distance, puis comparer aux données du constructeur.</p></div><div class="corr"><p><span class="fx">N = 4,4 × 3 600 / 27 ≈ 586 parcours</span> → <span class="res">N ≈ 586</span></p>
+<p><span class="fx">t<sub>auto</sub> = 586 × 6,2 ≈ 3 633 s ≈ 1,0 h</span> → <span class="res">t<sub>auto</sub> ≈ 1 h</span></p>
+<p><span class="fx">d = 586 × 8 ≈ 4,7 km</span> → <span class="res">d ≈ 4,7 km</span></p>
+<p>C'est cohérent avec les 1 h et 5 km annoncés.</p>
+<p>Les écarts viennent de plusieurs facteurs :</p>
+<ul>
+<li>la masse de l'utilisateur est fixée à 70 kg ;</li>
+<li>le parcours type comporte une montée ;</li>
+<li>la batterie n'est jamais totalement déchargée (voir fig. 3) ;</li>
+<li>le profil d'utilisation réel est différent.</li>
+</ul></div></section>
+
+<h2>Exercice 2 – Modification du comportement : batterie faible</h2>
+
+<section class="q"><h3><span class="num">Question II-1</span>Plage de tension de la batterie</h3><div class="dem"><p>Relever sur la fig. 3 la tension de la batterie chargée à 99 %, puis déchargée de 90 %.</p></div><div class="corr"><p>Chargée à 99 %, soit 99 % de charge restante : <span class="res">V_bat ≈ 35,7 V</span>.</p>
+<p>Déchargée de 90 %, soit 10 % de charge restante : <span class="res">V_bat ≈ 34,0 V</span>.</p>
+<p>La plage utile à mesurer va donc d'environ 34 V à 36 V, sur une courbe très plate. Le capteur doit être précis, de l'ordre de 0,1 V.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-2</span>Temps et distance d'arrêt</h3><div class="dem"><p>Avec l'algorigramme de la fig. 4, définir le temps d'arrêt et le type de mouvement, puis la distance parcourue avant l'arrêt depuis la vitesse maximale.</p></div><div class="corr"><p>Chaque tour de boucle dure 100 ms. CTR passe de 0 à 10 (10 tours), puis au 11<sup>e</sup> tour la vitesse diminue de 1 km·h<sup>−1</sup> et CTR repasse à 0.</p>
+<p><span class="res"><span class="fx">Δt<sub>palier</sub> = 11 × 100 ms = 1,1 s</span></span></p>
+<p>Il faut 15 décréments pour passer de 15 à 0 km·h<sup>−1</sup> : <span class="fx">t<sub>arrêt</sub> = 15 × 1,1 = 16,5 s</span> → <span class="res">t<sub>arrêt</sub> ≈ 16,5 s</span></p>
+<p>Le mouvement est rectiligne et ralenti par paliers. En moyenne, c'est un <span class="res">mouvement rectiligne uniformément décéléré</span> :</p>
+<p><span class="fx">a ≈ (15/3,6) / 16,5 ≈ 0,25 m·s<sup>−2</sup></span></p>
+<p>Distance, en sommant les paliers (15, 14, …, 1 km·h<sup>−1</sup>, chacun pendant 1,1 s) :</p>
+<p><span class="fx">d = 1,1 × (15 + 14 + … + 1) / 3,6 = 1,1 × 120 / 3,6 ≈ 36,7 m</span> → <span class="res">d ≈ 37 m</span></p>
+<p>Avec le modèle uniformément décéléré : <span class="fx">d = V<sub>0</sub>·t/2 = 4,17 × 16,5 / 2 ≈ 34 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-3</span>Arrêt en 3 s</h3><div class="dem"><p>Réécrire la partie de l'algorigramme à modifier pour que l'hoverboard s'arrête en 3 s.</p></div><div class="corr"><p><span class="fx">Δt<sub>palier</sub> = 3 s / 15 = 0,2 s = 200 ms</span>, soit 2 tours de 100 ms.</p>
+<p>On remplace le test « CTR = 10 » par <span class="res">« CTR = 1 »</span> : un tour pour incrémenter, un tour pour décrémenter la vitesse, soit <span class="fx">2 × 100 ms = 0,2 s</span>.</p>
+<p><span class="fx">t = 15 × 0,2 = 3 s</span> ✓</p>
+<p>Autre solution : garder « CTR = 10 » et remplacer « Attendre 100 ms » par « Attendre 18 ms », car <span class="fx">11 × 18 ms ≈ 0,2 s</span>.</p>
+<p>La distance d'arrêt devient <span class="fx">d ≈ 4,17 × 3 / 2 ≈ 6,25 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II-4</span>Gestion des LEDs</h3><div class="dem"><p>Compléter l'algorigramme « Gestion des LEDs » du DR4 : LED bleue au-dessus de 99 % de charge, rouge à 90 % de décharge, orange sinon.</p></div><div class="corr"><pre>Début
+  Lire V_bat
+  Si V_bat ≥ 35,7 alors              # charge ≥ 99 %
+      L_Bleu ← 1 ; L_Orange ← 0 ; L_Rouge ← 0
+  Sinon Si V_bat ≤ 34,0 alors        # déchargée à 90 %
+      L_Bleu ← 0 ; L_Orange ← 0 ; L_Rouge ← 1
+  Sinon
+      L_Bleu ← 0 ; L_Orange ← 1 ; L_Rouge ← 0
+  FinSi
+Fin</pre></div></section>
+
+<section class="q"><h3><span class="num">Question II-5</span>bdd complété</h3><div class="dem"><p>Compléter le diagramme de définition de blocs du DR5 en ajoutant les cartes à LEDs.</p></div><div class="corr"><p>On ajoute un sous-système <span class="res">« Informer / Signaler »</span>, relié au bloc Hoverboard par une composition. Il est composé du bloc <span class="res">« Carte LEDs »</span>, de multiplicité 2 (une carte à l'avant de chaque plateforme).</p>
+<p>On peut aussi rattacher les cartes LEDs au sous-système « Traiter / Communiquer / Distribuer ».</p></div></section>
+
+</main>
+</body>
+</html>

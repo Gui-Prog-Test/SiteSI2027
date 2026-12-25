@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Simulateur de pente pour home-trainer connecté (Métropole 2022 — sujet 2 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Simulateur de pente pour home-trainer connecté, Métropole 2022 — sujet 2 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2022 — sujet 2 (partie sciences de l'ingénieur)</div>
+<h1>Simulateur de pente pour home-trainer connecté</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2022-metropole-sujet2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Inclinaison précise de l'ensemble {vélo + cycliste} (obligatoire)</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Performances liées à l'inclinaison</h3><div class="dem"><p>Identifier, dans le diagramme des exigences, les performances liées à l'inclinaison et leurs valeurs.</p></div><div class="corr"><p>Le simulateur doit reproduire une déclivité de <span class="res">+20 % en montée</span> et de <span class="res">−10 % en descente</span>, avec une <span class="res">précision de 0,2 %</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Angle d'inclinaison et déclivité</h3><div class="dem"><p>Exprimer α en fonction de la déclivité, puis calculer les inclinaisons extrêmes théoriques.</p></div><div class="corr"><p>Sur la figure 9, la déclivité est le rapport du dénivelé (côté opposé) à la distance parcourue (hypoténuse) :</p>
+<p><span class="res"><span class="fx">déclivité = dénivelé / distance = sin α</span>, soit <span class="fx">α = arcsin(déclivité)</span></span></p>
+<p>Montée : <span class="fx">α<sub>max</sub> = arcsin(0,20) ≈ 11,5°</span></p>
+<p>Descente : <span class="fx">α<sub>min</sub> = arcsin(−0,10) ≈ −5,7°</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Trajectoire du point B (DR1)</h3><div class="dem"><p>Tracer la trajectoire de B par rapport au bâti et placer B1 (haut) et B2 (bas).</p></div><div class="corr"><p>Le vélo pivote autour de A (liaison pivot avec le home-trainer). <span class="res">La trajectoire de B est un arc de cercle de centre A et de rayon AB = e = 1 010 mm</span>, soit 202 mm sur le DR1 à l'échelle 1/5.</p>
+<p>On place B1 à +11,5° et B2 à −5,7° sur cet arc. En altitude :</p>
+<p><span class="fx">z<sub>B1</sub> = 390 + 1 010 × sin 11,5° ≈ 390 + 201 = 591 mm</span></p>
+<p><span class="fx">z<sub>B2</sub> = 390 − 1 010 × sin 5,7° ≈ 390 − 101 = 289 mm</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Inclinaisons et déclivités réelles (DR1)</h3><div class="dem"><p>Tracer les altitudes mesurées (247 mm et 541 mm) et en déduire les inclinaisons et déclivités réelles.</p></div><div class="corr"><p><span class="res"><span class="fx">sin α = Δz / e</span></span></p>
+<p>Haut : <span class="fx">sin α = (541 − 390)/1 010 = 0,150</span>, soit <span class="fx">α ≈ +8,6°</span> et une déclivité de <span class="res">+15 %</span>.</p>
+<p>Bas : <span class="fx">sin α = (247 − 390)/1 010 = −0,142</span>, soit <span class="fx">α ≈ −8,1°</span> et une déclivité de <span class="res">−14 %</span>.</p>
+<p>Le corrigé officiel lit graphiquement ±8,5°, soit ±14,8 %.</p>
+<p>La montée réelle (≈ 15 %) n'atteint pas les 20 % exigés. La descente (−14 %) dépasse les −10 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Écart d'altitude théorique / réel</h3><div class="dem"><p>Déterminer l'écart absolu d'altitude entre position théorique et position mesurée de B.</p></div><div class="corr"><p>Position haute : <span class="res"><span class="fx">Δz = 591 − 541 ≈ 50 mm</span></span>, soit ≈ 10 mm sur le DR1. En bas, <span class="fx">289 − 247 ≈ 42 mm</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Paramètre à modifier et conclusion</h3><div class="dem"><p>Identifier le paramètre à modifier pour obtenir l'amplitude voulue, puis conclure selon le home-trainer.</p></div><div class="corr"><p>Le paramètre est <span class="res">la hauteur h de l'axe de fixation A</span>. Avec le modèle à transmission par roue (h = 390 mm), A est trop haut et la course de B limite la montée.</p>
+<p>Le modèle à entraînement direct a h = 340 mm, soit 50 mm plus bas. C'est justement l'écart trouvé à la question 1.5 : la plage d'inclinaison se décale vers la montée.</p>
+<p><span class="res">L'exigence (+20 % / −10 %) n'est satisfaite qu'avec le home-trainer à entraînement direct.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Quantum du CAN</h3><div class="dem"><p>Calculer le quantum q du CAN (5 V, 8 bits) et la plus petite tension convertible.</p></div><div class="corr"><p><span class="res"><span class="fx">q = V<sub>ref</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 2<sup>8</sup> = 5 / 256 ≈ 19,5 mV</span></span></p>
+<p>La plus petite tension détectable (passage de 0 à 1) vaut <span class="res"><span class="fx">V<sub>S min</sub> = q ≈ 19,5 mV</span></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Angles et déplacement de courroie minimaux</h3><div class="dem"><p>Calculer θ<sub>s min</sub>, puis θ<sub>e</sub> et le déplacement d de la courroie correspondants.</p></div><div class="corr"><p>V<sub>S</sub> est proportionnelle à θ<sub>s</sub> : 5 V pour 11/12 de tour.</p>
+<p><span class="res"><span class="fx">θ<sub>s</sub> = (q / 5 V) × (11/12) × 2π</span></span> <span class="nw">→ <span class="fx">θ<sub>s</sub> = (1/256) × (11/12) × 2π ≈ 0,0225 rad</span></span></p>
+<p>Réducteur de rapport <span class="fx">r = θ<sub>s</sub> / θ<sub>e</sub> = 24/100</span> :</p>
+<p><span class="res"><span class="fx">θ<sub>e</sub> = θ<sub>s</sub> / r</span></span> <span class="nw">→ <span class="fx">θ<sub>e</sub> = 0,0225 / 0,24 ≈ 0,0938 rad</span></span></p>
+<p>La courroie s'enroule sur une poulie de rayon D/2 :</p>
+<p><span class="res"><span class="fx">d = θ<sub>e</sub> × D<sub>poulie</sub> / 2</span></span> <span class="nw">→ <span class="fx">d = 0,0938 × 35,65 / 2 ≈ 1,67 mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Plus petite déclivité mesurable</h3><div class="dem"><p>Avec l'équation de la figure 14 et d = 1,7 mm, déterminer la plus petite déclivité mesurable et conclure.</p></div><div class="corr"><p>D'après la figure 14 : <span class="fx">déclivité (%) = 10<sup>−5</sup>·d² + 0,1061·d + 0,0158</span>, avec d en mm.</p>
+<p><span class="fx">déclivité = 10<sup>−5</sup> × 1,7² + 0,1061 × 1,7 + 0,0158 ≈ 0,196 %</span></p>
+<p><span class="fx">0,196 % ≤ 0,2 %</span> : <span class="res">la précision exigée est atteinte</span>. Avec le home-trainer à entraînement direct, l'objectif de la sous-partie (amplitude et précision) est validé.</p></div></section>
+
+<h2>Sous-partie 2 (choix A) – Mise en mouvement de l'ensemble {vélo + cycliste}</h2>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Performances de mise en mouvement</h3><div class="dem"><p>Identifier deux performances liées à la mise en mouvement et leurs valeurs.</p></div><div class="corr"><ul>
+<li>Masse maximale de l'ensemble {vélo + cycliste} à mouvoir : <span class="res">113 kg</span>.</li>
+<li>Temps de réaction : <span class="res">≤ 1 s pour une variation d'inclinaison de 4°</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Paramétrage du modèle multiphysique (DR2)</h3><div class="dem"><p>Compléter les blocs 1 et 2 et la nature des énergies ①, ②, ③.</p></div><div class="corr"><p>Bloc 1 : <span class="res">réducteur roue et vis sans fin, rapport 1/60, rendement 0,3</span>.</p>
+<p>Bloc 2 : <span class="res">système poulies-courroie, poulie de diamètre 35,65 mm</span>.</p>
+<ul>
+<li>① : énergie mécanique de rotation (sortie du moteur).</li>
+<li>② : énergie mécanique de rotation, avec un couple augmenté et une vitesse réduite.</li>
+<li>③ : énergie mécanique de translation (courroie et point B).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Simulateur isolé : direction de C</h3><div class="dem"><p>Faire le bilan des actions extérieures sur le simulateur seul et justifier la direction de C<sub>sol→E</sub>.</p></div><div class="corr"><p>Le simulateur, dont on néglige la masse, ne subit que deux actions : <b>C⃗</b><sub>sol→simu</sub> en C et <b>B⃗</b><sub>vélo→simu</sub> en B.</p>
+<p>Théorème de la résultante statique : <span class="res"><span class="fx">C⃗ + B⃗ = 0⃗</span></span>. Les deux forces ont même norme et sens opposés. Le théorème du moment impose de plus <span class="res">la même droite d'action (CB)</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Intensité de C (DR3)</h3><div class="dem"><p>Représenter les actions sur E, puis calculer ‖C<sub>sol→E</sub>‖ par le théorème du moment statique en D.</p></div><div class="corr"><p>Actions sur E : le poids <b>P⃗</b> en G, avec <span class="fx">P = (M<sub>1</sub> + M<sub>2</sub>)·g</span>, et les actions du sol <b>D⃗</b> en D et <b>C⃗</b> en C, verticales selon le DR3.</p>
+<p>Moment en D, projeté sur z⃗ (bras de levier : 450 mm pour P, 830 mm pour C) :</p>
+<p><span class="res"><span class="fx">0 − P × 450 + ‖C⃗‖ × 830 = 0</span></span>, d'où <span class="fx">‖C⃗‖ = (M<sub>1</sub> + M<sub>2</sub>)·g × 450 / 830</span></p>
+<p><span class="fx">‖C⃗‖ = (113 + 17) × 9,81 × 450 / 830 ≈ 691 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Bloc 3 (DR2)</h3><div class="dem"><p>Compléter le bloc 3 en justifiant.</p></div><div class="corr"><p>D'après la question 1.12, ‖B⃗<sub>vélo→simu</sub>‖ = ‖C⃗‖ = 700 N. Le bloc 3 modélise cette action du vélo sur l'axe de fixation, et c'est un effort résistant qui s'oppose à la montée de B : <span class="res">valeur à saisir −700 N</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Équation du bloc 5 et rôle du bloc 4</h3><div class="dem"><p>Établir l'équation du bloc 5 à partir de la figure 17 et justifier la présence du bloc 4.</p></div><div class="corr"><p>Figure 17 : <span class="fx">position (mm) = 16,196 × inclinaison (°) + 0,9883</span></p>
+<p>Le bloc 5 doit donner l'inclinaison à partir de la position. On inverse la relation :</p>
+<p><span class="res"><span class="fx">inclinaison = (position − 0,9883) / 16,196 ≈ 0,0617 × position − 0,061</span></span></p>
+<p>Le capteur de position délivre des mètres, et l'équation attend des millimètres. Le bloc 4 est donc <span class="res">un gain ×1 000</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Temps de réponse</h3><div class="dem"><p>Déterminer avec la figure 18 le temps pour passer de 4° à 8°, puis conclure.</p></div><div class="corr"><p>Lecture : <span class="res">Δt ≈ 0,96 s</span>. <span class="fx">0,96 s &lt; 1 s</span> : <span class="res">le simulateur met l'ensemble en mouvement assez vite</span>. La marge est faible (≈ 0,04 s).</p></div></section>
+
+<h2>Sous-partie 2 (choix B) – Communication et commande du moteur</h2>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Tension image de l'inclinaison</h3><div class="dem"><p>Exprimer U<sub>INC</sub> en fonction de V<sub>REF</sub> et k, puis calculer la variation pour 1 % d'inclinaison.</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>INC</sub> = R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) × V<sub>REF</sub> = k·P / ((1 − k)·P + k·P) × V<sub>REF</sub> = k·V<sub>REF</sub></span></span></p>
+<p>U<sub>INC</sub> va de 0 V (à −10 %) à <span class="fx">0,176 × 5 = 0,88 V</span> (à +20 %), soit 30 % d'amplitude.</p>
+<p><span class="res"><span class="fx">ΔU<sub>INC</sub> = 0,88 / 30 ≈ 29,3 mV par %</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Variation de N par %</h3><div class="dem"><p>En déduire la variation de N pour 1 % d'inclinaison.</p></div><div class="corr"><p><span class="res"><span class="fx">ΔN = ΔU<sub>INC</sub> / q</span></span> <span class="nw">→ <span class="fx">ΔN = 29,3 / 4,88 ≈ 6</span></span> unités par %</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Valeurs N0 et NMAX</h3><div class="dem"><p>Déterminer N<sub>0</sub> (inclinaison minimale) et N<sub>MAX</sub> (inclinaison maximale).</p></div><div class="corr"><p>À −10 %, <span class="fx">U<sub>INC</sub> = 0 V</span>, donc <span class="res">N<sub>0</sub> = 0</span>.</p>
+<p><span class="res"><span class="fx">N<sub>MAX</sub> = (20 − (−10)) × 6</span></span> <span class="nw">→ <span class="fx">N<sub>MAX</sub> = 30 × 6 = 180</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Algorithme du mode impulsionnel (DR4)</h3><div class="dem"><p>Compléter l'algorithme : un appui court fait varier l'inclinaison de 1 % (ΔN = 6).</p></div><div class="corr"><pre>Si ↑bp_monter et val &lt; 180
+    Répéter
+        Marche = 1
+        Sens = 0          // l'inclinaison augmente
+        new_val = lire_CAN()
+    Jusqu'à new_val − val ≥ 6 OU new_val ≥ 180
+    Marche = 0
+Sinon Si ↑bp_descendre et val > 0
+    Répéter
+        Marche = 1
+        Sens = 1          // l'inclinaison diminue
+        new_val = lire_CAN()
+    Jusqu'à val − new_val ≥ 6 OU new_val ≤ 0
+    Marche = 0</pre>
+<p>Le corrigé officiel inverse les valeurs de Sens, alors que l'énoncé dit Sens = 0 pour augmenter. Il écrit aussi « new_val − val ≤ 6 » pour la descente, condition vraie dès le départ. La version ci-dessus suit l'énoncé.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.21</span>Décodage de la 1<sup>re</sup> trame</h3><div class="dem"><p>Donner le code binaire de la 1<sup>re</sup> trame, puis son code hexadécimal et le caractère.</p></div><div class="corr"><p>Le LSB est transmis en premier, donc on lit les 8 bits de données à l'envers : <span class="res">(0011 0001)<sub>2</sub> = (31)<sub>16</sub> = (49)<sub>10</sub></span>.</p>
+<p>Table ASCII : 31<sub>16</sub> correspond au caractère <span class="res">« 1 »</span>. La dizaine de l'angle vaut 1.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.22</span>Nombre de bits</h3><div class="dem"><p>Déterminer le nombre de bits par caractère, puis pour l'ensemble de l'angle.</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>bits</sub> = 1 (start) + 8 (données) + 1 (stop) = 10 bits</span></span></p>
+<p>Il y a 4 caractères (dizaine, unité, point, décimale) : <span class="res"><span class="fx">N<sub>tot</sub> = 4 × 10 = 40 bits</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.23</span>Temps de transmission</h3><div class="dem"><p>Calculer t<sub>trans</sub> à 57,6 kbit/s et conclure sur l'exigence.</p></div><div class="corr"><p><span class="res"><span class="fx">t<sub>trans</sub> = N<sub>tot</sub> / D</span></span> <span class="nw">→ <span class="fx">t = 40 / 57 600 ≈ 0,69 ms</span></span></p>
+<p><span class="fx">0,69 ms &lt; 1 ms</span> : <span class="res">l'exigence de temps de transmission est respectée</span>.</p></div></section>
+
+</main>
+</body>
+</html>

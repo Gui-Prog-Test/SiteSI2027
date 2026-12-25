@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 14 – Robot tondeuse Bosch Indego</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 14 de Première sciences de l'ingénieur (Robot tondeuse Bosch Indego) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 14 – Robot tondeuse Bosch Indego</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03636-sujet14.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-14">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : temps de tonte</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Diamètre des roues et vitesse théorique</h3><div class="dem"><p>Déterminer le diamètre des roues motrices, puis la vitesse théorique de déplacement en m·s<sup>−1</sup> pour N<sub>roues</sub> = 38 tr·min<sup>−1</sup>.</p></div><div class="corr"><p>Bloc « Roue motrice » du bdd : <span class="res">Ø<sub>roues</sub> = 160 mm</span>.</p>
+<p>Sans glissement : <span class="fx">V = ω<sub>roue</sub> · Ø/2 = (2π · N<sub>roues</sub> / 60) · Ø/2 = π · Ø · N<sub>roues</sub> / 60</span>.</p>
+<p><span class="fx">V = π × 0,160 × 38 / 60 ≈ 0,318 m·s<sup>−1</sup></span> → <span class="res">V ≈ 0,318 m·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Tonte des bords</h3><div class="dem"><p>Calculer la distance parcourue pour la tonte des bords, puis le temps théorique.</p></div><div class="corr"><p>Le robot fait le tour de la parcelle de 9 m × 20 m : <span class="fx">d<sub>bords</sub> = 2 · (L + l) = 2 × (20 + 9) = 58 m</span>.</p>
+<p><span class="fx">t<sub>bords</sub> = d<sub>bords</sub> / V = 58 / 0,318 ≈ 182 s</span> → <span class="res">t<sub>bords</sub> ≈ 182 s ≈ 3 min</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Créneau, zone et 4 zones</h3><div class="dem"><p>Donner la nature du mouvement pendant les périodes en gras, puis le temps d'un créneau, d'une zone et des 4 zones.</p></div><div class="corr"><p>Pendant les périodes en gras, la vitesse de G est nulle pendant 0,2 s : le robot <span class="res">pivote sur place (rotation de ±90° autour d'un axe vertical passant par G)</span>.</p>
+<p>Un créneau : deux avances de 5 m et deux avances de 0,15 m, soit <span class="fx">d<sub>créneau</sub> = 2 × 5 + 2 × 0,15 = 10,3 m</span>, et trois rotations de 0,2 s (phases 2, 4 et 6).</p>
+<p><span class="fx">t<sub>créneau</sub> = d<sub>créneau</sub> / V + 3 × 0,2 = 10,3 / 0,318 + 0,6 ≈ 32,4 + 0,6 ≈ 33,0 s</span> → <span class="res">t<sub>créneau</sub> ≈ 33 s</span></p>
+<p>Une zone (30 créneaux) : <span class="fx">t<sub>zone</sub> = 30 × 32,96 ≈ 989 s ≈ 16,5 min</span> → <span class="res">t<sub>zone</sub> ≈ 16,5 min</span></p>
+<p>Quatre zones : <span class="fx">t<sub>4 zones</sub> = 4 × 989 ≈ 3 955 s ≈ 65,9 min</span> → <span class="res">t<sub>4 zones</sub> ≈ 66 min</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Temps théorique total et causes d'écart</h3><div class="dem"><p>Calculer le temps théorique de tonte de toute la parcelle, puis présenter dans un tableau les raisons possibles d'un écart avec le temps affiché (1 h 20 min).</p></div><div class="corr"><p><span class="fx">t<sub>théorique</sub> = t<sub>bords</sub> + t<sub>4 zones</sub> = 182 + 3 955 ≈ 4 137 s ≈ 69 min</span> → <span class="res">t<sub>théorique</sub> ≈ 1 h 09 min</span>, contre 1 h 20 min affichée.</p>
+<table>
+<tr><th>Hypothèse du calcul</th><th>Réalité qui allonge le temps</th></tr>
+<tr><td>vitesse atteinte instantanément</td><td>phases d'accélération et de freinage</td></tr>
+<tr><td>vitesse à vide des motoréducteurs</td><td>vitesse en charge plus faible (herbe, pente jusqu'à 27 %)</td></tr>
+<tr><td>roulement sans glissement</td><td>patinage sur herbe humide ou terrain irrégulier</td></tr>
+<tr><td>parcelle parfaitement rectangulaire de 180 m²</td><td>surface réelle de 183 m², obstacles, recouvrement des bandes</td></tr>
+<tr><td>pas d'interruption</td><td>déplacements entre zones, retours à la base pour recharge</td></tr>
+</table></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Vitesse moyenne et coefficient d'ajustement</h3><div class="dem"><p>Déterminer la vitesse moyenne sur un créneau (figure 1.7), puis le coefficient C pour que le modèle donne V<sub>réelle</sub> = 0,28 m·s<sup>−1</sup>.</p></div><div class="corr"><p>Figure 1.7 : 10,3 m parcourus en 34 s, donc <span class="fx">V<sub>moy</sub> = d / t = 10,3 / 34 ≈ 0,303 m·s<sup>−1</sup></span> → <span class="res">V<sub>moy</sub> ≈ 0,30 m·s<sup>−1</sup></span></p>
+<p><span class="fx">C = V<sub>réelle</sub> / V<sub>moy</sub> = 0,28 / 0,303 ≈ 0,92</span> → <span class="res">C ≈ 0,92</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.6</span>Temps réel de tonte</h3><div class="dem"><p>Calculer le temps réel de tonte avec V<sub>réelle</sub> = 0,28 m·s<sup>−1</sup>, l'écart avec le temps annoncé et les causes possibles.</p></div><div class="corr"><p>Distance totale : <span class="fx">d = d<sub>bords</sub> + 4 × 30 × d<sub>créneau</sub> = 58 + 120 × 10,3 = 58 + 1 236 = 1 294 m</span>.</p>
+<p><span class="fx">t<sub>réel</sub> = d / V<sub>réelle</sub> = 1 294 / 0,28 ≈ 4 621 s ≈ 77 min</span> → <span class="res">t<sub>réel</sub> ≈ 1 h 17 min</span></p>
+<p>Écart avec l'affichage (80 min) : <span class="fx">ε = (80 − 77) / 80 ≈ 3,7 %</span> → <span class="res">ε ≈ 4 %</span>. Le temps affiché est réaliste. L'écart restant s'explique par les trajets entre zones, la surface réelle (183 m²), un éventuel retour à la base et la marge de sécurité du constructeur.</p></div></section>
+
+<h2>Partie II – Commande : précision de la distance parcourue</h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Tension U<sub>C</sub> selon l'état du contact</h3><div class="dem"><p>Pour les deux états du contact, déterminer l'équation de U<sub>C</sub> et faire l'application numérique.</p></div><div class="corr"><p>Loi des mailles : <span class="fx">V<sub>cc</sub> = U<sub>R</sub> + U<sub>C</sub></span>, donc <span class="fx">U<sub>C</sub> = V<sub>cc</sub> − R · I</span>.</p>
+<ul>
+<li>Contact fermé (lumière présente) : c'est un fil, <span class="res">U<sub>C</sub> = 0 V</span> (et <span class="fx">I = V<sub>cc</sub> / R</span>, <span class="fx">U<sub>R</sub> = 5 V</span>).</li>
+<li>Contact ouvert (lumière absente) : <span class="fx">I = 0</span>, donc <span class="fx">U<sub>R</sub> = R × 0 = 0</span> et <span class="fx">U<sub>C</sub> = V<sub>cc</sub> − 0</span> → <span class="res">U<sub>C</sub> = 5 V</span>.</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Chronogrammes DR1</h3><div class="dem"><p>Compléter les chronogrammes de U<sub>C</sub> et de l'information logique.</p></div><div class="corr"><ul>
+<li>Lumière présente → U<sub>C</sub> = 0 V → information logique <strong>0</strong> ;</li>
+<li>Lumière absente → U<sub>C</sub> = 5 V → information logique <strong>1</strong>.</li>
+</ul>
+<p><span class="res">U<sub>C</sub> et l'information logique sont l'inverse du signal « lumière »</span> : à 0 quand la lumière est présente, à 5 V (NL1) pendant la coupure.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Tours moteur et impulsions pour 5 m</h3><div class="dem"><p>Indiquer les caractéristiques de la roue, du réducteur et du codeur, puis, pour 5 m, le nombre de tours moteur et le nombre d'impulsions d'un codeur.</p></div><div class="corr"><p>Roue : Ø = 160 mm ; réducteur : K = 1/126 ; codeur : 6 impulsions par tour moteur.</p>
+<p>Tours de roue : <span class="fx">N<sub>roue</sub> = d / (π · Ø) = 5 / (π × 0,160) ≈ 9,95 tours</span>.</p>
+<p>Tours moteur : <span class="fx">N<sub>mot</sub> = N<sub>roue</sub> / K = 9,95 × 126 ≈ 1 253 tours</span> → <span class="res">N<sub>mot</sub> ≈ 1 253 tours</span></p>
+<p>Impulsions : <span class="fx">N<sub>imp</sub> = 6 · N<sub>mot</sub> = 6 × 1 253 ≈ 7 520</span> → <span class="res">N<sub>imp</sub> ≈ 7 500 impulsions</span> (valeur N<sub>final</sub> de l'algorigramme).</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Tableau de l'algorigramme</h3><div class="dem"><p>Compléter le tableau DR1 et préciser la condition de sortie de la structure en pointillés.</p></div><div class="corr"><table>
+<tr><th>Passage</th><th>Codeur G (α)</th><th>vCodG</th><th>Nimp</th><th>vCodAnt</th></tr>
+<tr><td>n</td><td>0</td><td>0</td><td>1200</td><td>0</td></tr>
+<tr><td>n+1</td><td>0</td><td>0</td><td>1200</td><td>0</td></tr>
+<tr><td>n+2</td><td>1</td><td>1</td><td><strong>1201</strong></td><td>1</td></tr>
+<tr><td>n+3</td><td>1</td><td>1</td><td>1201</td><td>1</td></tr>
+<tr><td>n+4</td><td>0</td><td>0</td><td>1201</td><td>0</td></tr>
+</table>
+<p>Nimp n'augmente que sur un <strong>front montant</strong> du codeur (passage de 0 à 1). On quitte la boucle quand la condition « Nimp ≤ Nfinal » devient fausse : <span class="res">Nimp > Nfinal = 7 500</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Écart de distance</h3><div class="dem"><p>Proposer des hypothèses expliquant l'écart entre la distance mesurée (4,92 m) et la distance théorique, puis calculer l'écart relatif.</p></div><div class="corr"><p>Distance théorique pour 9,95 tours : <span class="fx">d<sub>th</sub> = N · π · Ø = 9,95 × π × 0,160 ≈ 5,00 m</span>.</p>
+<p><span class="fx">ε = (d<sub>th</sub> − d<sub>mes</sub>) / d<sub>th</sub> = (5,00 − 4,92) / 5,00 = 0,016</span> → <span class="res">ε = 1,6 % (8 cm)</span></p>
+<p>Hypothèses : patinage des roues sur l'herbe ; écrasement des crampons et enfoncement dans le sol (rayon effectif plus petit que 80 mm) ; terrain irrégulier ; trajectoire pas parfaitement rectiligne.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Conclusion sur la précision</h3><div class="dem"><p>Conclure quant à la précision du déplacement attendue par le cahier des charges (±2 cm).</p></div><div class="corr"><p><span class="fx">8 cm > 2 cm</span> : <span class="res">la précision exigée n'est pas respectée</span>. Le codeur compte bien les tours moteur, mais la conversion en distance suppose un roulement sans glissement avec un diamètre de 160 mm. Il faudrait recalibrer le diamètre effectif (<span class="fx">Ø<sub>eff</sub> = 4,92 / (9,95 π) ≈ 157 mm</span>) ou ajouter un recalage par un autre capteur.</p></div></section>
+
+</main>
+</body>
+</html>

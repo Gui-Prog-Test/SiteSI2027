@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé du sujet E3C 48 – Trottinette électrique M365</title>
+<meta name="claude:search" content="Corrigé détaillé du sujet E3C 48 de Première sciences de l'ingénieur (Trottinette électrique M365) : formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+.methode{background:#f3f6fd;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{display:inline-block;font-weight:700;color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:1px 8px;margin:2px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">E3C Première · Sciences de l'ingénieur</div>
+<h1>Sujet 48 – Trottinette électrique M365</h1>
+<p class="meta">Corrigé détaillé : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="G1SSCIN03735-sujet48.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="index.html#sujet-48">Tous les sujets</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie I – Étude d'une performance : consommation et récupération d'énergie</h2>
+
+<section class="q"><h3><span class="num">Question I.1</span>Profils du parcours</h3><div class="dem"><p>Compléter le tableau 1 du DR1 avec les profils du parcours (plat, montée ou descente), puis qualifier la vitesse moyenne entre 0 et 312 m et la cause de cette valeur.</p></div><div class="corr"><table>
+<tr><th>Phase</th><th>Positions</th><th>Profil</th></tr>
+<tr><td>1</td><td>départ A → 312 m</td><td><span class="res">Montée</span> (de 70 m à 94 m d'altitude)</td></tr>
+<tr><td>2</td><td>406 m → 865 m</td><td><span class="res">Plat</span> (≈ 94 m)</td></tr>
+<tr><td>3, 4, 5</td><td>carrefour C → arrivée A</td><td><span class="res">Descente</span> (de 94 m à 70 m)</td></tr>
+</table>
+<p>Entre 0 et 312 m, la vitesse est <span class="res">faible</span>, environ 3,5 m·s<sup>−1</sup>.</p>
+<p>Calcul : <span class="fx">312 m / 86 s ≈ 3,6 m·s<sup>−1</sup> ≈ 13 km·h<sup>−1</sup></span>.</p>
+<p>Cause : <span class="res">la montée</span>. Une partie de la puissance du moteur sert à élever l'ensemble, d'où une vitesse limitée malgré l'accélérateur au maximum.</p>
+<p>Pente moyenne : <span class="fx">(94 − 70) / 312 ≈ 7,7 %</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.2</span>Intensités par phase</h3><div class="dem"><p>Reporter les intensités modélisées des phases 1 à 3 dans le tableau 2 du DR1, puis justifier qualitativement que le courant est plus élevé en montée que sur le plat, et qu'il peut être négatif en descente.</p></div><div class="corr"><table>
+<tr><th>Phase</th><th>I modélisée (A)</th><th>Durée (s)</th></tr>
+<tr><td>1 (montée)</td><td><span class="res">16</span></td><td>86</td></tr>
+<tr><td>2 (plat)</td><td><span class="res">9,5</span></td><td>72</td></tr>
+<tr><td>3 (descente)</td><td><span class="res">−3</span></td><td>64</td></tr>
+<tr><td>4</td><td>15</td><td>11</td></tr>
+<tr><td>5</td><td>−3</td><td>17</td></tr>
+</table>
+<p>En montée, la force de traction doit vaincre en plus la composante du poids <span class="fx">m·g·sin α</span>. Le couple, donc le courant, est plus élevé : <span class="fx">P = F·V</span> augmente.</p>
+<p>En descente, le poids entraîne la trottinette. Le moteur, utilisé en frein magnétique (KERS), fonctionne en <span class="res">générateur</span> : il renvoie du courant vers la batterie, d'où un courant négatif.</p></div></section>
+
+<section class="q"><h3><span class="num">Question I.3</span>Bilan de quantité d'électricité</h3><div class="dem"><p>Calculer en coulombs la quantité d'électricité produite par le frein magnétique, puis la quantité totale nécessaire au parcours, et le rapport Q<sub>produite</sub> / Q<sub>conso</sub> en pourcentage.</p></div><div class="corr"><p>Vérification de Q<sub>conso</sub> : <span class="fx">16 × 86 + 9,5 × 72 + 15 × 11 = 1 376 + 684 + 165 = 2 225 C</span> ✓</p>
+<p><span class="res"><span class="fx">Q<sub>produite</sub> = |I<sub>3</sub>|·t<sub>3</sub> + |I<sub>5</sub>|·t<sub>5</sub></span></span></p>
+<p><span class="fx">Q<sub>produite</sub> = 3 × 64 + 3 × 17 = 192 + 51 = 243 C</span> → <span class="res">Q<sub>produite</sub> = 243 C</span></p>
+<p><span class="res"><span class="fx">Q<sub>totale</sub> = Q<sub>conso</sub> − Q<sub>produite</sub></span></span></p>
+<p><span class="fx">Q<sub>totale</sub> = 2 225 − 243 = 1 982 C</span> → <span class="res">Q<sub>totale</sub> = 1 982 C</span></p>
+<p><span class="fx">Q<sub>produite</sub> / Q<sub>conso</sub> = 243 / 2 225 ≈ 10,9 %</span> → <span class="res">≈ 11 % récupérés</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.4</span>Nombre de parcours et distance</h3><div class="dem"><p>À partir de la charge complète de la batterie, déterminer le nombre de parcours test possibles, puis la distance totale couverte avec une batterie pleine.</p></div><div class="corr"><p><span class="res"><span class="fx">Q<sub>bat</sub> = 7,8 A·h × 3 600</span></span> → <span class="fx">Q<sub>bat</sub> = 28 080 C</span></p>
+<p><span class="res"><span class="fx">N = Q<sub>bat</sub> / Q<sub>totale</sub></span></span></p>
+<p><span class="fx">N = 28 080 / 1 982 ≈ 14,2</span> → <span class="res">14 parcours complets</span></p>
+<p>Un parcours test fait environ 1,4 km (fig. 5) :</p>
+<p><span class="fx">d = 14,17 × 1,4 ≈ 19,8 km</span> → <span class="res">d ≈ 20 km</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question I.5</span>Intérêt du KERS</h3><div class="dem"><p>Comparer cette distance à celle du cahier des charges et conclure sur l'intérêt du KERS pour l'autonomie, sur un parcours représentatif.</p></div><div class="corr"><p>Le cahier des charges demande une autonomie de 20 à 30 km. Le constructeur annonce 30 km sur le plat à 15 km·h<sup>−1</sup>.</p>
+<p>Le parcours réel, vallonné et plus rapide (16 km·h<sup>−1</sup> de moyenne), donne environ 20 km : on est <span class="res">à la limite basse de l'exigence</span>.</p>
+<p>Sans KERS : <span class="fx">28 080 / 2 225 ≈ 12,6 parcours</span> soit <span class="fx">12,6 × 1,4 ≈ 17,7 km</span>, en dessous de l'exigence.</p>
+<p><span class="res">Le KERS apporte environ +12 % d'autonomie (≈ +2 km)</span>. C'est lui qui permet de respecter l'exigence de 20 km sur un parcours réel.</p></div></section>
+
+<h2>Partie II – Commande : mesurer et limiter la vitesse à 25 km·h<sup>−1</sup></h2>
+
+<section class="q"><h3><span class="num">Question II.1</span>Lecture du chronogramme ILS</h3><div class="dem"><p>Relever sur la figure 8 les durées t<sub>h</sub>, t<sub>b</sub> et T, puis en déduire la vitesse de rotation N<sub>roue</sub> en tr·s<sup>−1</sup>.</p></div><div class="corr"><p>Calibre : 10 ms par carreau.</p>
+<p><span class="res">t<sub>h</sub> ≈ 2 ms</span> ; <span class="res">t<sub>b</sub> ≈ 58 ms</span> ; <span class="res">T = t<sub>h</sub> + t<sub>b</sub> ≈ 6 carreaux = 60 ms</span></p>
+<p>Il y a une impulsion par tour de roue :</p>
+<p><span class="res"><span class="fx">N<sub>roue</sub> = 1 / T</span></span></p>
+<p><span class="fx">N<sub>roue</sub> = 1 / 0,060 ≈ 16,7 tr·s<sup>−1</sup></span> → <span class="res">N<sub>roue</sub> ≈ 16,7 tr·s<sup>−1</sup></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.2</span>Vitesse linéaire</h3><div class="dem"><p>Calculer la vitesse linéaire V de la trottinette en km·h<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">V = ω · D/2 = 2π · N<sub>roue</sub> · D/2 = π · D · N<sub>roue</sub></span></span></p>
+<p><span class="fx">V = π × 0,216 × 16,7 ≈ 11,3 m·s<sup>−1</sup></span> ; <span class="fx">11,33 × 3,6 ≈ 40,8 km·h<sup>−1</sup></span> → <span class="res">V ≈ 41 km·h<sup>−1</sup></span></p>
+<p>C'est bien au-dessus de la limite légale de 25 km·h<sup>−1</sup>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question II.3</span>Valeur du compteur</h3><div class="dem"><p>À partir du chronogramme et de l'algorigramme, déterminer la valeur du compteur en fin de sous-programme, puis calculer la période T en secondes.</p></div><div class="corr"><p>Le compteur est incrémenté toutes les 0,1 ms, à l'état haut comme à l'état bas, pendant toute une période :</p>
+<p><span class="res"><span class="fx">compteur = T / 0,1 ms</span></span> → <span class="fx">compteur = 60 / 0,1 = 600</span> → <span class="res">compteur = 600</span></p>
+<p><span class="fx">T = 600 × 0,1·10<sup>−3</sup> = 0,06 s</span> → <span class="res">T = 0,06 s</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.4</span>Seuil à 25 km·h<sup>−1</sup></h3><div class="dem"><p>Calculer la période du signal ILS à 25 km·h<sup>−1</sup>, puis la valeur du compteur correspondante.</p></div><div class="corr"><p>À 25 km·h<sup>−1</sup>, N<sub>roue</sub> = 10 tr·s<sup>−1</sup>.</p>
+<p>Vérification : <span class="fx">π × 0,216 × 10 ≈ 6,79 m·s<sup>−1</sup> ≈ 24,4 km·h<sup>−1</sup></span> ✓</p>
+<p><span class="fx">T = 1 / N<sub>roue</sub> = 1 / 10 = 0,1 s</span> → <span class="res">T = 0,1 s</span></p>
+<p><span class="fx">compteur = 0,1 / 0,1·10<sup>−3</sup> = 1 000</span> → <span class="res">compteur = 1 000</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.5</span>Relation N<sub>roue</sub>(var_mot)</h3><div class="dem"><p>Déterminer à partir de la figure 10 l'équation de N<sub>roue</sub> en fonction de var_mot, puis la valeur exacte de var_mot pour N<sub>roue</sub> = 10 tr·s<sup>−1</sup>.</p></div><div class="corr"><p>La figure 10 montre une droite qui passe par l'origine et par (255 ; 17).</p>
+<p><span class="res"><span class="fx">N<sub>roue</sub> = (17 / 255) · var_mot = var_mot / 15</span></span></p>
+<p><span class="fx">var_mot = 15 × N<sub>roue</sub> = 15 × 10 = 150</span> → <span class="res">var_mot = 150</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question II.6</span>Limitation logicielle</h3><div class="dem"><p>Compléter les éléments (a) et (b) du nouveau sous-programme du DR2 pour ne pas dépasser 25 km·h<sup>−1</sup>, puis conclure sur la possibilité de ce contrôle par une nouvelle programmation.</p></div><div class="corr"><p>Une vitesse plus grande donne une période plus courte, donc un compteur plus petit. On a V > 25 km·h<sup>−1</sup> quand compteur &lt; 1 000.</p>
+<ul>
+<li>(a) : <span class="res">Compteur &lt; 1 000 ?</span></li>
+<li>(b) : si oui, <span class="res">Écrire 150 → var_mot</span>, ce qui plafonne la commande à 10 tr·s<sup>−1</sup>, soit environ 25 km·h<sup>−1</sup>. Sinon, on garde le calcul normal de var_mot.</li>
+</ul>
+<p><span class="res">Un capteur ILS peu coûteux et une simple mise à jour du programme suffisent à respecter la réglementation.</span></p>
+<p>Limite : la mesure ne se fait qu'une fois par tour de roue, et un aimant de plus améliorerait la résolution.</p></div></section>
+
+</main>
+</body>
+</html>

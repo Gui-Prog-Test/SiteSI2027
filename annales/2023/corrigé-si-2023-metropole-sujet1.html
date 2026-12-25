@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot anti-incendie TAF35 (Métropole 2023 — sujet 1 (partie sciences de l'ingénieur))</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot anti-incendie TAF35, Métropole 2023 — sujet 1 (partie sciences de l'ingénieur). Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2023 — sujet 1 (partie sciences de l'ingénieur)</div>
+<h1>Robot anti-incendie TAF35</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2023-metropole-sujet1.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Stabilité du véhicule</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Moments du poids en I</h3><div class="dem"><p>Montrer que M<sub>I1</sub> = 9 565 N·m (montée) et M<sub>I2</sub> = 30 607 N·m (descente), puis justifier que le risque est plus grand en montée.</p></div><div class="corr"><p><span class="fx">P = m·g = 3 900 × 9,81 = 38 259 N</span></p>
+<p><span class="res"><span class="fx">M<sub>I</sub> = d × P</span></span>, où d est la distance horizontale entre la verticale de G et le point de basculement I (figure 3).</p>
+<p>Montée (20°) : d<sub>1</sub> = 0,25 m, donc <span class="fx">M<sub>I1</sub> = 0,25 × 38 259 ≈ 9 565 N·m</span>.</p>
+<p>Descente (30°) : d<sub>2</sub> = 0,8 m, donc <span class="fx">M<sub>I2</sub> = 0,8 × 38 259 ≈ 30 607 N·m</span>.</p>
+<p>C'est ce moment qui plaque le véhicule au sol. Il est plus de trois fois plus faible en montée : <span class="res">le risque de renversement est plus grand en montée</span>, car la verticale de G passe plus près du point I.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Équation de l'inclinomètre</h3><div class="dem"><p>Établir U<sub>S</sub> = f(θ) sur [−45°, +45°].</p></div><div class="corr"><p>La caractéristique est une droite qui passe par (−45° ; 0 V) et (+45° ; 5 V).</p>
+<p>Pente : <span class="fx">a = 5 / 90 ≈ 0,055 6 V/°</span>. À θ = 0, U<sub>S</sub> = 2,5 V.</p>
+<p><span class="res"><span class="fx">U<sub>S</sub> = θ / 18 + 2,5</span></span> (U<sub>S</sub> en V, θ en degrés)</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Nature des informations</h3><div class="dem"><p>Préciser la nature du flux en A, B et C.</p></div><div class="corr"><p>A (angle physique) : <span class="res">analogique</span>. B (tension U<sub>S</sub>) : <span class="res">analogique</span>. C (mot N de 10 bits) : <span class="res">numérique</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Tableau de numérisation (DR1)</h3><div class="dem"><p>Compléter U<sub>S</sub> et N (en décimal et en binaire).</p></div><div class="corr"><p><span class="res"><span class="fx">N = U<sub>S</sub> × 1 023 / 5</span></span></p>
+<table><tr><th>θ<sub>R</sub></th><th>U<sub>S</sub> (V)</th><th>N (décimal)</th><th>N (binaire)</th></tr>
+<tr><td>+45°</td><td>5</td><td>1 023</td><td>11 1111 1111</td></tr>
+<tr><td>+15°</td><td>3,33</td><td>681 ou 682</td><td>10 1010 1001 (681)</td></tr>
+<tr><td>+12°</td><td>3,17</td><td>648 ou 649</td><td></td></tr>
+<tr><td>0°</td><td>2,5</td><td>511 ou 512</td><td></td></tr>
+<tr><td>−12°</td><td>1,83</td><td>374 ou 375</td><td></td></tr>
+<tr><td>−15°</td><td>1,67</td><td>341 ou 342</td><td></td></tr>
+<tr><td>−45°</td><td>0</td><td>0</td><td>00 0000 0000</td></tr></table>
+<p>Vérification : <span class="fx">681 = 512 + 128 + 32 + 8 + 1</span>, soit 1010101001.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Résolution angulaire</h3><div class="dem"><p>Montrer que la précision est inférieure à 0,1°.</p></div><div class="corr"><p>90° sont codés sur 2<sup>10</sup> = 1 024 valeurs : <span class="res"><span class="fx">Δθ = 90 / 1 023 ≈ 0,088° &lt; 0,1°</span></span>. L'exigence est respectée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Sens de rotation de SP1 et SP2</h3><div class="dem"><p>Indiquer quel sous-programme fait tourner à droite et lequel à gauche.</p></div><div class="corr"><p>D'après la figure 3, quand θ<sub>R</sub> > 0, il faut tourner à gauche pour orienter l'avant vers le bas de la pente.</p>
+<p><span class="res">SP1 (θ<sub>R</sub> > 15°) fait tourner à gauche ; SP2 (θ<sub>R</sub> &lt; −15°) fait tourner à droite.</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Algorithmes de mise en sécurité (DR1)</h3><div class="dem"><p>Compléter le programme principal et SP1.</p></div><div class="corr"><pre>Début
+  Lecture de N
+  Si N > 681            # θR > 15°
+     Alors SP1
+  Sinon Si N &lt; 342      # θR &lt; -15°
+     Alors SP2
+Fin
+
+SP1 :
+Début
+  Com_Opérateur [1]                 # blocage
+  Lecture «Pos_Turbine_Bas»
+  Tant que Pos_Turbine_Bas = 0
+     Faire Turbine [-1]             # descente de la turbine
+           Lecture «Pos_Turbine_Bas»
+  Répéter Chenille_Gauche [-1]      # rotation à gauche
+          Chenille_Droite [+1]
+          Lecture de N
+     Jusqu'à N ≤ 649                # θR ≤ 12°
+  Chenille_Gauche [0]
+  Chenille_Droite [0]
+  Com_Opérateur [0]                 # déblocage
+Fin</pre></div></section>
+
+<h2>Sous-partie 2 – Élévation de la turbine</h2>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Mouvement de 04/01 et trajectoire de I</h3><div class="dem"><p>Caractériser le mouvement de 04 par rapport à 01 et la trajectoire de I.</p></div><div class="corr"><p>04 est lié à 01 par une pivot en B : <span class="res">rotation de centre B</span>. La trajectoire de I∈04/01 est un <span class="res">cercle de centre B et de rayon BI</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Position haute I′ (DR2)</h3><div class="dem"><p>Déterminer graphiquement I′ en position haute.</p></div><div class="corr"><p>I′ est sur le cercle de centre B et de rayon BI (trajectoire de I). Comme 04 est indéformable, <span class="fx">H′I′ = HI</span> : I′ est donc aussi sur le cercle de centre H′ et de rayon HI. <span class="res">I′ est l'intersection de ces deux cercles</span>, du côté cohérent avec la figure.</p>
+<p>Autre méthode : reporter le même angle de rotation autour de B que celui qui fait passer de H à H′.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Course du vérin</h3><div class="dem"><p>Déterminer la course du vérin 07.</p></div><div class="corr"><p>Sur le DR2 (échelle 1:20) : CI ≈ 3,7 cm et CI′ ≈ 6 cm.</p>
+<p><span class="res"><span class="fx">c = (CI′ − CI) × 20</span></span> <span class="nw">→ <span class="fx">c = (6 − 3,7) × 20 = 46 cm = 460 mm</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Correspondance des liaisons</h3><div class="dem"><p>Associer les points 1 à 6 du modèle aux centres de liaison.</p></div><div class="corr"><p>1 → <span class="res">C</span> ; 2 → <span class="res">I</span> ; 3 → <span class="res">B</span> ; 4 → <span class="res">H</span> ; 5 → <span class="res">A</span> ; 6 → <span class="res">F</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Bloc Derivative</h3><div class="dem"><p>Indiquer l'entrée du bloc Derivative et la grandeur lue sur le scope4.</p></div><div class="corr"><p>Entrée : l'information de <span class="res">position de la tige (en m)</span>. Sa dérivée donne la <span class="res">vitesse de la tige en m·s<sup>−1</sup></span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Puissance d'un vérin</h3><div class="dem"><p>Relever V et F en régime permanent et calculer P.</p></div><div class="corr"><p>Figure 12 : V ≈ 0,15 m·s<sup>−1</sup> et F ≈ 8 750 N.</p>
+<p><span class="res"><span class="fx">P = F × V</span></span> <span class="nw">→ <span class="fx">P = 8 750 × 0,15 ≈ 1 313 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Choix des vérins</h3><div class="dem"><p>Conclure sur la pertinence des vérins (1 500 W, course de 500 mm).</p></div><div class="corr"><p><span class="fx">460 mm &lt; 500 mm</span> et <span class="fx">1 313 W &lt; 1 500 W</span> : <span class="res">les vérins conviennent</span>, avec des marges d'environ 8 % sur la course et 13 % sur la puissance.</p></div></section>
+
+<h2>Sous-partie 3 – Autonomie</h2>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Grandeurs effort/flux (DR3)</h3><div class="dem"><p>Indiquer l'effort et le flux de chaque lien de puissance.</p></div><div class="corr"><ul>
+<li>Hydraulique : pression p (Pa) et débit Q (m³·s<sup>−1</sup>).</li>
+<li>Sortie des vérins : force F (N) et vitesse V (m·s<sup>−1</sup>).</li>
+<li>Sortie du moteur hydraulique : couple C (N·m) et vitesse angulaire ω (rad·s<sup>−1</sup>).</li>
+<li>Sortie des chenilles : force F (N) et vitesse V (m·s<sup>−1</sup>).</li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Force et puissance de propulsion</h3><div class="dem"><p>Déterminer T et montrer que P<sub>motrice</sub> ≈ 13 kW.</p></div><div class="corr"><p>Vitesse constante. Projection sur l'axe de la pente : <span class="res"><span class="fx">T − m·g·sin α = 0</span></span> ⇒ <span class="fx">T = 3 900 × 9,81 × sin 20° ≈ 13 085 N</span></p>
+<p><span class="fx">V = 3,6 / 3,6 = 1 m·s<sup>−1</sup></span>. <span class="res"><span class="fx">P<sub>motrice</sub> = T × V</span></span> <span class="nw">→ <span class="fx">P = 13 085 × 1 ≈ 13 kW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Puissance hydraulique de propulsion</h3><div class="dem"><p>En déduire P<sub>hydrau-motrice</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">P<sub>hydrau</sub> = P<sub>motrice</sub> / (η<sub>moteur</sub>·η<sub>chenille</sub>)</span></span> <span class="nw">→ <span class="fx">P = 13 085 / (0,8 × 0,95) ≈ 17,2 kW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Puissance de la turbine</h3><div class="dem"><p>Calculer P<sub>moteur-turbine</sub> (77 N·m à 2 000 tr·min<sup>−1</sup>) puis P<sub>hydrau-turbine</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">P = C × ω = C × 2π·N / 60</span></span> <span class="nw">→ <span class="fx">P = 77 × 2π × 2 000 / 60 ≈ 16 127 W</span></span></p>
+<p><span class="res"><span class="fx">P<sub>hydrau-turbine</sub> = P / η<sub>moteur</sub></span></span> <span class="nw">→ <span class="fx">P = 16 127 / 0,8 ≈ 20,2 kW</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.19</span>Dimensionnement du moteur diesel</h3><div class="dem"><p>Calculer P<sub>moteur-diesel</sub> et conclure.</p></div><div class="corr"><p><span class="fx">P<sub>hydrau totale</sub> = 17 + 20 + 2,7 + 1,5 = 41,2 kW</span></p>
+<p><span class="res"><span class="fx">P<sub>diesel</sub> = P<sub>hydrau totale</sub> / η<sub>pompe</sub></span></span> <span class="nw">→ <span class="fx">P = 41,2 / 0,82 ≈ 50,2 kW</span></span></p>
+<p><span class="fx">50,2 kW &lt; 53 kW</span> (puissance maximale à 3 000 tr·min<sup>−1</sup>) : <span class="res">le moteur est bien dimensionné</span>, avec une marge faible d'environ 5 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.20</span>Autonomie en gazole</h3><div class="dem"><p>Calculer la masse de gazole puis l'autonomie à puissance maximale.</p></div><div class="corr"><p><span class="res"><span class="fx">m = ρ × V</span></span> <span class="nw">→ <span class="fx">m = 840 × 0,075 = 63 kg</span></span></p>
+<p>Figure 15 : à 3 000 tr·min<sup>−1</sup>, la consommation est d'environ 12 kg·h<sup>−1</sup>.</p>
+<p><span class="res"><span class="fx">t = m / q<sub>m</sub></span></span> <span class="nw">→ <span class="fx">t = 63 / 12 = 5,25 h = 5 h 15 min</span></span></p>
+<p>C'est moins que les 7 h annoncées. Mais le calcul suppose le cas le plus extrême, avec toutes les chaînes en marche en permanence. En usage réel, seule la turbine tourne en continu : <span class="res">les 7 h sont plausibles en fonctionnement normal</span>.</p></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot nettoyeur multi-surfaces (Métropole — septembre 2020)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot nettoyeur multi-surfaces, Métropole — septembre 2020. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole — septembre 2020</div>
+<h1>Robot nettoyeur multi-surfaces</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2020-metropole-septembre.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Partie 1 – Présentation</h2>
+
+<section class="q"><h3><span class="num">Question Q1</span>Besoins fonctionnels</h3><div class="dem"><p>Citer au moins deux besoins fonctionnels du nouveau robot, à partir des remarques négatives communes aux deux structures.</p></div><div class="corr"><ul>
+<li><span class="res">Balayer la totalité de la surface vitrée</span> : 80 % seulement pour le monobloc, surface non balayée en cas de décalage pour le modèle en deux parties.</li>
+<li><span class="res">Assurer la sécurité du robot</span>, sans chute : ventouse trop faible, absence de ligne de vie, aimantation mal réglée.</li>
+</ul></div></section>
+
+<h2>Partie 2 – Déplacement du robot</h2>
+
+<section class="q"><h3><span class="num">Question Q2</span>Structure fonctionnelle</h3><div class="dem"><p>Compléter le diagramme de structure fonctionnelle du DR1 avec les composants, les grandeurs d'effort et de flux, et les tensions d'entrée et de sortie du bloc Alimenter.</p></div><div class="corr"><ul>
+<li>Acquérir : bouton M/A, récepteur infrarouge, accéléromètre. Traiter : carte électronique. Communiquer : LED, buzzer.</li>
+<li>Alimenter : bloc d'alimentation + batterie. Distribuer : hacheurs (transistor). Convertir : moteurs des patins et moteur de turbine. Transmettre : roue et vis sans fin + train épicycloïdal. Agir : patins et turbine.</li>
+<li>Grandeurs : U (V) et I (A) en électrique, C (N·m) et ω (rad·s<sup>−1</sup>) en mécanique. Pour la turbine : dépression Δp (Pa) et débit Q (m³·s<sup>−1</sup>).</li>
+</ul>
+<p>Bloc Alimenter : entrée <span class="res">230 V alternatif</span>. Sortie <span class="res">24 V continu</span> en fonctionnement normal, <span class="res">14,8 V continu</span> (batterie) en cas de coupure.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q3</span>Équation du moment dynamique</h3><div class="dem"><p>Écrire l'équation scalaire du moment dynamique en O, pour S dans son mouvement par rapport à la vitre.</p></div><div class="corr"><p>S tourne autour de (O, z⃗) : <span class="fx">ΣM<sub>O,z</sub>(ext → S) = I<sub>O</sub>(S, z⃗)·θ̈</span>.</p>
+<ul>
+<li>Patin 2 : N<sub>O</sub> (R⃗<sub>O</sub> passe par O).</li>
+<li>Pesanteur : bras de levier OG·sin θ, moment <span class="fx">−m·g·OG·sin θ</span>.</li>
+<li>Paroi en D : <span class="fx">+R<sub>D</sub>·OD</span>.</li>
+</ul>
+<p><span class="res"><span class="fx">N<sub>O</sub> − m·g·OG·sin θ + R<sub>D</sub>·OD = I<sub>O</sub>(S, z⃗)·θ̈</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q4</span>Couple résistant</h3><div class="dem"><p>Déterminer l'expression littérale de N<sub>O</sub>, faire l'application numérique et reporter le résultat (couple résistant Cr) sur le DR2.</p></div><div class="corr"><p><span class="res"><span class="fx">N<sub>O</sub> = I<sub>O</sub>·θ̈ + m·g·OG·sin θ − R<sub>D</sub>·OD</span></span></p>
+<ul>
+<li>Huygens : <span class="fx">I<sub>O</sub> = I<sub>G</sub> + m·OG² = 4,4·10<sup>−3</sup> + 0,933 × 0,074² ≈ 9,5·10<sup>−3</sup> kg·m²</span></li>
+<li><span class="fx">ω = 6,67 × 2π / 60 ≈ 0,698 rad·s<sup>−1</sup></span>, atteinte en 0,13 s : <span class="fx">θ̈ = 0,698 / 0,13 ≈ 5,37 rad·s<sup>−2</sup></span></li>
+</ul>
+<p><span class="fx">N<sub>O</sub> = 9,5·10<sup>−3</sup> × 5,37 + 0,933 × 9,81 × 0,074 × sin 30° − 2,4 × 0,148</span></p>
+<p><span class="fx">N<sub>O</sub> = 0,051 + 0,339 − 0,355 ≈ 0,034 N·m</span> → <span class="res">Cr ≈ 0,034 N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q5</span>Rapport du train épicycloïdal</h3><div class="dem"><p>Déterminer le rapport de transmission du train épicycloïdal et le reporter sur le DR2.</p></div><div class="corr"><p><span class="res"><span class="fx">r<sub>PS/P</sub> = Z<sub>planétaire</sub> / (Z<sub>couronne</sub> + Z<sub>planétaire</sub>)</span></span> <span class="nw">→ <span class="fx">r = 10 / (32 + 10) ≈ 0,238</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q6</span>Rapport roue et vis</h3><div class="dem"><p>Déterminer le rapport de transmission r<sub>roue/vis</sub> et le reporter sur le DR2.</p></div><div class="corr"><p><span class="res"><span class="fx">r<sub>roue/vis</sub> = n<sub>filets</sub> / Z<sub>roue</sub></span></span> <span class="nw">→ <span class="fx">r = 1 / 32 = 0,03125</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q7</span>Couple moteur</h3><div class="dem"><p>Calculer η<sub>global</sub> et r<sub>global</sub>, puis exprimer le couple moteur en fonction du couple de sortie.</p></div><div class="corr"><p><span class="fx">r<sub>global</sub> = 0,03125 × 0,238 ≈ 7,44·10<sup>−3</sup></span> ; <span class="fx">η<sub>global</sub> = 0,5 × 0,8 = 0,4</span></p>
+<p><span class="fx">η = P<sub>r</sub> / P<sub>m</sub> = C<sub>r</sub>·ω<sub>r</sub> / (C<sub>m</sub>·ω<sub>m</sub>) = (C<sub>r</sub> / C<sub>m</sub>)·r<sub>global</sub></span></p>
+<p><span class="res"><span class="fx">C<sub>m</sub> = C<sub>r</sub>·r<sub>global</sub> / η<sub>global</sub></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q8</span>Valeur du couple moteur</h3><div class="dem"><p>Calculer le couple moteur pour Cr = 0,034 N·m et le reporter sur le DR2.</p></div><div class="corr"><p><span class="fx">C<sub>m</sub> = 0,034 × 7,44·10<sup>−3</sup> / 0,4 ≈ 6,3·10<sup>−4</sup> N·m</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q9</span>Tension du moteur</h3><div class="dem"><p>Déterminer la tension U<sub>m</sub> qui donne la vitesse lente du patin et la reporter sur le DR2.</p></div><div class="corr"><ul>
+<li>Vitesse du moteur : <span class="fx">ω<sub>m</sub> = ω<sub>r</sub> / r<sub>global</sub> = 0,698 / 7,44·10<sup>−3</sup> ≈ 93,8 rad·s<sup>−1</sup></span></li>
+<li>Courant : <span class="fx">I<sub>m</sub> = (C<sub>m</sub> + C<sub>f</sub>) / K<sub>C</sub> = (0,63 + 1,434)·10<sup>−3</sup> / 34,7·10<sup>−3</sup> ≈ 0,0595 A</span></li>
+</ul>
+<p><span class="res"><span class="fx">U<sub>m</sub> = K<sub>E</sub>·ω<sub>m</sub> + r<sub>m</sub>·I<sub>m</sub></span></span> <span class="nw">→ <span class="fx">U<sub>m</sub> = 34,7·10<sup>−3</sup> × 93,8 + 15 × 0,0595 ≈ 3,26 + 0,89 ≈ 4,15 V</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q10</span>Rapport cyclique</h3><div class="dem"><p>Déterminer le rapport cyclique α<sub>MLI</sub> qui donne U<sub>m</sub>, le reporter sur le DR2 et préciser T<sub>H</sub>.</p></div><div class="corr"><p>Valeur moyenne d'un signal MLI : <span class="fx">U<sub>m</sub> = α·U</span>, d'où <span class="res"><span class="fx">α = U<sub>m</sub> / U</span></span> <span class="nw">→ <span class="fx">α = 4,15 / 24 ≈ 0,173</span></span> (17,3 %)</p>
+<p><span class="res"><span class="fx">T<sub>H</sub> = α·T</span></span> <span class="nw">→ <span class="fx">T<sub>H</sub> = 0,173 × 130 ≈ 22,5 µs</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q11</span>Projection de g</h3><div class="dem"><p>Montrer que la projection x de l'accélération de pesanteur sur x⃗<sub>1</sub> vérifie −0,5·g ≤ x ≤ +0,5·g.</p></div><div class="corr"><p>Le robot s'incline au plus de ±30° par rapport à la verticale : <span class="res"><span class="fx">x = g·sin θ</span></span> avec −30° ≤ θ ≤ 30°.</p>
+<p><span class="fx">sin(±30°) = ±0,5</span> → <span class="res">−0,5·g ≤ x ≤ +0,5·g</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q12</span>Valeurs de l'accéléromètre</h3><div class="dem"><p>Déterminer, pour les deux positions extrêmes, les valeurs décimales des mots binaires correspondant à la projection de g sur x⃗<sub>1</sub>.</p></div><div class="corr"><p><span class="res"><span class="fx">N = (x / g) × 16 384</span></span> <span class="nw">→ <span class="fx">N = ±0,5 × 16 384 = ±8 192</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q13</span>Procédure Aller_droite</h3><div class="dem"><p>Compléter l'algorithme Aller_droite du DR3.</p></div><div class="corr"><pre>DÉBUT
+Détecter_bords()
+TANT QUE accéléromètre &lt; +8192 ET bord = 0
+    M1 + R          // patin 1 : balayage rapide
+    M2 + L          // patin 2 : pivot lent
+    Détecter_bords()
+FIN TANT QUE
+TANT QUE accéléromètre > −8192 ET bord = 0
+    M1 − L          // les patins inversent leurs rôles
+    M2 − R
+    Détecter_bords()
+FIN TANT QUE
+FIN</pre>
+<p>Chaque boucle fait tourner le robot de 60° (de −30° à +30°, puis l'inverse). Le robot avance ainsi vers la droite jusqu'à ce qu'il détecte un bord.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q14</span>Écart sur la tension moyenne</h3><div class="dem"><p>Comparer la valeur moyenne du signal MLI mesuré (figure 8) à celle de la question Q10, exprimer l'écart relatif et proposer une modification du modèle.</p></div><div class="corr"><p>Figure 8 : le niveau haut vaut environ 22,5 V au lieu de 24 V, avec le même T<sub>H</sub>.</p>
+<p><span class="fx">U<sub>moy,proto</sub> = 0,173 × 22,5 ≈ 3,89 V</span></p>
+<p><span class="res"><span class="fx">ε = (U<sub>proto</sub> − U<sub>modèle</sub>) / U<sub>modèle</sub></span></span> <span class="nw">→ <span class="fx">ε = (3,89 − 4,15) / 4,15 ≈ −6,3 %</span></span></p>
+<p>Modification : <span class="res">régler la tension du hacheur à 22,5 V</span> dans le modèle, pour tenir compte des chutes de tension dans l'étage de puissance.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q15</span>Validité du modèle</h3><div class="dem"><p>Comparer les déplacements réels et simulés selon x⃗ et selon y⃗ (crête à crête) au bout de deux périodes. Indiquer un paramètre oublié par le modèle et conclure sur sa validité.</p></div><div class="corr"><ul>
+<li>Selon x⃗ : réel 228 mm, simulé ≈ 272 mm, d'où <span class="fx">ε = (228 − 272) / 272 ≈ −16 %</span>.</li>
+<li>Selon y⃗ : crête à crête réel ≈ 18,5 mm, simulé 20 mm, d'où <span class="fx">ε ≈ −7,5 %</span>. Le robot réel <span class="res">descend d'environ 4 mm à chaque période</span> : il glisse.</li>
+</ul>
+<p>Le modèle ne prend pas en compte <span class="res">l'adhérence imparfaite (glissement) des patins sur la vitre</span>. En l'état, <span class="res">il n'est pas validé</span>.</p></div></section>
+
+<h2>Partie 3 – Sécurité du robot</h2>
+
+<section class="q"><h3><span class="num">Question Q16</span>Tension minimale de la turbine</h3><div class="dem"><p>Déterminer sur la figure 11 la tension minimale du moteur de turbine qui assure une dépression inférieure à −8,5 hPa.</p></div><div class="corr"><p>Lecture de la courbe de tension à −8,5 hPa : <span class="res">U<sub>min</sub> ≈ 13 V</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q17</span>Capacité consommée</h3><div class="dem"><p>Choisir la courbe de la figure 12 qui correspond à 1,4 A, puis en déduire la capacité consommée.</p></div><div class="corr"><p><span class="res"><span class="fx">k = I / C<sub>nom</sub></span></span> <span class="nw">→ <span class="fx">k = 1 400 / 700 = 2</span></span> : on prend la courbe <span class="res">2,0·C</span>.</p>
+<p>Sur cette courbe, la tension tombe à 13 V après environ <span class="res">480 mA·h</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q18</span>Autonomie de maintien</h3><div class="dem"><p>Déterminer la durée de décharge et conclure par rapport au cahier des charges.</p></div><div class="corr"><p><span class="res"><span class="fx">t = Q / I</span></span> <span class="nw">→ <span class="fx">t = 480 / 1 400 ≈ 0,343 h</span></span>, soit environ 20 min 34 s.</p>
+<p><span class="fx">20,6 min > 20 min</span> : <span class="res">l'exigence est respectée</span>, mais de justesse.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q19</span>Énergie de chute</h3><div class="dem"><p>Déterminer l'énergie potentielle maximale du robot, puis préciser et justifier son énergie cinétique juste avant le contact avec le sol.</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>p</sub> = m·g·h</span></span> <span class="nw">→ <span class="fx">E<sub>p</sub> = 0,933 × 9,81 × 3 ≈ 27,5 J</span></span></p>
+<p>Sans frottement, l'énergie mécanique se conserve : l'énergie potentielle perdue devient de l'énergie cinétique. Juste avant d'atteindre le sol : <span class="res">E<sub>c</sub> ≈ 27,5 J</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question Q20</span>Contrainte dans le cordage</h3><div class="dem"><p>Établir l'expression de la contrainte σ en fonction de S<sub>câble</sub>, E, l<sub>0</sub> et E<sub>potentielle élastique</sub>.</p></div><div class="corr"><p><span class="fx">F = σ·S</span> et <span class="fx">d<sub>ch</sub> = σ·l<sub>0</sub> / E</span>, donc <span class="fx">E<sub>pe</sub> = ½·F·d<sub>ch</sub> = σ²·S·l<sub>0</sub> / (2E)</span>.</p>
+<p><span class="res"><span class="fx">σ = √(2·E·E<sub>pe</sub> / (S<sub>câble</sub>·l<sub>0</sub>))</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question Q21</span>Contrainte pour chaque matériau</h3><div class="dem"><p>Déterminer la contrainte normale σ pour chacun des deux matériaux.</p></div><div class="corr"><p><span class="fx">S = π × 0,002² ≈ 1,257·10<sup>−5</sup> m²</span>, <span class="fx">l<sub>0</sub> = 3 m</span>, <span class="fx">E<sub>pe</sub> = 27,5 J</span>.</p>
+<ul>
+<li>PA : <span class="fx">σ = √(2 × 1,3·10<sup>9</sup> × 27,46 / (1,257·10<sup>−5</sup> × 3)) ≈ 43,5 MPa</span></li>
+<li>PET : <span class="fx">σ = √(2 × 1,7·10<sup>9</sup> × 27,46 / (1,257·10<sup>−5</sup> × 3)) ≈ 49,8 MPa</span></li>
+</ul></div></section>
+
+<section class="q"><h3><span class="num">Question Q22</span>Coefficient de sécurité et choix</h3><div class="dem"><p>Calculer le coefficient de sécurité de chaque matériau, choisir le mieux adapté et justifier.</p></div><div class="corr"><p><span class="fx">R<sub>e</sub> = 0,5·R<sub>r</sub></span> et <span class="fx">σ ≤ R<sub>e</sub> / c<sub>s</sub></span>, d'où <span class="res"><span class="fx">c<sub>s</sub> = 0,5·R<sub>r</sub> / σ</span></span>.</p>
+<ul>
+<li>PA : <span class="fx">c<sub>s</sub> = 135 / 43,5 ≈ 3,1</span></li>
+<li>PET : <span class="fx">c<sub>s</sub> = 110 / 49,8 ≈ 2,2</span></li>
+</ul>
+<p><span class="res">On choisit le polyamide</span> : il est moins raide (la corde amortit mieux) et plus résistant, donc il offre la plus grande marge de sécurité.</p></div></section>
+
+<h2>Partie 4 – Conclusion</h2>
+
+<section class="q"><h3><span class="num">Question Q23</span>Validité des solutions</h3><div class="dem"><p>Analyser les points forts et les points faibles des solutions vis-à-vis du balayage de toute la surface et de l'utilisation en sécurité.</p></div><div class="corr"><ul>
+<li><b>Balayage</b>. Point fort : le mouvement alterné de deux patins balaie largement, sans chenille ni traces. Points faibles : le robot glisse (−4 mm par période), il avance 16 % de moins que prévu, et ses patins ronds atteignent mal les coins.</li>
+<li><b>Sécurité</b>. Points forts : la batterie maintient le robot environ 20,6 min, et un cordage en polyamide (c<sub>s</sub> ≈ 3,1) retient le robot s'il chute. Point faible : la marge d'autonomie est faible.</li>
+</ul></div></section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé SI – Robot caddie Gita (Métropole 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel)</title>
+<meta name="claude:search" content="Corrigé détaillé de la partie sciences de l'ingénieur du bac : Robot caddie Gita, Métropole 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel. Formules littérales, applications numériques et unités.">
+<style>:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem;margin:0}
+.liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.liens a,.liens button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--bord);border-radius:8px;background:#eef1fa;color:var(--enc);text-decoration:none;cursor:pointer}
+.liens a:hover,.liens button:hover{border-color:var(--acc)}
+h2{color:var(--enc);font-size:1.25rem;margin:28px 0 6px}
+section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem;white-space:nowrap}
+.dem{color:var(--mu);font-size:.95rem}
+.dem p{margin:4px 0}
+.corr{margin-top:10px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr p{margin:6px 0}
+.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.res{font-weight:700;color:var(--ok);background:#d7efdd;border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.res .fx{background:transparent;border:0;padding:0;color:inherit}
+.res:has(.fx){display:inline-block;background:#fff;border:1.5px solid var(--ok);padding:2px 8px}
+.nw{white-space:nowrap}.nw .fx{white-space:normal}
+.corr p:has(.fx){line-height:2}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem;background:#fff}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+.fx{display:inline-block;max-width:100%;font-family:"Cambria Math",Cambria,Georgia,serif;line-height:1.45;background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:1px 7px;margin:1px 0;vertical-align:middle}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+@media print{body{background:#fff;font-size:11pt}.liens{display:none}main{padding:0;max-width:none}section.q,header.ent{break-inside:avoid;border-color:#999}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+<header class="ent">
+<div class="chap">Bac · Sciences de l'ingénieur · Métropole 2026 — jour 2 (partie sciences de l'ingénieur) — correction rédigée sans corrigé officiel</div>
+<h1>Robot caddie Gita</h1>
+<p class="meta">Corrigé détaillé de la partie sciences de l'ingénieur : pour chaque calcul, la formule littérale, puis l'application numérique, puis le résultat avec son unité.</p>
+<div class="liens"><a href="2026-metropole-j2.pdf" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><a href="../../index.html#annales">Toutes les annales</a><button type="button" onclick="print()">Imprimer</button></div>
+</header>
+
+<h2>Sous-partie 1 – Avancement du robot</h2>
+
+<section class="q"><h3><span class="num">Question 1.1</span>Pente maximale</h3><div class="dem"><p>Relever la pente et montrer que α = 9,1°.</p></div><div class="corr"><p>Exigence 1.3.2 : la pente maximale est de 16 %.</p>
+<p><span class="res"><span class="fx">α = arctan(x / 100)</span></span> <span class="nw">→ <span class="fx">α = arctan(0,16) ≈ 9,1°</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span>Vitesse angulaire des roues</h3><div class="dem"><p>Calculer ω<sub>roue</sub> à 2,1 m·s<sup>−1</sup>.</p></div><div class="corr"><p><span class="res"><span class="fx">ω<sub>roue</sub> = V / R</span></span> <span class="nw">→ <span class="fx">ω<sub>roue</sub> = 2,1 / 0,24 = 8,75 rad·s<sup>−1</sup></span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span>Force motrice</h3><div class="dem"><p>Exprimer et calculer F<sub>motrice</sub>.</p></div><div class="corr"><p>Théorème de la résultante dynamique sur x⃗<sub>p</sub>, parallèle à la pente : <span class="res"><span class="fx">F<sub>motrice</sub> − R<sub>r</sub> − R<sub>a</sub> − m·g·sin α = m·a</span></span></p>
+<p><span class="res"><span class="fx">F<sub>motrice</sub> = m·a + C<sub>r</sub>·m·g + ½·ρ·S·C<sub>x</sub>·V² + m·g·sin α</span></span></p>
+<ul><li><span class="fx">m·a = 41 × 0,2 = 8,2 N</span></li>
+<li><span class="fx">R<sub>r</sub> = 0,02 × 41 × 9,81 ≈ 8,04 N</span></li>
+<li><span class="fx">R<sub>a</sub> = 0,5 × 1,2 × 0,363 × 0,7 × 2,1² ≈ 0,67 N</span></li>
+<li><span class="fx">m·g·sin α = 41 × 9,81 × sin 9,1° ≈ 63,6 N</span></li></ul>
+<p><span class="fx">F<sub>motrice</sub> ≈ 8,2 + 8,04 + 0,67 + 63,6 ≈ 80,5 N</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span>Puissance motrice</h3><div class="dem"><p>Montrer que P = 168 W.</p></div><div class="corr"><p><span class="res"><span class="fx">P = F<sub>motrice</sub> × V</span></span> <span class="nw">→ <span class="fx">P = 80 × 2,1 = 168 W</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span>Couples roue et moteur</h3><div class="dem"><p>Déterminer C<sub>roue</sub> et montrer que C<sub>moteur</sub> ≈ 0,3 N·m.</p></div><div class="corr"><p>Chaque roue fournit la moitié de la force : <span class="fx">F<sub>roue</sub> = 80 / 2 = 40 N</span>.</p>
+<p><span class="res"><span class="fx">C<sub>roue</sub> = F<sub>roue</sub> × R</span></span> <span class="nw">→ <span class="fx">C<sub>roue</sub> = 40 × 0,24 = 9,6 N·m</span></span></p>
+<p><span class="res"><span class="fx">C<sub>moteur</sub> = C<sub>roue</sub> × r / η</span></span> <span class="nw">→ <span class="fx">C<sub>moteur</sub> = 9,6 × (1/35) / 0,9 ≈ 0,30 N·m</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span>Pente de 16 %</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><ul><li>Couple : <span class="fx">0,30 N·m &lt; 0,655 N·m</span> ✓</li>
+<li>Vitesse : <span class="fx">ω<sub>m</sub> = 35 × 8,75 ≈ 306 rad·s<sup>−1</sup> ≈ 2 925 tr·min<sup>−1</sup> &lt; 3 660 tr·min<sup>−1</sup></span> ✓</li>
+<li>Puissance par moteur : <span class="fx">84 / 0,9 ≈ 93 W &lt; 200 W</span> ✓</li></ul>
+<p><span class="res">Le robot peut monter une pente de 16 % à vitesse maximale.</span></p></div></section>
+
+<h2>Sous-partie 2 – Performances de la batterie</h2>
+
+<section class="q"><h3><span class="num">Question 1.7</span>Grandeurs d'effort et de flux (DR1)</h3><div class="dem"><p>Compléter.</p></div><div class="corr"><ul><li>Modulateur → moteur : e = tension U<sub>m</sub> (V), f = courant I<sub>m</sub> (A).</li>
+<li>Moteur → transmission : e = couple C<sub>m</sub> (N·m), f = vitesse angulaire ω<sub>m</sub> (rad·s<sup>−1</sup>).</li>
+<li>Transmission → roue : e = couple C<sub>roue</sub> (N·m), f = vitesse angulaire ω<sub>roue</sub> (rad·s<sup>−1</sup>).</li>
+<li>Sortie de la roue : e = force F (N), f = vitesse V (m·s<sup>−1</sup>).</li></ul></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span>Courant théorique</h3><div class="dem"><p>Calculer I sur terrain plat.</p></div><div class="corr"><p><span class="res"><span class="fx">I = P / U</span></span> <span class="nw">→ <span class="fx">I = 20 / 30 ≈ 0,67 A</span></span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span>Courant simulé</h3><div class="dem"><p>Justifier l'allure, relever la valeur et comparer.</p></div><div class="corr"><p>Au démarrage, la vitesse est nulle, donc la force électromotrice aussi : <span class="fx">I = U/R</span> est très grand, environ 45 A. Le moteur fournit alors un fort couple pour accélérer. Quand la vitesse augmente, la f.é.m. E = k·ω augmente et le courant décroît de façon exponentielle.</p>
+<p>En régime permanent, on relève <span class="res">I ≈ 0,61 A</span>. C'est proche des 0,67 A théoriques, avec un écart d'environ 9 % dû aux hypothèses du modèle (pertes, tension moyenne).</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span>Énergie du parcours type</h3><div class="dem"><p>Montrer que E = 51,7 Wh.</p></div><div class="corr"><p><span class="res"><span class="fx">E = Σ P<sub>i</sub>·Δt<sub>i</sub></span></span></p>
+<p><span class="fx">E = 40 × 10 + 60 × 15 + 120 × 5 + 20 × 10 + 60 × 10 + 40 × 10 = 3 100 W·min</span></p>
+<p><span class="fx">E = 3 100 / 60 ≈ 51,7 Wh</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span>Énergie disponible et nombre de parcours</h3><div class="dem"><p>Calculer.</p></div><div class="corr"><p><span class="res"><span class="fx">E<sub>bat</sub> = U × Q</span></span> <span class="nw">→ <span class="fx">E<sub>bat</sub> = 36 × 5 = 180 Wh</span></span></p>
+<p><span class="fx">E<sub>dispo</sub> = 0,8 × 180 = 144 Wh</span></p>
+<p><span class="fx">n = 144 / 51,7 ≈ 2,8 parcours</span>, soit 2 parcours complets.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span>Autonomie</h3><div class="dem"><p>Conclure sur l'exigence 1.2.2 (4 h).</p></div><div class="corr"><p>Un parcours dure 1 h, donc l'autonomie vaut environ <span class="res">2,8 h &lt; 4 h</span> : sur ce parcours type, qui comporte une pente à 120 W, l'exigence de 4 h n'est pas atteinte. Sur terrain plat (20 W), on aurait <span class="fx">144 / 20 ≈ 7,2 h</span>. L'exigence n'est donc tenue que pour un usage peu sollicitant.</p></div></section>
+
+<h2>Sous-partie 3 – Gestion de la batterie</h2>
+
+<section class="q"><h3><span class="num">Question 1.13</span>Pont diviseur</h3><div class="dem"><p>Exprimer U<sub>mes</sub> et conclure.</p></div><div class="corr"><p><span class="res"><span class="fx">U<sub>mes</sub> = R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>) × U<sub>bat</sub></span></span> <span class="nw">→ <span class="fx">U<sub>mes</sub> = 120 / 1 030 × 41,92 ≈ 4,88 V</span></span></p>
+<p><span class="fx">4,88 V &lt; U<sub>ref</sub> = 5 V</span> : <span class="res">le CAN n'est jamais saturé</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span>Tableau des tensions (DR2)</h3><div class="dem"><p>Compléter U<sub>bat</sub> et U<sub>mes</sub> pour 25 %.</p></div><div class="corr"><p>Figure 13 : <span class="fx">U<sub>bat</sub>(25 %) ≈ 31,1 V</span></p>
+<p><span class="fx">U<sub>mes</sub> = 0,116 5 × 31,1 ≈ 3,62 V</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.15</span>Quantum et valeur N</h3><div class="dem"><p>Calculer q et N pour 25 %.</p></div><div class="corr"><p><span class="res"><span class="fx">q = U<sub>ref</sub> / 2<sup>n</sup></span></span> <span class="nw">→ <span class="fx">q = 5 / 1 024 ≈ 4,88·10<sup>−3</sup> V</span></span></p>
+<p><span class="res"><span class="fx">N = U<sub>mes</sub> / q</span></span> <span class="nw">→ <span class="fx">N = 3,62 / 4,88·10<sup>−3</sup> ≈ 742</span></span>. On vérifie avec 100 % : <span class="fx">4,88 / 4,88·10<sup>−3</sup> ≈ 1 000</span> ✓.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.16</span>Algorithme d'éclairage (DR2)</h3><div class="dem"><p>Compléter.</p></div><div class="corr"><pre>if Batterie >= 859:                    # > 50 %
+    DEL_2.write_digital(1)
+if 719 &lt; Batterie &lt; 859:              # entre 10 % et 50 %
+    DEL_3.write_digital(1)
+elif 718 &lt; Batterie &lt;= 719:           # entre 5 % et 10 %
+    DEL_3.write_digital(1)
+    DEL_4.write_digital(1)
+    BUZZER.write_digital(1)
+    ...
+elif Batterie &lt;= 718:                  # moins de 5 %
+    DEL_5.write_digital(1)
+    ...</pre>
+<p><i>La plage de 5 % à 10 % ne correspond qu'à un seul pas du CAN (719 contre 718) : la batterie est presque à plat, et l'alerte clignotante risque de passer inaperçue.</i></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.17</span>Datagramme IP</h3><div class="dem"><p>Déterminer n, a et X pour 75 %.</p></div><div class="corr"><p>Une valeur sur 10 bits demande <span class="res">n = 2 octets</span> (8 bits ne suffisent pas).</p>
+<p>À 75 % : <span class="res">a = 980</span> (tableau du DR2).</p>
+<p>L'en-tête fait <span class="fx">1 + 1 + 2 + 8 + 4 + 4 = 20 octets</span>, ce qui est cohérent avec HLEN = 5, car 5 × 4 = 20.</p>
+<p><span class="fx">X = 20 + 2 = 22 octets</span></p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.18</span>Exigences 1.4.1 et 1.4.2</h3><div class="dem"><p>Conclure.</p></div><div class="corr"><p>1.4.1 : l'information est visuelle (bandeaux de DEL, DEL du bouton) et sonore (buzzer) ✓.</p>
+<p>1.4.2 : la charge est envoyée à l'application MyGita par datagramme IP ✓.</p>
+<p><span class="res">Les deux exigences sont respectées.</span></p></div></section>
+
+</main>
+</body>
+</html>
