@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Drone de livraison : décollage, vol stationnaire et largage du colis</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique et dynamique</div>
+  <h1>Drone de livraison : décollage, vol stationnaire et largage du colis</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>drone à quatre hélices</strong> livre de petits colis. Chaque hélice est montée directement sur l'arbre de son moteur et pousse le drone vers le haut. En faisant varier la vitesse des hélices, le calculateur règle la poussée et donc le mouvement vertical du drone. On étudie la montée verticale jusqu'à l'altitude de croisière, le vol stationnaire, puis le largage du colis.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Drone avec son colis</td><td>masse m = 5 kg (dont colis 1 kg)</td></tr>
+    <tr><td>Montée verticale</td><td>de 0 à 30 m ; vitesse maximale V = 3 m/s ; accélération et décélération a = 2 m/s²</td></tr>
+    <tr><td>Poussée d'une hélice</td><td><span class="fx">F = k·ω²</span> avec k = 1,5 × 10<sup>−5</sup> N·s²/rad²</td></tr>
+    <tr><td>Hélice et rotor du moteur</td><td>moment d'inertie J = 2 × 10<sup>−4</sup> kg·m²</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; résistance de l'air négligée ; les 4 hélices fournissent la même poussée, verticale</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – La montée</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Profil de montée <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la durée et la distance de la phase d'accélération, puis la durée totale de la montée jusqu'à 30 m.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération depuis l'arrêt : <span class="fx">t<sub>1</sub> = V / a = 3 / 2 = 1,5 s</span> ; <span class="fx">d<sub>1</sub> = ½ · a · t<sub>1</sub>² = ½ × 2 × 1,5² = 2,25 m</span>.<br>
+  <span class="b">1</span>Décélération identique : <span class="fx">d<sub>2</sub> = H − 2 · d<sub>1</sub> = 30 − 4,5 = 25,5 m</span> ; mouvement uniforme : <span class="fx">t<sub>2</sub> = d<sub>2</sub> / V = 25,5 / 3 = 8,5 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 2 · t<sub>1</sub> + t<sub>2</sub> = 1,5 + 8,5 + 1,5 = 11,5 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Bilan des actions <span class="niv">· modéliser</span><span class="pts">1 pt</span></h3>
+  <p>On isole le drone avec son colis. Faire le bilan des actions mécaniques extérieures.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le poids m·g, vertical vers le bas, et les poussées F des 4 hélices, verticales vers le haut (résistance de l'air négligée).</p></div>
+</section>
+
+<h2>Partie B – Les poussées</h2>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vol stationnaire <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>En vol stationnaire, le drone est immobile. Écrire le PFD en projection sur la verticale. Calculer la poussée totale, puis celle d'une hélice.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Immobile : la somme des forces est nulle, <span class="fx">4F − m · g = 0</span>, donc <span class="fx">4F = m · g = 5 × 9,81 ≈ 49,1 N</span>.<br>
+  <span class="b">1</span><span class="fx">F = m · g / 4 = 49,1 / 4 ≈ 12,3 N</span> par hélice.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Phase d'accélération <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la poussée d'une hélice pendant la phase d'accélération de la montée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>PFD sur la verticale orientée vers le haut : <span class="fx">4F − m · g = m · a</span>, donc <span class="fx">4F = m · (g + a) = 5 × (9,81 + 2) ≈ 59,1 N</span>.<br>
+  <span class="b">1</span><span class="fx">F = m · (g + a) / 4 = 59,1 / 4 ≈ 14,8 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Phases à vitesse constante et de décélération <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la poussée d'une hélice pendant la montée à vitesse constante, puis pendant la décélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Vitesse constante (a = 0) : comme en vol stationnaire, <span class="fx">F = m · g / 4 ≈ 12,3 N</span>.<br>
+  <span class="b">1</span>Décélération (a = −2 m/s²) : <span class="fx">4F = m · (g − |a|) = 5 × (9,81 − 2) ≈ 39,1 N</span>, donc <span class="fx">F ≈ 9,8 N</span>.</p></div>
+</section>
+
+<h2>Partie C – Les hélices</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Vitesse des hélices <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire d'une hélice en vol stationnaire, en rad/s puis en tr/min.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>De <span class="fx">F = k · ω²</span>, on tire <span class="fx">ω = √(F / k) = √(12,3 / 1,5 × 10<sup>−5</sup>) ≈ 904 rad/s</span>.<br>
+  <span class="b">1</span><span class="fx">N = ω · 60 / (2π) = 904 × 60 / (2π) ≈ 8 630 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Au démarrage de la montée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire d'une hélice pendant l'accélération. De combien de pour cent augmente-t-elle par rapport au vol stationnaire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω = √(F / k) = √(14,8 / 1,5 × 10<sup>−5</sup>) ≈ 992 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">(992 − 904) / 904 ≈ 0,10</span> : environ +10 % (la poussée, elle, augmente de 20 %, car elle varie comme ω²).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Couple d'accélération d'une hélice <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le moteur fait passer son hélice de 904 à 992 rad/s en 0,1 s, à accélération angulaire constante. Calculer l'accélération angulaire, puis le couple nécessaire pour accélérer l'hélice et le rotor.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération angulaire constante : <span class="fx">θ̈ = Δω / Δt = (992 − 904) / 0,1 = 880 rad/s²</span>.<br>
+  <span class="b">1</span>PFD en rotation (couple d'accélération seul) : <span class="fx">C = J · θ̈ = 2 × 10<sup>−4</sup> × 880 ≈ 0,18 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Puissance et énergie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Pendant la montée à vitesse constante, calculer la puissance fournie par les hélices pour élever le drone. Calculer l'énergie potentielle gagnée entre le sol et 30 m.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Puissance de la force de poussée totale : <span class="fx">P = 4F · V = 49,1 × 3 ≈ 147 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">E<sub>p</sub> = m · g · h = 5 × 9,81 × 30 ≈ 1 470 J</span>.</p></div>
+</section>
+
+<h2>Partie D – Le largage</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Largage du colis <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>En vol stationnaire, le drone lâche son colis de 1 kg. Juste après, les hélices tournent encore à la même vitesse. Calculer l'accélération du drone. Que doit faire le calculateur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Nouvelle masse m' = 4 kg ; poussée inchangée 49,1 N. PFD : <span class="fx">4F − m' · g = m' · a</span>, donc <span class="fx">a = (4F − m' · g) / m' = (49,1 − 4 × 9,81) / 4 ≈ 2,45 m/s²</span>, vers le haut.<br>
+  <span class="b">1</span>Le drone monte brusquement : le calculateur doit réduire la poussée totale à <span class="fx">m' · g = 4 × 9,81 ≈ 39,2 N</span>, donc ralentir les hélices.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Vitesse des hélices sans colis <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la nouvelle vitesse angulaire des hélices en vol stationnaire sans le colis.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">F' = m' · g / 4 = 39,2 / 4 ≈ 9,81 N</span> par hélice.<br>
+  <span class="b">0,75</span><span class="fx">ω' = √(F' / k) = √(9,81 / 1,5 × 10<sup>−5</sup>) ≈ 809 rad/s</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un profil de vitesse en trapèze</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Faire le bilan des actions mécaniques sur un solide</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD en translation</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Appliquer le PFD en translation</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter le PFD dans différentes phases</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Exploiter un modèle de comportement</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter un modèle de comportement</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Appliquer le PFD en rotation</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Calculer une puissance et une énergie</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Appliquer le PFD à un système qui change de masse</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Exploiter un modèle de comportement</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute convention de signe cohérente est acceptée. Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis des poussées.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

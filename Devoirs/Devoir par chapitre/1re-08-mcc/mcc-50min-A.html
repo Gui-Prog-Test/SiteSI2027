@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot aspirateur : modèle du moteur de roue à courant continu</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Moteur à courant continu</div>
+  <h1>Robot aspirateur : modèle du moteur de roue à courant continu</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>robot aspirateur</strong> se déplace grâce à deux roues entraînées chacune par un <strong>moteur à courant continu</strong> à aimants permanents et un réducteur. Le moteur est alimenté par la batterie de 14,4 V à travers un <strong>hacheur</strong> qui règle sa vitesse. On cherche à caractériser le moteur et à vérifier qu'il permet au robot de franchir le seuil d'un tapis.</p>
+  <h3>Essais réalisés sur le moteur</h3>
+  <table>
+    <tr><th>Essai</th><th>Conditions</th><th>Mesures</th></tr>
+    <tr><td>Rotor bloqué</td><td>U = 2,0 V</td><td>I = 1,0 A</td></tr>
+    <tr><td>À vide</td><td>U = 14,4 V</td><td>I<sub>0</sub> = 0,10 A ; N<sub>0</sub> = 6 700 tr/min</td></tr>
+  </table>
+  <p>Modèle du moteur : <span class="fx">U = E + R·I</span> ; <span class="fx">E = k·Ω</span> (E en V, Ω en rad/s) ; couple électromagnétique <span class="fx">C<sub>em</sub> = k·I</span> (k en V·s/rad, équivalent à des N·m/A).</p>
+  <h3>Données complémentaires</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Réducteur</td><td>rapport 1/50 ; rendement 0,80</td></tr>
+    <tr><td>Roues</td><td>diamètre 70 mm</td></tr>
+    <tr><td>Franchissement d'un seuil</td><td>couple nécessaire sur chaque roue : 0,45 N·m</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Résistance de l'induit <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Que vaut la force électromotrice E quand le rotor est bloqué ? En déduire la résistance R de l'induit.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Rotor bloqué : Ω = 0, donc <span class="fx">E = k · Ω = 0</span>.<br>
+  <span class="b">1</span><span class="fx">U = E + R · I</span> devient <span class="fx">U = R · I</span>, d'où <span class="fx">R = U / I = 2,0 / 1,0 = 2,0 Ω</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Constante du moteur <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>À partir de l'essai à vide, calculer E<sub>0</sub>, puis Ω<sub>0</sub> en rad/s et la constante k.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">U = E + R · I</span>, on tire <span class="fx">E<sub>0</sub> = U − R · I<sub>0</sub> = 14,4 − 2,0 × 0,10 = 14,2 V</span>.<br>
+  <span class="b">1</span><span class="fx">Ω<sub>0</sub> = N<sub>0</sub> · 2π / 60 = 6 700 × 2π / 60 ≈ 701,6 rad/s</span>.<br>
+  <span class="b">1</span>De <span class="fx">E = k · Ω</span>, on tire <span class="fx">k = E<sub>0</sub> / Ω<sub>0</sub> = 14,2 / 701,6 ≈ 0,0202 V·s/rad</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Couple de pertes <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Pourquoi le moteur absorbe-t-il un courant à vide ? Calculer le couple de pertes mécaniques correspondant.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>À vide, le moteur ne fournit pas de couple utile mais doit vaincre les frottements internes (paliers, balais) et les pertes magnétiques.<br>
+  <span class="b">1</span>Le couple électromagnétique à vide compense exactement ces pertes : <span class="fx">C<sub>p</sub> = k · I<sub>0</sub> = 0,0202 × 0,10 ≈ 2,0 × 10<sup>−3</sup> N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couple moteur pour le seuil <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple utile que doit fournir le moteur pour franchir le seuil.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Le réducteur divise le couple par 50 mais perd 20 % de la puissance, donc le moteur doit fournir plus : <span class="fx">C<sub>u</sub> = C<sub>roue</sub> · r / η = 0,45 × (1/50) / 0,80 ≈ 0,01125 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Courant nécessaire <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple électromagnétique (couple utile + couple de pertes), puis le courant absorbé.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">C<sub>em</sub> = C<sub>u</sub> + C<sub>p</sub> = 0,01125 + 0,0020 ≈ 0,0133 N·m</span>.<br>
+  <span class="b">1,5</span>De <span class="fx">C<sub>em</sub> = k · I</span>, on tire <span class="fx">I = C<sub>em</sub> / k = 0,0133 / 0,0202 ≈ 0,66 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Vitesse au franchissement <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Sous 14,4 V, calculer la force électromotrice, la vitesse du moteur, puis la vitesse du robot lors du franchissement du seuil.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E = U − R · I = 14,4 − 2,0 × 0,66 ≈ 13,1 V</span>.<br>
+  <span class="b">1</span><span class="fx">Ω = E / k = 13,1 / 0,0202 ≈ 648 rad/s</span>, soit <span class="fx">N = 648 × 60 / (2π) ≈ 6 190 tr/min</span>.<br>
+  <span class="b">1</span>Roue : <span class="fx">ω = Ω / 50 = 648 / 50 ≈ 12,96 rad/s</span> ; <span class="fx">v = ω · R<sub>roue</sub> = 12,96 × 0,035 ≈ 0,45 m/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Rapport cyclique <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>En fonctionnement normal, le robot avance à 0,25 m/s avec un courant de 0,30 A. Le hacheur délivre une tension moyenne <span class="fx">U<sub>moy</sub> = α·U<sub>bat</sub></span>. Calculer la tension moyenne nécessaire et le rapport cyclique α.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>On remonte de la roue au moteur : <span class="fx">Ω = (v / R<sub>roue</sub>) · 50 = (0,25 / 0,035) × 50 ≈ 357 rad/s</span> ; <span class="fx">E = k · Ω = 0,0202 × 357 ≈ 7,21 V</span>.<br>
+  <span class="b">1</span><span class="fx">U<sub>moy</sub> = E + R · I = 7,21 + 2,0 × 0,30 ≈ 7,81 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">α = U<sub>moy</sub> / U<sub>bat</sub> = 7,81 / 14,4 ≈ 0,54</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Rendement du moteur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Dans le fonctionnement de la question précédente, calculer la puissance absorbée, les pertes par effet Joule, la puissance utile (en retirant aussi les pertes mécaniques k·I<sub>0</sub>·Ω) et le rendement du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P<sub>a</sub> = U<sub>moy</sub> · I = 7,81 × 0,30 ≈ 2,34 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>J</sub> = R · I² = 2,0 × 0,30² = 0,18 W</span>.<br>
+  <span class="b">1</span><span class="fx">P<sub>em</sub> = E · I = 7,21 × 0,30 ≈ 2,16 W</span> ; pertes mécaniques <span class="fx">P<sub>m</sub> = k · I<sub>0</sub> · Ω = 0,0020 × 357 ≈ 0,71 W</span> ; <span class="fx">P<sub>u</sub> = P<sub>em</sub> − P<sub>m</sub> = 2,16 − 0,71 ≈ 1,45 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">η = P<sub>u</sub> / P<sub>a</sub> = 1,45 / 2,34 ≈ 0,62</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un essai à rotor bloqué</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter un essai à vide</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Interpréter le courant à vide</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Remonter un couple à travers un réducteur</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter la relation couple-courant</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Exploiter le modèle électrique du moteur</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Exploiter la commande par hacheur</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer un rendement et identifier les pertes</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Nacelle stabilisée d'un drone de prise de vue</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Asservissements · Programmation embarquée</div>
+  <h1>Nacelle stabilisée d'un drone de prise de vue</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>nacelle stabilisée</strong> garde la caméra d'un drone immobile malgré les mouvements de l'appareil. Un moteur sans balais agit directement sur l'axe d'inclinaison. Un <strong>gyromètre</strong> mesure la vitesse de rotation de la caméra et un microcontrôleur calcule la commande du moteur.</p>
+  <figure>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Schéma-bloc de l'asservissement de vitesse : comparateur, correcteur Kp, moteur et caméra 20 sur 1 plus 0,4 p, retour par le gyromètre">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <circle cx="130" cy="60" r="16" fill="#fff" stroke="#1c2033" stroke-width="2"/><path d="M119,49 L141,71 M141,49 L119,71" stroke="#1c2033"/>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="210" y="36" width="90" height="48" rx="6"/><rect x="370" y="36" width="120" height="48" rx="6"/></g><rect x="290" y="112" width="110" height="36" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="30" y1="60" x2="112" y2="60" marker-end="url(#f)"/><line x1="146" y1="60" x2="208" y2="60" marker-end="url(#f)"/><line x1="300" y1="60" x2="368" y2="60" marker-end="url(#f)"/><line x1="490" y1="60" x2="610" y2="60" marker-end="url(#f)"/><path d="M550,60 V130 H402" marker-end="url(#f)"/><path d="M290,130 H130 V78" marker-end="url(#f)"/></g>
+      <g font-size="13" text-anchor="middle"><text x="255" y="65">Kp</text><text x="430" y="65">20 / (1 + 0,4 p)</text><text x="345" y="135">gyromètre : 1</text><text x="66" y="48">Ωc (°/s)</text><text x="178" y="50">ε</text><text x="334" y="50">u (V)</text><text x="566" y="48">Ω (°/s)</text><text x="106" y="50">+</text><text x="144" y="92">−</text></g>
+    </svg>
+    <figcaption>Figure 1 – Asservissement de la vitesse d'inclinaison.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Caméra</td><td>moment d'inertie par rapport à l'axe : 1,20 × 10<sup>−3</sup> kg·m² ; masse 0,35 kg</td></tr>
+    <tr><td>Masse d'équilibrage</td><td>0,15 kg placée à 63 mm de l'axe</td></tr>
+    <tr><td>Frottements</td><td>couple 5,0 × 10<sup>−3</sup> N·m</td></tr>
+    <tr><td>Moteur</td><td>couple maximal 60 × 10<sup>−3</sup> N·m</td></tr>
+    <tr><td>Exigences</td><td>tourner de 60° en 0,50 s ; erreur statique de vitesse ≤ 2 % ; temps de réponse ≤ 50 ms ; dépassement en position ≤ 10 %</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Dynamique de la caméra</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Moment d'inertie de l'ensemble <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le moment d'inertie total J autour de l'axe. La masse d'équilibrage est considérée comme ponctuelle.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Les moments d'inertie <strong>par rapport au même axe</strong> s'ajoutent. Une masse ponctuelle à la distance d de l'axe apporte <span class="fx">m · d²</span>, avec d en mètres.</div>
+  <p><span class="b">0,75</span><span class="fx">J<sub>e</sub> = m · d² = 0,15 × 0,063² ≈ 0,000595 kg·m²</span>.<br>
+  <span class="b">0,75</span><span class="fx">J = 0,00120 + 0,000595 ≈ 0,00180 kg·m²</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> La distance est au carré : éloigner la masse d'équilibrage permet de l'alléger, mais augmente fortement l'inertie. C'est un compromis.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Profil de mouvement <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>La caméra tourne de 60° en 0,50 s : elle accélère pendant 0,25 s puis ralentit pendant 0,25 s. Calculer la vitesse angulaire maximale et l'accélération angulaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Profil <strong>triangulaire</strong> : l'angle parcouru est l'aire du triangle, <span class="fx">θ = ½ · ω<sub>max</sub> · T</span>. On convertit d'abord l'angle en radians.</div>
+  <p><span class="b">0,5</span><span class="fx">θ = 60 × π / 180 ≈ 1,047 rad</span>.<br>
+  <span class="b">0,75</span><span class="fx">ω<sub>max</sub> = 2 · θ / T = 2 × 1,047 / 0,50 ≈ 4,19 rad/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">α = ω<sub>max</sub> / t<sub>a</sub> = 4,19 / 0,25 ≈ 16,8 rad/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Couple moteur <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Le centre de gravité de la caméra est décalé de 2,0 mm par rapport à l'axe. Appliquer le PFD en rotation pour calculer le couple moteur nécessaire dans le cas le plus défavorable. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole la partie tournante et on liste les couples sur l'axe : moteur, frottements, <strong>poids décalé</strong> (au pire m · g · e quand le décalage est horizontal). Puis <span class="fx">Σ C = J · α</span>.</div>
+  <p><span class="b">0,5</span>Couple du poids : <span class="fx">0,35 × 9,81 × 0,0020 ≈ 0,00687 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">C<sub>m</sub> − C<sub>f</sub> − C<sub>p</sub> = J · α</span>.<br>
+  <span class="b">0,5</span><span class="fx">C<sub>m</sub> = 0,00180 × 16,8 + 0,0050 + 0,00687 ≈ 0,0421 N·m</span>.<br>
+  <span class="b">0,5</span>42,1 mN·m ≤ 60 mN·m : le moteur convient, avec une marge de 30 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Puissance maximale <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance mécanique maximale fournie par le moteur. À quel instant est-elle atteinte ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">P = C · ω</span>. Pendant l'accélération, C est constant et ω augmente : P est maximale à la <strong>fin</strong> de l'accélération.</div>
+  <p><span class="b">1</span><span class="fx">P = 0,0421 × 4,19 ≈ 0,176 W</span>, à t = 0,25 s.</p></div>
+</section>
+
+<h2>Partie B – Asservissement</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vocabulaire de la boucle <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Sur la figure 1, identifier la consigne, l'écart, le correcteur, l'actionneur et le capteur. S'agit-il d'une boucle ouverte ou fermée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On suit le signal de gauche à droite, puis on cherche s'il existe un <strong>retour</strong> de la sortie vers l'entrée. S'il existe, la boucle est fermée.</div>
+  <p><span class="b">0,5</span>Consigne : Ω<sub>c</sub> ; écart : ε ; correcteur : K<sub>p</sub>.<br>
+  <span class="b">0,5</span>Actionneur : moteur ; capteur : gyromètre. Le retour existe : boucle fermée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Fonction de transfert en boucle fermée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Avec K<sub>p</sub> = 0,50, calculer la fonction de transfert en boucle fermée et la mettre sous la forme K' / (1 + τ' p). Donner K' et τ'.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">FTBF = A / (1 + A · B)</span>, avec A la chaîne directe et B = 1. On multiplie haut et bas par (1 + 0,4 p), puis on <strong>factorise</strong> pour faire apparaître 1 + τ' p au dénominateur.</div>
+  <p><span class="b">0,5</span>Chaîne directe : A = 10 / (1 + 0,4 p), car <span class="fx">0,50 × 20 = 10</span>.<br>
+  <span class="b">0,5</span>FTBF = 10 / (1 + 0,4 p + 10) = 10 / (11 + 0,4 p).<br>
+  <span class="b">0,5</span><span class="fx">K' = 10 / 11 ≈ 0,909</span>.<br>
+  <span class="b">0,5</span><span class="fx">τ' = 0,4 / 11 ≈ 0,0364 s</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> L'asservissement a divisé la constante de temps par 11 (0,4 s → 0,036 s) : la boucle fermée rend le système plus rapide.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Précision et rapidité <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'erreur statique en % et le temps de réponse à 5 %. Les exigences sont-elles satisfaites ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En régime permanent, la sortie vaut K' × consigne : l'erreur relative est 1 − K'. Pour un premier ordre, <span class="fx">t<sub>5%</sub> = 3 · τ'</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">1 − 0,909 = 0,091</span>, soit 9,1 % : supérieur à 2 %, exigence non satisfaite.<br>
+  <span class="b">0,75</span><span class="fx">t = 3 × 0,0364 ≈ 0,109 s</span>, soit 109 ms : supérieur à 50 ms, exigence non satisfaite.<br>
+  <span class="b">0,5</span>Il faut augmenter K<sub>p</sub> : les deux performances s'amélioreront ensemble.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Choix du gain <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la valeur minimale de K<sub>p</sub> pour une erreur de 2 %, puis le temps de réponse obtenu. Quel défaut risque d'apparaître avec un gain trop grand ? Quel correcteur annulerait l'erreur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Erreur = 1 / (1 + 20 · K<sub>p</sub>). On écrit l'inégalité, on l'inverse, puis on isole K<sub>p</sub>.</div>
+  <p><span class="b">0,75</span><span class="fx">1 / 0,02 = 50</span>, donc 1 + 20 · K<sub>p</sub> ≥ 50 et <span class="fx">K<sub>p</sub> = 49 / 20 = 2,45</span> au minimum.<br>
+  <span class="b">0,5</span><span class="fx">τ' = 0,4 / 50 = 0,008 s</span>, donc <span class="fx">t = 3 × 0,008 = 0,024 s</span> : 24 ms, conforme.<br>
+  <span class="b">0,75</span>Risques : saturation du moteur, vibrations, instabilité. Un correcteur <strong>intégral</strong> (PI) annule l'erreur statique.</p></div>
+</section>
+
+<h2>Partie C – Programmation embarquée</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Lecture du gyromètre <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le gyromètre a une étendue de ±500 °/s sur 16 bits signés. Calculer sa résolution. Quelle vitesse correspond à la valeur 0xFF38 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Sur 16 bits signés, les valeurs vont de −32 768 à 32 767. Si le premier chiffre hexadécimal est ≥ 8, le nombre est <strong>négatif</strong> : on retranche 65 536.</div>
+  <p><span class="b">0,5</span><span class="fx">500 / 32 768 ≈ 0,01526 °/s</span>.<br>
+  <span class="b">0,5</span>0xFF38 = 65 336, puis <span class="fx">65 336 − 65 536 = −200</span>.<br>
+  <span class="b">0,5</span><span class="fx">−200 × 0,01526 ≈ −3,05 °/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Configurer un registre <span class="niv">· programmer</span><span class="pts">1,5 pts</span></h3>
+  <p>L'étendue de mesure est codée sur les bits 4 et 3 du registre CFG (00 : ±250, 01 : ±500, 10 : ±1 000, 11 : ±2 000 °/s). Le registre contient 0x1A. Écrire l'instruction qui choisit ±500 °/s <strong>sans modifier les autres bits</strong>, et donner la nouvelle valeur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Toujours en deux temps : <strong>effacer</strong> le champ avec un ET et un masque inversé, puis <strong>écrire</strong> la nouvelle valeur avec un OU.</div>
+  <pre>cfg = (cfg &amp; ~(0b11 &lt;&lt; 3)) | (0b01 &lt;&lt; 3)</pre>
+  <p><span class="b">0,75</span>Instruction correcte (en langage C ou en Python).<br>
+  <span class="b">0,75</span>0x1A = 0001 1010. Après effacement des bits 4 et 3 : 0000 0010. Après écriture de 01 : 0000 1010, soit 0x0A.</p>
+  <div class="cons"><strong>Conseil.</strong> Un OU seul ne suffit pas : le bit 4 resterait à 1 et on obtiendrait ±2 000 °/s.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Charge du processeur <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Quatre tâches s'exécutent : lecture du gyromètre (0,30 ms toutes les 1 ms), commande du moteur (0,50 ms toutes les 2 ms), liaison radio (3 ms toutes les 20 ms), enregistrement (8 ms toutes les 100 ms). Calculer le taux de charge. Conclure, et dire quelle tâche doit être prioritaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Taux de charge = somme des <strong>durée / période</strong>. Au-dessus de 1, c'est impossible. En pratique, on garde de la marge et on donne la priorité la plus haute à la tâche de <strong>période la plus courte</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">0,30 / 1 + 0,50 / 2 + 3 / 20 + 8 / 100 = 0,78</span>.<br>
+  <span class="b">0,75</span>78 % &lt; 100 % : le processeur suffit. Priorité à la lecture du gyromètre (1 ms). L'enregistrement dure 8 ms : il doit pouvoir être <strong>interrompu</strong>, sinon plusieurs mesures seraient perdues.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Filtrer la mesure <span class="niv">· programmer</span><span class="pts">2 pts</span></h3>
+  <p>Les hélices font vibrer le gyromètre. On utilise un filtre exponentiel de constante de temps 9 ms avec une période de 1 ms. Calculer le coefficient α, écrire l'instruction de filtrage, puis calculer les deux premières sorties si y vaut 0 et si la mesure passe à 10 °/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À chaque période, la sortie se rapproche de la mesure d'une <strong>fraction α de l'écart</strong> : <span class="fx">y = y + α · (x − y)</span>. Plus α est petit, plus le filtre est lent et lisse.</div>
+  <p><span class="b">0,5</span><span class="fx">α = T<sub>e</sub> / (τ + T<sub>e</sub>) = 1 / (9 + 1) = 0,10</span>.<br>
+  <span class="b">0,5</span>Instruction : <code>y = y + 0.10 * (x - y)</code>.<br>
+  <span class="b">0,5</span>Premier pas : <span class="fx">0 + 0,10 × (10 − 0) = 1,0 °/s</span>.<br>
+  <span class="b">0,5</span>Deuxième pas : <span class="fx">1,0 + 0,10 × (10 − 1,0) = 1,9 °/s</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Un filtre retarde la mesure, et un retard dans une boucle fermée dégrade la stabilité. Il ne faut pas filtrer plus que nécessaire.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer un moment d'inertie</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Étudier un profil de vitesse triangulaire</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD en rotation</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer une puissance en rotation</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Analyser un schéma-bloc</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Calculer une fonction de transfert en boucle fermée</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Évaluer les performances d'un asservissement</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Régler un correcteur proportionnel</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Interpréter un entier signé</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Utiliser des masques binaires</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Vérifier l'ordonnancement de tâches périodiques</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Programmer un filtre numérique</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en C, en Python ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ventilation d'un tunnel routier</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Machines électriques et convertisseurs · Énergétique des systèmes · Écarts de performances</div>
+  <h1>Ventilation d'un tunnel routier</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>ventilateur</strong> renouvelle l'air d'un tunnel routier. Il est entraîné par un <strong>moteur asynchrone triphasé</strong>. Aujourd'hui, le moteur est branché directement sur le réseau et tourne toujours à pleine vitesse. L'exploitant étudie l'ajout d'un <strong>variateur de vitesse</strong> pour adapter le débit au trafic.</p>
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="Chaîne de puissance : réseau 400 V 50 Hz, redresseur, bus continu, onduleur, moteur asynchrone, ventilateur">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <rect x="128" y="24" width="258" height="96" rx="10" fill="none" stroke="#5b6275" stroke-dasharray="6 4"/><text x="257" y="18" font-size="12" text-anchor="middle" fill="#5b6275">variateur, η = 0,97</text>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="8" y="48" width="84" height="48" rx="6"/><rect x="142" y="48" width="96" height="48" rx="6"/><rect x="280" y="48" width="92" height="48" rx="6"/><rect x="420" y="48" width="90" height="48" rx="6"/><rect x="546" y="48" width="88" height="48" rx="6"/></g>
+      <g font-size="13" text-anchor="middle"><text x="50" y="68">Réseau</text><text x="50" y="85" font-size="11">400 V – 50 Hz</text><text x="190" y="77">Redresseur</text><text x="326" y="77">Onduleur</text><text x="465" y="77">Moteur</text><text x="590" y="77">Ventilateur</text></g>
+      <g stroke="#1c2033" stroke-width="1.8"><line x1="92" y1="72" x2="140" y2="72" marker-end="url(#f)"/><line x1="238" y1="72" x2="278" y2="72" marker-end="url(#f)"/><line x1="372" y1="72" x2="418" y2="72" marker-end="url(#f)"/><line x1="510" y1="72" x2="544" y2="72" marker-end="url(#f)"/></g><text x="258" y="112" font-size="11" text-anchor="middle" fill="#5b6275">bus continu</text>
+    </svg>
+    <figcaption>Figure 1 – Installation avec variateur.</figcaption>
+  </figure>
+  <h3>Plaque du moteur et données</h3>
+  <table>
+    <tr><td>Moteur</td><td>30 kW ; 400 V ; 50 Hz ; 1 470 tr/min ; cos φ = 0,86 ; η = 0,93</td></tr>
+    <tr><td>Isolation</td><td>classe F : température maximale 155 °C ; résistance thermique R<sub>th</sub> = 0,030 °C/W ; air à 40 °C</td></tr>
+    <tr><td>Ventilateur à pleine vitesse</td><td>débit 25 m³/s sous une pression de 800 Pa</td></tr>
+    <tr><td>Lois du ventilateur</td><td>débit proportionnel à N ; puissance proportionnelle à N³</td></tr>
+    <tr><td>Besoins annuels</td><td>2 000 h à 100 % du débit ; 4 000 h à 80 % du débit</td></tr>
+    <tr><td>À 80 % de vitesse</td><td>rendement du moteur 0,92</td></tr>
+    <tr><td>Coûts</td><td>0,15 € par kWh ; variateur 6 500 €</td></tr>
+    <tr><td>Exigence de sécurité</td><td>débit réel ≥ 24 m³/s à pleine vitesse</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Moteur et variateur</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Paires de pôles et glissement <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Déterminer la vitesse de synchronisme et le nombre de paires de pôles, puis calculer le glissement nominal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">n<sub>s</sub> = 60 · f / p</span> ne peut prendre que certaines valeurs à 50 Hz : 3 000, 1 500, 1 000, 750 tr/min… Le rotor tourne <strong>juste en dessous</strong> : on choisit la valeur immédiatement supérieure à la vitesse de la plaque.</div>
+  <p><span class="b">0,5</span>1 470 est juste sous 1 500 tr/min : <span class="fx">n<sub>s</sub> = 1 500 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">p = 60 × 50 / 1 500 = 2</span> paires de pôles.<br>
+  <span class="b">0,5</span><span class="fx">g = (n<sub>s</sub> − n) / n<sub>s</sub> = (1 500 − 1 470) / 1 500 = 0,020</span>, soit 2 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Couple nominal <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le couple nominal du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La puissance de la plaque (30 kW) est la puissance <strong>mécanique utile</strong>, sur l'arbre. Donc <span class="fx">C = P<sub>u</sub> / ω</span>, avec ω en rad/s.</div>
+  <p><span class="b">0,5</span><span class="fx">ω = 2 × π × 1 470 / 60 ≈ 153,9 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">C = 30 000 / 153,9 ≈ 195 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance absorbée et courant <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance électrique absorbée au point nominal, puis le courant de ligne.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On passe de l'arbre à la prise en divisant par le rendement, puis on utilise <span class="fx">P = √3 · U · I · cos φ</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">P<sub>a</sub> = P<sub>u</sub> / η = 30 000 / 0,93 ≈ 32 258 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = P<sub>a</sub> / (√3 · U · cos φ) = 32 258 / (√3 × 400 × 0,86) ≈ 54,1 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Rôle des convertisseurs <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Donner la conversion réalisée par le redresseur et par l'onduleur. Pourquoi faut-il passer par une tension continue pour changer la fréquence ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On nomme un convertisseur par ce qui entre et ce qui sort : alternatif → continu (redresseur), continu → alternatif (onduleur), continu → continu (hacheur).</div>
+  <p><span class="b">0,5</span>Redresseur : alternatif 50 Hz → continu.<br>
+  <span class="b">0,5</span>Onduleur : continu → alternatif de fréquence <strong>réglable</strong>, par commutation de transistors en MLI.<br>
+  <span class="b">0,5</span>Le bus continu « efface » la fréquence du réseau : l'onduleur peut alors en fabriquer une autre, indépendante.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Réglage à 80 % de vitesse <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle fréquence appliquer pour obtenir 80 % de la vitesse de synchronisme ? Avec une loi U/f constante, quelle tension appliquer ? Quelle est la nouvelle vitesse de synchronisme ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La vitesse de synchronisme est proportionnelle à f. Garder <strong>U/f constant</strong> conserve le champ magnétique du moteur, donc sa capacité à fournir du couple.</div>
+  <p><span class="b">0,5</span><span class="fx">f = 0,80 × 50 = 40 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 400 × 40 / 50 = 320 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">n<sub>s</sub> = 60 × 40 / 2 = 1 200 tr/min</span>.</p></div>
+</section>
+
+<h2>Partie B – Bilan énergétique</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rendement du ventilateur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance fournie à l'air à pleine vitesse, puis le rendement du ventilateur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pour un fluide : <span class="fx">P = Δp · q<sub>v</sub></span> (pascals × m³/s). Le ventilateur reçoit la puissance mécanique du moteur : 30 kW.</div>
+  <p><span class="b">0,75</span><span class="fx">P<sub>air</sub> = 800 × 25 = 20 000 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">η<sub>v</sub> = 20 / 30 ≈ 0,667</span>, soit 67 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Effet de la réduction de vitesse <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance mécanique demandée par le ventilateur à 80 % de vitesse, puis la puissance prise au réseau (moteur 0,92, variateur 0,97).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La puissance varie comme le <strong>cube</strong> de la vitesse : on multiplie par 0,80³, et non par 0,80. C'est tout l'intérêt économique du variateur.</div>
+  <p><span class="b">0,75</span><span class="fx">P<sub>m</sub> = 30 × 0,80³ = 15,36 kW</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>r</sub> = 15,36 / (0,92 × 0,97) ≈ 17,2 kW</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> 20 % de vitesse en moins, 49 % de puissance en moins : retenez cet ordre de grandeur pour toutes les pompes centrifuges et tous les ventilateurs.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Gain annuel <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie annuelle sans variateur (6 000 h à pleine vitesse) et avec variateur. En déduire l'économie en kWh et en euros, et le temps de retour de l'investissement.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On fait un tableau : pour chaque phase, puissance <strong>au réseau</strong> × durée. Avec le variateur, il faut aussi compter ses pertes à pleine vitesse. Temps de retour = coût / économie annuelle.</div>
+  <p><span class="b">0,5</span>Sans variateur : <span class="fx">32,26 × 6 000 = 193 560 kWh</span>.<br>
+  <span class="b">1</span>Avec : pleine vitesse <span class="fx">30 / (0,93 × 0,97) ≈ 33,26 kW</span>, d'où <span class="fx">33,26 × 2 000 + 17,2 × 4 000 = 135 320 kWh</span>.<br>
+  <span class="b">0,5</span>Économie : <span class="fx">193 560 − 135 320 = 58 240 kWh</span>, soit 30 %, et <span class="fx">58 240 × 0,15 = 8 736 €</span> par an.<br>
+  <span class="b">0,5</span>Temps de retour : <span class="fx">6 500 / 8 736 ≈ 0,744 an</span>, soit environ 9 mois : investissement très rentable.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Échauffement du moteur <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer les pertes du moteur au point nominal et sa température en régime permanent. L'isolation convient-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pertes = puissance absorbée − puissance utile. En régime permanent, toute cette puissance est évacuée : <span class="fx">T = T<sub>amb</sub> + R<sub>th</sub> · P<sub>pertes</sub></span>.</div>
+  <p><span class="b">0,5</span><span class="fx">32 258 − 30 000 = 2 258 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 40 + 0,030 × 2 258 ≈ 107,7 °C</span>.<br>
+  <span class="b">0,5</span>107,7 °C &lt; 155 °C : l'isolation convient, avec 47 °C de marge.</p></div>
+</section>
+
+<h2>Partie C – Analyse des écarts</h2>
+
+<p>Après installation, on mesure cinq fois le débit à pleine vitesse. La simulation prévoyait 24,6 m³/s.</p>
+<table class="c"><tr><th>Mesure</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Débit (m³/s)</th><td>23,4</td><td>23,8</td><td>23,5</td><td>23,7</td><td>23,6</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Résultat de la mesure <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la moyenne, l'écart-type s, l'incertitude-type u, puis l'incertitude élargie U = 2u. Écrire le résultat.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">s = √(Σ (x<sub>i</sub> − moyenne)² / (n − 1))</span> mesure la dispersion d'<strong>une</strong> mesure. <span class="fx">u = s / √n</span> est l'incertitude sur la <strong>moyenne</strong>. La touche de la calculatrice est notée s ou σ<sub>n−1</sub>, et non σ.</div>
+  <p><span class="b">0,5</span>Moyenne : <span class="fx">(23,4 + 23,8 + 23,5 + 23,7 + 23,6) / 5 = 23,6 m³/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = √((0,2² + 0,2² + 0,1² + 0,1² + 0²) / 4) ≈ 0,158 m³/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">u = 0,158 / √5 ≈ 0,0707 m³/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">U = 2 × 0,0707 ≈ 0,141 m³/s</span>, arrondie à 0,15 : q<sub>v</sub> = 23,60 ± 0,15 m³/s.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Écarts et conclusion <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'écart relatif entre le débit mesuré et le débit attendu (25 m³/s), puis entre le débit simulé et le débit mesuré. Calculer l'écart normalisé z entre mesure et simulation. L'exigence de sécurité est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Écart relatif = (valeur comparée − référence) / référence : on dit toujours <strong>quelle est la référence</strong>. L'écart normalisé <span class="fx">z = |mesure − simulation| / u</span> dit si l'écart peut s'expliquer par la seule incertitude (z ≤ 2).</div>
+  <p><span class="b">0,5</span>Mesuré / attendu : <span class="fx">(23,6 − 25) / 25 = −0,056</span>, soit −5,6 %.<br>
+  <span class="b">0,5</span>Simulé / mesuré : <span class="fx">(24,6 − 23,6) / 23,6 ≈ 0,042</span>, soit +4,2 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 1,0 / 0,0707 ≈ 14,1</span>, très supérieur à 2 : l'écart est réel, le modèle oublie quelque chose.<br>
+  <span class="b">0,5</span>Même avec l'incertitude, le débit ne dépasse pas 23,75 m³/s, inférieur à 24 : l'exigence n'est <strong>pas</strong> respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Causes et remède <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Proposer deux causes possibles de l'écart. L'exploitant propose d'augmenter la fréquence pour obtenir 24 m³/s : calculer la fréquence et la puissance mécanique nécessaires. Est-ce raisonnable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On cherche les causes de trois côtés : le <strong>système réel</strong> (usure, encrassement), le <strong>modèle</strong> (hypothèses simplifiées), la <strong>mesure</strong> (capteur, position). Pour la correction : débit ∝ N, puissance ∝ N³.</div>
+  <p><span class="b">0,5</span>Exemples : grilles encrassées (pertes de charge plus fortes), jeu entre l'hélice et le conduit, gaine dont les coudes sont mal modélisés.<br>
+  <span class="b">0,5</span><span class="fx">f = 50 × 24 / 23,6 ≈ 50,8 Hz</span> ; <span class="fx">P = 30 × (24 / 23,6)³ ≈ 31,6 kW</span>.<br>
+  <span class="b">0,5</span>Le moteur serait en surcharge permanente de 5 %, sans aucune marge de débit. Il vaut mieux nettoyer les grilles, puis refaire la mesure.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter la plaque d'un moteur asynchrone</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Calculer un couple</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Calculer une puissance en triphasé</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Identifier des convertisseurs statiques</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Commander un moteur asynchrone à U/f constant</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une puissance hydraulique et un rendement</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter une loi de puissance</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Comparer deux solutions sur une année</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Calculer un échauffement</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Exprimer un résultat de mesure et son incertitude</td><td>2,5</td></tr>
+    <tr><td>Q11</td><td>Calculer et interpréter des écarts</td><td>2</td></tr>
+    <tr><td>Q12</td><td>Proposer des causes d'écart et une correction</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. L'incertitude est acceptée avec un ou deux chiffres significatifs.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

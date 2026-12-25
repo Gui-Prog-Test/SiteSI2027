@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Une maison en IPv6 : écrire et comprendre les adresses</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>Une maison en IPv6 : écrire et comprendre les adresses</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Le fournisseur d'accès d'une famille vient d'activer l'<strong>IPv6</strong> sur sa box. La box reçoit un préfixe et le distribue aux appareils de la maison, qui construisent chacun leur propre adresse. On relève :</p>
+  <table>
+    <tr><th>Élément</th><th>Valeur</th></tr>
+    <tr><td>Préfixe donné par la box</td><td>2a01:0e34:ec2b:5f80::/64</td></tr>
+    <tr><td>Adresse de l'ordinateur</td><td>2a01:0e34:ec2b:5f80:0000:0000:0000:0a1c</td></tr>
+    <tr><td>Adresse de la tablette</td><td>2a01:e34:ec2b:5f80:9d2:41ff:fe07:3b</td></tr>
+    <tr><td>Adresse de lien local de la box</td><td>fe80::1</td></tr>
+    <tr><td>Adresse MAC de l'imprimante</td><td>00:1A:2B:3C:4D:5E</td></tr>
+  </table>
+  <p>Règles d'écriture : on peut supprimer les zéros en tête de chaque groupe, et remplacer <strong>une seule fois</strong> une suite de groupes nuls par « :: ».</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Pourquoi l'IPv6 ? <span class="niv">· restituer</span><span class="pts">2,5 pts</span></h3>
+  <p>Sur combien de bits sont codées une adresse IPv4 et une adresse IPv6 ? Pourquoi a-t-on créé l'IPv6 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>IPv4 : 32 bits ; IPv6 : 128 bits.<br>
+  <span class="b">1,5</span>Avec n bits, on code 2<sup>n</sup> adresses. En IPv4 : <span class="fx">N = 2<sup>32</sup> ≈ 4,3 × 10<sup>9</sup></span> adresses, soit environ 4,3 milliards : il n'y en a plus assez pour tous les appareils connectés.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Simplifier une adresse <span class="niv">· convertir</span><span class="pts">3 pts</span></h3>
+  <p>Écrire l'adresse de l'ordinateur sous sa forme la plus courte.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Étape 1, on supprime les zéros en tête de chaque groupe (0e34 → e34, 0000 → 0, 0a1c → a1c) : 2a01:e34:ec2b:5f80:0:0:0:a1c.<br>
+  <span class="b">1,5</span>Étape 2, on remplace la suite des trois groupes nuls par « :: » : <strong>2a01:e34:ec2b:5f80::a1c</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Développer une adresse <span class="niv">· convertir</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire l'adresse fe80::1 sous sa forme complète, avec 8 groupes de 4 chiffres hexadécimaux.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Une adresse complète a 8 groupes. fe80::1 en montre 2 (fe80 et 1), donc « :: » remplace <span class="fx">8 − 2 = 6</span> groupes nuls.<br>
+  <span class="b">1,5</span>On complète chaque groupe à 4 chiffres : fe80:0000:0000:0000:0000:0000:0000:0001.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Le préfixe /64 <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Que signifie « /64 » ? Combien de bits restent pour identifier les appareils ? Combien d'adresses cela représente-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les 64 premiers bits (4 premiers groupes de 16 bits) désignent le réseau de la maison.<br>
+  <span class="b">1</span>Bits restant pour l'appareil : <span class="fx">n = 128 − 64 = 64 bits</span>.<br>
+  <span class="b">1</span>Nombre d'adresses : <span class="fx">N = 2<sup>n</sup> = 2<sup>64</sup> ≈ 1,8 × 10<sup>19</sup></span> : bien plus qu'il n'en faudra jamais dans une maison.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Même réseau ? <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>L'ordinateur et la tablette sont-ils dans le même réseau ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>On compare les 4 premiers groupes, une fois les zéros en tête retirés : ordinateur 2a01:e34:ec2b:5f80, tablette 2a01:e34:ec2b:5f80. Ils sont identiques.<br>
+  <span class="b">1</span>Même préfixe /64 : les deux appareils sont dans le même réseau.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Adresse de lien local <span class="niv">· restituer</span><span class="pts">2 pts</span></h3>
+  <p>À quoi sert une adresse qui commence par fe80 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>C'est une adresse de <strong>lien local</strong> : elle sert seulement à communiquer avec les appareils du même réseau local (par exemple pour trouver la box) ; elle ne passe jamais par un routeur vers internet.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Identifiant tiré de la MAC <span class="niv">· convertir</span><span class="pts">2,5 pts</span></h3>
+  <p>Construire l'identifiant d'interface de l'imprimante à partir de sa MAC : couper la MAC en deux, insérer FFFE au milieu, puis inverser le 7<sup>e</sup> bit du premier octet.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>On coupe la MAC en deux et on insère FF:FE : 00:1A:2B + FF:FE + 3C:4D:5E.<br>
+  <span class="b">1</span>Premier octet en binaire : 00 = 0000 0000. Le 7<sup>e</sup> bit en partant de la gauche passe de 0 à 1 : 0000 0010 = 02.<br>
+  <span class="b">0,5</span>On regroupe par 4 chiffres hexadécimaux : <strong>021a:2bff:fe3c:4d5e</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Vie privée <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Pourquoi les ordinateurs et smartphones actuels n'utilisent-ils plus l'identifiant tiré de la MAC pour aller sur internet ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>La MAC ne change jamais : les sites visités pourraient reconnaître et suivre l'appareil partout, même sur d'autres réseaux. Un identifiant aléatoire, changé régulièrement, protège la vie privée.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Comparer IPv4 et IPv6</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Simplifier une adresse IPv6</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Développer une adresse IPv6</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter un préfixe IPv6</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Comparer des préfixes</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Identifier un type d'adresse IPv6</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Construire un identifiant EUI-64</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Analyser un risque lié à l'adressage</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les écritures d'adresses doivent être exactes. Accepter les lettres hexadécimales en majuscules ou en minuscules.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

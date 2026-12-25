@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Potence de levage d'atelier : flexion d'une console encastrée et boulons cisaillés</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux</div>
+  <h1>Potence de levage d'atelier : flexion d'une console encastrée et boulons cisaillés</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un atelier de maintenance, une <strong>potence murale</strong> permet de soulever des moteurs à l'aide d'un palan électrique. La potence est une <strong>poutre horizontale en acier</strong> (profilé IPE) encastrée dans une platine fixée au mur ; le palan se déplace le long de la poutre sur un chariot. La platine est fixée par des boulons et l'ensemble est vérifié par une simulation numérique.</p>
+  <figure>
+    <svg viewBox="0 0 520 210" role="img" aria-label="Poutre encastrée au mur en A, charge F en B à l'extrémité, longueur L">
+      <defs><marker id="fr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="30" y="30" width="24" height="150" fill="url(#hach1)" stroke="#1c2033" stroke-width="2"/>
+      <pattern id="hach1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5b6275" stroke-width="2"/></pattern>
+      <rect x="54" y="88" width="400" height="24" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <text x="62" y="80" font-size="14" font-weight="700">A</text><text x="440" y="80" font-size="14" font-weight="700">B</text>
+      <line x1="440" y1="112" x2="440" y2="170" stroke="#c2410c" stroke-width="2.5" marker-end="url(#fr1)"/><text x="448" y="160" font-size="13" fill="#c2410c">F</text>
+      <line x1="54" y1="195" x2="440" y2="195" stroke="#5b6275"/><text x="247" y="190" font-size="12" text-anchor="middle" fill="#5b6275">L = 2,0 m</text>
+      <line x1="60" y1="140" x2="110" y2="140" stroke="#1c2033" marker-end="url(#fr1)"/><text x="114" y="144" font-size="12">x</text>
+    </svg>
+    <figcaption>Figure 1 – Modèle de la potence : poutre encastrée en A, charge en bout B (position la plus défavorable du chariot).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Charge maximale levée</td><td>500 kg ; chariot + palan : 40 kg ; coefficient dynamique (démarrage du levage) 1,3 ; g = 9,81 N/kg</td></tr>
+    <tr><td>Poutre IPE 180</td><td>acier S235 : R<sub>e</sub> = 235 MPa ; E = 210 GPa ; I = 1 317 × 10<sup>4</sup> mm⁴ ; h = 180 mm ; masse linéique 18,8 kg/m (on néglige son poids dans un premier temps)</td></tr>
+    <tr><td>Exigences</td><td>coefficient de sécurité s ≥ 2 ; flèche en bout ≤ L / 250</td></tr>
+    <tr><td>Boulons de la platine</td><td>4 boulons M16 de classe 8.8 : section résistante 157 mm² ; résistance au cisaillement admissible 260 MPa</td></tr>
+  </table>
+  <p>Poutre encastrée en A, effort F en B : moment fléchissant <span class="fx">M<sub>f</sub>(x) = −F·(L − x)</span> ; flèche en bout <span class="fx">f = F·L³ / (3·E·I)</span>. Contrainte maximale : <span class="fx">σ = |M<sub>f max</sub>|·(h/2) / I</span>.</p>
+</section>
+
+<h2>Partie A – Chargement</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Effort de calcul <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'effort F appliqué en B, en tenant compte du coefficient dynamique.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F = k<sub>dyn</sub> · (m<sub>charge</sub> + m<sub>palan</sub>) · g = 1,3 × (500 + 40) × 9,81 ≈ 6 887 N ≈ 6,89 kN</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Actions d'encastrement <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Isoler la poutre et déterminer les actions de l'encastrement en A (effort et moment).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Équilibre vertical : <span class="fx">Y<sub>A</sub> − F = 0</span>, donc <span class="fx">Y<sub>A</sub> = F = 6,89 kN</span> (vers le haut).<br>
+  <span class="b">0,75</span>Moments en A : <span class="fx">M<sub>A</sub> − F · L = 0</span>, donc <span class="fx">M<sub>A</sub> = F · L = 6 887 × 2 ≈ 13 770 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Diagrammes <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer l'allure de l'effort tranchant et du moment fléchissant le long de la poutre. Où se trouve la section la plus sollicitée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Effort tranchant constant, de valeur F, sur toute la longueur.<br>
+  <span class="b">0,75</span>Moment fléchissant <span class="fx">M<sub>f</sub>(x) = −F · (L − x)</span> : droite, nul en B, maximal en valeur absolue à l'encastrement A (<span class="fx">F · L = 13,77 kN·m</span>). Section la plus sollicitée : <strong>A</strong>.</p></div>
+</section>
+
+<h2>Partie B – Résistance et rigidité de la poutre</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Contrainte maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la contrainte normale maximale dans la section A. Préciser les zones tendues et comprimées.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">σ = |M<sub>f max</sub>| · (h/2) / I = 13,77 × 10<sup>6</sup> × 90 / 1 317 × 10<sup>4</sup> ≈ 94,1 MPa</span> (M en N·mm).<br>
+  <span class="b">0,5</span>Console chargée vers le bas : fibres supérieures <strong>tendues</strong>, fibres inférieures comprimées.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Coefficient de sécurité <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le coefficient de sécurité. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">s = R<sub>e</sub> / σ = 235 / 94,1 ≈ 2,5</span>.<br>
+  <span class="b">0,5</span>2,5 ≥ 2 : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Flèche <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la flèche en bout (sous la charge statique, sans coefficient dynamique : F<sub>s</sub> = 5 297 N). L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">f = F<sub>s</sub> · L³ / (3 · E · I) = 5 297 × 2 000³ / (3 × 210 000 × 1 317 × 10<sup>4</sup>) ≈ 4,24 × 10<sup>13</sup> / 8,30 × 10<sup>12</sup> ≈ 5,1 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">f<sub>adm</sub> = L / 250 = 2 000 / 250 = 8 mm</span> : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Poids propre <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le moment créé à l'encastrement par le poids propre de la poutre (charge répartie, <span class="fx">M = q·L²/2</span>). Était-il raisonnable de le négliger ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">q = λ · g = 18,8 × 9,81 ≈ 184 N/m</span> ; <span class="fx">M = q · L² / 2 = 184 × 2² / 2 ≈ 369 N·m</span>.<br>
+  <span class="b">0,5</span>Soit <span class="fx">369 / 13 770 ≈ 2,7 %</span> du moment dû à la charge : l'hypothèse était raisonnable, mais le coefficient de sécurité réel descend légèrement (<span class="fx">2,5 / 1,027 ≈ 2,43</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Profilé plus léger <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Un IPE 160 (I = 869 × 10<sup>4</sup> mm⁴, h = 160 mm) conviendrait-il ? Calculer la contrainte et la flèche.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">σ' = M<sub>A</sub> · (h'/2) / I' = 13,77 × 10<sup>6</sup> × 80 / 869 × 10<sup>4</sup> ≈ 126,8 MPa</span> → <span class="fx">s' = 235 / 126,8 ≈ 1,85</span> &lt; 2 : non.<br>
+  <span class="b">0,75</span>f ∝ 1/I : <span class="fx">f' = f · I / I' = 5,1 × 1 317 / 869 ≈ 7,7 mm</span> ≤ 8 mm, juste. C'est la <strong>résistance</strong> qui l'exclut.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Intérêt du profilé en I <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Pourquoi utilise-t-on un profilé en I plutôt qu'une barre pleine rectangulaire de même masse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>En flexion, les contraintes sont maximales sur les fibres éloignées de la fibre neutre et nulles au centre. Le profilé en I place la matière dans les semelles, loin du centre : pour la même masse, son moment quadratique est bien plus grand (moins de contrainte, moins de flèche).</p></div>
+</section>
+
+<h2>Partie C – Fixation de la platine</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Cisaillement des boulons <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On considère que l'effort vertical F est repris uniquement par cisaillement des 4 boulons, de façon égale. Calculer la contrainte de cisaillement dans un boulon.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Effort partagé sur 4 sections cisaillées : <span class="fx">τ = F / (4 · S) = 6 887 / (4 × 157) ≈ 11,0 MPa</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Vérification <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>Le cisaillement des boulons est-il un risque ? Calculer le coefficient de sécurité.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">s = τ<sub>adm</sub> / τ = 260 / 11,0 ≈ 24</span> : aucun risque.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Traction des boulons <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le moment d'encastrement tend à arracher les deux boulons du haut. La platine pivote autour de son bord inférieur ; les boulons du haut sont à 300 mm de ce bord, ceux du bas à 50 mm (on néglige leur effet). Calculer l'effort de traction dans chacun des deux boulons du haut et la contrainte correspondante.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Moments autour du bord inférieur : <span class="fx">2 · T · d = M<sub>A</sub></span>, donc <span class="fx">T = M<sub>A</sub> / (2 · d) = 13 770 / (2 × 0,300) ≈ 22 950 N</span> par boulon.<br>
+  <span class="b">0,5</span><span class="fx">σ = T / S = 22 950 / 157 ≈ 146 MPa</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Sollicitation dimensionnante <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>La résistance admissible des boulons en traction est 450 MPa. Quelle sollicitation est dimensionnante pour les boulons ? Quel est le coefficient de sécurité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La <strong>traction</strong> due au moment (146 MPa) et non le cisaillement (11 MPa) ; <span class="fx">s = σ<sub>adm</sub> / σ = 450 / 146 ≈ 3,1</span>.</p></div>
+</section>
+
+<h2>Partie D – Simulation numérique</h2>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Lecture de la simulation <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La simulation par éléments finis de la potence donne une contrainte équivalente de Von Mises maximale de 128 MPa, localisée à la jonction soudée entre la poutre et la platine, et une flèche de 5,4 mm. Comparer aux résultats du calcul et expliquer les écarts.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Flèche : 5,4 contre 5,1 mm (<span class="fx">(5,4 − 5,1) / 5,1 ≈ +6 %</span>) : la platine et le mur ne sont pas parfaitement rigides et l'effort tranchant déforme aussi la poutre. Contrainte : 128 contre 94 MPa (<span class="fx">(128 − 94) / 94 ≈ +36 %</span>) : la simulation fait apparaître une <strong>concentration de contraintes</strong> au changement brutal de section (soudure), que le modèle poutre ne voit pas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Recalculer le coefficient de sécurité avec la simulation. Conclure et proposer une amélioration de la liaison poutre-platine.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">s = R<sub>e</sub> / σ<sub>VM</sub> = 235 / 128 ≈ 1,84</span> &lt; 2 : la potence n'est pas validée en l'état. Ajouter un gousset (raidisseur triangulaire soudé) ou un tirant oblique entre le mur et la poutre pour réduire la concentration de contraintes et le moment à l'encastrement.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Déterminer un chargement de calcul</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFS à une poutre encastrée</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Tracer les diagrammes d'effort tranchant et de moment fléchissant</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une contrainte de flexion</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Vérifier une condition de résistance</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Vérifier une condition de rigidité</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Évaluer l'influence d'une hypothèse simplificatrice</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Analyser un choix de section</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Justifier la forme d'une section</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Calculer une contrainte de cisaillement</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Vérifier une condition de résistance au cisaillement</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Calculer un effort de traction dû à un moment</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Identifier une sollicitation dimensionnante</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Exploiter une simulation par éléments finis</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure et proposer une amélioration</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

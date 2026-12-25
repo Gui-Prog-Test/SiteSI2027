@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Porte automatique coulissante : profil de vitesse et motorisation</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique</div>
+  <h1>Porte automatique coulissante : profil de vitesse et motorisation</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>L'entrée d'un magasin est équipée d'une <strong>porte automatique à deux vantaux</strong>. Les deux vantaux sont fixés sur les deux brins d'une même <strong>courroie crantée</strong>, entraînée par une poulie motrice : quand la poulie tourne, ils s'écartent à la même vitesse. Un motoréducteur entraîne la poulie. Chaque vantail suit un profil de vitesse en <strong>trapèze</strong> : accélération constante, vitesse constante, puis décélération constante de même valeur que l'accélération.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Course d'un vantail (ouverture complète)</td><td>d = 0,90 m</td></tr>
+    <tr><td>Vitesse maximale d'un vantail</td><td>V = 0,60 m/s</td></tr>
+    <tr><td>Accélération et décélération</td><td>a = 0,80 m/s² (en valeur absolue)</td></tr>
+    <tr><td>Rayon de la poulie motrice</td><td>R = 30 mm</td></tr>
+    <tr><td>Réducteur</td><td>rapport 1/15 (le moteur tourne 15 fois plus vite que la poulie)</td></tr>
+    <tr><td>Exigence du cahier des charges</td><td>ouverture complète en moins de 2,5 s</td></tr>
+  </table>
+  <p>Notation : x(t) est la position d'un vantail, <span class="fx">ẋ</span> sa vitesse et <span class="fx">ẍ</span> son accélération. Relations utiles : <span class="fx">v = R·ω</span> et <span class="fx">a = R·α</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nature des mouvements <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Quel est le mouvement d'un vantail par rapport au bâti ? Celui de la poulie motrice ? Pourquoi les deux vantaux se déplacent-ils en sens opposés ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Vantail : <strong>translation rectiligne</strong> (guidé par un rail). Poulie : <strong>rotation autour d'un axe fixe</strong>.<br>
+  <span class="b">1</span>Les deux brins de la courroie défilent en sens opposés : un vantail est fixé sur le brin du haut, l'autre sur le brin du bas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Phase d'accélération <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la durée t<sub>1</sub> et la distance d<sub>1</sub> de la phase d'accélération. Justifier que le profil comporte bien une phase à vitesse constante.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Depuis l'arrêt, <span class="fx">ẋ = a · t</span> ; la vitesse V est atteinte à <span class="fx">t<sub>1</sub> = V / a = 0,60 / 0,80 = 0,75 s</span>.<br>
+  <span class="b">1</span><span class="fx">d<sub>1</sub> = ½ · a · t<sub>1</sub>² = ½ × 0,80 × 0,75² = 0,225 m</span>.<br>
+  <span class="b">1</span>La décélération a la même valeur : elle prend aussi 0,225 m. <span class="fx">2 · d<sub>1</sub> = 2 × 0,225 = 0,45 m</span> &lt; 0,90 m : il reste de la distance, donc il y a bien un palier à vitesse constante.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Durée de l'ouverture <span class="niv">· vérifier</span><span class="pts">4 pts</span></h3>
+  <p>Calculer la distance d<sub>2</sub> et la durée t<sub>2</sub> de la phase à vitesse constante, puis la durée totale de l'ouverture. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">d<sub>2</sub> = d − 2 · d<sub>1</sub> = 0,90 − 0,45 = 0,45 m</span> ; mouvement uniforme : <span class="fx">t<sub>2</sub> = d<sub>2</sub> / V = 0,45 / 0,60 = 0,75 s</span>.<br>
+  <span class="b">1,5</span><span class="fx">T = 2 · t<sub>1</sub> + t<sub>2</sub> = 0,75 + 0,75 + 0,75 = 2,25 s</span>.<br>
+  <span class="b">1</span>2,25 s &lt; 2,5 s : exigence <strong>respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Graphe de vitesse <span class="niv">· représenter</span><span class="pts">2,5 pts</span></h3>
+  <p>Tracer l'allure de ẋ(t) pendant l'ouverture, avec les valeurs remarquables. Vérifier sur ce graphe la course du vantail.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Trapèze : montée de 0 à 0,60 m/s entre 0 et 0,75 s, palier jusqu'à 1,5 s, descente jusqu'à 0 à 2,25 s.<br>
+  <span class="b">1</span>La course est l'aire du trapèze : <span class="fx">d = (T + t<sub>2</sub>) / 2 · V = (2,25 + 0,75) / 2 × 0,60 = 0,90 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Rotation de la poulie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire de la poulie quand le vantail est à sa vitesse maximale, en rad/s puis en tr/min.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La courroie avance à V sur la poulie de rayon R : <span class="fx">ω = V / R = 0,60 / 0,030 = 20 rad/s</span>.<br>
+  <span class="b">1</span><span class="fx">N = ω · 60 / (2π) = 20 × 60 / (2π) ≈ 191 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Côté moteur <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la fréquence de rotation du moteur à la vitesse maximale. Calculer l'accélération angulaire de la poulie pendant le démarrage, puis celle du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le moteur tourne 15 fois plus vite : <span class="fx">N<sub>moteur</sub> = 15 · N = 15 × 191 ≈ 2 865 tr/min</span>.<br>
+  <span class="b">1,5</span><span class="fx">α<sub>poulie</sub> = a / R = 0,80 / 0,030 ≈ 26,7 rad/s²</span> ; <span class="fx">α<sub>moteur</sub> = 15 · α<sub>poulie</sub> = 15 × 26,7 = 400 rad/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Mode hiver <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>En hiver, pour limiter les pertes de chaleur, chaque vantail ne s'ouvre que de 0,40 m, avec la même accélération et la même décélération. Le vantail atteint-il encore 0,60 m/s ? Calculer la vitesse maximale atteinte et la durée de l'ouverture.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>0,40 m &lt; 0,45 m (distance nécessaire pour accélérer puis freiner depuis 0,60 m/s) : le vantail n'atteint pas 0,60 m/s, le profil devient <strong>triangulaire</strong>.<br>
+  <span class="b">1</span>Il accélère sur la moitié de la course, d' = 0,20 m. Depuis l'arrêt, <span class="fx">d' = V<sub>max</sub>² / (2a)</span>, donc <span class="fx">V<sub>max</sub> = √(2 · a · d') = √(2 × 0,80 × 0,20) = √0,32 ≈ 0,57 m/s</span>.<br>
+  <span class="b">1</span>Accélération puis décélération, chacune de durée V<sub>max</sub> / a : <span class="fx">T = 2 · V<sub>max</sub> / a = 2 × 0,57 / 0,80 ≈ 1,41 s</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Caractériser le mouvement d'un solide</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter un mouvement rectiligne uniformément varié</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Vérifier une exigence de durée</td><td>4</td></tr>
+    <tr><td>Q4</td><td>Tracer un graphe de vitesse</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Relier vitesse linéaire et vitesse angulaire</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Exploiter un rapport de réduction</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Exploiter un profil triangulaire</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois. En Q7, accepter tout raisonnement correct, par exemple avec la durée : 0,20 = ½ × 0,80 × t², donc t ≈ 0,71 s, puis V<sub>max</sub> = 0,80 × 0,71.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

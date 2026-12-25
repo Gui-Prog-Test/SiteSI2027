@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Station de pompage d'eau potable</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Machines électriques et convertisseurs · Traitement et transmission de l'information · Écarts de performances</div>
+  <h1>Station de pompage d'eau potable</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>station de pompage</strong> alimente un village en eau potable. Une pompe, entraînée par un moteur asynchrone et un variateur, maintient une pression de 6 bar. Des capteurs mesurent la pression et le débit. Un poste central, à la mairie, interroge toutes les stations de la commune.</p>
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-label="Station : réseau, variateur, moteur, pompe, capteurs de pression et de débit, automate et poste central">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="10" y="20" width="96" height="46" rx="6"/><rect x="144" y="20" width="96" height="46" rx="6"/><rect x="278" y="20" width="96" height="46" rx="6"/></g><circle cx="440" cy="43" r="26" fill="#fff" stroke="#1c2033" stroke-width="2"/><path d="M426,24 L464,43 L426,62" fill="none" stroke="#1c2033" stroke-width="2"/><path d="M466,43 H632" stroke="#2f6fdf" stroke-width="6"/>
+      <circle cx="515" cy="43" r="14" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><circle cx="585" cy="43" r="14" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="470" y="112" width="140" height="42" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="150" y="112" width="140" height="42" rx="6" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/>
+      <g font-size="13" text-anchor="middle"><text x="58" y="48">Réseau</text><text x="192" y="48">Variateur</text><text x="326" y="48">Moteur</text><text x="515" y="48">p</text><text x="585" y="48">q</text><text x="440" y="86" font-size="12">pompe</text><text x="540" y="138">Automate</text><text x="220" y="138">Poste central</text></g>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="106" y1="43" x2="142" y2="43" marker-end="url(#f)"/><line x1="240" y1="43" x2="276" y2="43" marker-end="url(#f)"/><line x1="374" y1="43" x2="412" y2="43" marker-end="url(#f)"/><line x1="515" y1="58" x2="515" y2="110" marker-end="url(#f)"/><line x1="585" y1="58" x2="585" y2="110" marker-end="url(#f)"/><line x1="470" y1="133" x2="292" y2="133" stroke-dasharray="5 4" marker-end="url(#f)"/></g><text x="382" y="124" font-size="12" fill="#5b6275" text-anchor="middle">RS-485</text>
+    </svg>
+    <figcaption>Figure 1 – Station de pompage : p est le capteur de pression, q le débitmètre.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Besoin</td><td>80 m³/h sous 6,0 bar (600 000 Pa) ; rendement de la pompe 0,72</td></tr>
+    <tr><td>Moteur</td><td>22 kW ; 400 V ; 50 Hz ; 2 940 tr/min ; η = 0,92 ; cos φ = 0,88 ; courant de démarrage direct 7 fois le courant nominal</td></tr>
+    <tr><td>Lois de la pompe</td><td>débit proportionnel à N ; pression proportionnelle à N²</td></tr>
+    <tr><td>Capteur de pression</td><td>4 à 20 mA pour 0 à 10 bar ; résistance 165 Ω ; CAN 12 bits, V<sub>réf</sub> = 3,3 V</td></tr>
+    <tr><td>Débitmètre</td><td>une impulsion tous les 10 litres ; tolérance ± 1 %</td></tr>
+    <tr><td>Liaison RS-485</td><td>9 600 bauds ; 11 bits par octet ; question de 8 octets, réponse de 13 octets ; 30 stations</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Moteur et variateur</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Puissance nécessaire <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance hydraulique, puis la puissance mécanique demandée au moteur. Celui-ci convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">P<sub>h</sub> = p · q<sub>v</sub></span>, avec p en pascals et q<sub>v</sub> en <strong>m³/s</strong> (on divise les m³/h par 3 600). On divise ensuite par le rendement de la pompe.</div>
+  <p><span class="b">0,5</span><span class="fx">q<sub>v</sub> = 80 / 3 600 ≈ 0,0222 m³/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>h</sub> = 600 000 × 80 / 3 600 ≈ 13 333 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>m</sub> = 13 333 / 0,72 ≈ 18 520 W</span> : inférieur à 22 kW, le moteur convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Caractéristiques nominales <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Déterminer le nombre de paires de pôles, le glissement et le couple nominal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 2 940 tr/min est juste sous 3 000 tr/min, la plus haute vitesse de synchronisme possible à 50 Hz.</div>
+  <p><span class="b">0,5</span><span class="fx">p = 60 × 50 / 3 000 = 1</span> paire de pôles.<br>
+  <span class="b">0,5</span><span class="fx">g = (3 000 − 2 940) / 3 000 = 0,020</span>, soit 2 %.<br>
+  <span class="b">1</span><span class="fx">ω = 2 × π × 2 940 / 60 ≈ 307,9 rad/s</span>, donc <span class="fx">C = 22 000 / 307,9 ≈ 71,5 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Courant et démarrage <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le courant nominal et le courant de démarrage direct. Citer deux avantages du démarrage par variateur pour cette station.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">I = P<sub>u</sub> / (η · √3 · U · cos φ)</span>. Le courant de démarrage s'obtient avec le rapport donné par le constructeur.</div>
+  <p><span class="b">0,75</span><span class="fx">I = 22 000 / (0,92 × √3 × 400 × 0,88) ≈ 39,2 A</span>.<br>
+  <span class="b">0,25</span><span class="fx">7 × 39,2 ≈ 274 A</span>.<br>
+  <span class="b">1</span>Le variateur limite le courant (pas de chute de tension chez les voisins). La montée progressive en vitesse évite aussi le <strong>coup de bélier</strong>, une surpression qui abîme les tuyaux.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Réglage de nuit <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>La nuit, on abaisse la pression à 4,0 bar. Calculer la nouvelle vitesse du moteur, puis la fréquence et la tension à appliquer (glissement supposé inchangé, U/f constant).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La pression varie comme N² : le rapport des vitesses est donc la <strong>racine carrée</strong> du rapport des pressions. La fréquence suit la vitesse.</div>
+  <p><span class="b">1</span><span class="fx">N = 2 940 × √(4,0 / 6,0) ≈ 2 400 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">f = 50 × 2 400 / 2 940 ≈ 40,8 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 400 × 40,8 / 50 ≈ 326 V</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Baisser la pression la nuit réduit aussi les fuites du réseau et l'usure des tuyaux : c'est une pratique courante.</div></div>
+</section>
+
+<h2>Partie B – Mesure et transmission</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Mesure de la pression <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour 6,0 bar, calculer le courant, la tension aux bornes de la résistance et le nombre N fourni par le CAN. Calculer la résolution en bar.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">I = 4 + 16 × p / 10</span>. Résolution : les 0 à 10 bar n'occupent que la partie de 4 à 20 mA, soit <strong>80 %</strong> de l'échelle du convertisseur.</div>
+  <p><span class="b">0,5</span><span class="fx">I = 4 + 16 × 6,0 / 10 = 13,6 mA</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 165 × 0,0136 = 2,244 V</span>.<br>
+  <span class="b">0,75</span><span class="fx">N = 2,244 × 4 096 / 3,3 ≈ 2 785</span>.<br>
+  <span class="b">0,75</span><span class="fx">10 / (0,80 × 4 096) ≈ 0,00305 bar</span>, soit 3 mbar : très suffisant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Vibrations de la pompe <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>La roue de la pompe a 6 aubes : à 2 940 tr/min, elle crée des ondulations de pression. Calculer leur fréquence. La mesure est faite 20 fois par seconde : que risque-t-on sans filtre ? Choisir entre fc = 1 Hz, 50 Hz et 500 Hz.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Fréquence des ondulations = tours par seconde × nombre d'aubes. Sans filtre, une fréquence supérieure à f<sub>e</sub> / 2 se <strong>replie</strong> et apparaît comme une fausse variation lente.</div>
+  <p><span class="b">0,75</span><span class="fx">2 940 / 60 × 6 = 294 Hz</span>.<br>
+  <span class="b">0,5</span>294 Hz est très supérieur à <span class="fx">20 / 2 = 10 Hz</span> : repliement, l'automate verrait des variations de pression qui n'existent pas.<br>
+  <span class="b">0,75</span>fc = 1 Hz : c'est la seule valeur inférieure à 10 Hz. La pression du réseau varie lentement, le signal utile est conservé.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Interrogation des stations <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la durée d'une question et de sa réponse. L'automate met 20 ms à répondre. Combien de temps faut-il pour interroger les 30 stations ? Pourquoi une seule station peut-elle parler à la fois ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 11 bits par octet : start, 8 données, parité, stop. Durée totale = question + attente + réponse, multipliée par le nombre de stations.</div>
+  <p><span class="b">0,75</span><span class="fx">(8 + 13) × 11 / 9 600 ≈ 0,0241 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">30 × (0,0241 + 0,020) ≈ 1,32 s</span>.<br>
+  <span class="b">0,5</span>Toutes les stations partagent la même paire de fils. Deux messages simultanés seraient mélangés : le poste central (maître) donne la parole à chacune.</p></div>
+</section>
+
+<h2>Partie C – Écarts de performances</h2>
+
+<p>À pleine vitesse, on relève le débit cinq fois. Le débit attendu est de 80 m³/h.</p>
+<table class="c"><tr><th>Mesure</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Débit (m³/h)</th><td>76,8</td><td>77,2</td><td>77,0</td><td>76,9</td><td>77,1</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Incertitude sur le débit <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la moyenne et l'incertitude de type A. La tolérance du débitmètre donne u<sub>B</sub> = tolérance / √3 : la calculer, puis combiner. Écrire le résultat avec U = 2u.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Type A : dispersion des mesures. Type B : qualité de l'<strong>appareil</strong>. Répéter les mesures ne réduit pas la seconde. <span class="fx">u = √(u<sub>A</sub>² + u<sub>B</sub>²)</span>.</div>
+  <p><span class="b">0,25</span><span class="fx">(76,8 + 77,2 + 77,0 + 76,9 + 77,1) / 5 = 77,0 m³/h</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = √((0,2² + 0,2² + 0² + 0,1² + 0,1²) / 4) ≈ 0,158</span>, donc <span class="fx">u<sub>A</sub> = 0,158 / √5 ≈ 0,0707 m³/h</span>.<br>
+  <span class="b">0,75</span><span class="fx">u<sub>B</sub> = 0,77 / √3 ≈ 0,445 m³/h</span>.<br>
+  <span class="b">0,75</span><span class="fx">u = √(0,0707² + 0,445²) ≈ 0,451 m³/h</span> : q = 77,0 ± 0,9 m³/h.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Analyser l'écart <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'écart relatif par rapport au débit attendu et l'écart normalisé z. On mesure ensuite la vitesse réelle : 2 870 tr/min au lieu de 2 940. Quel débit cette vitesse explique-t-elle ? L'écart restant est-il significatif ? Proposer une cause et une action.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On procède par étapes : constater, puis <strong>mesurer une grandeur intermédiaire</strong> pour expliquer une partie de l'écart, puis juger ce qui reste.</div>
+  <p><span class="b">0,5</span><span class="fx">(77,0 − 80) / 80 = −0,0375</span>, soit −3,75 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 3,0 / 0,451 ≈ 6,65</span> : significatif.<br>
+  <span class="b">0,75</span><span class="fx">80 × 2 870 / 2 940 ≈ 78,1 m³/h</span> : la vitesse explique 1,9 m³/h.<br>
+  <span class="b">0,5</span>Reste : <span class="fx">78,1 − 77,0 = 1,1 m³/h</span>, soit <span class="fx">1,1 / 0,451 ≈ 2,4</span> : encore un peu significatif.<br>
+  <span class="b">0,75</span>Causes : roue de la pompe usée ou tuyaux entartrés. Actions : augmenter la fréquence d'environ 2 % pour retrouver la vitesse, puis contrôler la roue.</p>
+  <div class="cons"><strong>Conseil.</strong> Un glissement plus élevé que prévu (4,3 % au lieu de 2 %) signale aussi un moteur surchargé ou mal alimenté : une mesure du courant permettrait de trancher.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance hydraulique</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter une plaque signalétique</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Justifier un mode de démarrage</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Commander un moteur par U/f constant</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter un capteur 4-20 mA</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Dimensionner un filtre</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Calculer la durée d'un échange série</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Combiner des incertitudes de types A et B</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Expliquer un écart par une mesure complémentaire</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Toute cause cohérente avec une baisse de débit est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

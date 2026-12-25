@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Monte-charge de restaurant : principe fondamental de la dynamique en translation</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique</div>
+  <h1>Monte-charge de restaurant : principe fondamental de la dynamique en translation</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un restaurant sur deux niveaux, un <strong>monte-plats</strong> transporte les plats de la cuisine (sous-sol) à la salle. La cabine est suspendue à un câble qui s'enroule sur le tambour d'un treuil électrique ; un <strong>contrepoids</strong> relié à la cabine par un second câble passant sur une poulie équilibre une partie du poids.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Cabine</td><td>masse à vide 40 kg ; charge maximale 50 kg</td></tr>
+    <tr><td>Contrepoids</td><td>masse 60 kg</td></tr>
+    <tr><td>Mouvement</td><td>accélération 0,8 m/s² pendant 0,5 s, vitesse constante 0,4 m/s, décélération 0,8 m/s²</td></tr>
+    <tr><td>Tambour du treuil</td><td>rayon 0,08 m ; inertie négligée</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; câbles inextensibles de masse négligeable ; poulie de renvoi parfaite et sans inertie ; frottements négligés</td></tr>
+  </table>
+  <p>On étudie la montée de la cabine chargée au maximum (m<sub>c</sub> = 90 kg). T<sub>1</sub> est la tension du câble du treuil, T<sub>2</sub> celle du câble du contrepoids.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Isolement du contrepoids <span class="niv">· modéliser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le contrepoids descend quand la cabine monte. Faire le bilan des actions sur le contrepoids et écrire le PFD en projection sur la verticale, pendant la phase d'accélération de la cabine (a = 0,8 m/s²). En déduire T<sub>2</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Actions : poids m<sub>p</sub>·g (vers le bas), tension T<sub>2</sub> (vers le haut). Le contrepoids accélère vers le bas : <span class="fx">m<sub>p</sub> · g − T<sub>2</sub> = m<sub>p</sub> · a</span>.<br>
+  <span class="b">1,5</span><span class="fx">T<sub>2</sub> = m<sub>p</sub> · (g − a) = 60 × (9,81 − 0,8) = 60 × 9,01 ≈ 540,6 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Isolement de la cabine <span class="niv">· modéliser</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire le PFD appliqué à la cabine chargée pendant l'accélération et en déduire l'expression littérale de T<sub>1</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Actions : poids m<sub>c</sub>·g (bas), T<sub>1</sub> et T<sub>2</sub> (haut) : <span class="fx">T<sub>1</sub> + T<sub>2</sub> − m<sub>c</sub> · g = m<sub>c</sub> · a</span>.<br>
+  <span class="b">1</span>En remplaçant T<sub>2</sub> : <span class="fx">T<sub>1</sub> = m<sub>c</sub> · (g + a) − m<sub>p</sub> · (g − a)</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Tension du câble du treuil <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer T<sub>1</sub> pendant l'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">T<sub>1</sub> = m<sub>c</sub> · (g + a) − m<sub>p</sub> · (g − a) = 90 × 10,61 − 60 × 9,01 = 954,9 − 540,6 ≈ 414,3 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Phases à vitesse constante et de freinage <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer T<sub>1</sub> pendant la phase à vitesse constante et pendant la décélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span>Vitesse constante (a = 0) : <span class="fx">T<sub>1</sub> = (m<sub>c</sub> − m<sub>p</sub>) · g = (90 − 60) × 9,81 ≈ 294,3 N</span>.<br>
+  <span class="b">1,25</span>Décélération (a = −0,8 m/s²) : <span class="fx">T<sub>1</sub> = m<sub>c</sub> · (g − 0,8) − m<sub>p</sub> · (g + 0,8) = 90 × 9,01 − 60 × 10,61 = 810,9 − 636,6 ≈ 174,3 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Couple sur le tambour <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple maximal que doit fournir le treuil sur le tambour et la puissance maximale (au moment où la vitesse atteint 0,4 m/s, juste avant la fin de l'accélération).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span>Inertie du tambour négligée : <span class="fx">C = T<sub>1</sub> · R = 414,3 × 0,08 ≈ 33,1 N·m</span>.<br>
+  <span class="b">1,25</span><span class="fx">P = T<sub>1</sub> · v = 414,3 × 0,4 ≈ 166 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rôle du contrepoids <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer T<sub>1</sub> en phase d'accélération sans contrepoids. Conclure sur l'intérêt du contrepoids.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sans contrepoids (m<sub>p</sub> = 0) : <span class="fx">T<sub>1</sub> = m<sub>c</sub> · (g + a) = 90 × 10,61 ≈ 954,9 N</span>.<br>
+  <span class="b">1</span>Le contrepoids divise l'effort du treuil par <span class="fx">954,9 / 414,3 ≈ 2,3</span> en accélération (et par 3 à vitesse constante) : moteur plus petit, moins d'énergie consommée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Cabine vide <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>La cabine vide (40 kg) monte à vitesse constante. Calculer T<sub>1</sub> et interpréter son signe. Que doit faire le treuil ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span><span class="fx">T<sub>1</sub> = (m<sub>vide</sub> − m<sub>p</sub>) · g = (40 − 60) × 9,81 ≈ −196 N</span>.<br>
+  <span class="b">1,25</span>Un câble ne peut pas pousser : le contrepoids, plus lourd, entraîne la cabine vers le haut. Le treuil doit <strong>retenir</strong> (freiner) : il faut un câble également tendu dans l'autre sens (câble de compensation) ou un entraînement par adhérence ; le moteur fonctionne alors en génératrice.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Choix de la masse du contrepoids <span class="niv">· proposer</span><span class="pts">2,5 pts</span></h3>
+  <p>On souhaite que l'effort du treuil à vitesse constante ait la même valeur absolue cabine vide et cabine pleine. Déterminer la masse de contrepoids correspondante.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>On écrit l'égalité des valeurs absolues : <span class="fx">(90 − m<sub>p</sub>) · g = −(40 − m<sub>p</sub>) · g</span>, donc <span class="fx">m<sub>p</sub> = (90 + 40) / 2 = 65 kg</span> (cabine + moitié de la charge maximale) ; effort <span class="fx">T<sub>1</sub> = ±(90 − 65) · g = ±25 × 9,81 ≈ ±245 N</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer le PFD en translation</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFD en translation</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Effectuer une application numérique</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter le PFD dans différentes phases</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Relier effort et couple</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Analyser l'influence d'un paramètre</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Analyser un cas de fonctionnement</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Optimiser un paramètre de conception</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute convention de signe cohérente est acceptée. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

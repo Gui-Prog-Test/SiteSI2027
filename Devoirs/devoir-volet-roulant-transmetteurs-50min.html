@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Volet roulant motorisé : moteur tubulaire et enroulement du tablier</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Volet roulant motorisé : moteur tubulaire et enroulement du tablier</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>volet roulant</strong> est formé d'un tablier de lames qui s'enroule autour d'un tube horizontal placé dans un coffre au-dessus de la fenêtre. Le tube est entraîné par un <strong>moteur tubulaire</strong> : le moteur, son réducteur et son frein sont logés à l'intérieur même du tube. Le réducteur est un train d'engrenages à axes alignés, appelé train épicycloïdal.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur</td><td>N<sub>m</sub> = 2 800 tr/min</td></tr>
+    <tr><td>Réducteur épicycloïdal</td><td>rapport r = 1/165 ; rendement η = 0,6</td></tr>
+    <tr><td>Couple nominal du moteur tubulaire (en sortie du réducteur)</td><td>10 N·m</td></tr>
+    <tr><td>Tube d'enroulement</td><td>rayon R = 0,030 m (on néglige l'épaisseur du tablier enroulé)</td></tr>
+    <tr><td>Tablier</td><td>hauteur de la fenêtre 1,5 m ; effort de levage F = 150 N (poids et frottements dans les coulisses)</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">r = ω<sub>s</sub> / ω<sub>e</sub></span> ; <span class="fx">v = R · ω</span> ; <span class="fx">P = F · v = C · ω</span> ; <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Vitesse du tube <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation du tube, puis sa vitesse angulaire en rad/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>De <span class="fx">r = N<sub>t</sub> / N<sub>m</sub></span>, on tire <span class="fx">N<sub>t</sub> = r · N<sub>m</sub> = 2 800 / 165 ≈ 17 tr/min</span>.<br>
+  <span class="b">1</span><span class="fx">ω<sub>t</sub> = N<sub>t</sub> · 2π / 60 = 17 × 2π / 60 ≈ 1,78 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse du tablier <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Le tablier s'enroule sur le tube. Calculer sa vitesse de montée, en m/s puis en cm/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Le tablier s'enroule sur le rayon du tube : <span class="fx">v = R · ω<sub>t</sub> = 0,030 × 1,78 ≈ 0,053 m/s</span>.<br>
+  <span class="b">1</span>Soit environ 5,3 cm/s.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Durée d'ouverture <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Combien de temps faut-il pour ouvrir complètement le volet ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Mouvement uniforme : <span class="fx">t = h / v = 1,5 / 0,053 ≈ 28 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couple sur le tube <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le couple que le tube doit exercer pour soulever le tablier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>L'effort s'exerce au rayon du tube : <span class="fx">C<sub>t</sub> = F · R = 150 × 0,030 = 4,5 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Choix du moteur tubulaire <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Le moteur tubulaire choisi convient-il ? Avec quelle marge ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>4,5 N·m &lt; 10 N·m : il convient, avec une marge <span class="fx">10 / 4,5 ≈ 2,2</span>, plus du double, utile si le volet gèle ou frotte.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Côté moteur <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Calculer la puissance utile de levage, puis la puissance et le couple que doit fournir le moteur à l'entrée du réducteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">P<sub>u</sub> = F · v = 150 × 0,053 ≈ 8,0 W</span>.<br>
+  <span class="b">1</span><span class="fx">P<sub>m</sub> = P<sub>u</sub> / η = 8,0 / 0,6 ≈ 13,3 W</span>.<br>
+  <span class="b">1,5</span><span class="fx">ω<sub>m</sub> = N<sub>m</sub> · 2π / 60 = 2 800 × 2π / 60 ≈ 293 rad/s</span> ; <span class="fx">C<sub>m</sub> = P<sub>m</sub> / ω<sub>m</sub> = 13,3 / 293 ≈ 0,045 N·m</span> (ou <span class="fx">C<sub>t</sub> · r / η = 4,5 / (165 × 0,6)</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Réglage des fins de course <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Le moteur s'arrête automatiquement après un nombre de tours réglé à l'installation. Combien de tours le tube doit-il faire pour ouvrir complètement le volet ? Et le moteur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Longueur enroulée par tour : <span class="fx">L = 2π · R = 2π × 0,030 ≈ 0,188 m</span>.<br>
+  <span class="b">1</span>Tube : <span class="fx">n<sub>t</sub> = h / L = 1,5 / 0,188 ≈ 8 tours</span>.<br>
+  <span class="b">1</span>Moteur : <span class="fx">n<sub>m</sub> = n<sub>t</sub> / r = 8 × 165 ≈ 1 310 tours</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Choix du réducteur <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Pourquoi utilise-t-on un réducteur épicycloïdal plutôt qu'un train d'engrenages ordinaire ? Pourquoi le moteur tubulaire contient-il un frein ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le train épicycloïdal a ses arbres d'entrée et de sortie alignés et donne un grand rapport sous un faible diamètre : il tient dans le tube.<br>
+  <span class="b">1</span>Ce réducteur est réversible : sans frein, le poids du tablier ferait redescendre le volet dès l'arrêt du moteur.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un rapport de transmission</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Relier vitesse angulaire et vitesse linéaire</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Calculer une durée de déplacement</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Relier effort et couple</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Vérifier le choix d'un composant</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une puissance et un couple d'entrée</td><td>3,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter les caractéristiques d'un transmetteur</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Justifier le choix d'un transmetteur</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter N<sub>t</sub> = 16,97 tr/min et les petits écarts qui en découlent.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

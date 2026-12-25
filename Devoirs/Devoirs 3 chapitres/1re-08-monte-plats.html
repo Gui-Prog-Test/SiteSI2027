@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Monte-plats d'un restaurant</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse fonctionnelle et SysML · Énergie, puissance, rendement · Transmetteurs de puissance</div>
+  <h1>Monte-plats d'un restaurant</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>La cuisine d'un restaurant est au sous-sol. Un <strong>monte-plats</strong> transporte les plats vers la salle, 6,0 m plus haut. La cabine et un <strong>contrepoids</strong> sont suspendus de part et d'autre d'une poulie motrice. Un moteur asynchrone entraîne la poulie à travers une courroie, puis un réducteur à roue et vis sans fin.</p>
+  <figure>
+    <svg viewBox="0 0 640 250" role="img" aria-label="Monte-plats : moteur, poulies 80 et 200 mm, vis à 2 filets et roue de 40 dents, poulie motrice, cabine et contrepoids">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="20" y="40" width="90" height="46" rx="6" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><text x="65" y="68" font-size="13" text-anchor="middle">Moteur</text>
+      <line x1="110" y1="63" x2="140" y2="63" stroke="#1c2033" stroke-width="3"/>
+      <circle cx="158" cy="63" r="16" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><circle cx="248" cy="63" r="36" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><path d="M155,47 L243,27 M155,79 L243,99" stroke="#1c2033" stroke-width="2"/>
+      <text x="158" y="22" font-size="12" text-anchor="middle">Ø 80</text><text x="248" y="67" font-size="12" text-anchor="middle">Ø 200</text>
+      <line x1="284" y1="63" x2="320" y2="63" stroke="#1c2033" stroke-width="3"/><rect x="320" y="38" width="110" height="50" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="375" y="59" font-size="12" text-anchor="middle">vis 2 filets</text><text x="375" y="76" font-size="12" text-anchor="middle">roue 40 dents</text>
+      <line x1="430" y1="63" x2="500" y2="63" stroke="#1c2033" stroke-width="3"/><circle cx="535" cy="63" r="35" fill="#fff" stroke="#1c2033" stroke-width="3"/><text x="535" y="67" font-size="12" text-anchor="middle">Ø 200</text>
+      <line x1="500" y1="63" x2="500" y2="150" stroke="#1c2033" stroke-width="2"/><line x1="570" y1="63" x2="570" y2="130" stroke="#1c2033" stroke-width="2"/>
+      <rect x="465" y="150" width="70" height="60" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><text x="500" y="184" font-size="12" text-anchor="middle">cabine</text>
+      <rect x="553" y="130" width="34" height="60" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><text x="572" y="206" font-size="12" text-anchor="middle">contrepoids</text>
+      <line x1="450" y1="205" x2="450" y2="155" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/><text x="436" y="180" font-size="13" fill="#c2410c">v</text>
+    </svg>
+    <figcaption>Figure 1 – Chaîne de puissance du monte-plats (diamètres en mm).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Masses</td><td>cabine 40 kg ; plats 50 kg au maximum ; contrepoids 65 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Mouvement</td><td>hauteur 6,0 m ; vitesse v = 0,30 m/s ; frottements des guides 60 N</td></tr>
+    <tr><td>Rendements</td><td>courroie 0,95 ; roue et vis sans fin 0,75 ; moteur 0,72</td></tr>
+    <tr><td>Moteur</td><td>monophasé 230 V, cos φ = 0,85, vitesse 1 430 tr/min</td></tr>
+  </table>
+  <h3>Extrait des exigences</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th></tr>
+    <tr><td>E1</td><td>Monter 50 kg de plats à 0,30 m/s, à ± 5 %</td></tr>
+    <tr><td>E2</td><td>La cabine ne doit pas bouger si une porte est ouverte</td></tr>
+    <tr><td>E3</td><td>Puissance électrique absorbée inférieure à 250 W</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Analyse SysML</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Exigence fonctionnelle ou contrainte <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour chacune des exigences E1, E2 et E3, dire s'il s'agit d'une performance, d'une exigence de sécurité ou d'une contrainte de consommation, puis proposer un moyen de la vérifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On lit l'exigence et on se demande <strong>qui la réclame</strong> (l'utilisateur, la réglementation, le gestionnaire). Le moyen de vérification doit mesurer exactement le critère cité.</div>
+  <p><span class="b">0,5</span>E1 : performance ; mesurer la durée de montée de 6,0 m avec 50 kg.<br>
+  <span class="b">0,5</span>E2 : sécurité ; ouvrir une porte et vérifier qu'aucun mouvement n'est possible.<br>
+  <span class="b">0,5</span>E3 : consommation ; mesurer la puissance avec un wattmètre pendant la montée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Diagramme de définition de blocs <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le bloc « Monte-plats » est composé d'un moteur, d'un réducteur, d'une cabine, de 2 portes et de 2 capteurs de porte. Décrire le diagramme de définition de blocs : quel symbole relie le tout à ses parties, et comment indique-t-on les quantités ? Ajouter une valeur et une opération au bloc « Moteur ».</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le bdd répond à « <strong>de quoi est composé le système ?</strong> ». Les liens sont des compositions ; un bloc peut afficher ses valeurs (caractéristiques) et ses opérations (ce qu'il sait faire).</div>
+  <p><span class="b">0,5</span>Composition : trait terminé par un <strong>losange plein</strong> côté « Monte-plats ».<br>
+  <span class="b">0,5</span>Multiplicité : chiffre près de la partie, « 2 » près de « Porte » et de « Capteur de porte », « 1 » pour les autres.<br>
+  <span class="b">0,5</span>Exemple : valeur « puissance : W » ou « vitesse = 1 430 tr/min » ; opération « tourner(sens) ».</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Diagramme de séquence <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>Décrire, dans l'ordre, les messages échangés entre le cuisinier, la commande, le capteur de porte et le moteur, depuis l'appui sur « envoyer en salle » jusqu'à l'arrêt de la cabine en haut.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On écrit une <strong>ligne de vie</strong> par élément et on descend dans le temps. Chaque flèche est un message avec un verbe. On n'oublie pas la vérification de sécurité <strong>avant</strong> l'action.</div>
+  <p><span class="b">0,5</span>1. Cuisinier → commande : « envoyer en salle ».<br>
+  <span class="b">0,5</span>2. Commande → capteurs de porte : « portes fermées ? » ; réponse : « oui ».<br>
+  <span class="b">0,5</span>3. Commande → moteur : « monter ».<br>
+  <span class="b">0,5</span>4. Capteur de fin de course haut → commande : « arrivé » ; commande → moteur : « arrêter ».</p>
+  <div class="cons"><strong>Conseil.</strong> L'étape 2 répond à l'exigence E2. Faites le lien explicitement dans votre copie : c'est valorisé.</div></div>
+</section>
+
+<h2>Partie B – Énergie et puissance</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Effort à fournir par la poulie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>La cabine pleine monte à vitesse constante. Calculer l'effort F que la poulie doit fournir, compte tenu du contrepoids et des frottements.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le contrepoids descend pendant que la cabine monte : il <strong>aide</strong> le moteur. Il ne reste à soulever que la différence des masses, plus les frottements qui s'opposent toujours au mouvement.</div>
+  <p><span class="b">0,5</span>Différence de masse : <span class="fx">40 + 50 − 65 = 25 kg</span>.<br>
+  <span class="b">1</span><span class="fx">F = 25 × 9,81 + 60 ≈ 305 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance utile <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance utile sur la poulie. (F = 305 N.)</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Translation à vitesse constante : <span class="fx">P = F · v</span>.</div>
+  <p><span class="b">1</span><span class="fx">P<sub>u</sub> = F · v = 305 × 0,30 = 91,5 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Intérêt du contrepoids <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance utile sans contrepoids. Par combien est-elle multipliée ? Pourquoi a-t-on choisi 65 kg plutôt que 90 kg ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On refait le calcul en remplaçant la masse à soulever. Pour le choix de 65 kg, il faut penser <strong>aux deux cas extrêmes</strong> : cabine pleine et cabine vide.</div>
+  <p><span class="b">0,75</span><span class="fx">F' = 90 × 9,81 + 60 ≈ 943 N</span> et <span class="fx">P' = 943 × 0,30 ≈ 283 W</span>.<br>
+  <span class="b">0,25</span><span class="fx">283 / 91,5 ≈ 3,1</span> fois plus.<br>
+  <span class="b">1</span>65 kg = cabine + la moitié de la charge (<span class="fx">40 + 50 / 2 = 65 kg</span>). Le déséquilibre vaut 25 kg cabine pleine et 25 kg cabine vide : le moteur force autant dans les deux cas. Avec 90 kg, il serait nul à pleine charge mais de 50 kg à vide.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Puissance électrique et courant <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement global, la puissance électrique absorbée puis le courant. Conclure sur E3.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On multiplie <strong>tous</strong> les rendements entre la prise et la poulie, on divise P<sub>u</sub> par ce produit, puis <span class="fx">P = U · I · cos φ</span> en monophasé.</div>
+  <p><span class="b">0,75</span><span class="fx">η = 0,72 × 0,95 × 0,75 = 0,513</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>a</sub> = P<sub>u</sub> / η = 91,5 / 0,513 ≈ 178 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">I = P<sub>a</sub> / (U · cos φ) = 178 / (230 × 0,85) ≈ 0,91 A</span>.<br>
+  <span class="b">0,5</span>178 W &lt; 250 W : E3 est satisfaite.</p>
+  <div class="cons"><strong>Conseil.</strong> Sans contrepoids, on aurait 283 / 0,513 = 552 W : l'exigence E3 ne serait pas tenue. Citez cet argument si on vous demande à quoi sert le contrepoids.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Énergie d'un voyage <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la durée d'une montée et l'énergie électrique consommée, en joules puis en wattheures.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">E = P · t</span>. Avec P en watts et t en secondes, on obtient des joules ; 1 Wh = 3 600 J.</div>
+  <p><span class="b">0,5</span><span class="fx">t = h / v = 6,0 / 0,30 = 20 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">E = 178 × 20 = 3 560 J</span>, soit <span class="fx">3 560 / 3 600 ≈ 0,99 Wh</span>.</p></div>
+</section>
+
+<h2>Partie C – Transmission</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Rapport de transmission nécessaire <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la vitesse de rotation de la poulie motrice pour v = 0,30 m/s, puis le rapport de transmission nécessaire avec un moteur à 1 430 tr/min.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On part du besoin (la vitesse de la cabine) et on <strong>remonte</strong> vers le moteur. Rayon = moitié du diamètre, en mètres.</div>
+  <p><span class="b">0,5</span><span class="fx">ω<sub>p</sub> = v / R = 0,30 / 0,100 = 3,0 rad/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">N<sub>p</sub> = 60 × 3,0 / (2 × π) ≈ 28,6 tr/min</span>.<br>
+  <span class="b">0,75</span><span class="fx">r = N<sub>p</sub> / N<sub>m</sub> = 28,6 / 1 430 = 0,0200</span>, soit 1/50.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Rapport de la transmission choisie <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le rapport de la courroie, celui de la roue et vis sans fin, puis le rapport global. La vitesse respecte-t-elle E1 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Poulies-courroie : la vitesse linéaire de la courroie est la même partout, donc <span class="fx">r = d<sub>menante</sub> / d<sub>menée</sub></span>. Vis sans fin : nombre de <strong>filets</strong> / nombre de dents.</div>
+  <p><span class="b">0,5</span><span class="fx">r<sub>1</sub> = 80 / 200 = 0,40</span>.<br>
+  <span class="b">0,5</span><span class="fx">r<sub>2</sub> = 2 / 40 = 0,050</span>.<br>
+  <span class="b">0,5</span><span class="fx">r = 0,40 × 0,050 = 0,020</span>.<br>
+  <span class="b">0,5</span><span class="fx">v = 0,100 × 2 × π × 1 430 × 0,020 / 60 ≈ 0,2995 m/s</span> : l'écart avec 0,30 m/s est inférieur à 0,2 %, E1 est satisfaite.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Couple du moteur <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le couple sur la poulie motrice, puis le couple utile du moteur (rendement de la transmission : courroie, roue et vis).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On ne prend que les rendements <strong>situés entre le moteur et la poulie</strong> : celui du moteur (0,72) concerne la conversion électrique, pas le couple mécanique.</div>
+  <p><span class="b">0,5</span><span class="fx">C<sub>p</sub> = F · R = 305 × 0,100 = 30,5 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">η<sub>t</sub> = 0,95 × 0,75 ≈ 0,7125</span>.<br>
+  <span class="b">1</span><span class="fx">C<sub>m</sub> = C<sub>p</sub> · r / η<sub>t</sub> = 30,5 × 0,020 / 0,7125 ≈ 0,856 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Sécurité en cas de coupure <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Le constructeur ajoute un frein au moteur alors que le réducteur est à vis sans fin. Expliquer pourquoi, sachant que le rendement de la roue et vis est de 0,75.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une vis sans fin n'est irréversible que si son rendement est faible (<strong>inférieur à 0,5</strong> environ). On compare à la valeur donnée.</div>
+  <p><span class="b">1</span>Avec 0,75, la transmission est réversible : à la coupure du courant, la cabine se déplacerait sous l'effet du déséquilibre. Le frein bloque la cabine et assure la sécurité.</p>
+  <div class="cons"><strong>Conseil.</strong> « Vis sans fin donc irréversible » est une idée reçue : vérifiez toujours le rendement.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Analyser des exigences</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Construire un diagramme de blocs</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Décrire un scénario</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Établir un bilan d'efforts</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance mécanique</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Comparer deux solutions</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Utiliser un rendement et la puissance en monophasé</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une énergie</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Déterminer un rapport de transmission</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Vérifier une transmission</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Calculer un couple à travers une transmission</td><td>2</td></tr>
+    <tr><td>Q12</td><td>Justifier un choix technologique</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Les diagrammes peuvent être dessinés ou décrits par des phrases.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

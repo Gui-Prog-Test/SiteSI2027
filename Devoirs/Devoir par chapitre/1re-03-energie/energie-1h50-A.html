@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Navire autonome à hydrogène : stocker l'énergie du soleil</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance, rendement</div>
+  <h1>Navire autonome à hydrogène : stocker l'énergie du soleil</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>navire expérimental</strong> fait le tour du monde sans carburant fossile. Ses panneaux solaires produisent de l'électricité qui alimente les moteurs électriques de propulsion et charge des <strong>batteries</strong>. Le surplus sert à produire de l'<strong>hydrogène</strong> à partir de l'eau de mer : un <strong>électrolyseur</strong> décompose l'eau, l'hydrogène est <strong>comprimé</strong> et stocké dans des réservoirs. La nuit ou par mauvais temps, une <strong>pile à combustible</strong> reconvertit l'hydrogène en électricité.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Panneaux solaires</td><td>surface 200 m² ; rendement 0,22 ; énergie solaire reçue en moyenne : 5 kW·h par m² et par jour</td></tr>
+    <tr><td>Batteries</td><td>énergie utilisable 100 kW·h ; rendement charge + décharge 0,90 ; énergie massique 150 W·h/kg</td></tr>
+    <tr><td>Électrolyseur</td><td>rendement 0,60 (énergie chimique de l'hydrogène produit / énergie électrique consommée)</td></tr>
+    <tr><td>Compression</td><td>consomme 10 % de l'énergie électrique envoyée vers la filière hydrogène (seuls 90 % arrivent à l'électrolyseur)</td></tr>
+    <tr><td>Hydrogène</td><td>masse stockée 60 kg ; énergie chimique 33,3 kW·h par kg</td></tr>
+    <tr><td>Pile à combustible</td><td>rendement 0,50</td></tr>
+    <tr><td>Masse du système hydrogène</td><td>réservoirs 1,4 t + pile 0,3 t + hydrogène</td></tr>
+    <tr><td>Propulsion à 8 nœuds</td><td>puissance mécanique sur les arbres des moteurs : 20 kW ; rendement des moteurs 0,95 ; rendement des hélices 0,60</td></tr>
+    <tr><td>Besoins de bord (instruments, vie à bord)</td><td>2 kW en permanence</td></tr>
+  </table>
+  <p>1 nœud = 1 mille marin par heure = 1,852 km/h.</p>
+</section>
+
+<h2>Partie A – Production</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Production solaire <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance électrique maximale des panneaux (sous 1 000 W/m²), puis l'énergie électrique produite en moyenne par jour.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Puissance lumineuse reçue × rendement : <span class="fx">P<sub>max</sub> = S · E · η = 200 × 1 000 × 0,22 = 44 000 W = 44 kW</span>.<br>
+  <span class="b">0,75</span>Même calcul avec l'énergie reçue par m² et par jour : <span class="fx">E = S · e · η = 200 × 5 × 0,22 = 220 kW·h</span> par jour.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse <span class="niv">· convertir</span><span class="pts">1 pt</span></h3>
+  <p>Convertir la vitesse de 8 nœuds en km/h puis en m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 8 × 1,852 ≈ 14,8 km/h</span> ; <span class="fx">v = 14,8 / 3,6 ≈ 4,12 m/s</span>.</p></div>
+</section>
+
+<h2>Partie B – Stocker l'énergie</h2>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Énergie stockée sous forme d'hydrogène <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie chimique contenue dans les 60 kg d'hydrogène.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Énergie = masse × énergie massique : <span class="fx">E<sub>H2</sub> = m · e<sub>H2</sub> = 60 × 33,3 = 1 998 kW·h ≈ 2 000 kW·h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Énergie restituée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle énergie électrique la pile à combustible peut-elle restituer à partir de ce stock ? Sous quelle forme est perdue la différence ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>élec</sub> = η<sub>pile</sub> · E<sub>H2</sub> = 0,50 × 1 998 ≈ 999 kW·h</span>.<br>
+  <span class="b">0,5</span>L'autre moitié est perdue sous forme de <strong>chaleur</strong> (qui peut servir à chauffer le bord).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Rendement de la filière hydrogène <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le rendement global de la filière « électricité → hydrogène stocké → électricité ».</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Conversions en série : <span class="fx">η = η<sub>comp</sub> · η<sub>élec</sub> · η<sub>pile</sub> = 0,90 × 0,60 × 0,50 = 0,27</span> : seuls 27 % de l'électricité envoyée vers la filière hydrogène sont restitués.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Batterie ou hydrogène : rendement <span class="niv">· comparer</span><span class="pts">1 pt</span></h3>
+  <p>Comparer ce rendement à celui des batteries. Combien de fois plus d'énergie solaire faut-il pour restituer 1 kW·h par l'hydrogène plutôt que par les batteries ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Batteries : 0,90 ; hydrogène : 0,27. Rapport <span class="fx">η<sub>bat</sub> / η<sub>H2</sub> = 0,90 / 0,27 ≈ 3,3</span> : il faut environ 3,3 fois plus d'énergie solaire avec l'hydrogène.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Batterie ou hydrogène : masse <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle masse de batteries faudrait-il pour stocker une énergie égale aux 999 kW·h restituables par l'hydrogène ? Comparer à la masse du système hydrogène. Pourquoi le navire combine-t-il les deux solutions ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Masse = énergie / énergie massique : <span class="fx">m<sub>bat</sub> = E / e<sub>bat</sub> = 999 000 / 150 ≈ 6 660 kg ≈ 6,7 t</span>.<br>
+  <span class="b">0,5</span>Système hydrogène : <span class="fx">1,4 + 0,3 + 0,06 ≈ 1,76 t</span>, près de <span class="fx">6,7 / 1,76 ≈ 4</span> fois plus léger.<br>
+  <span class="b">0,5</span>Les batteries, au bon rendement, servent au stockage de <strong>courte durée</strong> (la nuit) ; l'hydrogène, plus léger pour une grande énergie, sert au stockage de <strong>longue durée</strong> (plusieurs jours sans soleil).</p></div>
+</section>
+
+<h2>Partie C – Naviguer</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Puissance électrique consommée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance électrique absorbée par les moteurs à 8 nœuds, puis la puissance électrique totale consommée à bord.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">η = P<sub>u</sub> / P<sub>abs</sub></span>, on tire <span class="fx">P<sub>moteurs</sub> = P<sub>méca</sub> / η<sub>m</sub> = 20 / 0,95 ≈ 21,05 kW</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>totale</sub> = P<sub>moteurs</sub> + P<sub>bord</sub> = 21,05 + 2 ≈ 23,05 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Autonomie sur batteries <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'autonomie du navire à 8 nœuds sur les seules batteries, en heures puis en kilomètres.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">t = E<sub>bat</sub> / P<sub>totale</sub> = 100 / 23,05 ≈ 4,34 h</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = v · t = 14,8 × 4,34 ≈ 64 km</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Autonomie sur hydrogène <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'autonomie à 8 nœuds avec l'énergie restituée par l'hydrogène, en heures puis en kilomètres.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">t = E<sub>élec</sub> / P<sub>totale</sub> = 999 / 23,05 ≈ 43,3 h</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = v · t = 14,8 × 43,3 ≈ 642 km</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Navigation au soleil <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Combien d'heures de navigation à 8 nœuds l'énergie solaire d'une journée moyenne permet-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t = E<sub>jour</sub> / P<sub>totale</sub> = 220 / 23,05 ≈ 9,5 h</span>. Pour naviguer 24 h sur 24, il faut réduire la vitesse ou puiser dans les réserves.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Force de propulsion <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance transmise à l'eau par les hélices, puis la force de propulsion à 8 nœuds.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P<sub>u</sub> = η<sub>hélices</sub> · P<sub>méca</sub> = 0,60 × 20 = 12 kW</span>.<br>
+  <span class="b">0,5</span>De <span class="fx">P = F · v</span>, on tire <span class="fx">F = P<sub>u</sub> / v = 12 000 / 4,12 ≈ 2 900 N</span>.</p></div>
+</section>
+
+<h2>Partie D – Bilan</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Remplir les réservoirs <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie électrique nécessaire pour produire 60 kg d'hydrogène, puis le nombre de jours de production solaire moyenne nécessaires si toute cette production y était consacrée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>On remonte la compression et l'électrolyseur : <span class="fx">E = E<sub>H2</sub> / (η<sub>comp</sub> · η<sub>élec</sub>) = 1 998 / (0,90 × 0,60) ≈ 3 700 kW·h</span>.<br>
+  <span class="b">0,5</span><span class="fx">n = E / E<sub>jour</sub> = 3 700 / 220 ≈ 16,8 jours</span> : le navire doit faire escale ou naviguer lentement pour remplir ses réservoirs.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Chaîne d'énergie <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Représenter la chaîne d'énergie du navire, du soleil aux hélices, avec les deux voies de stockage, en indiquant la forme de l'énergie et le rendement de chaque conversion.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Soleil → panneaux (0,22) → électrique → ① batteries (0,90) → électrique ; ② compression (0,90) + électrolyseur (0,60) → chimique (H<sub>2</sub>) → pile (0,50) → électrique ; puis moteurs (0,95) → mécanique de rotation → hélices (0,60) → mécanique (mouvement de l'eau et du navire).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Rédiger une conclusion : l'hydrogène est-il un bon moyen de stocker l'énergie à bord ? Donner un avantage et un inconvénient chiffrés.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avantage : à énergie restituée égale, environ 4 fois plus léger que les batteries (1,76 t contre 6,7 t), ce qui permet plusieurs jours d'autonomie. Inconvénient : rendement global de 27 % contre 90 %, et 17 jours de soleil pour remplir les réservoirs. C'est un stockage de secours, complémentaire des batteries.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance et une énergie produites</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Convertir des unités de vitesse</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Calculer une énergie stockée</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Utiliser un rendement de conversion</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer un rendement global</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Comparer deux solutions de stockage</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Comparer deux solutions de stockage sur un critère de masse</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Remonter une chaîne de puissance</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer une autonomie en durée et en distance</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer une autonomie</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Comparer production et consommation</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Relier puissance, force et vitesse</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Calculer une durée de recharge</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Représenter une chaîne d'énergie avec ses deux voies de stockage</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Argumenter un choix technologique</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée d'une question à l'autre n'est pénalisée qu'une fois. En Q13, on accepte de ne pas compter le rendement de compression (E ≈ 3 330 kW·h, environ 15 jours) si l'élève l'indique.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

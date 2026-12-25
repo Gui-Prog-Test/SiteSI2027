@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI Première – Mât de station météo : statique et CAN</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:84px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  pre { background:#1c2033; color:#e8ebff; border-radius:8px; padding:12px 14px; overflow-x:auto; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  .corr pre { margin:6px 0; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:60px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+    pre { background:#f2f2f2; color:#000; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Mât de station météo haubané : statique et conversion analogique-numérique</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20 (partie A : 10 points, partie B : 10 points)</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un lycée installe une <strong>station météo</strong> sur un mât de 6 m. En haut du mât se trouvent un <strong>anémomètre</strong> (mesure de la vitesse du vent) et un abri contenant un <strong>capteur de température</strong>. Le pied du mât est articulé en O sur une platine, pour pouvoir le rabattre au sol lors de la maintenance. En service, il est maintenu vertical par un <strong>hauban</strong> (câble d'acier) CD.</p>
+  <p>Les deux capteurs délivrent une tension analogique, convertie par le CAN d'un microcontrôleur qui publie les mesures sur le site du lycée.</p>
+  <figure>
+    <svg id="fig-mat" viewBox="0 0 760 360" role="img" aria-label="Mât vertical articulé en O, hauban de C (4 m) à D (3 m du pied), effort du vent appliqué en E à 5 m"></svg>
+    <figcaption>Figure 1 – Mât en service, vu de côté, soumis à un vent venant de la gauche. Le vent est le plus défavorable lorsqu'il souffle dans le plan de la figure.</figcaption>
+  </figure>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Mât et équipements</td><td>hauteur 6,0 m ; masse 20 kg ; centre de gravité sur l'axe du mât</td></tr>
+    <tr><td>Vent</td><td>par vent fort (15 m/s), l'action du vent sur le mât et les équipements est modélisée par une force horizontale F = 300 N appliquée en E, à 5,0 m du sol. Cette force est proportionnelle au carré de la vitesse du vent.</td></tr>
+    <tr><td>Hauban</td><td>fixé en C, à OC = 4,0 m de hauteur, et ancré au sol en D, à OD = 3,0 m du pied du mât ; charge de rupture 4 000 N</td></tr>
+    <tr><td>Capteur de température</td><td><span class="fx">U = 0,50 + 0,010 × θ</span> (U en V, θ en °C), de −40 °C à +125 °C</td></tr>
+    <tr><td>Anémomètre</td><td>U = 0,40 V à 0 m/s et U = 2,00 V à 32,4 m/s, variation linéaire</td></tr>
+    <tr><td>Microcontrôleur</td><td>CAN 10 bits, V<sub>ref</sub> = 3,3 V ; <span class="fx">N = partie entière de (U / q)</span></td></tr>
+    <tr><td>Pesanteur</td><td>g = 9,81 N/kg</td></tr>
+  </table>
+  <h2>Extrait du cahier des charges</h2>
+  <table>
+    <tr><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>Sécurité du haubanage</td><td>coefficient de sécurité du câble (charge de rupture / tension) ≥ 5</td></tr>
+    <tr><td>Mesure de température</td><td>résolution ≤ 0,5 °C sur l'étendue −20 °C à +50 °C</td></tr>
+  </table>
+  <p><strong>Hypothèses</strong> : problème plan ; liaison pivot parfaite en O ; le hauban est un câble tendu, de poids négligé.</p>
+  <h2>Rappels</h2>
+  <ul>
+    <li>Moment d'une force par rapport à O : <span class="fx">M<sub>O</sub> = ± F × d</span>, d étant le bras de levier (distance de O à la droite d'action) ; signe + dans le sens trigonométrique.</li>
+    <li>Un solide soumis à deux forces est en équilibre si elles sont opposées (même droite d'action, même intensité, sens contraires).</li>
+    <li>Dans un triangle rectangle, la hauteur h issue de l'angle droit vérifie <span class="fx">h × hypoténuse = produit des deux côtés de l'angle droit</span>.</li>
+  </ul>
+</section>
+
+<h2>Partie A – Statique du mât (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">A1</span> Poids du mât <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Calculer le poids P du mât équipé. Que vaut son moment par rapport à O ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P = 20 × 9,81 ≈ 196 N</span>. Le poids est vertical et son point d'application est sur l'axe vertical du mât, qui passe par O : bras de levier nul, <span class="fx">M<sub>O</sub>(P) = 0</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A2</span> Le hauban <span class="niv">· restituer</span><span class="pts">1 pt</span></h3>
+  <p>On isole le hauban. À combien d'actions est-il soumis ? En déduire la direction de l'action du hauban sur le mât en C. Pourquoi cette action est-elle forcément dirigée de C vers D ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Le hauban (poids négligé) n'est soumis qu'à deux actions, en C et en D : elles sont opposées et portées par la droite <strong>(CD)</strong>.<br><span class="b">0,5</span>Un câble ne peut que tirer (il ne travaille qu'en traction) : il tire le mât vers son point d'ancrage, donc de C vers D.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A3</span> Bilan des actions sur le mât <span class="niv">· modéliser</span><span class="pts">1 pt</span></h3>
+  <p>On isole le mât équipé. Faire le bilan des actions mécaniques extérieures dans un tableau (point, direction, sens, intensité), en indiquant les inconnues.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <table><tr><th>Action</th><th>Point</th><th>Direction</th><th>Sens</th><th>Intensité</th></tr>
+    <tr><td>Poids P</td><td>sur l'axe</td><td>verticale</td><td>vers le bas</td><td>196 N</td></tr>
+    <tr><td>Vent F</td><td>E</td><td>horizontale</td><td>vers la droite</td><td>300 N</td></tr>
+    <tr><td>Hauban T</td><td>C</td><td>(CD)</td><td>de C vers D</td><td>inconnue</td></tr>
+    <tr><td>Platine R<sub>O</sub></td><td>O</td><td>inconnue</td><td>inconnu</td><td>inconnue</td></tr></table>
+    <p><span class="b">1</span>0,25 pour chacune des trois actions autres que le poids, 0,25 pour l'identification des inconnues (T, et deux composantes de R<sub>O</sub>).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A4</span> Moment du vent <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le moment de la force du vent par rapport à O, avec son signe.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>F est horizontale ; son bras de levier par rapport à O est la hauteur OE = 5,0 m : <span class="fx">M<sub>O</sub>(F) = −300 × 5,0 = −1 500 N·m</span>.<br><span class="b">0,25</span>Signe négatif : le vent tend à faire basculer le mât vers la droite (sens horaire).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A5</span> Tension du hauban <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer la longueur CD du hauban et l'angle qu'il fait avec le sol. Montrer que le bras de levier de T par rapport à O vaut 2,4 m. Écrire l'équation des moments en O et calculer T.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Triangle OCD rectangle en O : <span class="fx">CD = √(4,0² + 3,0²) = 5,0 m</span> ; angle avec le sol : tan β = 4/3, <span class="fx">β ≈ 53°</span>.<br><span class="b">0,5</span>Le bras de levier est la distance de O à la droite (CD), c'est-à-dire la hauteur issue de l'angle droit : <span class="fx">d = OC × OD / CD = 4,0 × 3,0 / 5,0 = 2,4 m</span>.<br><span class="b">0,5</span>Moments en O : <span class="fx">T × 2,4 − 300 × 5,0 = 0</span>, donc <span class="fx">T = 1 500 / 2,4 = 625 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A6</span> Action de la platine sur le mât <span class="niv">· analyser</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer les composantes horizontale et verticale de T. Écrire l'équation des forces du PFS projetée sur x (horizontal, vers la droite) et y (vertical, vers le haut). Calculer les composantes de R<sub>O</sub> et son intensité.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>T est dirigée de C (0 ; 4) vers D (−3 ; 0) : <span class="fx">T<sub>x</sub> = −625 × 3/5 = −375 N</span> ; <span class="fx">T<sub>y</sub> = −625 × 4/5 = −500 N</span>.<br><span class="b">0,5</span>Sur x : 300 − 375 + R<sub>Ox</sub> = 0, donc <span class="fx">R<sub>Ox</sub> = 75 N</span>. Sur y : −196 − 500 + R<sub>Oy</sub> = 0, donc <span class="fx">R<sub>Oy</sub> ≈ 696 N</span>.<br><span class="b">0,5</span><span class="fx">R<sub>O</sub> = √(75² + 696²) ≈ 700 N</span>. Le hauban plaque le mât sur sa platine : la platine supporte 3,5 fois le poids du mât.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A7</span> Sécurité du câble et tempête <span class="niv">· analyser, conclure</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer le coefficient de sécurité du hauban par vent fort et conclure. Lors d'une tempête, le vent atteint 30 m/s. Calculer la nouvelle force du vent, la tension du hauban et le coefficient de sécurité. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">s = 4 000 / 625 = 6,4 ≥ 5</span> : l'exigence est respectée par vent fort.<br><span class="b">0,5</span>La vitesse double, la force est multipliée par 2² = 4 : <span class="fx">F = 1 200 N</span>, <span class="fx">T = 1 200 × 5,0 / 2,4 = 2 500 N</span>.<br><span class="b">0,5</span><span class="fx">s = 4 000 / 2 500 = 1,6 &lt; 5</span> : le câble ne casse pas, mais la sécurité n'est plus assurée. Il faut rabattre le mât avant une tempête ou choisir un câble plus résistant (rupture ≥ 12,5 kN).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A8</span> Position de l'ancrage <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Faute de place, on envisage d'ancrer le hauban à OD = 1,5 m du pied. Calculer la nouvelle tension par vent fort. Expliquer pourquoi il vaut mieux ancrer le hauban loin du pied.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">CD = √(4,0² + 1,5²) ≈ 4,27 m</span> ; <span class="fx">d = 4,0 × 1,5 / 4,27 ≈ 1,41 m</span> ; <span class="fx">T = 1 500 / 1,41 ≈ 1 070 N</span> (s ≈ 3,7 : non conforme).<br><span class="b">0,5</span>Plus l'ancrage est proche du pied, plus le hauban est vertical et plus son bras de levier par rapport à O est petit : il faut une tension plus grande pour équilibrer le même moment, et la compression du mât augmente aussi.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A9</span> Vent de l'autre côté <span class="niv">· critiquer</span><span class="pts">1 pt</span></h3>
+  <p>Que se passe-t-il si le vent souffle de la droite vers la gauche ? Proposer une solution de haubanage permettant de résister au vent quelle que soit sa direction.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Le moment du vent change de signe : il faudrait que le hauban pousse le mât, ce qu'un câble ne peut pas faire. Le hauban se détend et le mât bascule autour de O.<br><span class="b">0,5</span>On place au moins <strong>trois haubans</strong> répartis à 120° autour du mât (souvent quatre à 90°) : quelle que soit la direction du vent, au moins un hauban est tendu.</p></div>
+</section>
+
+<h2>Partie B – Acquisition des mesures (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">B1</span> Nature des signaux <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Les capteurs délivrent-ils un signal analogique ou numérique ? Quel est le rôle du CAN ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Signaux <strong>analogiques</strong> (tension variant de façon continue). Le CAN convertit cette tension en un nombre binaire N que le microcontrôleur peut traiter.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B2</span> Capteur de température <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la tension du capteur pour −20 °C, 0 °C et 35 °C. Quelle est sa sensibilité ? Pourquoi le constructeur a-t-il prévu 0,50 V à 0 °C plutôt que 0 V ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">U(−20) = 0,30 V</span> ; <span class="fx">U(0) = 0,50 V</span> ; <span class="fx">U(35) = 0,85 V</span> ; sensibilité <span class="fx">10 mV/°C</span>.<br><span class="b">0,5</span>Le décalage de 0,50 V permet de mesurer des températures négatives tout en gardant une tension positive, seule acceptée par le CAN.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B3</span> Caractéristiques du CAN <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Déterminer le nombre de valeurs fournies par le CAN et son quantum q.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">2<sup>10</sup> = 1 024 valeurs</span> (0 à 1 023).<br><span class="b">0,5</span><span class="fx">q = 3,3 / 1 024 ≈ 3,22 mV</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B4</span> Valeurs numériques <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer N pour −20 °C, 0 °C et 35 °C.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N(−20) = partie entière de (0,30 / 0,003 223) = 93</span> ; <span class="fx">N(0) = partie entière de 155,2 = 155</span> ; <span class="fx">N(35) = partie entière de 263,8 = 263</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B5</span> Résolution en température <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la résolution de la mesure de température. L'exigence du cahier des charges est-elle respectée ? Entre −20 °C et +50 °C, quelle proportion des valeurs du CAN est utilisée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">Résolution = 3,22 / 10 ≈ 0,32 °C ≤ 0,5 °C</span> : l'exigence est respectée.<br><span class="b">0,5</span>De 0,30 V à 1,00 V, soit N de 93 à 310 : environ 217 valeurs sur 1 024, c'est-à-dire seulement 21 % de la plage.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B6</span> Amélioration de la résolution <span class="niv">· analyser, proposer</span><span class="pts">1,5 pt</span></h3>
+  <p>Le microcontrôleur dispose d'une référence interne V<sub>ref</sub> = 1,1 V. Peut-on l'utiliser pour le capteur de température sur l'étendue −20 °C à +50 °C ? Calculer le nouveau quantum et la nouvelle résolution. Peut-on aussi l'utiliser pour l'anémomètre ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>La tension maximale est 1,00 V à 50 °C, inférieure à 1,1 V : c'est possible (mesure jusqu'à 60 °C).<br><span class="b">0,5</span><span class="fx">q = 1,1 / 1 024 ≈ 1,07 mV</span>, d'où une résolution de <span class="fx">0,11 °C</span>, trois fois meilleure.<br><span class="b">0,5</span>Non pour l'anémomètre : sa tension atteint 2,00 V &gt; 1,1 V, le CAN saturerait dès que U dépasse 1,1 V (environ 14 m/s). Il faut changer de référence entre les deux mesures, ou utiliser un pont diviseur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B7</span> Binaire et hexadécimal <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Écrire la valeur N = 263 en binaire sur 10 bits, puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>263 = 256 + 4 + 2 + 1 → <span class="fx">01 0000 0111</span>.<br><span class="b">0,5</span><span class="fx">0x107</span> (vérification : 1 × 256 + 0 × 16 + 7 = 263).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B8</span> Mesure de la vitesse du vent <span class="niv">· modéliser, programmer</span><span class="pts">1,5 pt</span></h3>
+  <p>Établir la relation entre la vitesse v du vent (en m/s) et la tension U de l'anémomètre. Compléter le programme (V<sub>ref</sub> = 3,3 V), puis calculer la vitesse affichée pour N = 300, en m/s et en km/h.</p>
+<pre>int N = analogRead(A1);
+float U = ................ ;   // tension de l'anémomètre (V)
+float v = ................ ;   // vitesse du vent (m/s)</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Pente : 1,60 V pour 32,4 m/s : <span class="fx">U = 0,40 + v / 20,25</span>, donc <span class="fx">v = (U − 0,40) × 20,25</span>.<br><span class="b">0,5</span><code>float U = N * 3.3 / 1024;</code> et <code>float v = (U - 0.40) * 20.25;</code><br><span class="b">0,5</span>N = 300 : U ≈ 0,967 V ; <span class="fx">v ≈ 0,567 × 20,25 ≈ 11,5 m/s ≈ 41 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B9</span> Alerte de rabattement du mât <span class="niv">· modéliser, conclure</span><span class="pts">1,5 pt</span></h3>
+  <p>Le microcontrôleur doit envoyer une alerte « rabattre le mât » dès que le coefficient de sécurité du hauban devient inférieur à 5. En utilisant les résultats de la partie A, calculer la tension maximale admissible dans le hauban, la force du vent correspondante, puis la vitesse du vent. En déduire la valeur seuil N<sub>s</sub> et la condition du programme.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">T<sub>max</sub> = 4 000 / 5 = 800 N</span> ; <span class="fx">F<sub>max</sub> = 800 × 2,4 / 5,0 = 384 N</span>.<br><span class="b">0,5</span>F proportionnelle à v² : <span class="fx">v<sub>max</sub> = 15 × √(384 / 300) ≈ 17,0 m/s</span> (61 km/h).<br><span class="b">0,5</span>U = 0,40 + 17,0 / 20,25 ≈ 1,238 V ; <span class="fx">N<sub>s</sub> = partie entière de (1,238 / 0,003 223) = 384</span> ; condition <code>if (N >= 384) { alerteRabattre(); }</code></p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>A1</td><td>Caractériser le poids, reconnaître un moment nul</td><td>0,5</td></tr>
+    <tr><td>A2</td><td>Appliquer le cas du solide soumis à deux forces, modéliser un câble</td><td>1</td></tr>
+    <tr><td>A3</td><td>Isoler un solide, faire un bilan des actions</td><td>1</td></tr>
+    <tr><td>A4</td><td>Calculer le moment d'une force</td><td>1</td></tr>
+    <tr><td>A5</td><td>Déterminer un bras de levier par la géométrie, appliquer le PFS en moment</td><td>1,5</td></tr>
+    <tr><td>A6</td><td>Projeter les forces, appliquer le PFS en résultante</td><td>1,5</td></tr>
+    <tr><td>A7</td><td>Vérifier un coefficient de sécurité, extrapoler un modèle</td><td>1,5</td></tr>
+    <tr><td>A8</td><td>Analyser l'influence d'un paramètre géométrique</td><td>1</td></tr>
+    <tr><td>A9</td><td>Critiquer une solution, proposer une amélioration</td><td>1</td></tr>
+    <tr><td>B1</td><td>Distinguer signal analogique et numérique</td><td>0,5</td></tr>
+    <tr><td>B2</td><td>Exploiter la caractéristique d'un capteur</td><td>1</td></tr>
+    <tr><td>B3</td><td>Déterminer le nombre de valeurs et le quantum d'un CAN</td><td>1</td></tr>
+    <tr><td>B4</td><td>Calculer des valeurs numériques de conversion</td><td>1</td></tr>
+    <tr><td>B5</td><td>Calculer une résolution, vérifier une exigence</td><td>1</td></tr>
+    <tr><td>B6</td><td>Choisir une tension de référence</td><td>1,5</td></tr>
+    <tr><td>B7</td><td>Coder en binaire et en hexadécimal</td><td>1</td></tr>
+    <tr><td>B8</td><td>Établir une relation, la traduire dans un programme</td><td>1,5</td></tr>
+    <tr><td>B9</td><td>Relier mesure et sécurité mécanique, calculer un seuil</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Un résultat sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée n'est pénalisée qu'une fois. En A5, toute méthode correcte pour le bras de levier est acceptée (trigonométrie : d = OC × cos β). En A6, une résolution graphique est acceptée. En B4 et B9, on accepte l'arrondi au plus proche (264, 384).</p></div>
+</section>
+
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c, w) { ligne(svg, x1, y1, x2, y2, c, w || 1.8); const a = Math.atan2(y2 - y1, x2 - x1), L = 10; el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" }); }
+function cote(svg, x1, x2, y, t, c) { ligne(svg, x1, y, x2, y, c, 1); ligne(svg, x1, y - 5, x1, y + 5, c, 1); ligne(svg, x2, y - 5, x2, y + 5, c, 1); texte(svg, (x1 + x2) / 2, y - 6, t, { s: 12, c }); }
+function cotev(svg, x, y1, y2, t, c) { ligne(svg, x, y1, x, y2, c, 1); ligne(svg, x - 5, y1, x + 5, y1, c, 1); ligne(svg, x - 5, y2, x + 5, y2, c, 1); texte(svg, x + 8, (y1 + y2) / 2 + 4, t, { s: 12, c, a: "start" }); }
+
+/* figure : mât haubané */
+(function () {
+  const s = document.getElementById("fig-mat");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", M = "#5b6275", K = "#1c2033";
+  const sc = 45, ox = 380, oy = 320, Y = h => oy - h * sc;
+  ligne(s, 20, oy, 740, oy, M, 3);
+  for (let x = 30; x < 740; x += 18) ligne(s, x, oy, x - 8, oy + 8, M, 1);
+  // platine et mât
+  el(s, "rect", { x: ox - 26, y: oy - 8, width: 52, height: 8, fill: "#d9dce6", stroke: K, "stroke-width": 1.5 });
+  el(s, "rect", { x: ox - 5, y: Y(6), width: 10, height: 6 * sc - 8, fill: "#eef0f6", stroke: K, "stroke-width": 2 });
+  el(s, "circle", { cx: ox, cy: oy - 8, r: 6, fill: "#fff", stroke: K, "stroke-width": 2.5 });
+  texte(s, ox + 14, oy - 12, "O", { s: 14, b: 1, a: "start" });
+  // anémomètre et abri
+  const ty = Y(6);
+  ligne(s, ox, ty, ox, ty - 14, K, 2);
+  ligne(s, ox - 22, ty - 14, ox + 22, ty - 14, K, 2);
+  [-22, 22].forEach(d => el(s, "circle", { cx: ox + d, cy: ty - 14, r: 6, fill: "#fff", stroke: B, "stroke-width": 2 }));
+  texte(s, ox + 34, ty - 10, "anémomètre", { s: 11, c: B, a: "start" });
+  el(s, "rect", { x: ox + 6, y: Y(5.6), width: 26, height: 20, fill: "#fff", stroke: O, "stroke-width": 1.5 });
+  texte(s, ox + 38, Y(5.6) + 14, "capteur de température", { s: 11, c: O, a: "start" });
+  // hauban
+  const cy = Y(4), dx = ox - 3 * sc;
+  ligne(s, ox, cy, dx, oy, K, 1.6);
+  el(s, "circle", { cx: ox, cy, r: 4, fill: K }); texte(s, ox + 12, cy + 4, "C", { s: 14, b: 1, a: "start" });
+  el(s, "polygon", { points: `${dx - 8},${oy} ${dx + 8},${oy} ${dx},${oy - 8}`, fill: K });
+  texte(s, dx - 10, oy - 8, "D", { s: 14, b: 1, a: "end" });
+  texte(s, (ox + dx) / 2 - 16, (cy + oy) / 2, "hauban", { s: 11, c: M, a: "end" });
+  // vent
+  const ey = Y(5);
+  fleche(s, ox - 110, ey, ox - 7, ey, B, 2.4);
+  texte(s, ox - 60, ey - 8, "F (vent)", { s: 13, b: 1, c: B });
+  el(s, "circle", { cx: ox, cy: ey, r: 3.5, fill: K }); texte(s, ox - 10, ey + 18, "E", { s: 14, b: 1, a: "end" });
+  for (let k = 0; k < 3; k++) { const yy = Y(3.2) + k * 22; el(s, "path", { d: `M 60 ${yy} q 30 -10 60 0 t 60 0`, fill: "none", stroke: "#9aa4c4", "stroke-width": 2 }); }
+  texte(s, 120, Y(3.2) - 16, "vent", { s: 12, c: M });
+  // cotes
+  cotev(s, ox + 140, oy, Y(4), "OC = 4,0 m", G);
+  cotev(s, ox + 230, oy, Y(5), "OE = 5,0 m", G);
+  cotev(s, ox + 320, oy, Y(6), "6,0 m", M);
+  [Y(4), Y(5), Y(6)].forEach((y, i) => ligne(s, ox + 8, y, ox + 140 + 90 * i, y, M, 0.8, "3 3"));
+  cote(s, dx, ox, oy + 30, "OD = 3,0 m", G);
+})();
+
+/* chronomètre et corrigé */
+(function () {
+  const DUREE = 110 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const h = Math.floor(reste / 3600), m = Math.floor(reste % 3600 / 60), s = reste % 60; aff.textContent = `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 600); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => { const on = document.body.classList.toggle("voir-corr"); bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé"; });
+  maj();
+})();
+</script>
+</body>
+</html>

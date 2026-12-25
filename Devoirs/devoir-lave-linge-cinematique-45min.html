@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Lave-linge : rotation du tambour pendant l'essorage</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique</div>
+  <h1>Lave-linge : rotation du tambour pendant l'essorage</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>À la fin d'un cycle de lavage, le <strong>tambour</strong> d'un lave-linge tourne très vite pour chasser l'eau du linge : c'est l'<strong>essorage</strong>. Le linge est plaqué contre la paroi du tambour. Le moteur entraîne le tambour par une <strong>courroie</strong> et deux poulies. Le programme « coton » suit un profil de vitesse en trapèze :</p>
+  <ul>
+    <li>montée de 0 à 1 200 tr/min en 40 s, à accélération angulaire constante ;</li>
+    <li>palier à 1 200 tr/min pendant 6 min ;</li>
+    <li>freinage jusqu'à l'arrêt en 20 s, à décélération constante.</li>
+  </ul>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Diamètre intérieur du tambour</td><td>460 mm</td></tr>
+    <tr><td>Diamètre de la poulie du moteur</td><td>d<sub>1</sub> = 24 mm</td></tr>
+    <tr><td>Diamètre de la poulie du tambour</td><td>d<sub>2</sub> = 288 mm</td></tr>
+    <tr><td>Accélération de la pesanteur</td><td>g = 9,81 m/s²</td></tr>
+  </table>
+  <p>Notation : ω est la vitesse angulaire du tambour et α son accélération angulaire. Pour un point situé à la distance R de l'axe : <span class="fx">v = R·ω</span> et accélération normale <span class="fx">a<sub>n</sub> = R·ω²</span>. Pour une courroie sans glissement : <span class="fx">N<sub>1</sub> × d<sub>1</sub> = N<sub>2</sub> × d<sub>2</sub></span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nature du mouvement <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Quel est le mouvement du tambour par rapport à la carrosserie de la machine ? Quelle est la trajectoire d'un morceau de linge plaqué contre la paroi ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Rotation autour d'un axe fixe (l'axe du tambour).<br>
+  <span class="b">1</span>Un <strong>cercle</strong> de centre l'axe du tambour et de rayon <span class="fx">R = D / 2 = 460 / 2 = 230 mm = 0,23 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse angulaire <span class="niv">· convertir</span><span class="pts">2 pts</span></h3>
+  <p>Convertir la vitesse d'essorage de 1 200 tr/min en rad/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Un tour vaut 2π rad et une minute 60 s : <span class="fx">ω = N · 2π / 60 = 1 200 × 2π / 60 ≈ 125,7 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse du linge <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la vitesse du linge plaqué contre la paroi pendant le palier, en m/s puis en km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">v = R · ω = 0,23 × 125,7 ≈ 28,9 m/s</span>.<br>
+  <span class="b">1</span><span class="fx">v<sub>km/h</sub> = 3,6 · v = 3,6 × 28,9 ≈ 104 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Accélérations angulaires <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'accélération angulaire du tambour pendant la montée en vitesse, puis pendant le freinage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Accélération angulaire constante : <span class="fx">α = Δω / Δt</span>.<br>
+  <span class="b">1,5</span>Montée : <span class="fx">α<sub>1</sub> = (ω − 0) / t<sub>1</sub> = 125,7 / 40 ≈ 3,14 rad/s²</span>.<br>
+  <span class="b">1,5</span>Freinage : <span class="fx">α<sub>3</sub> = (0 − ω) / t<sub>3</sub> = −125,7 / 20 ≈ −6,28 rad/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Nombre de tours <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Le nombre de tours effectués est l'aire sous la courbe N(t), avec N en tours par seconde. Calculer le nombre de tours effectués pendant chaque phase, puis pendant tout l'essorage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N = 1 200 / 60 = 20 tr/s</span> ; palier : <span class="fx">t<sub>2</sub> = 6 × 60 = 360 s</span>.<br>
+  <span class="b">2</span>Montée (triangle) : <span class="fx">n<sub>1</sub> = ½ · t<sub>1</sub> · N = ½ × 40 × 20 = 400 tr</span> ; palier (rectangle) : <span class="fx">n<sub>2</sub> = t<sub>2</sub> · N = 360 × 20 = 7 200 tr</span> ; freinage (triangle) : <span class="fx">n<sub>3</sub> = ½ · t<sub>3</sub> · N = ½ × 20 × 20 = 200 tr</span>.<br>
+  <span class="b">0,5</span>Total : <span class="fx">n = n<sub>1</sub> + n<sub>2</sub> + n<sub>3</sub> = 400 + 7 200 + 200 = 7 800 tours</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Accélération du linge <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Pendant le palier, la vitesse angulaire est constante. Le linge a-t-il pour autant une accélération nulle ? Calculer son accélération normale et la comparer à g.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Non : sa vitesse change de direction à chaque instant, il a une accélération dirigée vers l'axe (accélération normale).<br>
+  <span class="b">1,5</span><span class="fx">a<sub>n</sub> = R · ω² = 0,23 × 125,7² ≈ 3 630 m/s²</span>, soit <span class="fx">a<sub>n</sub> / g = 3 630 / 9,81 ≈ 370</span> : environ 370 g.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Transmission par courroie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation du moteur pendant le palier, puis la vitesse de défilement de la courroie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sans glissement : <span class="fx">N<sub>1</sub> · d<sub>1</sub> = N<sub>2</sub> · d<sub>2</sub></span>, donc <span class="fx">N<sub>moteur</sub> = N<sub>2</sub> · d<sub>2</sub> / d<sub>1</sub> = 1 200 × 288 / 24 = 14 400 tr/min</span>.<br>
+  <span class="b">1</span>La courroie avance à la vitesse de la périphérie des poulies : <span class="fx">v<sub>c</sub> = ω<sub>tambour</sub> · d<sub>2</sub> / 2 = 125,7 × 0,144 ≈ 18,1 m/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Programme laine <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Pour la laine, plus fragile, l'essorage se fait à 600 tr/min. Par combien est divisée l'accélération normale du linge ? Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>ω est divisée par 2, donc <span class="fx">a<sub>n</sub> = R · ω²</span> est divisée par <span class="fx">2² = 4</span> : <span class="fx">a'<sub>n</sub> = a<sub>n</sub> / 4 = 3 630 / 4 ≈ 908 m/s²</span> (93 g).<br>
+  <span class="b">1</span>Le linge est moins secoué et moins étiré, mais il reste plus humide en fin de cycle.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Caractériser un mouvement de rotation</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Convertir une vitesse angulaire</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Relier vitesse angulaire et vitesse linéaire</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une accélération angulaire</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Exploiter un profil de vitesse en trapèze</td><td>3,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une accélération normale</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter un rapport de transmission</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Analyser l'influence d'un paramètre</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois. En Q5, accepter le calcul en tr/min avec les durées en minutes.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

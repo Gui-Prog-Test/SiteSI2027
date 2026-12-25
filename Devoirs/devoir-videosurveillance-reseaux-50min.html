@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Vidéosurveillance d'un parking : débit, câblage et stockage</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>Vidéosurveillance d'un parking : débit, câblage et stockage</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une commune installe <strong>12 caméras IP</strong> sur le parking de la salle des fêtes. Elles sont reliées par câble RJ45 à un <strong>commutateur PoE</strong> (le câble transporte à la fois les données et l'alimentation électrique). Le commutateur est relié à un <strong>enregistreur</strong> qui stocke les images pendant 7 jours.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Caméra</td><td>flux vidéo 4 Mbit/s (codage H.264) ; consommation 6 W</td></tr>
+    <tr><td>Commutateur PoE</td><td>ports caméras à 100 Mbit/s ; port vers l'enregistreur à 1 Gbit/s ; puissance PoE totale 120 W</td></tr>
+    <tr><td>Enregistrement</td><td>24 h sur 24, conservé 7 jours</td></tr>
+  </table>
+  <p>Rappels : 1 octet = 8 bits ; 1 Go = 10<sup>9</sup> octets ; 1 To = 10<sup>12</sup> octets.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Débit total <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le débit total qui arrive à l'enregistreur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Les flux des caméras s'additionnent : <span class="fx">D<sub>tot</sub> = n · D<sub>cam</sub> = 12 × 4 = 48 Mbit/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Liaison vers l'enregistreur <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Un port à 100 Mbit/s aurait-il suffi pour relier l'enregistreur ? Calculer le taux d'occupation de la liaison à 100 Mbit/s, puis à 1 Gbit/s. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Taux d'occupation = débit transporté / débit de la liaison.<br>
+  <span class="b">1</span>100 Mbit/s : <span class="fx">τ = D<sub>tot</sub> / D<sub>port</sub> = 48 / 100 = 0,48</span>, soit 48 % : cela passe, mais la marge est faible.<br>
+  <span class="b">1</span>1 Gbit/s : <span class="fx">τ = D<sub>tot</sub> / D<sub>port</sub> = 48 / 1 000 ≈ 0,048</span>, soit 4,8 %.<br>
+  <span class="b">0,5</span>Le port à 1 Gbit/s laisse de la place pour de nouvelles caméras et pour consulter les images.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Volume d'une caméra par jour <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le volume de données produit par une caméra en une journée, en Go.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Durée d'une journée : <span class="fx">t = 24 × 3 600 = 86 400 s</span>.<br>
+  <span class="b">1</span>Volume en bits : <span class="fx">V = D<sub>cam</sub> · t = 4 × 10<sup>6</sup> × 86 400 ≈ 3,46 × 10<sup>11</sup> bits</span>.<br>
+  <span class="b">1</span>En octets : <span class="fx">V<sub>octets</sub> = V / 8 = 3,46 × 10<sup>11</sup> / 8 ≈ 4,32 × 10<sup>10</sup> octets = 43,2 Go</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Capacité du disque <span class="niv">· dimensionner</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le volume à stocker pour les 12 caméras pendant 7 jours. Choisir un disque parmi : 2 To, 4 To, 8 To.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">V<sub>tot</sub> = V<sub>1 jour</sub> · n · j = 43,2 × 12 × 7 ≈ 3 629 Go ≈ 3,6 To</span>.<br>
+  <span class="b">1</span>Le disque de 2 To est trop petit ; celui de <strong>4 To</strong> suffit.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Alimentation PoE <span class="niv">· vérifier</span><span class="pts">2 pts</span></h3>
+  <p>Le commutateur peut-il alimenter les 12 caméras ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">P<sub>tot</sub> = n · P<sub>cam</sub> = 12 × 6 = 72 W</span> &lt; 120 W : oui.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> La caméra la plus éloignée <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Une caméra doit être placée à 140 m du commutateur. Peut-on la relier par un seul câble RJ45 ? Proposer une solution.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Non : un câble Ethernet en cuivre ne doit pas dépasser 100 m, et 140 m &gt; 100 m.<br>
+  <span class="b">1,5</span>Placer un second commutateur à mi-chemin, ou utiliser une liaison en fibre optique avec un convertisseur près de la caméra.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Meilleure compression <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Avec le codage H.265, le flux de chaque caméra descend à 2 Mbit/s pour la même qualité. Que deviennent le volume à stocker et le disque nécessaire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le volume est proportionnel au débit : <span class="fx">V' = V<sub>tot</sub> · D' / D = 3,6 × 2 / 4 ≈ 1,8 To</span>.<br>
+  <span class="b">1</span>Un disque de 2 To suffit.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Sécurité du réseau <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Le technicien place les caméras dans un sous-réseau séparé du réseau des bureaux de la mairie. Pourquoi ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Une caméra est sur la voie publique : quelqu'un pourrait débrancher son câble et s'y connecter. Dans un sous-réseau séparé, il n'atteint pas les ordinateurs de la mairie.<br>
+  <span class="b">1</span>Le flux vidéo continu ne ralentit pas non plus le réseau des bureaux.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer un débit</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Vérifier un dimensionnement de débit</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer un volume de données</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Dimensionner un stockage</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Vérifier un budget de puissance</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Caractériser un réseau filaire</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Analyser l'influence d'un paramètre</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Justifier une architecture réseau</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot nettoyeur de piscine : énergie, déplacement et information</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Chaînes de puissance et d'information</div>
+  <h1>Robot nettoyeur de piscine : énergie, déplacement et information</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>robot nettoyeur de piscine</strong> parcourt le fond et les parois du bassin. Une <strong>pompe</strong> aspire l'eau à travers un filtre qui retient feuilles et sable. Deux <strong>moteurs de traction</strong>, chacun suivi d'un réducteur, entraînent les chenilles ; des brosses rotatives décollent les dépôts. Le robot est alimenté par un câble flottant relié à un <strong>bloc d'alimentation</strong> posé au bord de la piscine, qui transforme le 230 V alternatif en 30 V continu. Un <strong>inclinomètre</strong> indique si le robot est sur le fond ou sur une paroi ; la carte électronique mesure aussi le <strong>courant de la pompe</strong>, qui baisse quand la pompe aspire de l'air (robot arrivé à la surface). Le bloc d'alimentation contient un module Wi-Fi qui permet de lancer un cycle depuis un smartphone.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Bloc d'alimentation</td><td>230 V alternatif → 30 V continu ; rendement 0,90</td></tr>
+    <tr><td>Pompe</td><td>30 V ; 3,5 A dans l'eau, 2,0 A quand elle aspire de l'air ; débit 16 m³/h</td></tr>
+    <tr><td>Moteurs de traction (×2)</td><td>30 V ; 0,5 A chacun</td></tr>
+    <tr><td>Électronique embarquée</td><td>5 W</td></tr>
+    <tr><td>Chenilles</td><td>roue d'entraînement de diamètre 0,10 m tournant à 40 tr/min ; largeur de brossage 0,40 m</td></tr>
+    <tr><td>Piscine</td><td>10 m × 5 m, profondeur 1,5 m</td></tr>
+    <tr><td>Cycle de nettoyage</td><td>2 h ; 150 cycles par an ; prix de l'électricité 0,25 €/kWh</td></tr>
+    <tr><td>Mesure du courant de pompe</td><td>résistance de mesure (shunt) 0,050 Ω, suivie d'un amplificateur de gain 20 ; CAN 10 bits, référence 5,0 V</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Analyse</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Frontière du système <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Le robot et le bloc d'alimentation forment le système. Citer trois éléments du milieu extérieur avec lesquels il interagit et la nature de l'interaction.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>L'eau de la piscine (matière aspirée et filtrée), les parois et le fond (appui, déplacement, frottement), le réseau 230 V (énergie), l'utilisateur et son smartphone (consignes), les déchets (matière retenue). Trois éléments suffisent.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Chaîne de puissance de la pompe <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Décrire la chaîne de puissance de la pompe (fonctions, constituants, forme de l'énergie à chaque étape).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Alimenter : réseau + bloc d'alimentation (électrique 30 V continu, transmise par le câble flottant) → distribuer : interrupteur électronique de la carte (électrique) → convertir : moteur de pompe (mécanique de rotation) → agir : turbine (énergie hydraulique : l'eau est mise en mouvement et aspirée à travers le filtre).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Chaîne de puissance de la traction <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Décrire de même la chaîne de puissance d'une chenille. Quel est le rôle du réducteur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Bloc d'alimentation → variateur (distribuer) → moteur (convertir) → réducteur (transmettre) → roue et chenille (agir, translation du robot).<br>
+  <span class="b">0,5</span>Le réducteur diminue la fréquence de rotation et augmente le couple, pour avancer lentement en ayant assez de couple pour grimper aux parois.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Chaîne d'information <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Décrire la chaîne d'information du robot et du bloc d'alimentation (acquérir, traiter, communiquer).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Acquérir : inclinomètre, mesure du courant de pompe, horloge du cycle. Traiter : microcontrôleur de la carte embarquée. Communiquer : ordres aux variateurs et à la pompe ; échanges avec le bloc d'alimentation par le câble ; module Wi-Fi vers le smartphone (lancement d'un cycle, fin de cycle, filtre plein).</p></div>
+</section>
+
+<h2>Partie B – Énergie</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance absorbée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance électrique absorbée par le robot dans l'eau, puis la puissance prélevée sur le réseau 230 V.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Tous les éléments sont sous 30 V : <span class="fx">P = U · (I<sub>pompe</sub> + 2 · I<sub>mot</sub>) + P<sub>élec</sub> = 30 × (3,5 + 2 × 0,5) + 5 = 30 × 4,5 + 5 = 140 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>réseau</sub> = P / η = 140 / 0,90 ≈ 156 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Coût d'utilisation <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie consommée par cycle en kW·h, puis le coût annuel d'utilisation.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">E = P<sub>réseau</sub> · t = 0,156 × 2 ≈ 0,311 kW·h</span> par cycle.<br>
+  <span class="b">0,75</span><span class="fx">Coût = E · n · prix = 0,311 × 150 × 0,25 ≈ 11,7 €</span> par an.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Filtration <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le volume de la piscine, puis le volume d'eau filtré pendant un cycle. Quelle fraction du bassin est filtrée par cycle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">V = L · ℓ · h = 10 × 5 × 1,5 = 75 m³</span> ; volume filtré : <span class="fx">V<sub>f</sub> = Q · t = 16 × 2 = 32 m³</span>.<br>
+  <span class="b">0,5</span>Fraction : <span class="fx">V<sub>f</sub> / V = 32 / 75 ≈ 43 %</span>. Le robot complète la filtration de la piscine mais ne la remplace pas.</p></div>
+</section>
+
+<h2>Partie C – Déplacement</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Vitesse et distance parcourue <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse d'avance du robot, puis la distance parcourue pendant un cycle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La chenille avance de π·D par tour de roue : <span class="fx">v = π · D · N = π × 0,10 × 40 / 60 ≈ 0,209 m/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">d = v · t = 0,209 × 7 200 ≈ 1 508 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Couverture du bassin <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la surface à nettoyer (fond et quatre parois) et la surface balayée par les brosses pendant un cycle. Combien de fois, en moyenne, chaque zone est-elle brossée ? Pourquoi cette valeur est-elle nécessaire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Fond + quatre parois : <span class="fx">S = L · ℓ + 2 · (L + ℓ) · h = 10 × 5 + 2 × (10 + 5) × 1,5 = 50 + 45 = 95 m²</span>.<br>
+  <span class="b">0,5</span><span class="fx">S<sub>balayée</sub> = d · ℓ<sub>brosse</sub> = 1 508 × 0,40 ≈ 603 m²</span>.<br>
+  <span class="b">0,5</span><span class="fx">S<sub>balayée</sub> / S = 603 / 95 ≈ 6,3</span> passages en moyenne : le trajet n'est pas méthodique (changements de direction semi-aléatoires), il faut donc plusieurs passages pour être sûr de couvrir toute la surface.</p></div>
+</section>
+
+<h2>Partie D – Information et commande</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Détection de la paroi <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer comment l'inclinomètre permet de savoir que le robot a commencé à monter une paroi. Quelle information (logique ou analogique) en déduit le programme ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Sur le fond, l'inclinaison est proche de 0° ; quand le robot bascule sur la paroi, elle passe à environ 90°. L'inclinomètre délivre un angle (analogique ou numérique).<br>
+  <span class="b">0,5</span>Le programme le compare à un seuil (par exemple 45°) et en déduit une information <strong>logique</strong> « sur la paroi / sur le fond ».</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Détection de la surface <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la tension en sortie de l'amplificateur et la valeur numérique N fournie par le CAN quand la pompe est dans l'eau, puis quand elle aspire de l'air. Proposer une valeur de seuil.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Dans l'eau : <span class="fx">U = G · R · I = 20 × 0,050 × 3,5 = 3,5 V</span> ; <span class="fx">N = U / q = 3,5 / (5 / 1 024) ≈ 716</span>.<br>
+  <span class="b">0,5</span>Dans l'air : <span class="fx">U = 20 × 0,050 × 2,0 = 2,0 V</span> ; <span class="fx">N = 2,0 / (5 / 1 024) ≈ 409</span>.<br>
+  <span class="b">0,5</span>Seuil à mi-chemin, par exemple <span class="fx">N = (716 + 409) / 2 ≈ 560</span> (environ 2,75 A).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Stratégie de déplacement <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire un algorithme simple de déplacement : avancer sur le fond ; monter la paroi rencontrée ; arrivé à la surface, redescendre en marche arrière puis tourner d'un angle aléatoire ; arrêter à la fin du cycle de 2 h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Exemple : <em>tant que durée &lt; 2 h : avancer ; si N &lt; 560 (air) alors reculer pendant 10 s ; tourner d'un angle aléatoire entre 30° et 150° ; fin si ; fin tant que ; arrêter la pompe et les moteurs ; envoyer « cycle terminé ».</em> Il faut utiliser au moins deux capteurs (temps, courant ou inclinaison).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Communication <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Le smartphone ne communique pas directement avec le robot immergé. Expliquer pourquoi, et décrire le chemin de l'information quand l'utilisateur lance un cycle depuis son smartphone.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les ondes radio du Wi-Fi (2,4 GHz) sont très vite absorbées par l'eau. Chemin : smartphone → Wi-Fi → bloc d'alimentation → câble flottant (signal superposé ou fils dédiés) → carte du robot.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Sécurité électrique <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Pourquoi le robot est-il alimenté en 30 V continu plutôt que directement en 230 V ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le robot est immergé dans une piscine où se trouvent des baigneurs : une très basse tension (≤ 50 V alternatif ou ≤ 120 V continu, ici 30 V) supprime le risque d'électrocution en cas de défaut d'isolement. Le bloc d'alimentation, qui reçoit le 230 V, reste hors de l'eau.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Synthèse <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>En quelques lignes, conclure sur l'adéquation du robot au besoin (propreté du bassin, coût, sécurité).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le robot nettoie toute la surface en un cycle (plus de 6 passages en moyenne), filtre près de la moitié du bassin, pour un coût annuel d'environ 12 € ; la très basse tension garantit la sécurité. Limite : la filtration principale de la piscine reste nécessaire.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Délimiter un système et son environnement</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Décrire une chaîne de puissance</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Décrire une chaîne de puissance</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Décrire une chaîne d'information</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance électrique et une puissance absorbée au réseau</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une énergie et un coût</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter un débit</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Calculer une vitesse et une distance</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Vérifier une performance de couverture</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Exploiter l'information d'un capteur</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer des valeurs mesurées à travers une chaîne d'acquisition</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Écrire un algorithme de comportement</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Identifier les flux d'information</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Justifier un choix de conception</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur l'adéquation d'une solution</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> En Q11, on accepte tout seuil compris entre 450 et 680 s'il est justifié. Les algorithmes (Q12) sont évalués sur la logique, pas sur la syntaxe.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

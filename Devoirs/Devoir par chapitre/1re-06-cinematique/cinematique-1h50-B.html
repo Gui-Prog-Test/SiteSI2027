@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot tondeuse : trajectoires, vitesses des roues et couverture du terrain</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique</div>
+  <h1>Robot tondeuse : trajectoires, vitesses des roues et couverture du terrain</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>robot tondeuse</strong> entretient une pelouse de 1 200 m². Il possède deux <strong>roues motrices</strong> indépendantes, chacune entraînée par son propre moteur, et une roulette folle à l'avant. Pour tourner, il fait tourner ses deux roues à des vitesses différentes (<strong>robot différentiel</strong>). Il tond par bandes parallèles : il avance en ligne droite, fait demi-tour au bout de la bande, puis repart dans l'autre sens.</p>
+  <figure>
+    <svg viewBox="0 0 420 220" role="img" aria-label="Vue de dessus du robot : deux roues écartées de e, centre G, rayon de virage R">
+      <defs><marker id="ft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="110" y="60" width="140" height="110" rx="24" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <rect x="92" y="98" width="18" height="40" fill="#1c2033"/><rect x="250" y="98" width="18" height="40" fill="#1c2033"/>
+      <text x="80" y="92" font-size="13" font-weight="700">roue g</text><text x="248" y="92" font-size="13" font-weight="700">roue d</text>
+      <circle cx="180" cy="118" r="4" fill="#1c2033"/><text x="186" y="114" font-size="13" font-weight="700">G</text>
+      <line x1="101" y1="185" x2="259" y2="185" stroke="#5b6275"/><text x="180" y="200" font-size="12" text-anchor="middle" fill="#5b6275">e = 0,36 m</text>
+      <line x1="180" y1="118" x2="180" y2="50" stroke="#c2410c" stroke-width="2.2" marker-end="url(#ft)"/><text x="186" y="58" font-size="12" fill="#c2410c">v<tspan font-size="9" dy="3">G</tspan></text>
+      <circle cx="380" cy="118" r="4" fill="#1d7a3a"/><text x="368" y="140" font-size="12" fill="#1d7a3a">centre du virage</text>
+      <line x1="180" y1="118" x2="380" y2="118" stroke="#1d7a3a" stroke-dasharray="4 3"/><text x="320" y="112" font-size="12" fill="#1d7a3a">R</text>
+    </svg>
+    <figcaption>Figure 1 – Vue de dessus du robot (G : milieu de l'essieu ; virage à droite de rayon R).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Roues motrices</td><td>diamètre D = 0,22 m ; écartement e = 0,36 m ; roulement sans glissement</td></tr>
+    <tr><td>Moteurs de roue</td><td>vitesse maximale 3 000 tr/min ; réducteur de rapport 1/60</td></tr>
+    <tr><td>Vitesse de tonte</td><td>v = 0,40 m/s en ligne droite</td></tr>
+    <tr><td>Lame</td><td>largeur de coupe 0,28 m ; recouvrement entre bandes 0,04 m</td></tr>
+    <tr><td>Batterie</td><td>autonomie 90 min de tonte ; recharge 60 min</td></tr>
+    <tr><td>Terrain</td><td>rectangle de 40 m × 30 m ; bandes de 40 m de long</td></tr>
+  </table>
+  <p>Relations du robot différentiel (G au milieu de l'essieu) : <span class="fx">v<sub>G</sub> = (v<sub>g</sub> + v<sub>d</sub>) / 2</span> et <span class="fx">ω = (v<sub>g</sub> − v<sub>d</sub>) / e</span> (ω : vitesse de rotation du robot en rad/s, positive en tournant vers la droite).</p>
+</section>
+
+<h2>Partie A – Ligne droite</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Mouvement du châssis <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Quand v<sub>g</sub> = v<sub>d</sub>, quel est le mouvement du châssis par rapport au sol ? Justifier avec les relations données.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω = (v<sub>g</sub> − v<sub>d</sub>) / e = 0</span> : le châssis ne tourne pas. Il a un mouvement de <strong>translation rectiligne</strong> à la vitesse <span class="fx">v<sub>G</sub> = (v<sub>g</sub> + v<sub>d</sub>) / 2 = v<sub>g</sub> = v<sub>d</sub></span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse des roues <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire des roues (rad/s et tr/min) à la vitesse de tonte.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Roulement sans glissement : <span class="fx">ω<sub>roue</sub> = v / (D/2) = 0,40 / 0,11 ≈ 3,64 rad/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">N = ω<sub>roue</sub> · 60 / (2π) = 3,64 × 60 / (2π) ≈ 34,7 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse des moteurs <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation des moteurs. Quelle est la vitesse maximale possible du robot ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Rapport 1/60 : <span class="fx">N<sub>m</sub> = 60 · N = 60 × 34,7 ≈ 2 080 tr/min</span>.<br>
+  <span class="b">0,75</span><span class="fx">v<sub>max</sub> = (N<sub>m,max</sub> / 60) · (2π / 60) · (D/2) = (3 000 / 60) × 2π / 60 × 0,11 ≈ 0,58 m/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Démarrage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le robot atteint 0,40 m/s en 0,8 s à accélération constante. Calculer l'accélération et la distance parcourue pendant le démarrage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">a = v / t = 0,40 / 0,8 = 0,5 m/s²</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = ½ · a · t² = ½ × 0,5 × 0,8² = 0,16 m</span>.</p></div>
+</section>
+
+<h2>Partie B – Virages et demi-tours</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Rotation sur place <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Que se passe-t-il si v<sub>d</sub> = −v<sub>g</sub> ? Pour un demi-tour sur place avec v<sub>g</sub> = 0,20 m/s, calculer ω et la durée du demi-tour.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">v<sub>G</sub> = (v<sub>g</sub> + v<sub>d</sub>) / 2 = 0</span> : G reste immobile ; le robot tourne <strong>sur place</strong> autour de G.<br>
+  <span class="b">1</span><span class="fx">ω = (v<sub>g</sub> − v<sub>d</sub>) / e = (0,20 + 0,20) / 0,36 ≈ 1,11 rad/s</span> ; demi-tour (π rad) : <span class="fx">t = π / ω = π / 1,11 ≈ 2,83 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rayon du virage <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>En virage, G décrit un cercle de rayon R avec <span class="fx">v<sub>G</sub> = R·ω</span>. Montrer que <span class="fx">R = (e/2)·(v<sub>g</sub> + v<sub>d</sub>) / (v<sub>g</sub> − v<sub>d</sub>)</span>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">R = v<sub>G</sub> / ω = [(v<sub>g</sub> + v<sub>d</sub>)/2] / [(v<sub>g</sub> − v<sub>d</sub>)/e] = (e/2) · (v<sub>g</sub> + v<sub>d</sub>) / (v<sub>g</sub> − v<sub>d</sub>)</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Virage au bout d'une bande <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Pour passer à la bande suivante, le robot fait un demi-tour en arc de cercle : G décrit un demi-cercle de rayon R = 0,12 m (le décalage entre deux bandes vaut 2R = 0,24 m). Avec v<sub>G</sub> = 0,20 m/s, calculer ω, puis v<sub>g</sub> et v<sub>d</sub>. Interpréter le signe de v<sub>d</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">ω = v<sub>G</sub> / R = 0,20 / 0,12 ≈ 1,67 rad/s</span>.<br>
+  <span class="b">1</span><span class="fx">v<sub>g</sub> − v<sub>d</sub> = e · ω = 0,36 × 1,67 = 0,60 m/s</span> et <span class="fx">v<sub>g</sub> + v<sub>d</sub> = 2 · v<sub>G</sub> = 0,40 m/s</span> → en additionnant <span class="fx">v<sub>g</sub> = (0,40 + 0,60) / 2 = 0,50 m/s</span> ; <span class="fx">v<sub>d</sub> = (0,40 − 0,60) / 2 = −0,10 m/s</span>.<br>
+  <span class="b">0,5</span>La roue intérieure recule légèrement : le centre du virage est situé entre les deux roues (R &lt; e/2).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Durée du demi-tour <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la durée de ce demi-tour.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Longueur du demi-cercle <span class="fx">ℓ = π · R = π × 0,12 ≈ 0,377 m</span> ; <span class="fx">t = ℓ / v<sub>G</sub> = 0,377 / 0,20 ≈ 1,88 s</span> (ou <span class="fx">π / ω</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Vitesse admissible des roues <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>Vérifier que la roue extérieure ne dépasse pas la vitesse maximale possible.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>0,50 m/s ≤ 0,58 m/s : la vitesse est admissible.</p></div>
+</section>
+
+<h2>Partie C – Couverture du terrain</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Nombre de bandes <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la largeur réellement tondue par bande (largeur de coupe moins recouvrement), puis le nombre de bandes nécessaires pour couvrir 30 m.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">ℓ<sub>b</sub> = 0,28 − 0,04 = 0,24 m</span> (cohérent avec 2R).<br>
+  <span class="b">0,75</span><span class="fx">n = L / ℓ<sub>b</sub> = 30 / 0,24 = 125 bandes</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Durée de tonte <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la durée de parcours d'une bande (on néglige démarrages et freinages), puis la durée totale (bandes + demi-tours) en minutes.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">t<sub>bande</sub> = L<sub>b</sub> / v = 40 / 0,40 = 100 s</span>.<br>
+  <span class="b">1,25</span>125 bandes et 124 demi-tours : <span class="fx">T = n · t<sub>bande</sub> + (n − 1) · t<sub>dt</sub> = 125 × 100 + 124 × 1,88 ≈ 12 500 + 233 ≈ 12 733 s</span>, soit <span class="fx">12 733 / 60 ≈ 212 min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Recharges <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Combien de recharges sont nécessaires ? Calculer la durée totale de la tonte, recharges comprises.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">212 / 90 ≈ 2,4</span> → 3 périodes de tonte, donc <strong>2 recharges</strong>.<br>
+  <span class="b">0,75</span><span class="fx">T<sub>tot</sub> = T + 2 × 60 = 212 + 120 = 332 min ≈ 5 h 32</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Odométrie <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le robot calcule sa position à partir des tours de ses roues (odométrie). Sur herbe humide, une roue glisse de 0,2 % de plus que l'autre : le robot croit aller droit, mais en réalité v<sub>g</sub> = 0,400 m/s et v<sub>d</sub> = 0,3992 m/s. Calculer la dérive angulaire ω parasite et l'écart latéral approximatif au bout d'une bande de 40 m (écart ≈ ½·ω·v·t²). Comparer à la largeur d'une bande et conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">ω = (v<sub>g</sub> − v<sub>d</sub>) / e = (0,400 − 0,3992) / 0,36 = 0,0008 / 0,36 ≈ 2,2 × 10<sup>−3</sup> rad/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">t = 100 s</span> ; écart <span class="fx">≈ ½ · ω · v · t² = ½ × 2,2 × 10<sup>−3</sup> × 0,40 × 100² ≈ 4,4 m</span>, soit <span class="fx">4,4 / 0,24 ≈ 18</span> largeurs de bande : l'odométrie seule est inutilisable sur de longues distances, il faut un recalage (GNSS RTK, fil périphérique, caméra).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Le propriétaire souhaite que la tonte se fasse en une seule journée de 4 h, recharges comprises. Proposer une solution chiffrée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Par exemple, tondre à 0,55 m/s (sous la limite de 0,58 m/s) : <span class="fx">n · L<sub>b</sub> / v' = 125 × 40 / 0,55 ≈ 9 090 s ≈ 152 min</span> + 4 min de demi-tours ≈ 156 min → 1 recharge → <span class="fx">156 + 60 = 216 min</span> ≈ 3 h 36 &lt; 4 h. (Autres solutions acceptées : lame plus large, batterie plus grande.)</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Caractériser un mouvement</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Relier vitesse linéaire et vitesse angulaire</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Exploiter un rapport de réduction</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter un mouvement uniformément accéléré</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Analyser un mouvement de rotation</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Établir une relation cinématique</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Déterminer des consignes de vitesse</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Calculer une durée de parcours</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Vérifier une limite d'actionneur</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Exploiter une géométrie de parcours</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer une durée de mission</td><td>2</td></tr>
+    <tr><td>Q12</td><td>Exploiter une contrainte d'autonomie</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Analyser une source d'erreur de mesure</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Proposer une amélioration argumentée</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> En Q13, on accepte toute conclusion indiquant que la dérive est inacceptable ; la valeur numérique est un ordre de grandeur. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot SCARA d'assemblage : liaisons, graphe et schéma cinématique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Liaisons et schéma cinématique</div>
+  <h1>Robot SCARA d'assemblage : liaisons, graphe et schéma cinématique</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>robot SCARA</strong> assemble des composants électroniques sur des cartes. Il est formé des éléments suivants :</p>
+  <ul>
+    <li>un <strong>socle 0</strong> fixé sur la table ;</li>
+    <li>un <strong>bras 1</strong>, qui tourne par rapport au socle autour d'un axe vertical (O, z) ; il est guidé par deux roulements à billes à contact oblique montés dans le socle ;</li>
+    <li>un <strong>avant-bras 2</strong>, qui tourne par rapport au bras 1 autour d'un axe vertical (A, z) ; deux roulements à billes réalisent ce guidage ;</li>
+    <li>une <strong>tige 3</strong>, qui traverse l'avant-bras 2 suivant un axe vertical (B, z). Grâce à une vis à billes cannelée entraînée par deux moteurs, la tige peut, indépendamment, <strong>monter ou descendre</strong> et <strong>tourner</strong> sur elle-même par rapport à 2 ;</li>
+    <li>une <strong>pince 4</strong> vissée à l'extrémité de la tige 3.</li>
+  </ul>
+  <p>Les vis, écrous, bagues intérieures et extérieures des roulements appartiennent à la pièce sur laquelle ils sont montés serrés. Les billes ne sont pas étudiées.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Vis à billes de l'axe vertical</td><td>pas p = 10 mm ; l'écrou, entraîné par un moteur et une courroie de rapport 1, tourne à 1 500 tr/min ; course verticale 150 mm</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Classes d'équivalence <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Qu'est-ce qu'une classe d'équivalence cinématique ? La pince 4 forme-t-elle une classe distincte de la tige 3 ? Donner la liste des classes d'équivalence du robot.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Une classe d'équivalence est un ensemble de pièces <strong>sans mouvement relatif</strong> entre elles pendant le fonctionnement étudié.<br>
+  <span class="b">1</span>Non : la pince est vissée sur la tige, elles forment la même classe. Classes : {0}, {1}, {2}, {3 ; 4}.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Nature des liaisons <span class="niv">· identifier</span><span class="pts">3 pts</span></h3>
+  <p>Pour chaque couple de classes en contact (0/1, 1/2, 2/3), indiquer les mouvements relatifs possibles, puis le nom de la liaison normalisée et ses caractéristiques géométriques (centre, axe).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>0/1 : une rotation autour de (O, z) → liaison <strong>pivot</strong> d'axe (O, z).<br>
+  <span class="b">1</span>1/2 : une rotation autour de (A, z) → liaison <strong>pivot</strong> d'axe (A, z).<br>
+  <span class="b">1</span>2/3 : une translation suivant z et une rotation autour de (B, z), indépendantes → liaison <strong>pivot glissant</strong> d'axe (B, z).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Graphe des liaisons <span class="niv">· représenter</span><span class="pts">3 pts</span></h3>
+  <p>Tracer le graphe des liaisons du robot (classes dans des cercles, liaisons sur les traits). Le graphe comporte-t-il une boucle ? Que peut-on en déduire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>0 —pivot (O, z)— 1 —pivot (A, z)— 2 —pivot glissant (B, z)— {3 ; 4}.<br>
+  <span class="b">1</span>Le graphe est une <strong>chaîne ouverte</strong> (pas de boucle) : chaque mouvement d'un axe ne dépend pas des autres, comme dans tous les bras de robots série.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Degrés de liberté <span class="niv">· restituer</span><span class="pts">2 pts</span></h3>
+  <p>Recopier et compléter le tableau.</p>
+  <table><tr><th>Liaison</th><th>Translations possibles</th><th>Rotations possibles</th><th>Nombre de degrés de liberté</th></tr><tr><td>0/1</td><td></td><td></td><td></td></tr><tr><td>1/2</td><td></td><td></td><td></td></tr><tr><td>2/3</td><td></td><td></td><td></td></tr></table>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>0/1 : aucune translation, R<sub>z</sub> → 1 ddl. 1/2 : aucune translation, R<sub>z</sub> → 1 ddl. 2/3 : T<sub>z</sub> et R<sub>z</sub> → 2 ddl. (Une ligne fausse : −0,75 pt.)</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Schéma cinématique <span class="niv">· représenter</span><span class="pts">3 pts</span></h3>
+  <p>Réaliser le schéma cinématique minimal du robot, dans une vue de côté (plan vertical contenant O, A et B), en respectant les symboles normalisés et en repérant chaque classe par une couleur ou un numéro.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Symbole de pivot d'axe vertical en O entre le bâti 0 (hachures) et le bras 1 ; pivot d'axe vertical en A entre 1 et 2.<br>
+  <span class="b">1</span>Symbole de pivot glissant d'axe vertical en B entre 2 et 3 (rectangle traversé par la tige, sans aucun trait d'arrêt).<br>
+  <span class="b">1</span>Classes repérées, axes parallèles verticaux, dimensions OA et AB respectées approximativement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Vitesse de l'axe vertical <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>L'écrou tourne et la vis (solidaire de la tige) se translate. Calculer la vitesse de translation de la tige en mm/s, puis la durée d'une course complète.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Liaison hélicoïdale : la vis avance d'un pas par tour de l'écrou, <span class="fx">v = p × N = 10 × 1 500 / 60 = 250 mm/s</span> (N converti en tr/s).<br>
+  <span class="b">1</span>Mouvement uniforme : <span class="fx">t = course / v = 150 / 250 = 0,6 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Nombre de moteurs <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Combien de mouvements indépendants le robot peut-il réaliser ? Combien de moteurs faut-il pour les piloter ? Lesquels ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Somme des degrés de liberté de la chaîne ouverte : <span class="fx">1 + 1 + 2 = 4</span> mouvements indépendants (4 axes).<br>
+  <span class="b">1</span>Il faut <strong>4 moteurs</strong> : rotation du bras 1, rotation de l'avant-bras 2, translation et rotation de la tige 3 (les deux moteurs de la vis à billes cannelée).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Réalisation de la pivot <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>La liaison 0/1 est réalisée par deux roulements écartés. Un roulement seul se modélise par une liaison rotule. En associant deux rotules de centres différents placés sur l'axe (O, z), quelle liaison équivalente obtient-on ? Pourquoi écarte-t-on le plus possible les roulements ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Deux rotules de centres distincts sur l'axe : les trois translations et les deux rotations perpendiculaires à l'axe sont supprimées ; seule reste la rotation autour de (O, z) → liaison <strong>pivot</strong>.<br>
+  <span class="b">1</span>Plus les roulements sont écartés, plus ils résistent au moment créé par le bras en porte-à-faux (les efforts sur les roulements sont plus faibles) et plus le guidage est précis.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Définir des classes d'équivalence cinématique</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Identifier une liaison à partir des mouvements possibles</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Tracer un graphe des liaisons</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Dénombrer les degrés de liberté d'une liaison</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Réaliser un schéma cinématique minimal</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Exploiter la relation d'une liaison hélicoïdale (vis-écrou)</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Relier mobilités et actionneurs</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Justifier une solution technologique de guidage</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Le schéma (Q5) est évalué sur le choix et l'orientation des symboles, pas sur la qualité du dessin. En Q8, on accepte « rotule + linéaire annulaire » comme modélisation des deux roulements.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

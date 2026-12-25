@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Capteurs connectés d'une vigne : trames LoRa et autonomie</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>Capteurs connectés d'une vigne : trames LoRa et autonomie</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un viticulteur installe dans ses parcelles des <strong>capteurs connectés</strong> qui mesurent la température, l'humidité de l'air et l'humidité des feuilles, pour prévoir les maladies de la vigne. Les capteurs communiquent par <strong>LoRa</strong>, un réseau radio à longue portée et faible consommation, avec une antenne (passerelle) située à 4 km, reliée à internet.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Mesures</td><td>température : −20,0 à +50,0 °C au dixième ; humidité de l'air et humidité des feuilles : 0 à 100 % (entier)</td></tr>
+    <tr><td>Envoi</td><td>une trame toutes les 15 min ; en-tête de protocole de 13 octets ajouté aux données utiles</td></tr>
+    <tr><td>Débit LoRa</td><td>980 bit/s</td></tr>
+    <tr><td>Consommation</td><td>émission : 120 mW ; veille : 0,03 mW</td></tr>
+    <tr><td>Pile</td><td>3,6 V ; 2,6 Ah</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Codage de la température <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Pour transmettre la température sans nombre négatif ni virgule, on envoie l'entier <span class="fx">N = (θ + 20) × 10</span>. Calculer N pour −20,0 °C et +50,0 °C. Combien de bits faut-il au minimum ? Combien d'octets ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N(−20) = (−20 + 20) × 10 = 0</span> ; <span class="fx">N(50) = (50 + 20) × 10 = 700</span>.<br>
+  <span class="b">1</span>Nombre de valeurs : <span class="fx">700 − 0 + 1 = 701</span> ; il faut le plus petit n tel que <span class="fx">2<sup>n</sup> ≥ 701</span> : <span class="fx">2<sup>9</sup> = 512 &lt; 701 ≤ 2<sup>10</sup> = 1 024</span> → 10 bits.<br>
+  <span class="b">1</span>2 octets.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Codage des humidités <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Combien de bits faut-il pour une humidité (0 à 100) ? Combien d'octets de données utiles comporte la trame (chaque mesure occupant un nombre entier d'octets) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>101 valeurs : <span class="fx">2<sup>6</sup> = 64 &lt; 101 ≤ 2<sup>7</sup> = 128</span> → 7 bits → 1 octet par humidité.<br>
+  <span class="b">1</span><span class="fx">n<sub>utile</sub> = n<sub>θ</sub> + n<sub>air</sub> + n<sub>feuilles</sub> = 2 + 1 + 1 = 4</span> octets utiles.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Trame en hexadécimal <span class="niv">· convertir</span><span class="pts">3 pts</span></h3>
+  <p>Il fait 12,7 °C, l'humidité de l'air vaut 85 % et celle des feuilles 40 %. Écrire les 4 octets de données en hexadécimal (température en premier, octet de poids fort d'abord).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">N = (12,7 + 20) × 10 = 327 = 1 × 256 + 71</span> → <span class="fx">01 47</span>.<br>
+  <span class="b">1,5</span><span class="fx">85</span> → <span class="fx">55</span> ; <span class="fx">40</span> → <span class="fx">28</span>. Trame : <span class="fx">01 47 55 28</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Durée d'émission <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la taille totale de la trame en bits, puis sa durée d'émission.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">L = (n<sub>utile</sub> + n<sub>en-tête</sub>) × 8 = (4 + 13) × 8 = 136 bits</span>.<br>
+  <span class="b">1,5</span><span class="fx">t = L / D = 136 / 980 ≈ 0,139 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Efficacité de la trame <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Quelle part de la trame est occupée par les données utiles ? Que pourrait-on faire pour améliorer cette efficacité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">η = n<sub>utile</sub> / n<sub>total</sub> = 4 / 17 ≈ 0,24</span>, soit 24 %.<br>
+  <span class="b">1</span>Envoyer moins souvent des trames plus longues (regrouper plusieurs mesures dans une trame), puisque l'en-tête est fixe.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Énergie par jour <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le nombre de trames par jour, l'énergie d'émission par jour et l'énergie de veille par jour (en mWh).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Une trame toutes les 15 min, soit 4 par heure : <span class="fx">n = 24 × 4 = 96</span> trames.<br>
+  <span class="b">1</span>Émission : <span class="fx">t<sub>é</sub> = n × t = 96 × 0,139 ≈ 13,3 s</span> ; <span class="fx">E<sub>é</sub> = P<sub>é</sub> × t<sub>é</sub> = 120 × 13,3 / 3 600 ≈ 0,44 mWh</span> (t converti en heures).<br>
+  <span class="b">1</span>Veille (presque 24 h) : <span class="fx">E<sub>v</sub> = P<sub>v</sub> × t<sub>v</sub> = 0,03 × 24 = 0,72 mWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Autonomie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie de la pile et l'autonomie du capteur en années. Commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">W = U × Q = 3,6 × 2,6 = 9,36 Wh = 9 360 mWh</span>.<br>
+  <span class="b">1</span><span class="fx">n<sub>jours</sub> = W / (E<sub>é</sub> + E<sub>v</sub>) = 9 360 / (0,44 + 0,72) ≈ 8 070 jours</span>, soit <span class="fx">8 070 / 365 ≈ 22 ans</span>.<br>
+  <span class="b">0,5</span>Valeur théorique : en pratique, l'autodécharge de la pile et le froid limitent la durée à quelques années ; c'est la <strong>veille</strong> qui consomme le plus.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Choix de LoRa <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>Pourquoi ne pas utiliser le Wi-Fi pour ces capteurs ? Donner deux arguments.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Portée : le Wi-Fi porte à quelques dizaines de mètres, pas à 4 km. Consommation : le Wi-Fi consomme beaucoup plus (connexion longue, débit élevé inutile pour quelques octets). Pas de réseau Wi-Fi dans les vignes.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Choisir un codage numérique</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Choisir un codage numérique</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Coder des données dans une trame</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Calculer une durée de transmission</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Analyser l'efficacité d'un protocole</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Établir un bilan énergétique</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Calculer une autonomie</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Justifier le choix d'une technologie de communication</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions hexadécimales doivent être exactes. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

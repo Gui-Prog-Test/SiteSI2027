@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Refuge de montagne autonome : micro-hydroélectricité, solaire et stockage</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes</div>
+  <h1>Refuge de montagne autonome : micro-hydroélectricité, solaire et stockage</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>refuge de haute montagne</strong>, non raccordé au réseau, accueille jusqu'à 40 randonneurs de juin à septembre. Son électricité provient d'une <strong>micro-centrale hydroélectrique</strong> alimentée par un torrent, complétée par des <strong>panneaux photovoltaïques</strong>. Un parc de <strong>batteries</strong> stocke l'énergie, et un groupe électrogène sert de secours. On vérifie que l'installation couvre les besoins sans recours au groupe électrogène.</p>
+  <h3>Besoins journaliers (haute saison)</h3>
+  <table>
+    <tr><th>Usage</th><th>Puissance</th><th>Durée par jour</th></tr>
+    <tr><td>Cuisine (four, plaques à induction)</td><td>6,0 kW</td><td>2,5 h</td></tr>
+    <tr><td>Réfrigérateurs et congélateur</td><td>0,4 kW</td><td>24 h</td></tr>
+    <tr><td>Éclairage et prises</td><td>0,8 kW</td><td>6 h</td></tr>
+    <tr><td>Pompe à eau et traitement des eaux usées</td><td>1,2 kW</td><td>3 h</td></tr>
+    <tr><td>Lave-linge et sèche-linge (draps)</td><td>2,5 kW</td><td>2 h</td></tr>
+  </table>
+  <h3>Production et stockage</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Micro-hydraulique</td><td>hauteur de chute H = 65 m ; débit prélevé Q = 6 L/s (étiage en septembre : 3,5 L/s) ; rendement turbine 0,75 ; génératrice et électronique 0,88 ; fonctionnement 24 h/24</td></tr>
+    <tr><td>Photovoltaïque</td><td>surface 20 m² ; rendement des modules 0,20 ; ensoleillement moyen reçu en été : 6,0 kWh/m²/jour ; pertes (température, câbles, régulateur) 20 %</td></tr>
+    <tr><td>Batteries</td><td>48 V ; 600 Ah ; profondeur de décharge maximale 60 % ; rendement charge-décharge 0,90</td></tr>
+    <tr><td>Onduleur (48 V → 230 V)</td><td>rendement 0,94 ; tous les besoins sont alimentés à travers l'onduleur</td></tr>
+    <tr><td>Divers</td><td>ρ<sub>eau</sub> = 1 000 kg/m³ ; g = 9,81 m/s²</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Besoins</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Énergie journalière <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie électrique journalière consommée par les usages (côté 230 V).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Pour chaque usage <span class="fx">W = P · t</span> : <span class="fx">W = 6,0 × 2,5 + 0,4 × 24 + 0,8 × 6 + 1,2 × 3 + 2,5 × 2 = 15 + 9,6 + 4,8 + 3,6 + 5 = 38,0 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Énergie à fournir en amont <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie à fournir chaque jour en entrée de l'onduleur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">W<sub>entrée</sub> = W / η<sub>ond</sub> = 38,0 / 0,94 ≈ 40,4 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance maximale appelée <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Si tous les appareils fonctionnent en même temps, quelle puissance l'onduleur doit-il fournir ? Proposer une règle de gestion pour réduire cette pointe.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P<sub>max</sub> = ΣP = 6,0 + 0,4 + 0,8 + 1,2 + 2,5 = 10,9 kW</span>.<br>
+  <span class="b">0,75</span>Délestage : interdire le lave-linge et le sèche-linge pendant la préparation des repas (pointe ramenée à <span class="fx">10,9 − 2,5 = 8,4 kW</span>), les faire tourner l'après-midi quand le soleil produit.</p></div>
+</section>
+
+<h2>Partie B – Production</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Puissance hydraulique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance hydraulique disponible <span class="fx">P = ρ·g·Q·H</span> (Q en m³/s), puis la puissance électrique produite.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P<sub>h</sub> = ρ · g · Q · H = 1 000 × 9,81 × 0,006 × 65 ≈ 3 826 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>e</sub> = P<sub>h</sub> · η<sub>t</sub> · η<sub>g</sub> = 3 826 × 0,75 × 0,88 ≈ 2 525 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Énergie hydraulique journalière <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'énergie électrique produite par jour par la micro-centrale.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">W<sub>h</sub> = P<sub>e</sub> · t = 2,525 × 24 ≈ 60,6 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Production photovoltaïque <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie électrique produite par jour par les panneaux.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">W<sub>PV</sub> = S · E · η<sub>mod</sub> · (1 − 0,20) = 20 × 6,0 × 0,20 × 0,80 = 19,2 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Bilan en juillet <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir le bilan journalier en juillet. Que faire de l'excédent ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Production <span class="fx">W<sub>h</sub> + W<sub>PV</sub> = 60,6 + 19,2 = 79,8 kWh</span> &gt; besoin <span class="fx">40,4 kWh</span> : excédent <span class="fx">79,8 − 40,4 ≈ 39 kWh</span>.<br>
+  <span class="b">0,5</span>On le dirige vers une résistance de « délestage » qui chauffe l'eau chaude sanitaire (ou on réduit le débit prélevé dans le torrent, pour l'environnement).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Bilan à l'étiage <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>En septembre, le débit tombe à 3,5 L/s et l'ensoleillement à 4,5 kWh/m²/jour. Refaire le bilan. Le refuge est-il encore autonome ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La puissance hydraulique est proportionnelle au débit : <span class="fx">W<sub>h</sub>' = P<sub>e</sub> · (Q' / Q) · 24 = 2 525 × 3,5 / 6 × 24 ≈ 35,4 kWh</span> ; PV : <span class="fx">W<sub>PV</sub>' = 20 × 4,5 × 0,16 = 14,4 kWh</span> ; total <span class="fx">35,4 + 14,4 = 49,8 kWh</span>.<br>
+  <span class="b">0,5</span><span class="fx">49,8 ≥ 40,4 kWh</span> : oui, avec une marge réduite (<span class="fx">(49,8 − 40,4) / 40,4 ≈ 23 %</span>).</p></div>
+</section>
+
+<h2>Partie C – Stockage</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Énergie utilisable <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie stockée dans les batteries et l'énergie réellement restituable (profondeur de décharge et rendement).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">W = U · Q = 48 × 600 = 28,8 kWh</span>.<br>
+  <span class="b">0,75</span>Restituable : <span class="fx">W<sub>r</sub> = W · DoD · η = 28,8 × 0,60 × 0,90 ≈ 15,6 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Le repas du soir <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le repas du soir (de 18 h 30 à 20 h, cuisine à 6 kW, plus 0,4 kW de froid et 0,8 kW d'éclairage) a lieu quand le soleil ne produit plus. Calculer la puissance que doivent fournir les batteries (côté 48 V) en complément de la micro-centrale, puis l'énergie prélevée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Besoin côté 48 V : <span class="fx">P<sub>48</sub> = ΣP / η<sub>ond</sub> = (6,0 + 0,4 + 0,8) / 0,94 ≈ 7,66 kW</span> ; hydro <span class="fx">2,53 kW</span> (juillet) ; batteries <span class="fx">P<sub>bat</sub> = 7,66 − 2,53 ≈ 5,13 kW</span>.<br>
+  <span class="b">0,75</span><span class="fx">W = P<sub>bat</sub> · t = 5,13 × 1,5 ≈ 7,7 kWh</span> : environ la moitié de l'énergie restituable.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Courant de décharge <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le courant de décharge des batteries pendant le repas. Le fabricant recommande de ne pas dépasser un courant égal à C/5 (capacité divisée par 5 h). Est-ce respecté ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">I = P<sub>bat</sub> / U = 5 130 / 48 ≈ 107 A</span>.<br>
+  <span class="b">0,5</span><span class="fx">C/5 = 600 / 5 = 120 A</span> : respecté, de justesse.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Jours sans soleil ni torrent <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Si la prise d'eau gèle lors d'une nuit froide de septembre et que le ciel reste couvert (production quasi nulle), combien de temps les batteries peuvent-elles alimenter les besoins hors cuisine (froid, éclairage, pompe : 18 kWh par jour côté 230 V) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Énergie disponible côté 230 V <span class="fx">W<sub>r</sub> · η<sub>ond</sub></span> : <span class="fx">t = W<sub>r</sub> · η<sub>ond</sub> / W<sub>jour</sub> = 15,6 × 0,94 / 18 ≈ 0,81 jour ≈ 19 h</span> : il faut le groupe électrogène en secours.</p></div>
+</section>
+
+<h2>Partie D – Bilan environnemental</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Comparaison au groupe électrogène <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Avant l'installation, le refuge fonctionnait uniquement avec un groupe électrogène consommant 0,35 L de gazole par kWh électrique. Calculer la consommation de gazole d'une saison de 110 jours pour 38 kWh/jour, et la masse de CO<sub>2</sub> émise (2,65 kg de CO<sub>2</sub> par litre).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">V = W<sub>jour</sub> · n · c = 38 × 110 × 0,35 ≈ 1 463 L</span> de gazole.<br>
+  <span class="b">0,75</span><span class="fx">m<sub>CO2</sub> = V × 2,65 = 1 463 × 2,65 ≈ 3 877 kg ≈ 3,9 t</span> de CO<sub>2</sub> (sans compter l'héliportage du carburant).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur l'autonomie du refuge et proposer une amélioration de l'installation.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le refuge est autonome en été et en septembre en moyenne, mais vulnérable aux épisodes de gel et de mauvais temps (19 h de réserve). Améliorations : augmenter la capacité des batteries ou la surface de panneaux, protéger la prise d'eau du gel, décaler les usages énergivores aux heures de production.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir un bilan des besoins</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Remonter une chaîne d'énergie</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Analyser une puissance maximale</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une puissance hydraulique</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une énergie journalière</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Calculer une production photovoltaïque</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Établir un bilan production-consommation</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Évaluer l'influence d'une ressource variable</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer l'énergie utilisable d'une batterie</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Analyser le rôle d'un stockage</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Vérifier une contrainte d'utilisation d'une batterie</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Calculer une autonomie de secours</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Comparer des solutions énergétiques</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Conclure sur l'autonomie d'un système</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Télécabine urbaine</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Résistance des matériaux · Énergétique des systèmes</div>
+  <h1>Télécabine urbaine</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une ville relie un quartier en hauteur à son tramway par une <strong>télécabine</strong>. Un câble en boucle, entraîné par une grande poulie, tire 40 cabines : 20 montent pendant que 20 descendent. On étudie le cas le plus défavorable : cabines pleines à la montée, vides à la descente.</p>
+  <figure>
+    <svg viewBox="0 0 640 230" role="img" aria-label="Télécabine en pente de 25 degrés et détail de la suspente décalée de 150 mm">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <line x1="40" y1="190" x2="380" y2="50" stroke="#1c2033" stroke-width="2.5"/><line x1="40" y1="190" x2="380" y2="190" stroke="#5b6275" stroke-dasharray="5 4"/><path d="M100,190 A60,60 0 0 0 95,167" fill="none" stroke="#5b6275"/><text x="108" y="184" font-size="13" fill="#5b6275">25°</text>
+      <line x1="210" y1="120" x2="210" y2="140" stroke="#1c2033" stroke-width="3"/><rect x="185" y="140" width="50" height="40" rx="6" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <line x1="250" y1="98" x2="312" y2="72" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/><text x="222" y="72" font-size="13" fill="#c2410c">v = 6 m/s</text>
+      <g transform="translate(450,10)"><circle cx="60" cy="24" r="8" fill="#fff" stroke="#1c2033" stroke-width="2"/><path d="M60,32 L60,46 L110,46 L110,150 L60,150 L60,168" fill="none" stroke="#1d7a3a" stroke-width="7"/><rect x="20" y="168" width="80" height="34" rx="6" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><line x1="60" y1="54" x2="60" y2="142" stroke="#5b6275" stroke-dasharray="4 3"/><line x1="60" y1="98" x2="106" y2="98" stroke="#5b6275"/><text x="83" y="92" font-size="12" text-anchor="middle" fill="#5b6275">150</text><text x="122" y="104" font-size="12">tube</text><text x="72" y="22" font-size="12">câble</text><text x="60" y="190" font-size="12" text-anchor="middle">cabine</text></g>
+    </svg>
+    <figcaption>Figure 1 – Ligne (à gauche) et suspente (à droite, cote en mm). Le tube est décalé de 150 mm par rapport à la charge.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Cabine</td><td>600 kg vide ; 10 passagers de 75 kg</td></tr>
+    <tr><td>Ligne</td><td>longueur 1 500 m, pente 25° (sin 25° = 0,4226) ; vitesse v = 6,0 m/s ; g = 9,81 m/s²</td></tr>
+    <tr><td>Câble</td><td>8 000 kg pour toute la boucle ; frottements totaux de la ligne 8 000 N</td></tr>
+    <tr><td>Démarrage</td><td>accélération a = 0,15 m/s²</td></tr>
+    <tr><td>Poulie motrice</td><td>diamètre 4,5 m ; moment d'inertie J = 12 000 kg·m²</td></tr>
+    <tr><td>Tube de suspente</td><td>acier S355 (R<sub>e</sub> = 355 MPa, E = 210 000 MPa) ; D = 90 mm, d = 70 mm ; coefficient de sécurité exigé 4 ; majoration dynamique de la charge 1,5</td></tr>
+    <tr><td>Rendements</td><td>variateur 0,98 ; moteur 0,96 ; réducteur 0,95</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Dynamique de la ligne</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Effort dû à la pente <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>On isole l'ensemble {câble + 40 cabines}. Montrer que les masses des cabines vides et du câble n'interviennent pas dans l'effort dû à la pente. Calculer cet effort F<sub>p</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Sur la pente, seule la composante du poids <strong>parallèle au câble</strong>, <span class="fx">m · g · sin α</span>, compte. Un brin monte, l'autre descend : ce qui est identique des deux côtés se compense.</div>
+  <p><span class="b">0,75</span>Les 20 cabines vides descendantes équilibrent les 20 cabines (à vide) montantes ; de même, le câble a la même masse des deux côtés.<br>
+  <span class="b">0,5</span>Il reste les passagers des 20 cabines montantes : <span class="fx">20 × 10 × 75 = 15 000 kg</span>.<br>
+  <span class="b">0,75</span><span class="fx">F<sub>p</sub> = m · g · sin α = 15 000 × 9,81 × 0,4226 ≈ 62 186 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Effort au démarrage <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la masse totale en mouvement, puis appliquer le principe fondamental de la dynamique pour trouver l'effort F<sub>d</sub> exercé par la poulie sur le câble pendant le démarrage.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Attention à la différence : pour la <strong>pente</strong>, les masses se compensent ; pour <strong>l'accélération</strong>, toutes les masses comptent, car toutes doivent être mises en mouvement.</div>
+  <p><span class="b">0,75</span><span class="fx">m<sub>t</sub> = 20 × (600 + 750) + 20 × 600 + 8 000 = 47 000 kg</span>.<br>
+  <span class="b">0,75</span>PFD le long du câble : <span class="fx">F<sub>d</sub> − F<sub>p</sub> − F<sub>f</sub> = m<sub>t</sub> · a</span>.<br>
+  <span class="b">1</span><span class="fx">F<sub>d</sub> = 62 186 + 8 000 + 47 000 × 0,15 ≈ 77 236 N</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> L'accélération n'ajoute que 9 % à l'effort : sur cette machine lourde et lente, c'est la pente qui dimensionne.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Couple sur la poulie <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'accélération angulaire de la poulie, puis le couple moteur nécessaire sur son axe au démarrage. L'inertie de la poulie est-elle importante ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole la <strong>poulie seule</strong>. Le câble la freine avec le couple F<sub>d</sub> · R. PFD en rotation : <span class="fx">C − F<sub>d</sub> · R = J · α</span>, avec <span class="fx">α = a / R</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">α = a / R = 0,15 / 2,25 ≈ 0,0667 rad/s²</span>.<br>
+  <span class="b">1</span><span class="fx">C = F<sub>d</sub> · R + J · α = 77 236 × 2,25 + 12 000 × 0,0667 ≈ 174 580 N·m</span>.<br>
+  <span class="b">0,5</span>L'inertie n'apporte que 800 N·m, soit moins de 0,5 % : elle est négligeable.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Serrage de la pince <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>La cabine pleine est tenue au câble par une pince à deux mâchoires (coefficient d'adhérence μ = 0,15). Calculer l'effort de serrage minimal de chaque mâchoire pour que la cabine ne glisse pas sur la pente.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À la limite du glissement, chaque face transmet <span class="fx">T = μ · N</span>. Il y a <strong>deux faces</strong> de contact, donc 2 · μ · N doit équilibrer la composante du poids parallèle au câble.</div>
+  <p><span class="b">0,75</span><span class="fx">T = 1 350 × 9,81 × 0,4226 ≈ 5 597 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">N ≥ T / (2 · μ)</span> : <span class="fx">5 597 / (2 × 0,15) ≈ 18 657 N</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Le constructeur applique en plus un coefficient de sécurité (souvent 3) : câble mouillé, usure, freinage d'urgence.</div></div>
+</section>
+
+<h2>Partie B – Résistance de la suspente</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Sollicitations du tube <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>La partie verticale du tube est décalée de 150 mm par rapport à la charge. Quelles sont ses deux sollicitations ? Calculer l'effort F à prendre en compte, majoration dynamique comprise.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On coupe le tube et on ramène la charge au centre de la section : on obtient un effort <strong>le long du tube</strong> (traction) et un moment égal à <strong>effort × décalage</strong> (flexion).</div>
+  <p><span class="b">0,75</span>Traction et flexion.<br>
+  <span class="b">0,75</span><span class="fx">F = 1,5 · m · g = 1,5 × 1 350 × 9,81 ≈ 19 865 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Contrainte de traction <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la section du tube, la contrainte de traction, puis l'allongement d'un tube de 2,5 m.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">σ = F / S</span> en MPa si F est en N et S en mm². L'allongement vient de la loi de Hooke : <span class="fx">σ = E · ΔL / L</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">S = π · (D² − d²) / 4 = π × (90² − 70²) / 4 ≈ 2 513 mm²</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ<sub>t</sub> = F / S = 19 865 / 2 513 ≈ 7,90 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">ΔL = σ<sub>t</sub> · L / E = 7,90 × 2 500 / 210 000 ≈ 0,094 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Contrainte de flexion <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le moment de flexion, puis la contrainte maximale de flexion. Pour un tube : <span class="fx">I = π·(D⁴ − d⁴) / 64</span> et v = D / 2.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">σ = Mf / (I / v)</span>. On travaille en <strong>N et mm</strong> : Mf en N·mm, I/v en mm³, résultat directement en MPa.</div>
+  <p><span class="b">0,5</span><span class="fx">Mf = F · e = 19 865 × 150 ≈ 2 980 000 N·mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = π × (90⁴ − 70⁴) / 64 ≈ 2 042 000 mm⁴</span>, puis <span class="fx">I / v = 2 042 000 / 45 ≈ 45 380 mm³</span>.<br>
+  <span class="b">0,75</span><span class="fx">σ<sub>f</sub> = 2 980 000 / 45 380 ≈ 65,7 MPa</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> La flexion crée une contrainte 8 fois plus forte que la traction, alors que le décalage n'est que de 150 mm. En RdM, un décalage coûte toujours cher.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Validation du tube <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la contrainte maximale totale et le coefficient de sécurité. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Traction et flexion donnent des contraintes de <strong>même direction</strong> : sur la fibre la plus tendue, elles s'ajoutent. Coefficient de sécurité = R<sub>e</sub> / σ<sub>max</sub>.</div>
+  <p><span class="b">0,5</span><span class="fx">σ<sub>max</sub> = 7,90 + 65,7 = 73,6 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 355 / 73,6 ≈ 4,8</span>, supérieur à 4 : le tube convient.</p></div>
+</section>
+
+<h2>Partie C – Énergétique</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Puissance en régime établi <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>À vitesse constante, l'effort sur le câble vaut 70,2 kN. Calculer la puissance utile, puis la puissance électrique absorbée.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À vitesse constante, l'accélération est nulle : l'effort est plus faible qu'au démarrage. On multiplie par v, puis on divise par le rendement global.</div>
+  <p><span class="b">0,5</span><span class="fx">P<sub>u</sub> = F · v = 70 200 × 6,0 = 421 200 W</span>, soit 421 kW.<br>
+  <span class="b">0,5</span><span class="fx">η = 0,98 × 0,96 × 0,95 ≈ 0,894</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>a</sub> = 421 / 0,894 ≈ 471 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Débit et énergie par passager <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Les 40 cabines sont réparties sur la boucle de 3 000 m. Calculer l'intervalle entre deux cabines, le débit en passagers par heure, puis l'énergie électrique consommée par passager monté, en kWh.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'intervalle de temps est la distance entre cabines divisée par la vitesse. En une heure, l'énergie consommée est P × 1 h : on la divise par le nombre de passagers transportés <strong>pendant cette même heure</strong>.</div>
+  <p><span class="b">0,5</span>Distance : <span class="fx">3 000 / 40 = 75 m</span> ; intervalle : <span class="fx">75 / 6,0 = 12,5 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">3 600 / 12,5 = 288</span> cabines par heure, soit <span class="fx">288 × 10 = 2 880</span> passagers par heure.<br>
+  <span class="b">0,75</span><span class="fx">471 / 2 880 ≈ 0,164 kWh</span> par passager.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Rendement énergétique du transport <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'énergie potentielle gagnée par un passager de 75 kg sur la ligne, en kWh, et la comparer au résultat précédent.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'énergie <strong>strictement nécessaire</strong> est m · g · h : tout le reste est perte. h = L · sin α.</div>
+  <p><span class="b">0,5</span><span class="fx">h = 1 500 × 0,4226 ≈ 634 m</span> ; <span class="fx">E<sub>p</sub> = 75 × 9,81 × 634 ≈ 466 500 J</span>, soit <span class="fx">466 500 / 3 600 000 ≈ 0,130 kWh</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,130 / 0,164 ≈ 0,79</span> : 79 % de l'énergie sert vraiment à élever les passagers, car les cabines vides se compensent.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Fonctionnement en génératrice <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le matin, les cabines descendent pleines et remontent vides. Montrer que le moteur doit alors <strong>freiner</strong>. Calculer la puissance électrique récupérable à 6,0 m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On refait le bilan : l'effort de pente change de sens (il entraîne), mais les <strong>frottements s'opposent toujours</strong> au mouvement. L'énergie va du câble vers le réseau : cette fois, on <strong>multiplie</strong> par le rendement.</div>
+  <p><span class="b">0,75</span><span class="fx">F = −62 186 + 8 000 = −54 186 N</span> : effort négatif, le câble entraîne la poulie. Le moteur fonctionne en génératrice.<br>
+  <span class="b">0,75</span><span class="fx">P = 54 186 × 6,0 × 0,894 ≈ 290 650 W</span>, soit 291 kW renvoyés au réseau.</p>
+  <div class="cons"><strong>Conseil.</strong> Il faut un variateur réversible pour renvoyer cette énergie. Sinon, elle est dissipée en chaleur dans des résistances.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Faire un bilan des actions mécaniques</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFD en translation</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD en rotation</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Appliquer la loi de Coulomb</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Identifier des sollicitations</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une contrainte normale</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une contrainte de flexion</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Appliquer un critère de résistance</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Calculer une puissance absorbée</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer une énergie par service rendu</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Comparer une énergie réelle à une énergie minimale</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Analyser une récupération d'énergie</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le signe de l'effort en génératrice est exigé, ou une phrase équivalente.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

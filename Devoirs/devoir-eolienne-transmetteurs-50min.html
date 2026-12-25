@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Petite éolienne : le multiplicateur à engrenages</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Petite éolienne : le multiplicateur à engrenages</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une exploitation agricole produit son électricité avec une <strong>petite éolienne</strong>. Les pales tournent lentement, alors que la génératrice doit tourner vite pour produire du courant. Un <strong>multiplicateur à deux étages d'engrenages</strong> (contacts extérieurs) est donc placé entre l'arbre des pales (le rotor) et la génératrice.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Rotor (pales)</td><td>N<sub>r</sub> = 60 tr/min ; puissance reçue du vent et transmise à l'arbre P<sub>r</sub> = 10 kW</td></tr>
+    <tr><td>Étage 1</td><td>roue menante Z<sub>1</sub> = 100 dents (sur l'arbre du rotor) ; pignon mené Z<sub>2</sub> = 20 dents ; module 4 mm</td></tr>
+    <tr><td>Étage 2</td><td>roue menante Z<sub>3</sub> = 90 dents (sur l'arbre de Z<sub>2</sub>) ; pignon mené Z<sub>4</sub> = 18 dents (sur l'arbre de la génératrice) ; module 3 mm</td></tr>
+    <tr><td>Rendement</td><td>η = 0,97 par étage</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">r = ω<sub>s</sub> / ω<sub>e</sub></span> ; <span class="fx">d = m · Z</span> ; <span class="fx">a = m (Z<sub>1</sub> + Z<sub>2</sub>) / 2</span> ; <span class="fx">P = C · ω</span> ; <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rôle du transmetteur <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Le transmetteur est-il un réducteur ou un multiplicateur ? Pourquoi est-il nécessaire ici ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>C'est un <strong>multiplicateur</strong> : la sortie (génératrice) tourne plus vite que l'entrée (rotor).<br>
+  <span class="b">1</span>Le rotor tourne lentement avec un gros couple ; la génératrice doit tourner vite pour produire du courant à la bonne fréquence.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Rapports de transmission <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le rapport de chaque étage, puis le rapport global.</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Pour un engrenage, <span class="fx">r = ω<sub>s</sub> / ω<sub>e</sub> = Z<sub>menante</sub> / Z<sub>menée</sub></span>.<br>
+  <span class="b">1</span><span class="fx">r<sub>1</sub> = Z<sub>1</sub> / Z<sub>2</sub> = 100 / 20 = 5</span>.<br>
+  <span class="b">1</span><span class="fx">r<sub>2</sub> = Z<sub>3</sub> / Z<sub>4</sub> = 90 / 18 = 5</span>.<br>
+  <span class="b">1</span>Étages en série : <span class="fx">r = r<sub>1</sub> · r<sub>2</sub> = 5 × 5 = 25</span> (r &gt; 1 : multiplicateur).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse de la génératrice <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la fréquence de rotation de la génératrice, puis sa vitesse angulaire en rad/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N<sub>g</sub> = r · N<sub>r</sub> = 25 × 60 = 1 500 tr/min</span>.<br>
+  <span class="b">1</span><span class="fx">ω<sub>g</sub> = N<sub>g</sub> · 2π / 60 = 1 500 × 2π / 60 ≈ 157,1 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Sens de rotation <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La génératrice tourne-t-elle dans le même sens que le rotor ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Chaque contact extérieur inverse le sens de rotation. Deux contacts extérieurs : le sens est inversé deux fois, la génératrice tourne dans le <strong>même sens</strong> que le rotor.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Couple sur l'arbre du rotor <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire du rotor, puis le couple sur son arbre.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω<sub>r</sub> = N<sub>r</sub> · 2π / 60 = 60 × 2π / 60 ≈ 6,28 rad/s</span>.<br>
+  <span class="b">1,5</span>De <span class="fx">P = C · ω</span>, on tire <span class="fx">C<sub>r</sub> = P<sub>r</sub> / ω<sub>r</sub> = 10 000 / 6,28 ≈ 1 590 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rendement et puissance <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement global du multiplicateur, la puissance reçue par la génératrice et les pertes.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Étages en série : <span class="fx">η = η<sub>1</sub> · η<sub>2</sub> = 0,97 × 0,97 ≈ 0,941</span>.<br>
+  <span class="b">1</span><span class="fx">P<sub>g</sub> = η · P<sub>r</sub> = 0,941 × 10 000 ≈ 9 410 W</span>.<br>
+  <span class="b">0,5</span>Pertes : <span class="fx">P<sub>pertes</sub> = P<sub>r</sub> − P<sub>g</sub> = 10 000 − 9 410 ≈ 590 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Couple de la génératrice <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le couple sur l'arbre de la génératrice avec la relation des couples, puis vérifier avec la puissance.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">C<sub>g</sub> = η · C<sub>r</sub> / r = 0,941 × 1 590 / 25 ≈ 59,9 N·m</span>.<br>
+  <span class="b">1</span>Vérification : <span class="fx">C<sub>g</sub> = P<sub>g</sub> / ω<sub>g</sub> = 9 410 / 157,1 ≈ 59,9 N·m</span> : cohérent. Le multiplicateur divise le couple autant qu'il multiplie la vitesse (aux pertes près).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Dimensions des roues <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer les diamètres primitifs des quatre roues et l'entraxe de chaque étage. Pourquoi le premier étage a-t-il un module plus grand ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Étage 1 : <span class="fx">d<sub>1</sub> = m · Z<sub>1</sub> = 4 × 100 = 400 mm</span> ; <span class="fx">d<sub>2</sub> = m · Z<sub>2</sub> = 4 × 20 = 80 mm</span> ; <span class="fx">a<sub>1</sub> = m · (Z<sub>1</sub> + Z<sub>2</sub>) / 2 = 4 × 120 / 2 = 240 mm</span>.<br>
+  <span class="b">1</span>Étage 2 : <span class="fx">d<sub>3</sub> = m · Z<sub>3</sub> = 3 × 90 = 270 mm</span> ; <span class="fx">d<sub>4</sub> = m · Z<sub>4</sub> = 3 × 18 = 54 mm</span> ; <span class="fx">a<sub>2</sub> = m · (Z<sub>3</sub> + Z<sub>4</sub>) / 2 = 3 × 108 / 2 = 162 mm</span>.<br>
+  <span class="b">0,5</span>Le premier étage transmet le plus gros couple (1 590 N·m) : il faut des dents plus grosses.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Pertes sur une journée <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>L'éolienne fonctionne 24 h à ce régime. Quelle énergie est perdue en chaleur dans le multiplicateur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>pertes</sub> = P<sub>pertes</sub> · t = 0,59 × 24 ≈ 14 kWh</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier la fonction d'un transmetteur</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer le rapport d'un train d'engrenages</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Exploiter un rapport de transmission</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Déterminer un sens de rotation</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Relier puissance, couple et vitesse angulaire</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer des puissances et des pertes</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Calculer un couple de sortie</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Calculer les dimensions d'un engrenage</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Calculer une énergie</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

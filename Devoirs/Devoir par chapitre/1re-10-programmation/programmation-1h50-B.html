@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot logistique d'entrepôt : tri, recherche et trajets en Python</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Programmation et algorithmique</div>
+  <h1>Robot logistique d'entrepôt : tri, recherche et trajets en Python</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un entrepôt de commerce en ligne, des <strong>robots logistiques</strong> apportent les étagères aux préparateurs de commandes. Le logiciel de supervision, écrit en <strong>Python</strong>, gère le stock, choisit le robot qui va chercher une étagère et calcule ses trajets sur une grille. On étudie quelques fonctions de ce logiciel.</p>
+  <h3>Représentation des données</h3>
+  <ul>
+    <li>Le stock est une liste de couples <code>(reference, quantite)</code>, triée par référence croissante :<br><code>stock = [(1032, 4), (1187, 0), (2205, 12), (2410, 7), (3051, 1), (3990, 25), (4012, 3), (5120, 9)]</code></li>
+    <li>Les robots sont décrits par un dictionnaire <code>{nom: (x, y, batterie)}</code> :<br><code>robots = {"R1": (2, 8, 64), "R2": (10, 3, 15), "R3": (7, 7, 90), "R4": (1, 1, 48)}</code></li>
+    <li>Le sol est une grille ; un robot se déplace d'une case horizontalement ou verticalement (jamais en diagonale). Il parcourt une case en 1,5 s.</li>
+  </ul>
+</section>
+
+<h2>Partie A – Recherche dans le stock</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Accès à un couple <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Que valent <code>stock[2]</code>, <code>stock[2][1]</code> et <code>len(stock)</code> ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">(2205, 12)</span> ; <span class="fx">12</span> ; <span class="fx">8</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Recherche séquentielle <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire une fonction <code>quantite(stock, ref)</code> qui parcourt la liste et renvoie la quantité de la référence <code>ref</code>, ou <code>-1</code> si elle n'existe pas.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><code>def quantite(stock, ref):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;for r, q in stock:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if r == ref:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return q</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return -1</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Recherche dichotomique <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>On utilise maintenant la fonction ci-dessous. Donner les valeurs successives de <code>g</code>, <code>d</code> et <code>m</code> lors de l'appel <code>dicho(stock, 4012)</code>, et la valeur renvoyée.</p>
+<pre>def dicho(stock, ref):
+    g, d = 0, len(stock) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if stock[m][0] == ref:
+            return stock[m][1]
+        elif stock[m][0] &lt; ref:
+            g = m + 1
+        else:
+            d = m - 1
+    return -1</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>g = 0, d = 7 → m = 3 (2410 &lt; 4012) → g = 4 ; g = 4, d = 7 → m = 5 (3990 &lt; 4012) → g = 6 ; g = 6, d = 7 → m = 6 (4012 trouvé).<br>
+  <span class="b">0,5</span>Valeur renvoyée : <span class="fx">3</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Comparaison des recherches <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>L'entrepôt compte 50 000 références. Combien de comparaisons fait, au pire, la recherche séquentielle ? et la recherche dichotomique ? Quelle condition faut-il pour utiliser la dichotomie ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Séquentielle : 50 000 comparaisons au pire.<br>
+  <span class="b">0,5</span>Dichotomique : chaque tour divise la zone par 2, il faut le plus petit k tel que <span class="fx">2<sup>k</sup> ≥ N</span> ; <span class="fx">2<sup>15</sup> = 32 768 &lt; 50 000 ≤ 2<sup>16</sup> = 65 536</span>, donc 16 tours de boucle au pire.<br>
+  <span class="b">0,5</span>La liste doit être <strong>triée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Références en rupture <span class="niv">· écrire</span><span class="pts">1 pt</span></h3>
+  <p>Écrire une instruction qui construit la liste des références dont la quantité est nulle ou égale à 1 (à commander en urgence). Quel est le résultat ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">urgent = [r for r, q in stock if q &lt;= 1]</span> (ou une boucle avec <span class="fx">append</span>).<br>
+  <span class="b">0,5</span><span class="fx">[1187, 3051]</span>.</p></div>
+</section>
+
+<h2>Partie B – Choix du robot</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Distance sur la grille <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Le robot ne se déplace qu'en horizontal et vertical. Écrire une fonction <code>distance(x1, y1, x2, y2)</code> qui renvoie le nombre de cases à parcourir (sans obstacle). On pourra utiliser <code>abs()</code>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><code>def distance(x1, y1, x2, y2):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return abs(x2 - x1) + abs(y2 - y1)</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Distances des robots <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>L'étagère demandée est en (6, 2). Calculer la distance de chaque robot à cette étagère.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">d = |x<sub>2</sub> − x<sub>1</sub>| + |y<sub>2</sub> − y<sub>1</sub>|</span> avec l'étagère en (6, 2).<br>R1 : <span class="fx">|6 − 2| + |2 − 8| = 4 + 6 = 10</span> ; R2 : <span class="fx">|6 − 10| + |2 − 3| = 4 + 1 = 5</span> ; R3 : <span class="fx">|6 − 7| + |2 − 7| = 1 + 5 = 6</span> ; R4 : <span class="fx">|6 − 1| + |2 − 1| = 5 + 1 = 6</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Choix du robot <span class="niv">· écrire</span><span class="pts">2 pts</span></h3>
+  <p>Écrire une fonction <code>choisir(robots, x, y)</code> qui renvoie le nom du robot le plus proche parmi ceux dont la batterie est supérieure ou égale à 20 %.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><code>def choisir(robots, x, y):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;meilleur, dmin = None, None</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;for nom, (rx, ry, bat) in robots.items():</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if bat &gt;= 20:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d = distance(rx, ry, x, y)</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if dmin is None or d &lt; dmin:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;meilleur, dmin = nom, d</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return meilleur</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Robot choisi <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Quel robot est choisi pour l'étagère en (6, 2) ? En cas d'égalité, lequel est retenu avec votre fonction, et pourquoi ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>R2 est exclu (15 %). R3 et R4 sont à égalité (6 cases) : avec le test strict <span class="fx">d &lt; dmin</span>, le premier rencontré est gardé, soit <strong>R3</strong> (les dictionnaires conservent l'ordre d'insertion).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Durée du trajet <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la durée du trajet aller du robot choisi jusqu'à l'étagère.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t = d × t<sub>case</sub> = 6 × 1,5 = 9 s</span>.</p></div>
+</section>
+
+<h2>Partie C – Trajet sur la grille</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Liste des cases <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire une fonction <code>trajet(x1, y1, x2, y2)</code> qui renvoie la liste des cases traversées (départ exclu, arrivée incluse), en se déplaçant d'abord selon x, puis selon y.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><code>def trajet(x1, y1, x2, y2):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;cases = []</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;x, y = x1, y1</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;while x != x2:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = x + 1 if x2 &gt; x else x - 1</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cases.append((x, y))</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;while y != y2:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = y + 1 if y2 &gt; y else y - 1</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cases.append((x, y))</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return cases</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Trajet du robot R3 <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Donner la liste renvoyée par <code>trajet(7, 7, 6, 2)</code>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">[(6, 7), (6, 6), (6, 5), (6, 4), (6, 3), (6, 2)]</span> (6 cases, conforme à la distance).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Détection de collision <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Deux robots partent en même temps et avancent d'une case par pas. Écrire une fonction <code>collision(t1, t2)</code> qui renvoie le numéro du premier pas (à partir de 0) où ils seraient sur la même case, ou <code>-1</code> s'il n'y a pas de collision.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><code>def collision(t1, t2):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;for i in range(min(len(t1), len(t2))):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if t1[i] == t2[i]:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return i</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return -1</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Limite de la détection <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Deux robots voisins qui échangent leurs positions au même pas (l'un va de A vers B, l'autre de B vers A) ne sont pas détectés par cette fonction. Expliquer pourquoi et dire ce qu'il faudrait aussi tester.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Ils ne sont jamais sur la même case au même pas, mais se croisent entre deux pas (collision frontale). Il faut aussi tester <span class="fx">t1[i] == t2[i−1] and t2[i] == t1[i−1]</span> (échange de cases), en traitant le premier pas avec les positions de départ.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Proposer une amélioration du critère de choix du robot qui tienne compte à la fois de la distance et de la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Par exemple, choisir le robot qui minimise un score <span class="fx">distance + k × (100 − batterie)</span> (k à régler), ou exclure les robots dont la batterie ne suffit pas pour l'aller-retour jusqu'à la borne de recharge. Toute proposition argumentée est acceptée.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Manipuler une liste de tuples</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Écrire un algorithme de recherche</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Exécuter un algorithme de recherche dichotomique</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Comparer l'efficacité de deux algorithmes</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Construire une liste par filtrage</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Écrire une fonction</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Exécuter une fonction</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Écrire un algorithme de recherche de minimum avec condition</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Exécuter un algorithme à la main</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Exploiter un résultat de programme</td><td>1</td></tr>
+    <tr><td>Q11</td><td>Écrire un algorithme avec des boucles while</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Exécuter un algorithme</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Comparer deux listes</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Analyser les limites d'un algorithme</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un logiciel de supervision</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute solution Python correcte est acceptée (boucles différentes, noms de variables différents). La syntaxe (deux-points, indentation) est exigée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

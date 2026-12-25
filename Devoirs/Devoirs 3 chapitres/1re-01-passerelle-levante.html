@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Passerelle levante d'un port de plaisance</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse fonctionnelle et SysML · Statique du solide · Énergie, puissance, rendement</div>
+  <h1>Passerelle levante d'un port de plaisance</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>passerelle piétonne</strong> relie les deux quais d'un port. Quand un bateau se présente, l'agent du port la relève avec un <strong>vérin hydraulique</strong> articulé en B sur le quai et en A sous le tablier. Le tablier pivote autour de l'axe O. Des barrières et des feux arrêtent les piétons pendant la manœuvre.</p>
+  <figure>
+    <svg viewBox="0 0 600 230" role="img" aria-label="Tablier horizontal articulé en O, centre de gravité G à 4 m, vérin entre B sur le quai et A sous le tablier à 2 m de O">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <path d="M20,90 L100,90 L100,215 L20,215Z" fill="#e3e6ef" stroke="#1c2033"/><path d="M520,90 L585,90 L585,215 L520,215Z" fill="#e3e6ef" stroke="#1c2033"/>
+      <rect x="100" y="68" width="420" height="16" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <line x1="100" y1="163" x2="205" y2="84" stroke="#1d7a3a" stroke-width="7"/>
+      <g fill="#fff" stroke="#1c2033" stroke-width="2"><circle cx="100" cy="84" r="6"/><circle cx="205" cy="84" r="5"/><circle cx="100" cy="163" r="5"/></g>
+      <circle cx="310" cy="76" r="4" fill="#1c2033"/><line x1="310" y1="80" x2="310" y2="140" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/>
+      <g font-size="14" font-weight="700"><text x="82" y="80">O</text><text x="210" y="104">A</text><text x="80" y="168">B</text><text x="318" y="62">G</text><text x="318" y="136" fill="#c2410c">P</text></g>
+      <g stroke="#5b6275"><line x1="100" y1="30" x2="205" y2="30"/><line x1="100" y1="46" x2="310" y2="46"/><line x1="100" y1="24" x2="100" y2="62"/><line x1="205" y1="24" x2="205" y2="62"/><line x1="310" y1="40" x2="310" y2="50"/></g>
+      <g font-size="12" fill="#5b6275"><text x="138" y="24">2,00 m</text><text x="240" y="42">4,00 m</text><text x="56" y="132">1,50 m</text><text x="35" y="205">quai</text></g>
+    </svg>
+    <figcaption>Figure 1 – Passerelle au début du relevage (échelle non respectée).</figcaption>
+  </figure>
+  <h3>Extrait du cahier des charges</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th></tr>
+    <tr><td>1</td><td>Libérer le passage des bateaux</td></tr>
+    <tr><td>1.1</td><td>Le tablier doit atteindre un angle de 70° en 40 s au maximum</td></tr>
+    <tr><td>1.2</td><td>La pression dans le vérin ne doit pas dépasser 160 bar</td></tr>
+    <tr><td>2</td><td>Interdire l'accès des piétons pendant la manœuvre</td></tr>
+    <tr><td>3</td><td>Consommer moins de 250 kWh par an</td></tr>
+  </table>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Tablier</td><td>masse m = 1 200 kg, centre de gravité G ; g = 9,81 m/s²</td></tr>
+    <tr><td>Coordonnées (origine O, en m)</td><td>A (2,00 ; 0) ; B (0 ; −1,50) ; G (4,00 ; 0)</td></tr>
+    <tr><td>Vérin</td><td>poids négligé, diamètre du piston D = 63 mm, rendement 0,90</td></tr>
+    <tr><td>Groupe hydraulique</td><td>moteur triphasé 400 V, rendement 0,85, cos φ = 0,80 ; pompe de rendement 0,80</td></tr>
+  </table>
+  <p>Les liaisons sont parfaites et le problème est plan. Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Analyse fonctionnelle (SysML)</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Diagramme des cas d'utilisation <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Citer deux acteurs du système et le cas d'utilisation principal. Préciser à quelle question répond ce diagramme.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un acteur est <strong>extérieur</strong> au système et échange avec lui : une personne, un autre système, le réseau électrique. Le cas d'utilisation est un <strong>verbe à l'infinitif</strong> qui décrit le service rendu, jamais une solution technique.</div>
+  <p><span class="b">0,5</span>Acteurs : l'agent du port, les piétons, les bateaux (plaisanciers), le réseau électrique (deux suffisent).<br>
+  <span class="b">0,5</span>Cas principal : « permettre le passage des bateaux » (ou « relever la passerelle »). Le diagramme répond à la question : « quels services le système rend-il, et à qui ? »</p>
+  <div class="cons"><strong>Conseil.</strong> Le vérin et la pompe ne sont pas des acteurs : ils font partie du système. C'est l'erreur la plus fréquente.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Critères et niveaux <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour les exigences 1.1, 1.2 et 3, donner le critère, le niveau et l'unité.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Dans une exigence, on cherche <strong>ce qu'on mesure</strong> (critère), puis <strong>la valeur à respecter</strong> (niveau) avec son sens (maximum, minimum) et son unité.</div>
+  <p><span class="b">0,5</span>1.1 : angle de relevage 70° ; durée ≤ 40 s (deux critères).<br>
+  <span class="b">0,5</span>1.2 : pression dans le vérin ≤ 160 bar.<br>
+  <span class="b">0,5</span>3 : énergie consommée par an ≤ 250 kWh.</p>
+  <div class="cons"><strong>Conseil.</strong> Une exigence comme la n° 2 n'a pas de niveau chiffré : elle est qualitative. On la vérifie par un essai (« les barrières sont-elles fermées avant le mouvement ? »).</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Relations entre blocs et exigences <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Compléter avec «satisfy», «verify» ou «deriveReqt» : a) le vérin … l'exigence 1.1 ; b) l'essai chronométré de relevage … l'exigence 1.1 ; c) l'exigence 1.2 … de l'exigence 1. Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On regarde <strong>la nature de l'élément</strong> placé au départ de la flèche : un composant «satisfy», un essai «verify», une autre exigence «deriveReqt» (elle est déduite) ou contenance.</div>
+  <p><span class="b">0,5</span>a) «satisfy» : le vérin est le bloc qui réalise l'exigence.<br>
+  <span class="b">0,5</span>b) «verify» : l'essai contrôle que l'exigence est tenue.<br>
+  <span class="b">0,5</span>c) «deriveReqt» : la limite de pression découle du besoin de soulever le tablier avec la technologie choisie.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Flux du diagramme de blocs internes <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Dans le diagramme de blocs internes, l'énergie traverse : moteur → pompe → vérin → tablier. Pour chacune des trois liaisons, donner la forme d'énergie et les deux grandeurs dont le produit donne la puissance.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Toute puissance est le produit d'une grandeur <strong>effort</strong> par une grandeur <strong>flux</strong>. On identifie d'abord la forme d'énergie, puis on retrouve le couple de grandeurs du cours.</div>
+  <p><span class="b">0,5</span>Moteur → pompe : mécanique de rotation, <span class="fx">P = C · ω</span>.<br>
+  <span class="b">0,5</span>Pompe → vérin : hydraulique, <span class="fx">P = p · q<sub>v</sub></span>.<br>
+  <span class="b">0,5</span>Vérin → tablier : mécanique de translation, <span class="fx">P = F · v</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Contrôlez toujours les unités : Pa × m³/s donne bien des watts, car 1 Pa = 1 N/m².</div></div>
+</section>
+
+<h2>Partie B – Statique : le vérin est-il assez puissant ?</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Isolement et bilan <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>On isole le tablier, à l'horizontale, au tout début du relevage (il ne touche plus le quai de droite). Faire le bilan des actions mécaniques extérieures : point, direction, norme (connue ou non). Calculer le poids.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 1) On trace une frontière autour du tablier seul. 2) On cherche les actions <strong>à distance</strong> (le poids). 3) On fait le tour de la frontière et on note une action à <strong>chaque contact</strong> coupé (en O et en A).</div>
+  <p><span class="b">0,5</span>Poids en G, vertical vers le bas : <span class="fx">P = m · g = 1 200 × 9,81 = 11 772 N</span>.<br>
+  <span class="b">0,5</span>Action du vérin en A, notée F : norme inconnue.<br>
+  <span class="b">0,5</span>Action du quai en O (liaison pivot) : deux inconnues X<sub>O</sub> et Y<sub>O</sub>. Soit 3 inconnues pour 3 équations : le problème est soluble.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Direction de l'action du vérin <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Justifier que l'action du vérin est portée par la droite (AB), puis calculer le cosinus et le sinus de l'angle β qu'elle fait avec l'horizontale.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un solide soumis à <strong>deux actions seulement</strong> est en équilibre si elles sont opposées et portées par la droite qui joint les points d'application. On obtient l'angle avec les coordonnées du vecteur BA.</div>
+  <p><span class="b">0,5</span>Le vérin, de poids négligé, n'est sollicité qu'en A et en B : les deux actions sont portées par (AB).<br>
+  <span class="b">0,5</span>BA a pour composantes (2,00 ; 1,50), donc <span class="fx">BA = √(2,00² + 1,50²) = 2,50 m</span>.<br>
+  <span class="b">0,5</span><span class="fx">cos β = 2,00 / 2,50 = 0,80</span> et <span class="fx">sin β = 1,50 / 2,50 = 0,60</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Inutile de calculer l'angle (36,9°) : garder cos β et sin β évite les arrondis.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Effort du vérin <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Appliquer l'équation des moments en O pour calculer la norme F de l'action du vérin sur le tablier.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On choisit le point où passent <strong>le plus d'inconnues</strong> : ici O, car X<sub>O</sub> et Y<sub>O</sub> y ont un moment nul. Il ne reste que F. On écrit ensuite <span class="fx">M<sub>O</sub> = x · F<sub>y</sub> − y · F<sub>x</sub></span> pour chaque force, en comptant positif le sens trigonométrique.</div>
+  <p><span class="b">0,5</span>Moment du poids : <span class="fx">M<sub>O</sub>(P) = −P × OG = −11 772 × 4,00 = −47 088 N·m</span>.<br>
+  <span class="b">1</span>Force F en A (2,00 ; 0) : seule la composante verticale F · sin β compte, car y<sub>A</sub> = 0 : <span class="fx">M<sub>O</sub>(F) = x<sub>A</sub> · F · sin β = 2,00 × 0,60 × F = 1,20 · F</span>.<br>
+  <span class="b">0,5</span>Équilibre : <span class="fx">1,20 · F − 47 088 = 0</span>, donc <span class="fx">F = P · OG / (x<sub>A</sub> · sin β)</span>.<br>
+  <span class="b">0,5</span><span class="fx">F = 47 088 / 1,20 = 39 240 N</span>, soit environ 39,2 kN.</p>
+  <div class="cons"><strong>Conseil.</strong> Vérifiez l'ordre de grandeur : le vérin pousse plus près de O que le poids et en biais. Son effort doit donc être nettement plus grand que le poids (ici 3,3 fois).</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Action dans l'articulation O <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer X<sub>O</sub> et Y<sub>O</sub>, puis la norme de l'action en O. Commenter le signe de Y<sub>O</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On projette la résultante nulle sur x puis sur y. On laisse les inconnues avec un signe +, et c'est <strong>le résultat</strong> qui donne le sens réel.</div>
+  <p><span class="b">0,5</span>Sur x : <span class="fx">X<sub>O</sub> + F · cos β = 0</span>, donc <span class="fx">X<sub>O</sub> = −39 240 × 0,80 = −31 392 N</span>.<br>
+  <span class="b">0,5</span>Sur y : <span class="fx">Y<sub>O</sub> + F · sin β − P = 0</span>, donc <span class="fx">Y<sub>O</sub> = 11 772 − 39 240 × 0,60 = −11 772 N</span>.<br>
+  <span class="b">0,5</span>Norme : <span class="fx">R<sub>O</sub> = √(31 392² + 11 772²) ≈ 33 527 N</span>.<br>
+  <span class="b">0,5</span>Y<sub>O</sub> est négatif : le quai <strong>retient</strong> le tablier vers le bas. Sans l'articulation, l'arrière du tablier se soulèverait.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Pression dans le vérin <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la pression nécessaire et conclure sur l'exigence 1.2. On prendra F = 39,2 kN.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">p = F / S</span> donne des pascals <strong>si F est en N et S en m²</strong>. On convertit donc D en mètres avant de calculer S, puis 1 bar = 10<sup>5</sup> Pa.</div>
+  <p><span class="b">0,5</span><span class="fx">S = π · D² / 4 = π × 0,063² / 4 ≈ 0,003117 m²</span>, puis <span class="fx">p = F / S = 39 200 / 0,003117 ≈ 12 576 000 Pa</span>, soit environ 126 bar.<br>
+  <span class="b">0,5</span>126 bar ≤ 160 bar : l'exigence 1.2 est satisfaite, avec une marge de <span class="fx">(160 − 126) / 160 ≈ 0,21</span>, soit 21 %.</p>
+  <div class="cons"><strong>Conseil.</strong> Une conclusion complète contient la valeur calculée, la valeur exigée, la comparaison et une phrase.</div></div>
+</section>
+
+<h2>Partie C – Énergie et rendement</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Énergie à fournir au tablier <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le tablier est relevé de 0 à 70°. Calculer la hauteur dont monte G, puis l'énergie potentielle acquise.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> G décrit un arc de cercle de rayon OG = 4,00 m. Sa hauteur est le <strong>côté opposé</strong> à l'angle : h = OG · sin 70°. L'énergie potentielle ne dépend que de h, pas du chemin suivi.</div>
+  <p><span class="b">0,75</span><span class="fx">h = OG · sin 70° = 4,00 × 0,940 = 3,76 m</span>.<br>
+  <span class="b">0,75</span><span class="fx">E<sub>p</sub> = m · g · h = 1 200 × 9,81 × 3,76 ≈ 44 263 J</span>, soit 44,3 kJ.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Puissance absorbée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le relevage dure 40 s. Calculer la puissance utile moyenne, le rendement global, puis la puissance électrique absorbée. (Si besoin : E<sub>p</sub> = 44,3 kJ.)</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On remonte la chaîne <strong>de la sortie vers l'entrée</strong>. En remontant, la puissance augmente : on <strong>divise</strong> par le rendement.</div>
+  <p><span class="b">0,5</span><span class="fx">P<sub>u</sub> = E<sub>p</sub> / t = 44 300 / 40 ≈ 1 108 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">η = η<sub>moteur</sub> · η<sub>pompe</sub> · η<sub>vérin</sub> = 0,85 × 0,80 × 0,90 = 0,612</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>a</sub> = P<sub>u</sub> / η = 1 108 / 0,612 ≈ 1 810 W</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Test rapide : la puissance absorbée doit être plus grande que la puissance utile. Si vous trouvez 678 W, vous avez multiplié au lieu de diviser.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Courant de ligne <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'intensité du courant de ligne absorbé par le moteur triphasé. (Si besoin : P<sub>a</sub> = 1 810 W.)</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On part de la formule de la puissance en triphasé et on <strong>isole l'inconnue avant</strong> de remplacer par les valeurs.</div>
+  <p><span class="b">0,75</span><span class="fx">P<sub>a</sub> = √3 · U · I · cos φ</span>, donc <span class="fx">I = P<sub>a</sub> / (√3 · U · cos φ)</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = 1 810 / (√3 × 400 × 0,80) ≈ 3,27 A</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> 400 V est la tension <strong>entre phases</strong> : c'est elle qui s'utilise avec √3.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Consommation annuelle <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>La passerelle est relevée 25 fois par jour, 365 jours par an. Calculer l'énergie électrique annuelle et conclure sur l'exigence 3.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule l'énergie d'<strong>un</strong> relevage, on multiplie par le nombre de relevages, puis on convertit : 1 kWh = 3 600 000 J.</div>
+  <p><span class="b">0,5</span>Un relevage : <span class="fx">E = P<sub>a</sub> · t = 1 810 × 40 = 72 400 J</span>. Sur l'année : <span class="fx">72 400 × 25 × 365 ≈ 660 650 000 J</span>, soit <span class="fx">660 650 000 / 3 600 000 ≈ 184 kWh</span>.<br>
+  <span class="b">0,5</span>184 kWh ≤ 250 kWh : l'exigence 3 est satisfaite (sans compter les feux et les barrières, qui consomment aussi).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Lire et compléter un diagramme SysML</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Exploiter un diagramme d'exigences</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Maîtriser les relations SysML</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Caractériser les flux d'énergie</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Isoler un solide et faire le bilan des actions</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Exploiter un solide soumis à deux actions</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Appliquer le théorème du moment statique</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Appliquer le théorème de la résultante statique</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Valider une exigence</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Calculer une énergie potentielle</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Utiliser le rendement d'une chaîne</td><td>2</td></tr>
+    <tr><td>Q12</td><td>Calculer une puissance en triphasé</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Calculer une énergie en kWh et conclure</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois. Retirer 0,25 point par résultat sans unité, dans la limite de 1 point.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

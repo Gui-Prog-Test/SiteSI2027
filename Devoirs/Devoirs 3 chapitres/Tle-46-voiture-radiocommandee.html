@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Voiture radiocommandée de compétition</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Machines électriques et convertisseurs · Modélisation multiphysique · Modulation et démodulation</div>
+  <h1>Voiture radiocommandée de compétition</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Des élèves préparent une <strong>voiture radiocommandée</strong> au 1/10 pour une course. Le moteur est petit mais très puissant : il faut limiter le courant et surveiller sa température. La liaison radio doit rester fiable, même avec dix voitures sur la piste.</p>
+  <figure>
+    <svg viewBox="0 0 640 190" role="img" aria-label="Chaîne : télécommande, récepteur, variateur, moteur, réducteur, roues, avec batterie">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="256" y="50" width="84" height="46" rx="5"/><rect x="370" y="50" width="76" height="46" rx="5"/><rect x="476" y="50" width="76" height="46" rx="5"/></g><g fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"><rect x="10" y="50" width="96" height="46" rx="5"/><rect x="146" y="50" width="80" height="46" rx="5"/></g><rect x="256" y="132" width="84" height="40" rx="5" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><circle cx="604" cy="73" r="25" fill="#e3e6ef" stroke="#1c2033" stroke-width="3"/>
+      <g stroke="#1c2033" stroke-width="1.8"><line x1="106" y1="73" x2="145" y2="73" stroke-dasharray="5 4" marker-end="url(#f)"/><line x1="226" y1="73" x2="255" y2="73" marker-end="url(#f)"/><line x1="340" y1="73" x2="369" y2="73" marker-end="url(#f)"/><line x1="446" y1="73" x2="475" y2="73" marker-end="url(#f)"/><line x1="552" y1="73" x2="578" y2="73" marker-end="url(#f)"/><line x1="298" y1="132" x2="298" y2="98" marker-end="url(#f)"/></g>
+      <g font-size="13" text-anchor="middle"><text x="58" y="78">Télécommande</text><text x="186" y="78">Récepteur</text><text x="298" y="78">Hacheur</text><text x="408" y="78">Moteur</text><text x="514" y="70">Réducteur</text><text x="514" y="87" font-size="12">1/10</text><text x="604" y="78">roue</text><text x="298" y="157">Batterie 7,4 V</text><text x="126" y="40" font-size="12" fill="#5b6275">2,4 GHz</text></g>
+    </svg>
+    <figcaption>Figure 1 – De la télécommande aux roues.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Moteur à courant continu</td><td>batterie 7,4 V ; R = 0,10 Ω ; K = 0,0035 V·s/rad (= N·m/A) ; courant à vide I<sub>0</sub> = 2,0 A</td></tr>
+    <tr><td>Voiture</td><td>1,6 kg ; roues de rayon 33 mm ; réducteur 1/10 ; inertie du moteur négligée devant celle de la voiture</td></tr>
+    <tr><td>Thermique du moteur</td><td>R<sub>th</sub> = 4,0 K/W ; C = 60 J/K ; air à 20 °C ; limite 100 °C</td></tr>
+    <tr><td>Radio moderne</td><td>bande 2 400 à 2 483,5 MHz ; FSK ; Δf = 160 kHz ; 250 kbit/s ; canaux de 1 MHz ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+    <tr><td>Ancienne radio</td><td>27 MHz ; modulation d'amplitude ; signal modulant jusqu'à 2,0 kHz</td></tr>
+  </table>
+  <p>Les parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Le moteur</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Vitesse à vide <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Dessiner le modèle électrique équivalent du moteur. Calculer sa force électromotrice à vide sous 7,4 V, puis sa vitesse en tr/min.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Modèle : résistance R en série avec une f.é.m. E. Loi des mailles : <span class="fx">U = E + R·I</span>. Même à vide, un petit courant I<sub>0</sub> vainc les frottements.</div>
+  <p><span class="b">0,5</span>Schéma : source U, résistance R, f.é.m. E, courant I.<br>
+  <span class="b">0,75</span><span class="fx">E = 7,4 − 0,10 × 2,0 = 7,2 V</span>.<br>
+  <span class="b">0,75</span>ω = E / K : <span class="fx">7,2 / 0,0035 ≈ 2 057 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">2 057 × 60 / (2 × π) ≈ 19 640 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Point de fonctionnement <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>En course, le moteur prend 15 A sous 7,4 V. Calculer sa vitesse, son couple utile C = K·(I − I<sub>0</sub>), sa puissance utile et son rendement. Calculer les pertes par effet Joule.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le courant I<sub>0</sub> est utilisé par les frottements : seul (I − I<sub>0</sub>) donne du couple <strong>utile</strong>. Rendement = puissance utile / puissance absorbée.</div>
+  <p><span class="b">0,75</span><span class="fx">E = 7,4 − 0,10 × 15 = 5,9 V</span> ; <span class="fx">ω = 5,9 / 0,0035 ≈ 1 686 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">C = 0,0035 × (15 − 2,0) = 0,0455 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>u</sub> = 0,0455 × 1 686 ≈ 76,7 W</span>.<br>
+  <span class="b">0,75</span>Absorbée : <span class="fx">7,4 × 15 = 111 W</span> ; <span class="fx">η = 76,7 / 111 ≈ 0,691</span>.<br>
+  <span class="b">0,5</span>Joule : <span class="fx">0,10 × 15² = 22,5 W</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Contrôle : 111 − 22,5 − E·I<sub>0</sub> = 111 − 22,5 − 11,8 = 76,7 W. Le bilan est juste.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Démarrage limité <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le courant au démarrage si on branche directement 7,4 V. On veut le limiter à 30 A : calculer le rapport cyclique de départ. Comment doit-il évoluer ensuite ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À l'arrêt, ω = 0 donc <strong>E = 0</strong> : seule la petite résistance R limite le courant.</div>
+  <p><span class="b">0,5</span><span class="fx">7,4 / 0,10 = 74 A</span> : dangereux pour le moteur, le variateur et la batterie.<br>
+  <span class="b">0,75</span><span class="fx">U = 0,10 × 30 = 3,0 V</span> ; <span class="fx">α = 3,0 / 7,4 ≈ 0,405</span>.<br>
+  <span class="b">0,75</span>Quand la vitesse monte, E augmente : le hacheur augmente α petit à petit pour garder 30 A, jusqu'à α = 1.</p></div>
+</section>
+
+<h2>Partie B – Modèle multiphysique</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Inertie et constante de temps <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'inertie équivalente de la voiture ramenée sur l'arbre du moteur. La constante de temps du démarrage est τ = R·J / K² : la calculer. Au bout de combien de temps la voiture atteint-elle 95 % de sa vitesse ? Quel phénomène rend ce résultat optimiste ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On écrit l'<strong>égalité des énergies cinétiques</strong> : ½·J·ω² = ½·m·v², avec v = r·ω/10. Donc <span class="fx">J = m·r² / 10²</span>.</div>
+  <p><span class="b">1</span><span class="fx">J = 1,6 × 0,033² / 10² ≈ 1,74 × 10<sup>−5</sup> kg·m²</span>.<br>
+  <span class="b">0,75</span><span class="fx">τ = 0,10 × 1,74 × 10<sup>−5</sup> / 0,0035² ≈ 0,142 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">3 × 0,142 ≈ 0,426 s</span>.<br>
+  <span class="b">0,75</span>Les roues patineraient : l'effort au sol est limité par l'adhérence. De plus, le courant est limité à 30 A.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Température du moteur <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Le moteur perd en tout 34,3 W (Joule et frottements). Calculer sa température finale et sa constante de temps thermique. Au bout de combien de temps atteint-il 100 °C ? Une manche dure 5 min : conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">ΔT<sub>final</sub> = R<sub>th</sub>·P</span>, <span class="fx">τ = R<sub>th</sub>·C</span>. Pour trouver le temps : <span class="fx">t = −τ·ln(1 − ΔT/ΔT<sub>final</sub>)</span>, avec ΔT = 100 − 20 = 80 K.</div>
+  <p><span class="b">0,75</span><span class="fx">20 + 4,0 × 34,3 ≈ 157 °C</span> : trop chaud.<br>
+  <span class="b">0,5</span><span class="fx">τ = 4,0 × 60 = 240 s</span>.<br>
+  <span class="b">1</span><span class="fx">t = −240 × ln(1 − 80 / 137,2) ≈ 210 s</span>, soit 3 min 30 s.<br>
+  <span class="b">0,75</span>Le moteur ne tient pas 5 min à fond. On ajoute un radiateur et un petit ventilateur, ce qui baisse R<sub>th</sub>. En vrai, le pilote relâche aussi dans les virages.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Schéma Simscape <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Classer ces composants par domaine : résistance, convertisseur électromécanique, inertie, réducteur, roue et axe, masse, masse thermique. Lesquels relient deux domaines ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un composant qui relie deux domaines a des <strong>bornes de natures différentes</strong> : par exemple électriques d'un côté et de rotation de l'autre.</div>
+  <p><span class="b">0,75</span>Électrique : résistance ; rotation : inertie, réducteur ; translation : masse ; thermique : masse thermique.<br>
+  <span class="b">0,75</span>Relient deux domaines : le convertisseur électromécanique (électrique–rotation) et la roue et axe (rotation–translation). Une résistance avec port thermique relierait aussi électrique et thermique.</p></div>
+</section>
+
+<h2>Partie C – Liaison radio</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Radio à 2,4 GHz <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la bande occupée par la FSK, puis le nombre de canaux. Les voitures changent de canal 100 fois par seconde, dans un ordre propre à chacune : quel est l'intérêt ? Calculer la longueur de l'antenne quart d'onde.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Débit D : <span class="fx">f<sub>max</sub> = D / 2</span>. Carson : <span class="fx">B = 2·(Δf + f<sub>max</sub>)</span>. Une bande plus étroite que le canal évite de gêner les voisins.</div>
+  <p><span class="b">0,75</span><span class="fx">250 / 2 = 125 kHz</span> ; <span class="fx">B = 2 × (160 + 125) = 570 kHz</span>, inférieur à 1 MHz.<br>
+  <span class="b">0,5</span><span class="fx">(2 483,5 − 2 400) / 1 = 83,5</span> : 83 canaux.<br>
+  <span class="b">0,75</span>Si un canal est brouillé (Wi-Fi, autre voiture), un seul message est perdu, soit 10 ms. Les suivants passent ailleurs.<br>
+  <span class="b">0,5</span><span class="fx">3,0 × 10<sup>8</sup> / (4 × 2 440 × 10<sup>6</sup>) ≈ 0,0307 m</span>, soit 3 cm.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Ancienne radio à 27 MHz <span class="niv">· choisir</span><span class="pts">2,5 pts</span></h3>
+  <p>Le signal AM varie entre 1,0 et 4,0 V : calculer le taux de modulation. Choisir le couple du détecteur d'enveloppe parmi : (1 kΩ ; 10 pF), (10 kΩ ; 1 nF), (1 MΩ ; 10 nF). Calculer la longueur de l'antenne quart d'onde et comparer à celle de 2,4 GHz.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">m = (S<sub>max</sub> − S<sub>min</sub>) / (S<sub>max</sub> + S<sub>min</sub>)</span>. Puis on compare chaque produit R·C aux deux bornes : <strong>T<sub>p</sub> ≪ R·C ≪ T<sub>m</sub></strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">m = (4,0 − 1,0) / (4,0 + 1,0) = 0,60</span>.<br>
+  <span class="b">0,5</span><span class="fx">1 / (27 × 10<sup>6</sup>) ≈ 3,70 × 10<sup>−8</sup> s</span>, soit 37 ns ; <span class="fx">1 / 2 000 = 0,0005 s</span>, soit 500 µs.<br>
+  <span class="b">0,75</span>Produits : 10 ns (trop court), 10 µs (convient), 10 ms (trop long). On choisit 10 kΩ et 1 nF.<br>
+  <span class="b">0,75</span><span class="fx">3,0 × 10<sup>8</sup> / (4 × 27 × 10<sup>6</sup>) ≈ 2,78 m</span> : il fallait un long fil. À 2,4 GHz, l'antenne tient dans la carrosserie.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer la loi des mailles à un moteur</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Établir un bilan de puissance</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Limiter un courant de démarrage</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer une inertie équivalente</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Exploiter un modèle thermique du premier ordre</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Associer composants et domaines</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une bande et un nombre de canaux</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Dimensionner un détecteur d'enveloppe</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

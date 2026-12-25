@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Lève-personne : dimensionner le vérin du bras</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Statique du solide</div>
+  <h1>Lève-personne : dimensionner le vérin du bras</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>lève-personne</strong> permet à un soignant de transférer un patient du lit au fauteuil. Le patient est suspendu à une sangle accrochée en A à l'extrémité d'un <strong>bras</strong> articulé en O sur le mât (liaison pivot). Le bras est levé par un <strong>vérin électrique</strong> BC, articulé en B sur le bras et en C sur le mât. On étudie la position où le bras est horizontal.</p>
+  <figure>
+    <svg viewBox="0 0 460 300" role="img" aria-label="Lève-personne : mât vertical, bras horizontal OA articulé en O, vérin BC, charge en A">
+      <defs><marker id="fq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="70" y="110" width="20" height="160" fill="#e3e6ef" stroke="#1c2033" stroke-width="1.5"/>
+      <rect x="30" y="270" width="260" height="12" fill="#e3e6ef" stroke="#1c2033" stroke-width="1.5"/>
+      <line x1="80" y1="120" x2="320" y2="120" stroke="#2f6fdf" stroke-width="9" stroke-linecap="round"/>
+      <line x1="100" y1="240" x2="160" y2="120" stroke="#1d7a3a" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="80" cy="120" r="6" fill="#fff" stroke="#1c2033" stroke-width="2"/><circle cx="160" cy="120" r="5" fill="#fff" stroke="#1c2033" stroke-width="2"/><circle cx="100" cy="240" r="5" fill="#fff" stroke="#1c2033" stroke-width="2"/><circle cx="320" cy="120" r="5" fill="#1c2033"/>
+      <text x="70" y="104" font-size="14" font-weight="700" text-anchor="end">O</text><text x="166" y="108" font-size="14" font-weight="700">B</text><text x="110" y="256" font-size="14" font-weight="700">C</text><text x="328" y="110" font-size="14" font-weight="700">A</text>
+      <line x1="320" y1="126" x2="320" y2="200" stroke="#c2410c" stroke-width="2.4" marker-end="url(#fq)"/><text x="328" y="186" font-size="13" fill="#c2410c">F<tspan font-size="10" dy="3">A</tspan></text>
+      <line x1="80" y1="70" x2="320" y2="70" stroke="#5b6275" stroke-width="1"/><line x1="80" y1="64" x2="80" y2="76" stroke="#5b6275"/><line x1="160" y1="64" x2="160" y2="76" stroke="#5b6275"/><line x1="320" y1="64" x2="320" y2="76" stroke="#5b6275"/>
+      <text x="120" y="62" font-size="12" text-anchor="middle" fill="#5b6275">0,40 m</text><text x="240" y="62" font-size="12" text-anchor="middle" fill="#5b6275">0,80 m</text>
+      <text x="200" y="200" font-size="12" fill="#1d7a3a">vérin</text>
+      <line x1="380" y1="270" x2="430" y2="270" stroke="#1c2033" stroke-width="1.4" marker-end="url(#fq)"/><text x="434" y="274" font-size="12">x</text>
+      <line x1="380" y1="270" x2="380" y2="222" stroke="#1c2033" stroke-width="1.4" marker-end="url(#fq)"/><text x="370" y="222" font-size="12">y</text>
+    </svg>
+    <figcaption>Figure 1 – Bras OA horizontal, vérin BC (schéma plan).</figcaption>
+  </figure>
+  <h3>Données et hypothèses</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Coordonnées (origine O, en m)</td><td>O (0 ; 0) ; B (0,40 ; 0) ; A (1,20 ; 0) ; C (0,10 ; −0,60)</td></tr>
+    <tr><td>Action de la sangle en A</td><td>verticale vers le bas, F<sub>A</sub> = 1 000 N (patient de 100 kg environ)</td></tr>
+    <tr><td>Vérin</td><td>poids négligé ; liaisons pivots parfaites en B et C ; diamètre du piston équivalent 40 mm ; effort maximal 5 000 N ; pression maximale admissible 100 bar</td></tr>
+    <tr><td>Bras</td><td>poids négligé devant les autres actions</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Isoler le vérin <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>On isole le vérin BC. Combien d'actions mécaniques extérieures subit-il ? En déduire la direction de l'action du vérin sur le bras en B. Calculer l'angle de cette direction avec l'horizontale.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Deux actions (en B et en C) : d'après le PFS, elles sont <strong>opposées</strong>, de même norme et portées par la droite <strong>(BC)</strong>.<br>
+  <span class="b">1</span>Vecteur <span class="fx">CB = (x<sub>B</sub> − x<sub>C</sub> ; y<sub>B</sub> − y<sub>C</sub>) = (0,30 ; 0,60)</span> : <span class="fx">tan α = 0,60 / 0,30 = 2</span>, soit <span class="fx">α ≈ 63,4°</span> avec l'horizontale.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Isoler le bras <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>On isole le bras OA. Faire le bilan des actions mécaniques extérieures. Combien d'inconnues scalaires le problème comporte-t-il ? Est-il soluble avec le PFS dans le plan ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Action de la sangle en A (connue : 1 000 N vers le bas) ; action du vérin en B (direction BC connue, norme F inconnue) ; action du mât en O (liaison pivot : X<sub>O</sub> et Y<sub>O</sub> inconnues).<br>
+  <span class="b">0,5</span>Trois inconnues pour trois équations (deux de résultante, une de moment) : le problème est soluble.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Effort du vérin <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>L'action du vérin en B s'écrit <span class="fx">F·(cos α ; sin α)</span> avec cos α ≈ 0,447 et sin α ≈ 0,894. Écrire l'équation des moments en O, établir l'expression littérale de F, puis calculer F.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">M<sub>O</sub>(vérin) = x<sub>B</sub> · F · sin α = 0,40 × 0,894 · F</span> ; <span class="fx">M<sub>O</sub>(sangle) = x<sub>A</sub> · (−F<sub>A</sub>) = 1,20 × (−1 000) = −1 200 N·m</span>.<br>
+  <span class="b">1</span>Somme nulle : <span class="fx">x<sub>B</sub> · F · sin α − x<sub>A</sub> · F<sub>A</sub> = 0</span>, donc <span class="fx">F = x<sub>A</sub> · F<sub>A</sub> / (x<sub>B</sub> · sin α)</span>.<br>
+  <span class="b">1</span><span class="fx">F = 1 200 / (0,40 × 0,894) ≈ 3 354 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Action en O <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Écrire les équations de la résultante et calculer X<sub>O</sub>, Y<sub>O</sub> et la norme de l'action en O.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Sur x : <span class="fx">X<sub>O</sub> + F · cos α = 0</span> → <span class="fx">X<sub>O</sub> = −F · cos α = −3 354 × 0,447 ≈ −1 500 N</span>.<br>
+  <span class="b">1</span>Sur y : <span class="fx">Y<sub>O</sub> + F · sin α − F<sub>A</sub> = 0</span> → <span class="fx">Y<sub>O</sub> = F<sub>A</sub> − F · sin α = 1 000 − 3 000 = −2 000 N</span>.<br>
+  <span class="b">1</span><span class="fx">‖O‖ = √(X<sub>O</sub>² + Y<sub>O</sub>²) = √(1 500² + 2 000²) = 2 500 N</span>. L'articulation O supporte 2,5 fois le poids du patient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Pression dans le vérin <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la section du piston, puis la pression nécessaire. La pression admissible est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">S = π · (D/2)² = π × 0,020² ≈ 1,257 × 10<sup>−3</sup> m²</span>.<br>
+  <span class="b">1</span><span class="fx">p = F / S = 3 354 / 1,257 × 10<sup>−3</sup> ≈ 2,67 × 10<sup>6</sup> Pa ≈ 26,7 bar</span>.<br>
+  <span class="b">0,5</span>26,7 bar ≤ 100 bar : respecté.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Torseur de l'action de la sangle <span class="niv">· modéliser</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire le torseur de l'action de la sangle sur le bras au point A, puis au point O.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>En A : résultante <span class="fx">R = (0 ; −1 000 ; 0) N</span>, moment nul (glisseur).<br>
+  <span class="b">1,5</span>En O : même résultante ; moment <span class="fx">M<sub>O</sub> = M<sub>A</sub> + OA ∧ R</span>, soit <span class="fx">M<sub>Oz</sub> = x<sub>A</sub> · R<sub>y</sub> = 1,20 × (−1 000) = −1 200 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Charge maximale <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le vérin peut fournir au plus 5 000 N. Calculer la charge maximale que le lève-personne peut soulever dans cette position, en newtons puis en kilogrammes.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Les efforts sont proportionnels à F<sub>A</sub> : <span class="fx">F<sub>A,max</sub> = F<sub>A</sub> · F<sub>max</sub> / F = 1 000 × 5 000 / 3 354 ≈ 1 491 N</span>.<br>
+  <span class="b">1</span><span class="fx">m = F<sub>A,max</sub> / g = 1 491 / 9,81 ≈ 152 kg</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Modifier la géométrie <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le concepteur envisage de déplacer le point B à 0,50 m de O (C inchangé). L'effort dans le vérin augmente-t-il ou diminue-t-il ? Justifier par un calcul. Quel inconvénient cela peut-il avoir ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">CB' = (0,40 ; 0,60)</span> : <span class="fx">sin α' = 0,60 / √(0,40² + 0,60²) ≈ 0,832</span>. Même formule : <span class="fx">F' = x<sub>A</sub> · F<sub>A</sub> / (x<sub>B'</sub> · sin α') = 1 200 / (0,50 × 0,832) ≈ 2 884 N</span> : l'effort <strong>diminue</strong> (bras de levier plus grand).<br>
+  <span class="b">1</span>Inconvénient : pour un même angle de levée du bras, la course du vérin doit être plus longue (vérin plus long et plus lent), et l'encombrement augmente.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter le cas d'un solide soumis à deux actions</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Faire le bilan des actions mécaniques</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Écrire et résoudre l'équation des moments</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Résoudre les équations de la résultante</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Relier force, pression et surface</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Écrire un torseur et le déplacer</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter la proportionnalité d'un problème de statique</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Analyser l'influence d'un paramètre géométrique</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> On accepte toute convention de signe cohérente. Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Analyse d'une trame capturée sur le réseau</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>Analyse d'une trame capturée sur le réseau</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un technicien vérifie le fonctionnement d'un <strong>thermostat connecté</strong>. Avec un logiciel de capture, il enregistre une trame Ethernet envoyée par le thermostat. Voici ses 38 premiers octets, en hexadécimal :</p>
+  <pre>00 1A 2B 3C 4D 5E  B8 27 EB 12 34 56  08 00
+45 00 00 3C 1C 46 40 00 40 06 B1 E6
+C0 A8 01 0A  C0 A8 01 FE
+C3 50 01 BB</pre>
+  <h3>Aide à la lecture</h3>
+  <table>
+    <tr><th>Octets (numérotés à partir de 0)</th><th>Contenu</th></tr>
+    <tr><td>0 à 5 / 6 à 11</td><td>adresse MAC destination / adresse MAC source</td></tr>
+    <tr><td>12 et 13</td><td>type : 0800 IPv4 ; 0806 ARP ; 86DD IPv6</td></tr>
+    <tr><td>14</td><td>version (chiffre de gauche) et longueur de l'en-tête IP en mots de 4 octets (chiffre de droite)</td></tr>
+    <tr><td>16 et 17</td><td>longueur totale du paquet IP, en octets</td></tr>
+    <tr><td>22 / 23</td><td>TTL / protocole : 06 TCP ; 11 UDP ; 01 ICMP</td></tr>
+    <tr><td>26 à 29 / 30 à 33</td><td>adresse IP source / adresse IP destination</td></tr>
+    <tr><td>34 et 35 / 36 et 37</td><td>port source / port destination (en-tête TCP)</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Adresses MAC <span class="niv">· lire</span><span class="pts">2 pts</span></h3>
+  <p>Écrire les adresses MAC de destination et de source, au format habituel avec des « : ».</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Les octets 0 à 5 forment la MAC de destination, les octets 6 à 11 la MAC source.<br>
+  <span class="b">1</span>Destination : 00:1A:2B:3C:4D:5E.<br>
+  <span class="b">1</span>Source (le thermostat) : B8:27:EB:12:34:56.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Type de trame <span class="niv">· lire</span><span class="pts">2 pts</span></h3>
+  <p>Quel protocole la trame transporte-t-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Les octets 12 et 13 valent <span class="fx">08 00</span>. D'après le tableau, le type <span class="fx">0800</span> indique un paquet <strong>IPv4</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> En-tête IP <span class="niv">· lire</span><span class="pts">2,5 pts</span></h3>
+  <p>Interpréter l'octet 14 (45). Quelle est la longueur de l'en-tête IP ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Chiffre de gauche, 4 : version 4 (IPv4).<br>
+  <span class="b">1,5</span>Chiffre de droite, 5 : nombre de mots de 4 octets. Longueur de l'en-tête :<br>
+  <span class="fx">L = n<sub>mots</sub> × 4 = 5 × 4 = 20 octets</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Durée de vie <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Convertir le TTL en décimal. À quoi sert ce champ ? Que vaudra-t-il après avoir traversé 3 routeurs ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Octet 22 = <span class="fx">40</span> en hexadécimal. Chaque chiffre est multiplié par une puissance de 16 :<br>
+  <span class="fx">40<sub>16</sub> = 4 × 16<sup>1</sup> + 0 × 16<sup>0</sup> = 64</span>.<br>
+  <span class="b">1</span>Le TTL diminue de 1 à chaque routeur ; à 0 le paquet est détruit, ce qui évite qu'il tourne en boucle sans fin.<br>
+  <span class="b">0,5</span>Après n routeurs : <span class="fx">TTL' = TTL − n = 64 − 3 = 61</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Protocole de transport <span class="niv">· lire</span><span class="pts">2 pts</span></h3>
+  <p>Quel protocole de transport est utilisé ? Qu'apporte-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Octet 23 = <span class="fx">06</span> : d'après le tableau, <strong>TCP</strong>.<br>
+  <span class="b">1</span>TCP établit une connexion et garantit que les données arrivent toutes, dans l'ordre (accusés de réception, renvoi des paquets perdus).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Adresses IP <span class="niv">· convertir</span><span class="pts">3 pts</span></h3>
+  <p>Convertir les adresses IP source et destination en décimal pointé. Que peut être l'équipement destinataire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p>On convertit chaque octet séparément : <span class="fx">XY<sub>16</sub> = X × 16 + Y</span>, avec A = 10, B = 11, C = 12, E = 14, F = 15.<br>
+  <span class="b">1</span>Source : <span class="fx">C0 = 12 × 16 + 0 = 192</span> ; <span class="fx">A8 = 10 × 16 + 8 = 168</span> ; <span class="fx">01 = 1</span> ; <span class="fx">0A = 10</span> → <strong>192.168.1.10</strong>.<br>
+  <span class="b">1</span>Destination : <span class="fx">FE = 15 × 16 + 14 = 254</span> → <strong>192.168.1.254</strong>.<br>
+  <span class="b">1</span>Une adresse en .254 du réseau local : probablement la box (passerelle), par laquelle le message part vers internet.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Ports <span class="niv">· convertir</span><span class="pts">3 pts</span></h3>
+  <p>Convertir le port source et le port destination en décimal. Quel service le thermostat utilise-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Pour 4 chiffres hexadécimaux : <span class="fx">N = a × 16<sup>3</sup> + b × 16<sup>2</sup> + c × 16 + d</span>.<br>
+  <span class="b">1</span>Source : <span class="fx">C350<sub>16</sub> = 12 × 4 096 + 3 × 256 + 5 × 16 + 0 = 50 000</span> (port choisi au hasard par le thermostat).<br>
+  <span class="b">1</span>Destination : <span class="fx">01BB<sub>16</sub> = 0 × 4 096 + 1 × 256 + 11 × 16 + 11 = 443</span>.<br>
+  <span class="b">1</span>Le port 443 est celui de <strong>HTTPS</strong>, le web sécurisé.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Taille et contenu <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Convertir la longueur totale du paquet IP (octets 16 et 17). Sachant que l'en-tête TCP fait 20 octets, combien d'octets de données transporte ce paquet ? Le technicien peut-il lire la consigne de température envoyée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Octets 16 et 17 : <span class="fx">003C<sub>16</sub> = 3 × 16 + 12 = 60 octets</span>.<br>
+  <span class="b">1</span>Les données sont ce qui reste une fois les deux en-têtes retirés :<br>
+  <span class="fx">L<sub>données</sub> = L<sub>totale</sub> − L<sub>IP</sub> − L<sub>TCP</sub> = 60 − 20 − 20 = 20 octets</span>.<br>
+  <span class="b">1</span>Non : en HTTPS, les données sont <strong>chiffrées</strong>, seul le serveur peut les lire.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter une trame</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter une trame</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Exploiter un en-tête IP</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter un en-tête IP</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter un en-tête IP</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Convertir une adresse IP de l'hexadécimal au décimal</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Identifier un service par son port</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Exploiter une trame</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions doivent être exactes. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

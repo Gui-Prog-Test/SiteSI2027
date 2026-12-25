@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoirs de SI sur trois chapitres</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<header class="ent"><h1>Devoirs de SI sur trois chapitres</h1>
+<div class="meta">60 devoirs notés sur 20. Chacun étudie un système et porte sur trois chapitres différents. Le corrigé, masqué au départ, donne pour chaque question la méthode, le calcul détaillé et un conseil si besoin.</div></header>
+<section class="bloc"><h2>Première – devoirs de 1 h 50</h2><table><tr><th>N°</th><th>Devoir</th><th>Les trois chapitres</th></tr><tr><td>1</td><td><a href="1re-01-passerelle-levante.html">Passerelle levante d'un port de plaisance</a><br><span class="meta">1 h 50 · 13 questions</span></td><td>Analyse fonctionnelle et SysML<br>Statique du solide<br>Énergie, puissance, rendement</td></tr>
+<tr><td>2</td><td><a href="1re-02-robot-tondeuse.html">Robot tondeuse autonome</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Chaînes de puissance et d'information<br>Cinématique<br>Programmation et algorithmique</td></tr>
+<tr><td>3</td><td><a href="1re-03-portique-lavage.html">Portique de lavage automobile</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Cinématique<br>Transmetteurs de puissance<br>Moteur à courant continu et hacheur</td></tr>
+<tr><td>4</td><td><a href="1re-04-silo-granules.html">Silo à granulés pesé d'une chaufferie bois</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Statique du solide<br>Numérisation de l'information<br>Programmation et algorithmique</td></tr>
+<tr><td>5</td><td><a href="1re-05-table-elevatrice.html">Table élévatrice à vis d'un poste de montage</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Liaisons et schéma cinématique<br>Statique du solide<br>Transmetteurs de puissance</td></tr>
+<tr><td>6</td><td><a href="1re-06-serrure-connectee.html">Serrure de porte connectée</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Analyse fonctionnelle et SysML<br>Moteur à courant continu et hacheur<br>Réseaux et communication</td></tr>
+<tr><td>7</td><td><a href="1re-07-ruche-connectee.html">Ruche connectée</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Numérisation de l'information<br>Programmation et algorithmique<br>Réseaux et communication</td></tr>
+<tr><td>8</td><td><a href="1re-08-monte-plats.html">Monte-plats d'un restaurant</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Analyse fonctionnelle et SysML<br>Énergie, puissance, rendement<br>Transmetteurs de puissance</td></tr>
+<tr><td>9</td><td><a href="1re-09-rail-camera.html">Rail motorisé pour caméra</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Liaisons et schéma cinématique<br>Cinématique<br>Numérisation de l'information</td></tr>
+<tr><td>10</td><td><a href="1re-10-pompe-solaire.html">Pompe solaire d'un jardin partagé</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Chaînes de puissance et d'information<br>Énergie, puissance, rendement<br>Moteur à courant continu et hacheur</td></tr></table></section>
+<section class="bloc"><h2>Terminale – devoirs de 1 h 50</h2><table><tr><th>N°</th><th>Devoir</th><th>Les trois chapitres</th></tr><tr><td>1</td><td><a href="Tle-01-telepherique-urbain.html">Télécabine urbaine</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Dynamique du solide<br>Résistance des matériaux<br>Énergétique des systèmes</td></tr>
+<tr><td>2</td><td><a href="Tle-02-ventilation-tunnel.html">Ventilation d'un tunnel routier</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Machines électriques et convertisseurs<br>Énergétique des systèmes<br>Écarts de performances</td></tr>
+<tr><td>3</td><td><a href="Tle-03-nacelle-drone.html">Nacelle stabilisée d'un drone de prise de vue</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Dynamique du solide<br>Asservissements<br>Programmation embarquée</td></tr>
+<tr><td>4</td><td><a href="Tle-04-four-ceramique.html">Four électrique de céramiste</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Modélisation multiphysique<br>Asservissements<br>Écarts de performances</td></tr>
+<tr><td>5</td><td><a href="Tle-05-collier-gps.html">Collier GPS pour troupeau en estive</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Traitement et transmission de l'information<br>Modulation et démodulation<br>Programmation embarquée</td></tr>
+<tr><td>6</td><td><a href="Tle-06-potence-atelier.html">Potence de levage d'atelier</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Résistance des matériaux<br>Machines électriques et convertisseurs<br>Écarts de performances</td></tr>
+<tr><td>7</td><td><a href="Tle-07-kart-electrique.html">Kart électrique de location</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Dynamique du solide<br>Machines électriques et convertisseurs<br>Modélisation multiphysique</td></tr>
+<tr><td>8</td><td><a href="Tle-08-pont-ferroviaire.html">Surveillance d'un pont ferroviaire</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Résistance des matériaux<br>Traitement et transmission de l'information<br>Modulation et démodulation</td></tr>
+<tr><td>9</td><td><a href="Tle-09-refuge-solaire.html">Refuge de montagne autonome en énergie</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Énergétique des systèmes<br>Modélisation multiphysique<br>Programmation embarquée</td></tr>
+<tr><td>10</td><td><a href="Tle-10-antenne-satellite.html">Antenne de suivi d'un satellite météo</a><br><span class="meta">1 h 50 · 12 questions</span></td><td>Asservissements<br>Traitement et transmission de l'information<br>Modulation et démodulation</td></tr>
+<tr><td>11</td><td><a href="Tle-11-transstockeur.html">Transstockeur d'un entrepôt automatisé</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Dynamique du solide<br>Machines électriques et convertisseurs<br>Asservissements</td></tr>
+<tr><td>12</td><td><a href="Tle-12-eolienne-ferme.html">Petite éolienne d'une ferme</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Résistance des matériaux<br>Énergétique des systèmes<br>Modélisation multiphysique</td></tr>
+<tr><td>13</td><td><a href="Tle-13-alerte-crue.html">Station d'alerte de crue</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Traitement et transmission de l'information<br>Programmation embarquée<br>Écarts de performances</td></tr>
+<tr><td>14</td><td><a href="Tle-14-trolleybus.html">Trolleybus à batterie</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Dynamique du solide<br>Énergétique des systèmes<br>Machines électriques et convertisseurs</td></tr>
+<tr><td>15</td><td><a href="Tle-15-voilier-autonome.html">Voilier autonome de mesure en mer</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Modulation et démodulation<br>Asservissements<br>Programmation embarquée</td></tr>
+<tr><td>16</td><td><a href="Tle-16-tour-de-chute.html">Tour de chute d'un parc d'attractions</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Résistance des matériaux<br>Dynamique du solide<br>Écarts de performances</td></tr>
+<tr><td>17</td><td><a href="Tle-17-couveuse.html">Couveuse pour nouveau-nés</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Modélisation multiphysique<br>Traitement et transmission de l'information<br>Asservissements</td></tr>
+<tr><td>18</td><td><a href="Tle-18-velo-cargo.html">Vélo cargo à assistance électrique</a><br><span class="meta">1 h 50 · 9 questions</span></td><td>Machines électriques et convertisseurs<br>Programmation embarquée<br>Énergétique des systèmes</td></tr>
+<tr><td>19</td><td><a href="Tle-19-balise-avalanche.html">Détecteur de victimes d'avalanche</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Modulation et démodulation<br>Traitement et transmission de l'information<br>Écarts de performances</td></tr>
+<tr><td>20</td><td><a href="Tle-20-fourche-vtt.html">Fourche suspendue d'un VTT</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Dynamique du solide<br>Résistance des matériaux<br>Modélisation multiphysique</td></tr>
+<tr><td>21</td><td><a href="Tle-21-centrifugeuse.html">Centrifugeuse de laboratoire</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Machines électriques et convertisseurs<br>Asservissements<br>Modélisation multiphysique</td></tr>
+<tr><td>22</td><td><a href="Tle-22-chauffe-eau-solaire.html">Chauffe-eau solaire d'une maison</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Énergétique des systèmes<br>Programmation embarquée<br>Écarts de performances</td></tr>
+<tr><td>23</td><td><a href="Tle-23-machine-traction.html">Machine d'essai de traction</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Résistance des matériaux<br>Traitement et transmission de l'information<br>Asservissements</td></tr>
+<tr><td>24</td><td><a href="Tle-24-robot-pompier.html">Robot d'intervention des pompiers</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Dynamique du solide<br>Modulation et démodulation<br>Programmation embarquée</td></tr>
+<tr><td>25</td><td><a href="Tle-25-station-pompage.html">Station de pompage d'eau potable</a><br><span class="meta">1 h 50 · 9 questions</span></td><td>Machines électriques et convertisseurs<br>Traitement et transmission de l'information<br>Écarts de performances</td></tr>
+<tr><td>26</td><td><a href="Tle-26-nanosatellite.html">Nanosatellite étudiant</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Énergétique des systèmes<br>Modélisation multiphysique<br>Modulation et démodulation</td></tr>
+<tr><td>27</td><td><a href="Tle-27-vanne-irrigation.html">Vanne motorisée d'un canal d'irrigation</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Résistance des matériaux<br>Machines électriques et convertisseurs<br>Programmation embarquée</td></tr>
+<tr><td>28</td><td><a href="Tle-28-simulateur-conduite.html">Simulateur de conduite dynamique</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Dynamique du solide<br>Asservissements<br>Modélisation multiphysique</td></tr>
+<tr><td>29</td><td><a href="Tle-29-train-cremaillere.html">Train à crémaillère de montagne</a><br><span class="meta">1 h 50 · 10 questions</span></td><td>Dynamique du solide<br>Énergétique des systèmes<br>Traitement et transmission de l'information</td></tr>
+<tr><td>30</td><td><a href="Tle-30-pylone-radio.html">Pylône d'une radio locale</a><br><span class="meta">1 h 50 · 11 questions</span></td><td>Résistance des matériaux<br>Modulation et démodulation<br>Écarts de performances</td></tr></table></section>
+<section class="bloc"><h2>Terminale – devoirs de 1 h 30</h2><table><tr><th>N°</th><th>Devoir</th><th>Les trois chapitres</th></tr><tr><td>31</td><td><a href="Tle-31-robot-livreur.html">Robot livreur de trottoir</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Dynamique du solide<br>Asservissements<br>Écarts de performances</td></tr>
+<tr><td>32</td><td><a href="Tle-32-ruche-connectee.html">Ruche connectée</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Résistance des matériaux<br>Traitement et transmission de l'information<br>Programmation embarquée</td></tr>
+<tr><td>33</td><td><a href="Tle-33-pompe-piscine.html">Pompe de piscine à vitesse variable</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Énergétique des systèmes<br>Machines électriques et convertisseurs<br>Asservissements</td></tr>
+<tr><td>34</td><td><a href="Tle-34-capteur-pneu.html">Capteur de pression de pneu</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Modélisation multiphysique<br>Traitement et transmission de l'information<br>Modulation et démodulation</td></tr>
+<tr><td>35</td><td><a href="Tle-35-portail-coulissant.html">Portail coulissant automatique</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Dynamique du solide<br>Machines électriques et convertisseurs<br>Programmation embarquée</td></tr>
+<tr><td>36</td><td><a href="Tle-36-ombriere-parking.html">Ombrière photovoltaïque de parking</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Résistance des matériaux<br>Énergétique des systèmes<br>Écarts de performances</td></tr>
+<tr><td>37</td><td><a href="Tle-37-imprimante-3d.html">Buse chauffante d'une imprimante 3D</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Asservissements<br>Modélisation multiphysique<br>Programmation embarquée</td></tr>
+<tr><td>38</td><td><a href="Tle-38-pont-roulant.html">Pont roulant radiocommandé</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Machines électriques et convertisseurs<br>Traitement et transmission de l'information<br>Modulation et démodulation</td></tr>
+<tr><td>39</td><td><a href="Tle-39-plongeoir.html">Plongeoir instrumenté</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Dynamique du solide<br>Résistance des matériaux<br>Traitement et transmission de l'information</td></tr>
+<tr><td>40</td><td><a href="Tle-40-eclairage-classe.html">Éclairage régulé d'une salle de classe</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Énergétique des systèmes<br>Asservissements<br>Écarts de performances</td></tr>
+<tr><td>41</td><td><a href="Tle-41-machine-expresso.html">Machine à café expresso</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Modélisation multiphysique<br>Programmation embarquée<br>Écarts de performances</td></tr>
+<tr><td>42</td><td><a href="Tle-42-radar-pedagogique.html">Radar pédagogique</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Dynamique du solide<br>Modulation et démodulation<br>Écarts de performances</td></tr>
+<tr><td>43</td><td><a href="Tle-43-fraiseuse-numerique.html">Axe d'une fraiseuse numérique</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Résistance des matériaux<br>Machines électriques et convertisseurs<br>Asservissements</td></tr>
+<tr><td>44</td><td><a href="Tle-44-lampadaire-solaire.html">Lampadaire solaire connecté</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Énergétique des systèmes<br>Traitement et transmission de l'information<br>Programmation embarquée</td></tr>
+<tr><td>45</td><td><a href="Tle-45-siege-tracteur.html">Siège suspendu de tracteur</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Dynamique du solide<br>Modélisation multiphysique<br>Écarts de performances</td></tr>
+<tr><td>46</td><td><a href="Tle-46-voiture-radiocommandee.html">Voiture radiocommandée de compétition</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Machines électriques et convertisseurs<br>Modélisation multiphysique<br>Modulation et démodulation</td></tr>
+<tr><td>47</td><td><a href="Tle-47-grue-cinema.html">Grue de cinéma motorisée</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Résistance des matériaux<br>Asservissements<br>Programmation embarquée</td></tr>
+<tr><td>48</td><td><a href="Tle-48-centrale-hydroelectrique.html">Petite centrale hydroélectrique</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Énergétique des systèmes<br>Traitement et transmission de l'information<br>Écarts de performances</td></tr>
+<tr><td>49</td><td><a href="Tle-49-tyrolienne.html">Tyrolienne à frein radiocommandé</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Dynamique du solide<br>Résistance des matériaux<br>Modulation et démodulation</td></tr>
+<tr><td>50</td><td><a href="Tle-50-glaciere-vaccins.html">Glacière connectée pour vaccins</a><br><span class="meta">1 h 30 · 8 questions</span></td><td>Modélisation multiphysique<br>Traitement et transmission de l'information<br>Écarts de performances</td></tr></table></section>
+</main>
+</body>
+</html>

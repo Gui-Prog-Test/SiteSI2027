@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Talkies-walkies d'une station de ski : modulation de fréquence et portée</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modulation et démodulation</div>
+  <h1>Talkies-walkies d'une station de ski : modulation de fréquence et portée</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Les pisteurs-secouristes d'une station de ski communiquent avec des <strong>talkies-walkies</strong> professionnels en <strong>modulation de fréquence</strong> (FM) dans la bande VHF, autour de 150 MHz. Un relais installé au sommet de la station retransmet les messages pour couvrir toutes les pistes. La station veut remplacer son matériel et compare FM analogique et radio numérique.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Fréquence porteuse</td><td>f<sub>p</sub> = 150,250 MHz</td></tr>
+    <tr><td>Signal vocal</td><td>300 Hz à 3 000 Hz</td></tr>
+    <tr><td>Excursion de fréquence maximale</td><td>Δf = 2,5 kHz (canaux de 12,5 kHz)</td></tr>
+    <tr><td>Règle de Carson (largeur de bande FM)</td><td><span class="fx">B = 2·(Δf + f<sub>max</sub>)</span></td></tr>
+    <tr><td>Talkie</td><td>puissance d'émission 5 W ; autonomie annoncée 16 h avec le cycle 5 % émission / 5 % réception active / 90 % veille</td></tr>
+    <tr><td>Batterie</td><td>7,4 V ; 2 600 mAh</td></tr>
+    <tr><td>Radio numérique (DMR)</td><td>canal de 12,5 kHz partagé en 2 intervalles de temps ; modulation 4FSK ; débit 9,6 kbit/s</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Principe de la FM</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Fréquence instantanée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En FM, la fréquence instantanée vaut <span class="fx">f(t) = f<sub>p</sub> + k·m(t)</span>, m(t) étant le signal vocal. Pour un son pur d'amplitude maximale, calculer les fréquences minimale et maximale du signal émis.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Pour |k·m(t)| maximal = Δf : <span class="fx">f<sub>min</sub> = f<sub>p</sub> − Δf = 150,250 − 0,0025 = 150,2475 MHz</span> ; <span class="fx">f<sub>max</sub> = f<sub>p</sub> + Δf = 150,2525 MHz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Chronogramme <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Représenter l'allure d'un signal FM modulé par un signal sinusoïdal (sans respecter les échelles). Comparer avec l'allure d'un signal AM.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>FM : amplitude constante ; les oscillations sont plus serrées quand le signal modulant est positif, plus espacées quand il est négatif. AM : fréquence constante, l'amplitude (l'enveloppe) suit le signal modulant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Largeur de bande <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la largeur de bande du signal FM avec la règle de Carson. Est-elle compatible avec un canal de 12,5 kHz ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">B = 2·(Δf + f<sub>max</sub>) = 2 × (2,5 + 3,0) = 11 kHz</span>.<br>
+  <span class="b">0,5</span>11 kHz &lt; 12,5 kHz : compatible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Comparaison avec l'AM <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la largeur de bande qu'aurait le même signal en AM. Pourquoi a-t-on malgré tout choisi la FM pour ces talkies ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>AM : <span class="fx">B = 2 · f<sub>max</sub> = 2 × 3 = 6 kHz</span> : plus étroite.<br>
+  <span class="b">0,75</span>La FM est beaucoup moins sensible aux parasites et aux variations d'amplitude du signal reçu (relief, mouvements du pisteur) : le son reste clair tant que le signal est suffisant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Effet de capture <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>En FM, si deux pisteurs émettent en même temps, le récepteur n'entend que le plus fort (« effet de capture »). Quel risque cela représente-t-il pour les secours ? Comment l'éviter ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Un appel faible (pisteur éloigné, blessé) peut être masqué sans que personne ne s'en rende compte. Il faut une discipline radio (attendre que le canal soit libre, accusés de réception) ou un canal réservé aux urgences.</p></div>
+</section>
+
+<h2>Partie B – Démodulation et portée</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Démodulation <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Un démodulateur FM simple dérive le signal (filtre dont le gain augmente avec la fréquence) puis détecte l'enveloppe. Expliquer pourquoi on retrouve ainsi le signal vocal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le filtre transforme les variations de fréquence en variations d'amplitude (fréquence plus haute → gain plus élevé). Le signal devient modulé en amplitude selon m(t) ; le détecteur d'enveloppe récupère alors m(t), comme en AM.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Antenne <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la longueur d'une antenne quart d'onde pour ce talkie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">λ = c / f<sub>p</sub> = 3 × 10<sup>8</sup> / 150,25 × 10<sup>6</sup> ≈ 2,0 m</span> → <span class="fx">λ/4 ≈ 0,50 m</span> (on utilise souvent une antenne raccourcie, moins efficace, plus pratique).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Bilan de liaison <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En espace libre, l'atténuation vaut <span class="fx">A(dB) = 32,4 + 20·log(d<sub>km</sub>) + 20·log(f<sub>MHz</sub>)</span>. La puissance émise est 5 W (37 dBm) et le récepteur fonctionne jusqu'à −117 dBm. Calculer l'atténuation maximale admissible, puis la portée théorique en espace libre.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">A<sub>max</sub> = P<sub>émise</sub> − P<sub>sensibilité</sub> = 37 − (−117) = 154 dB</span>.<br>
+  <span class="b">0,75</span><span class="fx">20 log d = A<sub>max</sub> − 32,4 − 20 log f = 154 − 32,4 − 20 log 150,25 ≈ 154 − 32,4 − 43,5 = 78,1</span> → <span class="fx">d = 10<sup>78,1/20</sup> ≈ 10<sup>3,9</sup> ≈ 8 000 km</span> : valeur théorique sans obstacle, sans intérêt pratique.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Rôle du relais <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>En montagne, la portée réelle d'un talkie à talkie n'est que de quelques kilomètres, parfois moins. Expliquer pourquoi et justifier la présence du relais au sommet.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>À 150 MHz, les ondes se propagent quasiment en ligne droite et sont arrêtées par le relief (crêtes, vallons) : deux pisteurs dans des vallons différents ne se voient pas. Le relais, placé au sommet, est en vue directe de la plupart des pistes : il reçoit chaque message et le réémet sur une autre fréquence.</p></div>
+</section>
+
+<h2>Partie C – Énergie et passage au numérique</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Autonomie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le talkie consomme 1,6 A en émission, 0,25 A en réception active et 0,04 A en veille. Calculer le courant moyen et l'autonomie avec le cycle annoncé. Est-elle conforme ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Moyenne pondérée par les durées : <span class="fx">I<sub>moy</sub> = 0,05 × I<sub>E</sub> + 0,05 × I<sub>R</sub> + 0,90 × I<sub>V</sub> = 0,05 × 1,6 + 0,05 × 0,25 + 0,90 × 0,04 = 0,08 + 0,0125 + 0,036 ≈ 0,129 A</span>.<br>
+  <span class="b">0,75</span><span class="fx">t = Q / I<sub>moy</sub> = 2,6 / 0,129 ≈ 20 h</span> &gt; 16 h : conforme (marge pour le froid, qui réduit la capacité).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Effet du froid <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>À −15 °C, la capacité utilisable de la batterie baisse de 30 %. L'autonomie couvre-t-elle encore une journée de travail de 9 h ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t' = 0,70 · t = 20 × 0,70 ≈ 14 h</span> ≥ 9 h : oui. Conseil : garder le talkie sous la veste.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Radio numérique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En DMR, la modulation 4FSK utilise 4 fréquences différentes. Combien de bits transmet chaque symbole ? Calculer la rapidité de modulation (symboles par seconde) pour un débit de 9,6 kbit/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>M symboles codent <span class="fx">log<sub>2</sub> M</span> bits : <span class="fx">4 = 2<sup>2</sup></span>, soit 2 bits par symbole.<br>
+  <span class="b">0,75</span><span class="fx">R = D / n = 9 600 / 2 = 4 800</span> symboles/s.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Deux communications par canal <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le DMR partage chaque canal de 12,5 kHz en deux intervalles de temps de 30 ms. Expliquer comment deux conversations peuvent avoir lieu en même temps sur le même canal, et l'avantage pour l'autonomie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le canal alterne : 30 ms pour la conversation 1, 30 ms pour la conversation 2. La voix numérisée et compressée est envoyée en salves pendant l'intervalle attribué (multiplexage temporel) ; l'auditeur ne perçoit pas la coupure. L'émetteur n'émet que la moitié du temps : la consommation en émission est réduite d'environ 40 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Débit de la voix <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>Le codeur de voix numérique produit 3,6 kbit/s (dont la correction d'erreurs). Chaque conversation dispose de la moitié du débit du canal. Est-ce suffisant ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">D<sub>conv</sub> = D / 2 = 9,6 / 2 = 4,8 kbit/s</span> ≥ 3,6 kbit/s : oui ; le reste sert à la synchronisation et aux données (identifiant, position GPS, alerte « homme à terre »).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure : faut-il passer au numérique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Oui : à encombrement égal, le DMR double le nombre de conversations, améliore l'autonomie, garde un son clair jusqu'à la limite de portée et ajoute des fonctions de sécurité (alerte, géolocalisation). Le relais reste nécessaire ; il faut prévoir la compatibilité avec les secours extérieurs (souvent encore en analogique).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter l'expression d'un signal FM</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Représenter un signal modulé</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer un encombrement spectral</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Comparer deux modulations analogiques</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Analyser une propriété d'une modulation</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Expliquer le principe d'une démodulation FM</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Dimensionner une antenne</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Exploiter un bilan de liaison</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Justifier une architecture de transmission</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer une autonomie</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Analyser l'influence de l'environnement</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Analyser une modulation numérique</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Expliquer un partage de canal</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Vérifier un débit</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un choix technologique</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Les chronogrammes sont évalués sur l'allure.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

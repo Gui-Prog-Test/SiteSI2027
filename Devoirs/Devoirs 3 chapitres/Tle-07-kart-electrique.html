@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Kart électrique de location</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Machines électriques et convertisseurs · Modélisation multiphysique</div>
+  <h1>Kart électrique de location</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un circuit de loisirs remplace ses karts à essence par des <strong>karts électriques</strong>. Un moteur synchrone sans balais entraîne l'essieu arrière par une chaîne. On vérifie les performances au démarrage, la vitesse maximale, puis on construit un modèle de simulation.</p>
+  <figure>
+    <svg viewBox="0 0 620 190" role="img" aria-label="Kart et pilote avec forces : traction à l'arrière, roulement, traînée, poids en G">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker></defs>
+      <line x1="30" y1="160" x2="590" y2="160" stroke="#1c2033" stroke-width="2"/><rect x="170" y="112" width="270" height="18" rx="6" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <circle cx="205" cy="138" r="22" fill="#e3e6ef" stroke="#1c2033" stroke-width="3"/><circle cx="410" cy="138" r="22" fill="#e3e6ef" stroke="#1c2033" stroke-width="3"/>
+      <path d="M255,112 L268,70 L300,104 L350,108" fill="none" stroke="#5b6275" stroke-width="10" stroke-linecap="round"/><circle cx="268" cy="50" r="15" fill="#5b6275"/>
+      <line x1="205" y1="160" x2="285" y2="160" stroke="#1d7a3a" stroke-width="4" marker-end="url(#g)"/><text x="205" y="187" font-size="13" fill="#1d7a3a">traction F</text>
+      <line x1="500" y1="92" x2="450" y2="92" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/><text x="462" y="76" font-size="13" fill="#c2410c">air + roulement</text>
+      <circle cx="290" cy="118" r="4" fill="#1c2033"/><text x="299" y="127" font-size="13" font-weight="700">G</text><line x1="60" y1="60" x2="130" y2="60" stroke="#1c2033" stroke-width="2" marker-end="url(#g)"/><text x="80" y="50" font-size="13">v</text>
+    </svg>
+    <figcaption>Figure 1 – Kart en accélération.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Masse totale avec pilote</td><td>m = 250 kg ; 60 % du poids sur l'essieu arrière ; g = 9,81 m/s²</td></tr>
+    <tr><td>Roues</td><td>rayon R = 0,14 m ; moment d'inertie de chaque roue 0,020 kg·m²</td></tr>
+    <tr><td>Transmission</td><td>réduction N = 4,5 ; rendement 0,95</td></tr>
+    <tr><td>Résistances</td><td>coefficient de roulement 0,020 ; S·C<sub>x</sub> = 0,60 m² ; ρ = 1,2 kg/m³ ; F<sub>air</sub> = ½·ρ·S·C<sub>x</sub>·v²</td></tr>
+    <tr><td>Adhérence</td><td>μ = 0,90</td></tr>
+    <tr><td>Moteur (modèle équivalent à courant continu)</td><td>k = 0,10 N·m/A = 0,10 V·s/rad ; R<sub>m</sub> = 0,020 Ω ; 250 A au maximum ; 4 paires de pôles ; inertie 0,0030 kg·m²</td></tr>
+    <tr><td>Batterie</td><td>48 V</td></tr>
+    <tr><td>Exigences</td><td>0 à 50 km/h en moins de 6 s ; vitesse maximale ≥ 60 km/h</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique du kart</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Force de traction maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le couple maximal du moteur, puis la force de traction maximale au contact des roues.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Courant → couple moteur (k · I) → couple aux roues (× N × η) → force (÷ rayon). Chaque étape a une unité différente : écrivez-la à chaque fois.</div>
+  <p><span class="b">0,5</span><span class="fx">C<sub>m</sub> = k · I = 0,10 × 250 = 25 N·m</span>.<br>
+  <span class="b">1</span><span class="fx">F = η · N · C<sub>m</sub> / R = 0,95 × 4,5 × 25 / 0,14 ≈ 763 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Adhérence <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Les roues arrière patinent-elles au démarrage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Il n'y a pas de patinage tant que <span class="fx">F ≤ μ · N</span>. N est l'effort <strong>sur les roues motrices seulement</strong> : 60 % du poids.</div>
+  <p><span class="b">0,5</span><span class="fx">N = 0,60 × 250 × 9,81 ≈ 1 472 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">μ · N = 0,90 × 1 472 ≈ 1 325 N</span>.<br>
+  <span class="b">0,5</span>763 N &lt; 1 325 N : pas de patinage sur piste sèche.</p>
+  <div class="cons"><strong>Conseil.</strong> Sur piste mouillée (μ ≈ 0,5), la limite tombe à 736 N : le kart patine. Le variateur doit alors limiter le courant.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Masse équivalente <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>En utilisant l'énergie cinétique, montrer que tout se passe comme si le kart avait une masse m<sub>éq</sub> = m + 4·J<sub>r</sub> / R² + J<sub>m</sub>·N² / R². La calculer. Les inerties tournantes sont-elles importantes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On écrit l'énergie cinétique <strong>de tout ce qui bouge</strong>, puis on exprime chaque vitesse angulaire en fonction de v : <span class="fx">ω<sub>roue</sub> = v / R</span> et <span class="fx">ω<sub>moteur</sub> = N · v / R</span>. On met ½ · v² en facteur.</div>
+  <p><span class="b">0,75</span>E<sub>c</sub> = ½·m·v² + 4 × ½·J<sub>r</sub>·(v/R)² + ½·J<sub>m</sub>·(N·v/R)² = ½·m<sub>éq</sub>·v².<br>
+  <span class="b">0,75</span><span class="fx">m<sub>éq</sub> = 250 + 4 × 0,020 / 0,14² + 0,0030 × 4,5² / 0,14² ≈ 257 kg</span>.<br>
+  <span class="b">0,5</span>Elles n'ajoutent que 3 % : on peut les négliger en première approche.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Accélération et durée du 0 à 50 km/h <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Appliquer le PFD au démarrage, en négligeant la résistance de l'air. Calculer l'accélération et la durée du 0 à 50 km/h. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole le kart, on projette sur la direction du mouvement : force motrice moins résistances = masse × accélération. Si l'accélération est constante, <span class="fx">t = v / a</span>.</div>
+  <p><span class="b">0,5</span>Roulement : <span class="fx">F<sub>r</sub> = 0,020 × 250 × 9,81 ≈ 49,1 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">a = (F − F<sub>r</sub>) / m<sub>éq</sub> = (763 − 49,1) / 257 ≈ 2,78 m/s²</span>.<br>
+  <span class="b">0,75</span><span class="fx">v = 50 / 3,6 ≈ 13,9 m/s</span>, donc <span class="fx">t = 13,9 / 2,78 = 5,0 s</span>.<br>
+  <span class="b">0,5</span>5,0 s &lt; 6 s : l'exigence est satisfaite. La durée réelle sera un peu plus longue, car l'air freine.</p></div>
+</section>
+
+<h2>Partie B – Moteur et vitesse maximale</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Besoin à 60 km/h <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>À 60 km/h constants, calculer la force de traction nécessaire, le couple moteur, le courant et la vitesse angulaire du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À vitesse constante, <span class="fx">F = F<sub>r</sub> + F<sub>air</sub></span>. On remonte ensuite jusqu'au moteur : couple divisé par N et par η, vitesse multipliée par N.</div>
+  <p><span class="b">0,5</span><span class="fx">v = 60 / 3,6 ≈ 16,67 m/s</span> ; <span class="fx">F<sub>air</sub> = 0,5 × 1,2 × 0,60 × 16,67² ≈ 100 N</span> ; <span class="fx">F = 49,1 + 100 = 149,1 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">C<sub>m</sub> = F · R / (N · η) = 149,1 × 0,14 / (4,5 × 0,95) ≈ 4,88 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">I = C<sub>m</sub> / k = 4,88 / 0,10 = 48,8 A</span>.<br>
+  <span class="b">0,5</span><span class="fx">ω = N · v / R = 4,5 × 16,67 / 0,14 ≈ 536 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> La batterie suffit-elle ? <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la tension nécessaire au moteur à 60 km/h. Comparer à la batterie. En supposant le courant inchangé, calculer la vitesse maximale avec 48 V. Proposer une solution.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">U = k · ω + R<sub>m</sub> · I</span>. Le variateur ne peut qu'<strong>abaisser</strong> la tension de la batterie : la tension disponible fixe donc la vitesse maximale, comme le courant fixe le couple maximal.</div>
+  <p><span class="b">0,75</span><span class="fx">U = 0,10 × 536 + 0,020 × 48,8 ≈ 54,6 V</span>.<br>
+  <span class="b">0,25</span>54,6 V > 48 V : 60 km/h est impossible.<br>
+  <span class="b">0,75</span><span class="fx">ω = (48 − 0,020 × 48,8) / 0,10 ≈ 470 rad/s</span>, donc <span class="fx">v = 470 × 0,14 / 4,5 ≈ 14,6 m/s</span>, soit <span class="fx">14,6 × 3,6 ≈ 52,6 km/h</span>.<br>
+  <span class="b">0,75</span>Solutions : batterie de 60 V, ou réduction plus faible (mais la force au démarrage diminue).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Fréquence de l'onduleur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse du moteur en tr/min à 536 rad/s et la fréquence des courants fournis par l'onduleur. Pourquoi le moteur doit-il avoir un capteur de position ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Moteur <strong>synchrone</strong> : le rotor tourne exactement à la vitesse du champ, <span class="fx">n = 60 · f / p</span>. On isole f. Il n'y a pas de glissement.</div>
+  <p><span class="b">0,5</span><span class="fx">n = 60 × 536 / (2 × π) ≈ 5 118 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">f = p · n / 60 = 4 × 5 118 / 60 ≈ 341 Hz</span>.<br>
+  <span class="b">0,5</span>L'onduleur doit alimenter les bonnes phases au bon moment : il lui faut la position du rotor. Sinon, le moteur décroche.</p></div>
+</section>
+
+<h2>Partie C – Modèle de simulation</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Causal ou acausal <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>On peut modéliser le kart avec Simulink ou avec Simscape. Expliquer la différence entre les deux approches. Donner les grandeurs « across » et « through » d'un arbre en rotation et d'un corps en translation.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Simulink manipule des <strong>signaux</strong> (une entrée, une sortie, une équation déjà résolue). Simscape relie des <strong>composants</strong> par des liens physiques sans sens imposé.</div>
+  <p><span class="b">0,75</span>Simulink : approche causale, on écrit soi-même l'équation. Simscape : approche acausale, le logiciel établit les équations à partir des composants.<br>
+  <span class="b">0,75</span>Rotation : ω (across) et C (through). Translation : v (across) et F (through). Le produit donne une puissance dans les deux cas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Équation et schéma-blocs <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire l'équation différentielle de la vitesse avec la résistance de l'air. Décrire les blocs Simulink nécessaires.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On part du PFD et on isole dv/dt. Un <strong>intégrateur</strong> transforme dv/dt en v. La vitesse sert à calculer la traînée : elle est rebouclée.</div>
+  <p><span class="b">0,75</span>dv/dt = (F − F<sub>r</sub> − ½·ρ·S·C<sub>x</sub>·v²) / m<sub>éq</sub>.<br>
+  <span class="b">0,75</span>Constante F, constante F<sub>r</sub>, bloc carré suivi d'un gain 0,36 (<span class="fx">0,5 × 1,2 × 0,60 = 0,36</span>), sommateur, gain 1/257, intégrateur 1/s de condition initiale 0, retour de v vers le bloc carré.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Calcul pas à pas <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le logiciel résout l'équation pas à pas. Avec un pas de 2 s et v(0) = 0, calculer v à 2 s puis à 4 s (F − F<sub>r</sub> = 714 N ; m<sub>éq</sub> = 257 kg).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Méthode d'Euler : on suppose l'accélération <strong>constante pendant le pas</strong>, donc <span class="fx">v<sub>nouveau</sub> = v + a · Δt</span>. Puis on recalcule a avec la nouvelle vitesse.</div>
+  <p><span class="b">1</span>À t = 0 : <span class="fx">a = 714 / 257 ≈ 2,78 m/s²</span>, donc <span class="fx">v = 0 + 2,78 × 2 = 5,56 m/s</span> à 2 s.<br>
+  <span class="b">1</span>À 2 s : <span class="fx">a = (714 − 0,36 × 5,56²) / 257 ≈ 2,73 m/s²</span>, donc <span class="fx">v = 5,56 + 2,73 × 2 = 11,02 m/s</span> à 4 s.</p>
+  <div class="cons"><strong>Conseil.</strong> Un pas de 2 s est trop grand pour un vrai calcul. On prend un pas au moins 10 fois plus petit que la plus petite constante de temps du modèle.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Comparer à la mesure <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La simulation donne 5,1 s pour le 0 à 50 km/h ; la mesure sur piste donne 5,8 s. Calculer l'écart relatif et proposer deux causes physiques absentes du modèle.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Écart relatif du modèle : (simulé − mesuré) / mesuré. On cherche ensuite des phénomènes qui <strong>ralentissent</strong> le kart réel, puisque la simulation est trop optimiste.</div>
+  <p><span class="b">0,5</span><span class="fx">(5,1 − 5,8) / 5,8 ≈ −0,121</span>, soit −12 %.<br>
+  <span class="b">1</span>Exemples : tension de la batterie qui chute à 250 A, montée progressive du courant imposée par le variateur, rendement plus faible à fort courant, légers glissements des pneus, pilote plus lourd que prévu.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer un effort à travers une transmission</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Appliquer la loi de Coulomb</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Prendre en compte les inerties tournantes</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Appliquer le PFD en translation</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Déterminer un point de fonctionnement</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Identifier une limitation</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Commander un moteur synchrone</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Distinguer deux approches de modélisation</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Traduire une équation en schéma-blocs</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Appliquer la méthode d'Euler</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Valider un modèle</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Les valeurs intermédiaires de l'énoncé peuvent être utilisées sans pénalité.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

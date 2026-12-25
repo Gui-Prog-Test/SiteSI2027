@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Portail coulissant : cinématique et dynamique</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:70px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:70px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Portail coulissant motorisé : cinématique et dynamique</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un portail coulissant de maison individuelle roule sur un rail au sol. Il est entraîné par un motoréducteur fixé sur un socle : le pignon de sortie engrène sur une <strong>crémaillère</strong> fixée tout le long du portail. Le fabricant veut vérifier le profil de mouvement programmé dans la carte de commande, dimensionner le moteur et contrôler la sécurité en cas d'obstacle.</p>
+  <figure>
+    <svg id="fig-portail" viewBox="0 0 760 230" role="img" aria-label="Portail coulissant entraîné par un pignon et une crémaillère"></svg>
+    <figcaption>Figure 1 – Portail coulissant : le pignon du motoréducteur entraîne la crémaillère fixée sur le portail.</figcaption>
+  </figure>
+  <p>La vitesse du portail pendant une ouverture complète a été enregistrée (figure 2).</p>
+  <figure>
+    <svg id="fig-vt" viewBox="0 0 760 300" role="img" aria-label="Vitesse du portail en fonction du temps pendant l'ouverture"></svg>
+    <figcaption>Figure 2 – Vitesse du portail pendant une ouverture.</figcaption>
+  </figure>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Masse du portail</td><td>m = 400 kg</td></tr>
+    <tr><td>Course d'ouverture</td><td>L = 4,5 m</td></tr>
+    <tr><td>Coefficient de résistance au roulement des galets sur le rail</td><td>μ = 0,015 (effort résistant F<sub>r</sub> = μ·m·g, opposé au mouvement)</td></tr>
+    <tr><td>Rayon primitif du pignon</td><td>r = 30 mm</td></tr>
+    <tr><td>Réducteur : rapport de réduction ; rendement</td><td>k = ω<sub>pignon</sub> / ω<sub>moteur</sub> = 1/40 ; η<sub>r</sub> = 0,8</td></tr>
+    <tr><td>Moteur à courant continu</td><td>24 V ; vitesse nominale 3 900 tr/min ; couple maximal 0,25 N·m ; rendement η<sub>m</sub> = 0,75</td></tr>
+    <tr><td>Intensité de la pesanteur</td><td>g = 9,81 m/s²</td></tr>
+  </table>
+  <p><strong>Hypothèses</strong> : le portail est en translation rectiligne horizontale ; on néglige l'inertie des pièces en rotation et la résistance de l'air.</p>
+  <h2>Extrait du cahier des charges</h2>
+  <table>
+    <tr><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>Rapidité</td><td>durée d'ouverture complète ≤ 18 s</td></tr>
+    <tr><td>Douceur du mouvement</td><td>accélération et décélération ≤ 1 m/s² en valeur absolue</td></tr>
+    <tr><td>Sécurité des personnes</td><td>après détection d'un obstacle, arrêt du portail en moins de 5 cm</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Cinématique du portail</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Lecture du relevé <span class="niv">· restituer</span><span class="pts">1 pt</span></h3>
+  <p>À partir de la figure 2, relever la vitesse maximale V du portail et les durées des trois phases du mouvement. Nommer la nature du mouvement dans chaque phase.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>V = 0,3 m/s. Phase 1 : de 0 à 1 s (Δt<sub>1</sub> = 1 s) ; phase 2 : de 1 s à 15,25 s (Δt<sub>2</sub> = 14,25 s) ; phase 3 : de 15,25 s à 15,75 s (Δt<sub>3</sub> = 0,5 s).<br>
+    <span class="b">0,5</span>Phase 1 : rectiligne uniformément accéléré ; phase 2 : rectiligne uniforme ; phase 3 : rectiligne uniformément décéléré.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Accélérations <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer l'accélération a<sub>1</sub> de la phase 1 et l'accélération a<sub>3</sub> de la phase 3. L'exigence de douceur du mouvement est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>L'accélération est la pente de v(t) : <span class="fx">a<sub>1</sub> = Δv / Δt = 0,3 / 1 = 0,3 m/s²</span>.<br>
+    <span class="b">0,5</span><span class="fx">a<sub>3</sub> = (0 − 0,3) / 0,5 = −0,6 m/s²</span>.<br>
+    <span class="b">0,5</span>0,3 m/s² et 0,6 m/s² sont inférieurs à 1 m/s² : exigence <strong>respectée</strong>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Distances parcourues <span class="niv">· appliquer, vérifier</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer la distance parcourue pendant chaque phase. Vérifier que le portail parcourt bien toute sa course, puis conclure sur l'exigence de rapidité.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>Aire des triangles sous v(t) : <span class="fx">d<sub>1</sub> = ½ × 1 × 0,3 = 0,15 m</span> ; <span class="fx">d<sub>3</sub> = ½ × 0,5 × 0,3 = 0,075 m</span>.<br>
+    <span class="b">0,5</span><span class="fx">d<sub>2</sub> = V·Δt<sub>2</sub> = 0,3 × 14,25 = 4,275 m</span>.<br>
+    <span class="b">0,5</span>d<sub>1</sub> + d<sub>2</sub> + d<sub>3</sub> = 0,15 + 4,275 + 0,075 = <strong>4,5 m</strong> = L. Durée totale 15,75 s ≤ 18 s : exigence de rapidité <strong>respectée</strong>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Position du portail <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>L'origine des positions est la position « portail fermé » et l'origine des temps le début de l'ouverture. Écrire l'expression de la position x(t) pendant la phase 1, puis pendant la phase 2. Calculer la position du portail à t = 8 s, puis l'instant où il arrive à 50 cm de sa position « ouvert ».</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>Phase 1 (0 ≤ t ≤ 1 s) : <span class="fx">x(t) = ½·a<sub>1</sub>·t² = 0,15·t²</span>.<br>
+    <span class="b">0,5</span>Phase 2 (1 ≤ t ≤ 15,25 s) : <span class="fx">x(t) = 0,15 + 0,3·(t − 1)</span>.<br>
+    <span class="b">0,5</span><span class="fx">x(8) = 0,15 + 0,3 × 7 = 2,25 m</span> : le portail est à mi-course.<br>
+    <span class="b">0,5</span>x = 4,5 − 0,5 = 4 m pendant la phase 2 : 0,15 + 0,3·(t − 1) = 4, donc <span class="fx">t = 1 + 3,85 / 0,3 ≈ 13,8 s</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vitesses de rotation <span class="niv">· appliquer</span><span class="pts">2 pts</span></h3>
+  <p>Pendant la phase 2, calculer la vitesse angulaire du pignon, puis celle du moteur en rad/s et en tr/min. Le moteur convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>Pignon et crémaillère roulent sans glisser au rayon primitif : <span class="fx">ω<sub>p</sub> = V / r = 0,3 / 0,030 = 10 rad/s</span>.<br>
+    <span class="b">0,75</span><span class="fx">ω<sub>m</sub> = ω<sub>p</sub> / k = 10 × 40 = 400 rad/s</span>, soit <span class="fx">N<sub>m</sub> = 400 × 60 / (2π) ≈ 3 820 tr/min</span>.<br>
+    <span class="b">0,5</span>3 820 tr/min &lt; 3 900 tr/min : le moteur peut atteindre cette vitesse.</p>
+  </div>
+</section>
+
+<h2>Partie B – Dynamique et dimensionnement</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Principe fondamental de la dynamique <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>On isole le portail. Faire le bilan des actions mécaniques extérieures, puis appliquer le principe fondamental de la dynamique en projection sur l'axe horizontal orienté dans le sens de l'ouverture. Exprimer l'effort F exercé par le pignon sur la crémaillère. Calculer l'effort résistant F<sub>r</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>Actions extérieures : poids P = m·g (vertical) ; actions du rail sur les galets (composante verticale N et effort résistant F<sub>r</sub> horizontal, opposé au mouvement) ; effort F du pignon sur la crémaillère (horizontal).<br>
+    <span class="b">0,75</span>Projection horizontale du PFD : <span class="fx">F − F<sub>r</sub> = m·a</span>, d'où <span class="fx">F = m·a + F<sub>r</sub></span> (en projection verticale : N = m·g).<br>
+    <span class="b">0,5</span><span class="fx">F<sub>r</sub> = μ·m·g = 0,015 × 400 × 9,81 ≈ 58,9 N</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Effort moteur dans chaque phase <span class="niv">· appliquer, interpréter</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'effort F dans chacune des trois phases. Interpréter le signe de l'effort pendant la phase 3 : quel doit être le comportement du moteur ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1,25</span><span class="fx">F<sub>1</sub> = 400 × 0,3 + 58,9 ≈ 178,9 N</span> ; <span class="fx">F<sub>2</sub> = F<sub>r</sub> ≈ 58,9 N</span> ; <span class="fx">F<sub>3</sub> = 400 × (−0,6) + 58,9 ≈ −181,1 N</span>.<br>
+    <span class="b">0,75</span>F<sub>3</sub> &lt; 0 : l'effort est opposé au mouvement. Le frottement seul ne suffit pas à obtenir la décélération voulue : le moteur doit <strong>freiner</strong> le portail (freinage électrique, le moteur fonctionne en génératrice, ou frein mécanique).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Couple, puissance et courant <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour la phase 1, calculer le couple sur le pignon, puis le couple que doit fournir le moteur. Calculer la puissance mécanique maximale du moteur et le courant absorbé à cet instant. Le moteur convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span><span class="fx">C<sub>p</sub> = F<sub>1</sub>·r = 178,9 × 0,030 ≈ 5,37 N·m</span>.<br>
+    <span class="b">0,75</span><span class="fx">C<sub>m</sub> = k·C<sub>p</sub> / η<sub>r</sub> = 5,37 / (40 × 0,8) ≈ 0,168 N·m</span> &lt; 0,25 N·m : le couple convient.<br>
+    <span class="b">0,5</span>Puissance maximale en fin de phase 1 : <span class="fx">P<sub>m</sub> = C<sub>m</sub>·ω<sub>m</sub> = 0,168 × 400 ≈ 67 W</span> (ou F<sub>1</sub>·V / η<sub>r</sub>).<br>
+    <span class="b">0,75</span>Puissance électrique : <span class="fx">P<sub>e</sub> = P<sub>m</sub> / η<sub>m</sub> = 67 / 0,75 ≈ 89 W</span> ; courant : <span class="fx">I = P<sub>e</sub> / U = 89 / 24 ≈ 3,7 A</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Bilan énergétique d'une ouverture <span class="niv">· analyser, interpréter</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le travail de l'effort F pendant chacune des trois phases, puis le travail total. Comparer au travail de l'effort résistant sur toute la course, et interpréter. Si l'énergie de freinage n'est pas récupérée, quelle énergie le moteur doit-il recevoir de l'alimentation pour une ouverture ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span><span class="fx">W<sub>1</sub> = 178,9 × 0,15 ≈ 26,8 J</span> ; <span class="fx">W<sub>2</sub> = 58,9 × 4,275 ≈ 251,6 J</span> ; <span class="fx">W<sub>3</sub> = −181,1 × 0,075 ≈ −13,6 J</span>.<br>
+    <span class="b">0,5</span><span class="fx">W<sub>total</sub> ≈ 264,8 J</span>.<br>
+    <span class="b">0,5</span><span class="fx">F<sub>r</sub>·L = 58,9 × 4,5 ≈ 264,9 J</span> : égalité. Le portail part et arrive à l'arrêt (ΔE<sub>c</sub> = 0) : sur l'ensemble de l'ouverture, le moteur ne fait que compenser le frottement. L'énergie cinétique donnée en phase 1 (½·m·V² = 18 J) est retirée en phase 3.<br>
+    <span class="b">0,5</span>Énergie reçue de l'alimentation pendant les phases 1 et 2 : <span class="fx">(26,8 + 251,6) / (0,8 × 0,75) ≈ 464 J</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Arrêt sur obstacle <span class="niv">· justifier, conclure</span><span class="pts">3 pts</span></h3>
+  <p>Un obstacle est détecté pendant la phase 2 (V = 0,3 m/s).</p>
+  <p>a) Calculer l'énergie cinétique du portail. Si l'on coupe simplement l'alimentation du moteur, seul l'effort résistant F<sub>r</sub> ralentit le portail : calculer la distance d'arrêt. L'exigence de sécurité est-elle respectée ?</p>
+  <p>b) Calculer la décélération nécessaire pour s'arrêter en 5 cm, puis l'effort de freinage que doit exercer le pignon. En négligeant le rendement du réducteur pour cette question, calculer le couple de freinage ramené sur l'arbre du moteur et conclure.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>a) <span class="fx">E<sub>c</sub> = ½·m·V² = 0,5 × 400 × 0,3² = 18 J</span>.<br>
+    <span class="b">0,75</span>Théorème de l'énergie cinétique : 0 − E<sub>c</sub> = −F<sub>r</sub>·d, donc <span class="fx">d = E<sub>c</sub> / F<sub>r</sub> = 18 / 58,9 ≈ 0,31 m</span>. 31 cm &gt; 5 cm : exigence <strong>non respectée</strong>, il faut freiner activement.<br>
+    <span class="b">0,5</span>b) <span class="fx">a = V² / (2·d) = 0,09 / (2 × 0,05) = 0,9 m/s²</span> (en valeur absolue).<br>
+    <span class="b">0,5</span>PFD : F<sub>frein</sub> + F<sub>r</sub> = m·a, donc <span class="fx">F<sub>frein</sub> = 400 × 0,9 − 58,9 ≈ 301 N</span>.<br>
+    <span class="b">0,75</span><span class="fx">C = F<sub>frein</sub>·r·k = 301 × 0,030 / 40 ≈ 0,23 N·m</span> &lt; 0,25 N·m : le moteur, commandé en freinage (inversion du courant ou court-circuit sur une résistance de freinage), peut arrêter le portail en moins de 5 cm. La marge est faible : il faut une détection d'obstacle rapide.</p>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un relevé de vitesse, identifier la nature d'un mouvement</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Déterminer une accélération, vérifier une exigence</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer des distances par les aires, vérifier un cahier des charges</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Établir et exploiter des équations horaires</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter la relation pignon-crémaillère et un rapport de réduction</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Isoler un solide, faire un bilan d'actions, appliquer le PFD</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Calculer un effort, interpréter un résultat négatif</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Calculer couple, puissance et courant à travers une chaîne de puissance</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Établir un bilan énergétique et l'interpréter</td><td>2,5</td></tr>
+    <tr><td>Q10</td><td>Utiliser le théorème de l'énergie cinétique, vérifier une exigence de sécurité</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul">
+    <p><strong>Consignes de correction.</strong> Un résultat numérique sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois. En Q10 a), la distance d'arrêt peut aussi être obtenue par la cinématique (décélération F<sub>r</sub> / m ≈ 0,147 m/s², puis d = V² / (2a)).</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- outils SVG ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (txt !== undefined) e.textContent = txt;
+  svg.appendChild(e);
+  return e;
+}
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c) {
+  ligne(svg, x1, y1, x2, y2, c, 1.6);
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 8;
+  el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" });
+}
+
+/* ---------- figure 1 : portail, crémaillère, motoréducteur ---------- */
+(function () {
+  const s = document.getElementById("fig-portail");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", M = "#5b6275", K = "#1c2033";
+  ligne(s, 20, 200, 740, 200, M, 3); texte(s, 735, 218, "rail au sol", { s: 11, c: M, a: "end" });
+  // portail
+  el(s, "rect", { x: 60, y: 30, width: 460, height: 140, rx: 4, fill: "#f4f5fa", stroke: K, "stroke-width": 2 });
+  for (let x = 90; x < 520; x += 30) ligne(s, x, 34, x, 166, "#c3c8d6", 3);
+  texte(s, 290, 24, "Portail (m = 400 kg)", { b: 1, s: 13 });
+  [110, 420].forEach(x => { el(s, "circle", { cx: x, cy: 186, r: 13, fill: "#fff", stroke: K, "stroke-width": 2 }); ligne(s, x, 170, x, 173, K); });
+  // crémaillère
+  ligne(s, 60, 160, 520, 160, O, 3);
+  for (let x = 64; x < 520; x += 8) ligne(s, x, 160, x, 165, O, 2);
+  texte(s, 270, 152, "crémaillère", { s: 11, c: O });
+  // motoréducteur
+  el(s, "rect", { x: 540, y: 120, width: 120, height: 70, rx: 6, fill: "#e6ebfa", stroke: B, "stroke-width": 2 });
+  texte(s, 600, 148, "Moteur", { b: 1, s: 12 }); texte(s, 600, 166, "+ réducteur 1/40", { s: 11 });
+  el(s, "circle", { cx: 494, cy: 178, r: 13, fill: "#eef7f0", stroke: G, "stroke-width": 2 });
+  ligne(s, 507, 178, 540, 178, M, 3);
+  texte(s, 494, 222, "pignon r = 30 mm", { s: 11, c: G });
+  fleche(s, 300, 100, 380, 100, B); texte(s, 340, 92, "ouverture (x)", { s: 12, c: B });
+  texte(s, 600, 108, "socle fixe", { s: 11, c: M });
+})();
+
+/* ---------- figure 2 : relevé v(t) ---------- */
+(function () {
+  const s = document.getElementById("fig-vt");
+  const B = "#2f6fdf", M = "#5b6275";
+  const X0 = 70, Y0 = 250, W = 640, Hh = 200, tmax = 16, vmax = 0.4;
+  const X = t => X0 + t / tmax * W, Y = v => Y0 - v / vmax * Hh;
+  for (let t = 0; t <= tmax; t++) { ligne(s, X(t), Y0, X(t), Y0 - Hh, "#e3e6ef", 1); if (t % 2 === 0) texte(s, X(t), Y0 + 16, String(t), { s: 11, c: M }); }
+  for (let k = 0; k <= 8; k++) { const v = k * 0.05; ligne(s, X0, Y(v), X0 + W, Y(v), "#e3e6ef", 1); if (k % 2 === 0) texte(s, X0 - 6, Y(v) + 4, v.toFixed(1).replace(".", ","), { s: 11, c: M, a: "end" }); }
+  ligne(s, X0, Y0, X0 + W, Y0, "#1c2033", 1.5); ligne(s, X0, Y0, X0, Y0 - Hh, "#1c2033", 1.5);
+  texte(s, X0 + W, Y0 + 34, "t (s)", { s: 12, a: "end" }); texte(s, X0, 36, "v (m/s)", { s: 12 });
+  el(s, "polyline", { points: `${X(0)},${Y(0)} ${X(1)},${Y(0.3)} ${X(15.25)},${Y(0.3)} ${X(15.75)},${Y(0)}`, fill: "none", stroke: B, "stroke-width": 3 });
+  [[1, "1"], [15.25, "15,25"]].forEach(([t, n]) => { ligne(s, X(t), Y0, X(t), Y(0.3), M, 1, "4 4"); });
+  texte(s, X(1), Y(0.3) - 8, "t = 1 s", { s: 11.5, c: M });
+  texte(s, X(15.25) - 4, Y(0.3) - 8, "t = 15,25 s", { s: 11.5, c: M, a: "end" });
+  texte(s, X(15.75) + 4, Y0 - 8, "15,75 s", { s: 11.5, c: M, a: "start" });
+})();
+
+/* ---------- chronomètre et corrigé ---------- */
+(function () {
+  const DUREE = 50 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const m = Math.floor(reste / 60), s = reste % 60; aff.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 300); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => {
+    const on = document.body.classList.toggle("voir-corr");
+    bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé";
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

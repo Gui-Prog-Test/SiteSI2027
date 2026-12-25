@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot nettoyeur de panneaux solaires : identification du moteur et commande MLI</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Moteur à courant continu</div>
+  <h1>Robot nettoyeur de panneaux solaires : identification du moteur et commande MLI</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans une centrale photovoltaïque désertique, la poussière fait perdre jusqu'à 30 % de production. Un <strong>robot nettoyeur autonome</strong> parcourt chaque nuit une rangée de panneaux de 120 m en brossant leur surface, sans eau. Il est équipé de deux moteurs à courant continu : un <strong>moteur de translation</strong> (qui fait avancer le robot sur le cadre des panneaux) et un <strong>moteur de brosse</strong>. Sa batterie est rechargée le jour par un petit panneau solaire embarqué.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Batterie</td><td>24 V ; 20 Ah ; profondeur de décharge autorisée 70 %</td></tr>
+    <tr><td>Moteur de translation</td><td>réducteur 1/40, rendement 0,85 ; galets d'entraînement de diamètre 60 mm</td></tr>
+    <tr><td>Translation</td><td>vitesse imposée 0,20 m/s ; effort résistant (roulement + frottement de la brosse) 90 N</td></tr>
+    <tr><td>Moteur de brosse</td><td>puissance absorbée 60 W pendant le nettoyage</td></tr>
+    <tr><td>Hacheur</td><td>MLI (modulation de largeur d'impulsion) de fréquence 20 kHz ; rendement 0,96</td></tr>
+  </table>
+  <h3>Essais sur le moteur de translation</h3>
+  <table>
+    <tr><th>Essai</th><th>U (V)</th><th>I (A)</th><th>N (tr/min)</th></tr>
+    <tr><td>1 – rotor bloqué</td><td>1,5</td><td>2,5</td><td>0</td></tr>
+    <tr><td>2 – à vide</td><td>24,0</td><td>0,15</td><td>3 720</td></tr>
+    <tr><td>3 – en charge</td><td>24,0</td><td>4,00</td><td>3 260</td></tr>
+  </table>
+  <p>Modèle : <span class="fx">U = E + R·I</span> ; <span class="fx">E = k·Ω</span> ; <span class="fx">C<sub>em</sub> = k·I</span>.</p>
+</section>
+
+<h2>Partie A – Identification du moteur de translation</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Résistance d'induit <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>À partir de l'essai 1, calculer la résistance de l'induit. Pourquoi cet essai se fait-il sous tension réduite ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Rotor bloqué : Ω = 0 donc E = 0, et <span class="fx">U = R · I</span> : <span class="fx">R = U / I = 1,5 / 2,5 = 0,60 Ω</span>. Sous 24 V, rotor bloqué, le courant vaudrait <span class="fx">I = U / R = 24 / 0,60 = 40 A</span> : le moteur serait détruit par échauffement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Constante k <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>À partir de l'essai 2, calculer la constante k du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">E = U − R · I<sub>0</sub> = 24 − 0,60 × 0,15 = 23,91 V</span> ; <span class="fx">Ω = N · 2π / 60 = 3 720 × 2π / 60 ≈ 389,6 rad/s</span>.<br>
+  <span class="b">0,75</span>De <span class="fx">E = k · Ω</span>, on tire <span class="fx">k = E / Ω = 23,91 / 389,6 ≈ 0,0614 V·s/rad</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Validation du modèle <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec ce modèle, calculer la vitesse prévue dans les conditions de l'essai 3. Calculer l'écart relatif avec la mesure. Le modèle est-il validé ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E = U − R · I = 24 − 0,60 × 4,00 = 21,6 V</span> ; <span class="fx">Ω = E / k = 21,6 / 0,0614 ≈ 351,8 rad/s</span>, soit <span class="fx">N = 351,8 × 60 / (2π) ≈ 3 360 tr/min</span>.<br>
+  <span class="b">0,5</span>Écart relatif : <span class="fx">(N<sub>modèle</sub> − N<sub>mesure</sub>) / N<sub>mesure</sub> = (3 360 − 3 260) / 3 260 ≈ 3 %</span> : le modèle est validé à 3 % près (l'écart vient de l'échauffement de l'induit, qui augmente R, et des chutes de tension aux balais).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couples dans l'essai 3 <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer, pour l'essai 3, le couple électromagnétique, le couple de pertes (supposé égal à k·I<sub>0</sub>) et le couple utile.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">C<sub>em</sub> = k · I = 0,0614 × 4,00 ≈ 0,246 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">C<sub>p</sub> = k · I<sub>0</sub> = 0,0614 × 0,15 ≈ 0,0092 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">C<sub>u</sub> = C<sub>em</sub> − C<sub>p</sub> = 0,246 − 0,0092 ≈ 0,236 N·m</span>.</p></div>
+</section>
+
+<h2>Partie B – Point de fonctionnement en nettoyage</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vitesse du moteur <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la vitesse de rotation du moteur de translation à 0,20 m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Galet de rayon 0,030 m : <span class="fx">ω<sub>galet</sub> = v / r = 0,20 / 0,030 ≈ 6,67 rad/s</span> ; <span class="fx">Ω = 40 · ω<sub>galet</sub> = 40 × 6,67 ≈ 266,7 rad/s</span>, soit <span class="fx">N ≈ 2 550 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Couple utile nécessaire <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le couple sur les galets, puis le couple utile du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">C<sub>galet</sub> = F · r = 90 × 0,030 = 2,7 N·m</span>.<br>
+  <span class="b">0,75</span>À travers le réducteur : <span class="fx">C<sub>u</sub> = C<sub>galet</sub> / (40 · η) = 2,7 / (40 × 0,85) ≈ 0,0794 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Courant et tension <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le courant, la f.é.m. et la tension moyenne nécessaire aux bornes du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">I = C<sub>em</sub> / k = (C<sub>u</sub> + C<sub>p</sub>) / k = (0,0794 + 0,0092) / 0,0614 ≈ 1,44 A</span>.<br>
+  <span class="b">0,5</span><span class="fx">E = k · Ω = 0,0614 × 266,7 ≈ 16,4 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = E + R · I = 16,4 + 0,60 × 1,44 ≈ 17,3 V</span>.</p></div>
+</section>
+
+<h2>Partie C – Commande par MLI</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Rapport cyclique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le hacheur délivre une tension en créneaux, 24 V pendant α·T et 0 V le reste de la période T. Calculer le rapport cyclique, la période T et la durée à l'état haut.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>De <span class="fx">U<sub>moy</sub> = α · 24</span>, on tire <span class="fx">α = U<sub>moy</sub> / 24 = 17,3 / 24 ≈ 0,72</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 1 / f = 1 / 20 000 = 50 µs</span>.<br>
+  <span class="b">0,5</span><span class="fx">t<sub>haut</sub> = α · T = 0,72 × 50 ≈ 36 µs</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Allure des signaux <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Représenter sur deux périodes la tension u(t) aux bornes du moteur et l'allure du courant i(t). Pourquoi le courant est-il presque constant malgré les créneaux de tension ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>u(t) : créneaux de 0 à 24 V, état haut 36 µs, état bas <span class="fx">50 − 36 = 14 µs</span> ; valeur moyenne 17,3 V.<br>
+  <span class="b">0,75</span>i(t) : quasi constant autour de 1,44 A avec une petite ondulation (montée pendant l'état haut, descente pendant l'état bas). L'<strong>inductance</strong> de l'induit lisse le courant, d'autant mieux que la fréquence est élevée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Choix de la fréquence <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Pourquoi choisit-on une fréquence de découpage de 20 kHz plutôt que 1 kHz ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>20 kHz est au-delà des fréquences audibles : le moteur ne siffle pas. L'ondulation du courant est aussi plus faible (moins de pertes et de vibrations de couple).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Programmation de la MLI <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Le microcontrôleur règle α par une valeur numérique sur 8 bits (0 à 255, 255 correspondant à α = 1). Quelle valeur faut-il écrire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Valeur proportionnelle à α : <span class="fx">n = α · 255 = 0,72 × 255 ≈ 184</span>.</p></div>
+</section>
+
+<h2>Partie D – Bilan énergétique d'une nuit</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Durée du nettoyage <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Le robot nettoie la rangée à l'aller (brosse en marche) et revient à sa station à 0,40 m/s sans brosser. Calculer la durée de l'aller et du retour.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t = L / v</span> : aller <span class="fx">120 / 0,20 = 600 s</span> ; retour <span class="fx">120 / 0,40 = 300 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Énergie consommée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie prise à la batterie à l'aller (moteur de translation + brosse, rendement du hacheur 0,96). On admet qu'au retour le moteur de translation absorbe 20 W. Calculer l'énergie totale en Wh.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Aller : <span class="fx">P = (U · I + P<sub>brosse</sub>) / η<sub>h</sub> = (17,3 × 1,44 + 60) / 0,96 ≈ (24,9 + 60) / 0,96 ≈ 88,4 W</span> ; <span class="fx">W<sub>aller</sub> = P · t = 88,4 × 600 / 3 600 ≈ 14,7 Wh</span>.<br>
+  <span class="b">0,75</span>Retour : <span class="fx">W<sub>retour</sub> = (20 / 0,96) × 300 / 3 600 ≈ 1,7 Wh</span> ; total <span class="fx">W = 14,7 + 1,7 ≈ 16,4 Wh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Nombre de rangées <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie utilisable de la batterie. Combien de rangées le robot pourrait-il nettoyer avec une charge ? Le constructeur prévoit une seule rangée par nuit : justifier cette marge.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">W<sub>u</sub> = 0,70 · U · Q = 0,70 × 24 × 20 = 336 Wh</span> ; <span class="fx">n = W<sub>u</sub> / W = 336 / 16,4 ≈ 20</span> rangées.<br>
+  <span class="b">0,75</span>La grande marge permet de fonctionner plusieurs nuits sans soleil (tempête de sable), de compenser le vieillissement de la batterie et sa perte de capacité au froid nocturne.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Proposer, en la justifiant par un calcul, une modification permettant de réduire la masse et le coût du robot.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Une batterie de 5 Ah suffirait encore pour environ 5 rangées (<span class="fx">n = 0,70 × 24 × 5 / 16,4 ≈ 5</span>), soit 4 nuits d'autonomie de secours : batterie 4 fois plus légère et moins chère, et panneau solaire embarqué plus petit. (Toute proposition chiffrée cohérente est acceptée.)</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un essai à rotor bloqué</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Exploiter un essai à vide</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Confronter un modèle à une mesure</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer les couples d'un moteur</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Relier vitesse linéaire et vitesse de rotation</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Ramener un effort à travers une transmission</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Déterminer un point de fonctionnement électrique</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Exploiter la commande par hacheur</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Représenter un signal MLI</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Justifier un choix de paramètre de commande</td><td>1</td></tr>
+    <tr><td>Q11</td><td>Relier une consigne numérique à un rapport cyclique</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Calculer une durée de mission</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Établir un bilan énergétique</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Exploiter une capacité de batterie</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure et proposer une évolution</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

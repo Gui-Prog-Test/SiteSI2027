@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Convoyeur de bagages incliné : les valises vont-elles glisser ?</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique</div>
+  <h1>Convoyeur de bagages incliné : les valises vont-elles glisser ?</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un aéroport, un <strong>convoyeur à bande</strong> monte les bagages du hall d'enregistrement vers la zone de tri. La bande est inclinée et les valises sont simplement posées dessus : elles ne doivent pas glisser, ni à vitesse constante, ni quand le convoyeur démarre. La bande est entraînée par un tambour moteur placé en haut.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Bande</td><td>inclinée de α = 20° sur l'horizontale (sin α ≈ 0,342 ; cos α ≈ 0,940) ; vitesse V = 0,5 m/s</td></tr>
+    <tr><td>Valise étudiée</td><td>masse m = 25 kg</td></tr>
+    <tr><td>Adhérence valise / bande</td><td>coefficient f = 0,6</td></tr>
+    <tr><td>Démarrage du convoyeur</td><td>de 0 à 0,5 m/s en 0,5 s, à accélération constante</td></tr>
+    <tr><td>Tambour moteur</td><td>rayon R = 0,15 m</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; frottements internes du convoyeur : effort résistant de 200 N sur la bande</td></tr>
+  </table>
+  <p>La valise ne glisse pas tant que l'effort de la bande parallèle à la pente, T, reste inférieur à <span class="fx">f × N</span>, où N est l'effort normal de la bande sur la valise.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Bilan des actions <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>On isole une valise posée sur la bande. Faire le bilan des actions mécaniques extérieures, en précisant leur direction et leur sens.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le poids m·g, vertical vers le bas.<br>
+  <span class="b">1</span>L'action de la bande : une composante N perpendiculaire à la bande, et une composante T parallèle à la bande, vers le haut de la pente (c'est elle qui empêche la valise de descendre).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> À vitesse constante <span class="niv">· vérifier</span><span class="pts">3,5 pts</span></h3>
+  <p>La valise monte à vitesse constante. Écrire le PFD en projection parallèlement et perpendiculairement à la bande. Calculer T et N. La valise glisse-t-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Vitesse constante : la somme des forces est nulle (a = 0).<br>
+  <span class="b">1</span>Parallèlement à la bande : <span class="fx">T − m · g · sin α = 0</span>, donc <span class="fx">T = m · g · sin α = 25 × 9,81 × 0,342 ≈ 83,9 N</span>.<br>
+  <span class="b">1</span>Perpendiculairement : <span class="fx">N − m · g · cos α = 0</span>, donc <span class="fx">N = m · g · cos α = 25 × 9,81 × 0,940 ≈ 230,5 N</span>.<br>
+  <span class="b">1</span>Limite d'adhérence : <span class="fx">T<sub>max</sub> = f · N = 0,6 × 230,5 ≈ 138 N</span>.<br>
+  <span class="b">0,5</span>83,9 N &lt; 138 N : la valise ne glisse pas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Accélération maximale <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Pendant le démarrage, la valise accélère vers le haut. Écrire le PFD le long de la bande et montrer que l'accélération maximale sans glissement vaut <span class="fx">a<sub>max</sub> = g (f cos α − sin α)</span>. La calculer.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>PFD le long de la bande : <span class="fx">T − m · g · sin α = m · a</span> ; à la limite du glissement, <span class="fx">T = f · N = f · m · g · cos α</span>.<br>
+  <span class="b">1</span>Donc <span class="fx">m · a<sub>max</sub> = f · m · g · cos α − m · g · sin α</span>, soit <span class="fx">a<sub>max</sub> = g · (f · cos α − sin α)</span>.<br>
+  <span class="b">1</span><span class="fx">a<sub>max</sub> = g · (f · cos α − sin α) = 9,81 × (0,6 × 0,940 − 0,342) = 9,81 × (0,564 − 0,342) ≈ 2,18 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Démarrage du convoyeur <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'accélération de la bande au démarrage et la distance qu'elle parcourt pendant cette phase. Les valises glissent-elles au démarrage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération constante : <span class="fx">a = ΔV / Δt = 0,5 / 0,5 = 1 m/s²</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = ½ · a · t² = ½ × 1 × 0,5² = 0,125 m</span>.<br>
+  <span class="b">0,75</span>1 m/s² &lt; 2,18 m/s² : pas de glissement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Inclinaison maximale <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>À vitesse constante, jusqu'à quel angle peut-on incliner la bande sans que la valise glisse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>À la limite : <span class="fx">m · g · sin α = f · m · g · cos α</span>, donc <span class="fx">tan α = f = 0,6</span>.<br>
+  <span class="b">1</span><span class="fx">α<sub>max</sub> = arctan(f) = arctan(0,6) ≈ 31°</span>. Au-delà, il faut une bande à tasseaux.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Effort sur la bande <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Dix valises de 25 kg montent en même temps à vitesse constante. Calculer l'effort total que le tambour doit exercer sur la bande (frottements internes compris), puis la puissance nécessaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Pour les valises : <span class="fx">F<sub>v</sub> = n · T = 10 × 83,9 ≈ 839 N</span>.<br>
+  <span class="b">1</span>Effort total : <span class="fx">F = F<sub>v</sub> + F<sub>frott</sub> = 839 + 200 ≈ 1 039 N</span>.<br>
+  <span class="b">1</span><span class="fx">P = F · V = 1 039 × 0,5 ≈ 520 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Tambour moteur <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire du tambour, en rad/s et en tr/min, puis le couple qu'il doit fournir dans la situation de Q6.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La bande avance à V sur le tambour de rayon R : <span class="fx">ω = V / R = 0,5 / 0,15 ≈ 3,33 rad/s</span>.<br>
+  <span class="b">1</span><span class="fx">N = ω · 60 / (2π) = 3,33 × 60 / (2π) ≈ 31,8 tr/min</span>.<br>
+  <span class="b">1,5</span><span class="fx">C = F · R = 1 039 × 0,15 ≈ 156 N·m</span> (vérification : <span class="fx">C · ω = 156 × 3,33 ≈ 520 W</span>).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Faire le bilan des actions mécaniques sur un solide</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFD avec une limite d'adhérence</td><td>3,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD avec une limite d'adhérence</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Exploiter un mouvement uniformément varié</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Analyser l'influence d'un paramètre</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Calculer un effort et une puissance</td><td>3,5</td></tr>
+    <tr><td>Q7</td><td>Relier grandeurs de translation et de rotation</td><td>3,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute convention de signe cohérente est acceptée. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

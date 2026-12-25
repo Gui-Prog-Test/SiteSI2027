@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Vélo cargo à assistance : moteur pédalier, chaîne et braquets</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Vélo cargo à assistance : moteur pédalier, chaîne et braquets</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>vélo cargo à assistance électrique</strong> permet de livrer des colis en ville. Le <strong>moteur pédalier</strong>, placé au niveau du pédalier, ajoute son couple à celui du cycliste sur l'arbre du plateau. La puissance est ensuite transmise à la roue arrière par une <strong>chaîne</strong> et un <strong>dérailleur</strong> à 9 pignons. Dans le moteur, un <strong>réducteur à deux étages</strong> ramène la vitesse du moteur électrique à celle du pédalier.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur électrique</td><td>vitesse nominale 4 200 tr/min ; puissance utile nominale 250 W</td></tr>
+    <tr><td>Réducteur du moteur</td><td>étage 1 : 11/63 ; étage 2 : 14/50 (rapports Z<sub>menant</sub>/Z<sub>mené</sub>) ; rendement global 0,92</td></tr>
+    <tr><td>Plateau</td><td>38 dents</td></tr>
+    <tr><td>Cassette (pignons arrière)</td><td>11 – 13 – 15 – 17 – 20 – 23 – 26 – 30 – 36 dents</td></tr>
+    <tr><td>Chaîne</td><td>pas 12,7 mm ; rendement 0,96</td></tr>
+    <tr><td>Roue arrière</td><td>diamètre 0,66 m</td></tr>
+    <tr><td>Cycliste</td><td>cadence de pédalage 70 tr/min ; couple moyen 30 N·m</td></tr>
+    <tr><td>Réglementation</td><td>assistance coupée au-delà de 25 km/h</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Réducteur du moteur pédalier</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rapport du réducteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le rapport global du réducteur, puis la fréquence de rotation de l'arbre du pédalier quand le moteur tourne à sa vitesse nominale.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Étages en série : <span class="fx">r = r<sub>1</sub> · r<sub>2</sub> = (11/63) × (14/50) ≈ 0,0489</span> (soit environ 1/20,5).<br>
+  <span class="b">0,75</span><span class="fx">N = r · N<sub>m</sub> = 4 200 × 0,0489 ≈ 205 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Problème de vitesse <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Comparer à la cadence de pédalage. Que se passe-t-il à 70 tr/min ? Pourquoi le moteur peut-il quand même fournir de la puissance ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>À 70 tr/min de pédalier, le moteur tourne à <span class="fx">N<sub>m</sub> = N / r = 70 / 0,0489 ≈ 1 430 tr/min</span>, bien en dessous de 4 200 tr/min. Le moteur électrique (à courant continu sans balais) fournit alors un couple important à vitesse réduite ; sa puissance est plus faible que la puissance nominale mais suffit, et le contrôleur limite le courant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Couple d'assistance <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>À 70 tr/min de pédalier, le moteur fournit 180 W. Calculer le couple d'assistance disponible sur l'arbre du pédalier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Puissance sur le pédalier : <span class="fx">P = η · P<sub>m</sub> = 0,92 × 180 ≈ 166 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">C = P / ω = P / (N · 2π / 60) = 166 / (70 × 2π / 60) ≈ 22,6 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Roue libre <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Le moteur est relié à l'arbre du pédalier par une <strong>roue libre</strong>. Pourquoi est-elle indispensable quand l'assistance est coupée (au-delà de 25 km/h ou batterie vide) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sans roue libre, le cycliste devrait entraîner le moteur et tout le réducteur (rapport 20,5), ce qui demanderait un effort important (frottements, freinage magnétique). La roue libre désaccouple le moteur quand il ne fournit pas de couple.</p></div>
+</section>
+
+<h2>Partie B – Transmission par chaîne</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance totale au pédalier <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance fournie par le cycliste, puis la puissance totale sur le plateau.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P<sub>c</sub> = C<sub>c</sub> · ω = 30 × 70 × 2π / 60 ≈ 220 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">P = P<sub>c</sub> + P<sub>assist</sub> = 220 + 166 = 386 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Vitesse sur le plus grand pignon <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Sur le pignon de 36 dents (démarrage en côte), calculer la fréquence de rotation de la roue puis la vitesse du vélo en km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Transmission par chaîne : <span class="fx">N<sub>roue</sub> = N<sub>péd</sub> · Z<sub>plateau</sub> / Z<sub>pignon</sub> = 70 × 38/36 ≈ 73,9 tr/min</span>.<br>
+  <span class="b">0,75</span><span class="fx">v = π · D · N<sub>roue</sub> / 60 = π × 0,66 × 73,9 / 60 ≈ 2,55 m/s</span>, soit <span class="fx">2,55 × 3,6 ≈ 9,2 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Vitesse sur le plus petit pignon <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Même question sur le pignon de 11 dents. L'assistance est-elle active ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N<sub>roue</sub> = 70 × 38/11 ≈ 241,8 tr/min</span> ; <span class="fx">v = π · D · N<sub>roue</sub> / 60 = π × 0,66 × 241,8 / 60 ≈ 8,36 m/s ≈ 30,1 km/h</span>.<br>
+  <span class="b">0,5</span>30,1 &gt; 25 km/h : l'assistance est <strong>coupée</strong> ; le cycliste pédale seul.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Pignon limite <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>À 70 tr/min, quel est le plus petit pignon permettant de rester sous 25 km/h ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Il faut <span class="fx">N<sub>roue</sub> ≤ v<sub>max</sub> · 60 / (π · D) = (25/3,6) × 60 / (π × 0,66) ≈ 201 tr/min</span>, soit <span class="fx">Z ≥ N<sub>péd</sub> · Z<sub>plateau</sub> / N<sub>roue</sub> = 70 × 38 / 201 ≈ 13,2</span>.<br>
+  <span class="b">0,5</span>Le plus petit pignon convenable est celui de <strong>15 dents</strong> (13 dents donne 25,5 km/h).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Effort dans la chaîne <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le diamètre primitif d'un pignon de chaîne vaut <span class="fx">d = pas / sin(180°/Z)</span>. Calculer le diamètre primitif du plateau puis l'effort de traction dans le brin tendu de la chaîne (couple total : 30 + 22,6 N·m).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">d = pas / sin(180°/Z) = 12,7 / sin(180°/38) ≈ 12,7 / 0,0826 ≈ 153,8 mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">F = C / (d/2) = (30 + 22,6) / 0,0769 = 52,6 / 0,0769 ≈ 684 N</span>.</p></div>
+</section>
+
+<h2>Partie C – Montée d'une côte chargée</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Puissance nécessaire <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le vélo chargé (cycliste + vélo + colis = 180 kg) monte une côte de 6 % à 9,2 km/h. On néglige la résistance de l'air ; la résistance au roulement représente un effort de 1 % du poids. Calculer l'effort résistant puis la puissance nécessaire à la roue.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">F = m · g · (pente + 0,01) = 180 × 9,81 × (0,06 + 0,01) ≈ 124 N</span> (pour une faible pente, sin α ≈ tan α).<br>
+  <span class="b">0,75</span><span class="fx">P = F · v = 124 × 2,55 ≈ 316 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Puissance disponible <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance disponible à la roue (rendement de la chaîne 0,96). Le vélo peut-il monter la côte à cette vitesse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">P<sub>roue</sub> = η<sub>ch</sub> · P = 0,96 × 386 ≈ 371 W</span>.<br>
+  <span class="b">0,5</span>371 W ≥ 316 W : oui, avec une petite marge (la vitesse peut même légèrement augmenter).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Sans assistance <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Sans assistance, quelle pente maximale le cycliste peut-il monter à la même vitesse ? Conclure sur l'intérêt de l'assistance pour un vélo cargo.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">P<sub>roue</sub> = η<sub>ch</sub> · P<sub>c</sub> = 0,96 × 220 ≈ 211 W</span> → <span class="fx">F = P<sub>roue</sub> / v = 211 / 2,55 ≈ 82,8 N</span> → <span class="fx">pente + 0,01 = F / (m · g) = 82,8 / 1 766 ≈ 0,047</span> → pente ≈ <strong>3,7 %</strong>.<br>
+  <span class="b">0,5</span>L'assistance permet de monter des pentes presque deux fois plus fortes avec une lourde charge, sans effort excessif.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Choix d'un moyeu à vitesses <span class="niv">· comparer</span><span class="pts">1 pt</span></h3>
+  <p>Certains vélos cargo utilisent un <strong>moyeu à vitesses intégrées</strong> (train épicycloïdal dans la roue, rendement 0,90) et une courroie crantée au lieu du dérailleur et de la chaîne. Donner un avantage et un inconvénient de cette solution.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avantage : peu d'entretien, pas de graissage, changement de vitesse à l'arrêt, durable en usage intensif. Inconvénient : rendement plus faible (0,90 contre 0,96), donc moins d'autonomie, et masse plus élevée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur l'adaptation de la transmission (moteur pédalier + chaîne + dérailleur) au besoin du livreur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La transmission permet de démarrer en côte chargé (pignon de 36 dents, 371 W disponibles pour 316 W nécessaires) et de rouler jusqu'à 25 km/h avec assistance (pignon de 15 dents). Le grand pignon de 11 dents ne sert qu'en descente, sans assistance.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer le rapport d'un train d'engrenages</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Analyser une incompatibilité de vitesses</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Relier couples, rapport et rendement</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Justifier une solution technique</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance mécanique</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Exploiter le rapport d'une transmission par chaîne</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter le rapport d'une transmission par chaîne</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Déterminer un rapport de transmission</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Relier couple et effort de traction</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer une puissance résistante</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Vérifier une puissance disponible</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Analyser l'intérêt d'un système</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Comparer deux solutions technologiques</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Conclure sur l'adaptation d'une transmission</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

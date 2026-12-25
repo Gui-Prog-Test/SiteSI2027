@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Moto électrique : transmission par chaîne et choix de la couronne</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Moto électrique : transmission par chaîne et choix de la couronne</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Sur une <strong>moto électrique</strong>, le moteur entraîne la roue arrière par une <strong>chaîne</strong>. La chaîne passe sur un petit pignon, monté sur l'arbre du moteur, et sur une grande couronne fixée à la roue. En changeant le nombre de dents de la couronne, on peut favoriser la vitesse maximale ou le couple à la roue.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur</td><td>vitesse maximale 6 000 tr/min ; couple C<sub>e</sub> = 40 N·m</td></tr>
+    <tr><td>Pignon moteur</td><td>Z<sub>1</sub> = 14 dents</td></tr>
+    <tr><td>Couronne de la roue</td><td>Z<sub>2</sub> = 70 dents</td></tr>
+    <tr><td>Chaîne</td><td>pas p = 12,7 mm (distance entre deux maillons) ; rendement η = 0,97</td></tr>
+    <tr><td>Roue arrière</td><td>rayon R = 0,30 m ; roulement sans glissement</td></tr>
+    <tr><td>Moto et pilote</td><td>masse 250 kg ; g = 9,81 m/s²</td></tr>
+  </table>
+  <p>Rappels : chaîne : <span class="fx">r = Z<sub>menant</sub> / Z<sub>mené</sub></span> ; <span class="fx">v = R · ω</span> ; <span class="fx">P = C · ω</span> ; <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rapport de transmission <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le rapport de transmission. Le pignon et la couronne tournent-ils dans le même sens ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">r = Z<sub>menant</sub> / Z<sub>mené</sub> = Z<sub>1</sub> / Z<sub>2</sub> = 14 / 70 = 0,2</span>.<br>
+  <span class="b">0,5</span>Oui, comme pour une courroie : même sens (pas de contact direct entre les dentures).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse maximale <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la fréquence de rotation maximale de la roue, sa vitesse angulaire, puis la vitesse maximale de la moto en km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N<sub>roue</sub> = r · N<sub>m</sub> = 0,2 × 6 000 = 1 200 tr/min</span>.<br>
+  <span class="b">1</span><span class="fx">ω = N<sub>roue</sub> · 2π / 60 = 1 200 × 2π / 60 ≈ 125,7 rad/s</span>.<br>
+  <span class="b">1</span>Roulement sans glissement : <span class="fx">v = R · ω = 0,30 × 125,7 ≈ 37,7 m/s</span>, soit <span class="fx">37,7 × 3,6 ≈ 136 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse de la chaîne <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>À chaque tour, le pignon moteur entraîne autant de maillons qu'il a de dents. Calculer la longueur de chaîne entraînée par tour de pignon, puis la vitesse de la chaîne quand le moteur tourne à 6 000 tr/min.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">L = Z<sub>1</sub> · p = 14 × 12,7 = 177,8 mm</span> par tour.<br>
+  <span class="b">1,5</span><span class="fx">N = 6 000 / 60 = 100 tr/s</span> ; <span class="fx">v<sub>chaîne</sub> = N · L = 100 × 0,1778 ≈ 17,8 m/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couple à la roue <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple disponible sur la roue arrière.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r = 0,97 × 40 / 0,2 = 194 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Effort au sol et montée <span class="niv">· vérifier</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'effort de propulsion exercé par le sol sur la roue. Pour monter une côte de 15 % à vitesse constante, il faut un effort de propulsion de 368 N : la moto le peut-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Le couple à la roue est produit par l'effort du sol au rayon R : <span class="fx">F = C<sub>s</sub> / R = 194 / 0,30 ≈ 647 N</span>.<br>
+  <span class="b">1</span>647 N &gt; 368 N : oui, avec une réserve pour accélérer.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Puissance et pertes <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance du moteur à 6 000 tr/min avec son couple de 40 N·m, puis la puissance perdue dans la chaîne.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">ω<sub>m</sub> = N<sub>m</sub> · 2π / 60 = 6 000 × 2π / 60 ≈ 628 rad/s</span> ; <span class="fx">P = C<sub>e</sub> · ω<sub>m</sub> = 40 × 628 ≈ 25,1 kW</span>.<br>
+  <span class="b">1</span>Pertes : <span class="fx">P<sub>pertes</sub> = (1 − η) · P = 0,03 × 25,1 ≈ 0,75 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Couronne de 84 dents <span class="niv">· analyser</span><span class="pts">4 pts</span></h3>
+  <p>Un pilote qui roule en tout-terrain monte une couronne de 84 dents. Calculer le nouveau rapport, le nouveau couple à la roue et la nouvelle vitesse maximale. Conclure sur le compromis.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">r' = Z<sub>1</sub> / Z'<sub>2</sub> = 14 / 84 = 1/6 ≈ 0,167</span>.<br>
+  <span class="b">1</span><span class="fx">C'<sub>s</sub> = η · C<sub>e</sub> / r' = 0,97 × 40 × 6 ≈ 233 N·m</span> (+20 %).<br>
+  <span class="b">1</span><span class="fx">N'<sub>roue</sub> = r' · N<sub>m</sub> = 6 000 / 6 = 1 000 tr/min</span>, soit <span class="fx">ω' = 1 000 × 2π / 60 ≈ 104,7 rad/s</span> ; <span class="fx">v' = R · ω' = 0,30 × 104,7 ≈ 31,4 m/s ≈ 113 km/h</span>.<br>
+  <span class="b">1</span>On gagne du couple (meilleures montées et reprises) mais on perd de la vitesse maximale : la puissance du moteur ne change pas.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer le rapport d'un système pignons-chaîne</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Relier vitesse angulaire et vitesse linéaire</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Exploiter les caractéristiques d'une chaîne</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Calculer un couple de sortie</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Relier couple et effort</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Calculer des puissances et des pertes</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Analyser l'influence d'un paramètre</td><td>4</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

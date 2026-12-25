@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Détecteur de victimes d'avalanche</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modulation et démodulation · Traitement et transmission de l'information · Écarts de performances</div>
+  <h1>Détecteur de victimes d'avalanche</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Les skieurs de randonnée portent un <strong>DVA</strong> (détecteur de victimes d'avalanche). En temps normal, il émet des impulsions radio à 457 kHz. Si un skieur est enseveli, ses compagnons passent leur appareil en réception : il indique la distance de la victime. Au-delà de 15 minutes, les chances de survie chutent : la mesure doit être fiable.</p>
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="Récepteur : antenne ferrite, circuit d'accord LC, mélangeur avec oscillateur à 455 kHz, amplificateur, convertisseur et calcul">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="8" y="24" width="104" height="48" rx="6"/><rect x="148" y="24" width="96" height="48" rx="6"/><rect x="280" y="24" width="110" height="48" rx="6"/><rect x="426" y="24" width="86" height="48" rx="6"/><rect x="548" y="24" width="84" height="48" rx="6"/></g><rect x="142" y="104" width="108" height="36" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g font-size="13" text-anchor="middle"><text x="60" y="45">Antenne</text><text x="60" y="62" font-size="11">et circuit LC</text><text x="196" y="53">Mélangeur</text><text x="335" y="45">Amplificateur</text><text x="335" y="62" font-size="11">gain réglable</text><text x="469" y="45">CAN</text><text x="469" y="62" font-size="11">12 bits</text><text x="590" y="45">Calcul</text><text x="590" y="62" font-size="11">distance</text><text x="196" y="127">Oscillateur</text></g>
+      <g stroke="#1c2033" stroke-width="1.8"><line x1="112" y1="48" x2="146" y2="48" marker-end="url(#f)"/><line x1="244" y1="48" x2="278" y2="48" marker-end="url(#f)"/><line x1="390" y1="48" x2="424" y2="48" marker-end="url(#f)"/><line x1="512" y1="48" x2="546" y2="48" marker-end="url(#f)"/><line x1="196" y1="104" x2="196" y2="74" marker-end="url(#f)"/></g>
+      <g font-size="11.5" fill="#5b6275" text-anchor="middle"><text x="129" y="16">457 kHz</text><text x="262" y="16">2 kHz</text><text x="290" y="127">455 kHz</text></g>
+    </svg>
+    <figcaption>Figure 1 – Récepteur du DVA.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Émission</td><td>porteuse 457 kHz ; impulsion de 100 ms toutes les 1,0 s ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+    <tr><td>Circuit d'accord</td><td>bobine sur ferrite L = 1,0 mH</td></tr>
+    <tr><td>Oscillateur du récepteur</td><td>455 kHz</td></tr>
+    <tr><td>CAN</td><td>12 bits, V<sub>réf</sub> = 3,3 V ; échantillonnage à 16 kHz</td></tr>
+    <tr><td>Loi du champ proche</td><td>la tension reçue U est proportionnelle à 1 / d³ ; à 10 m, avec le gain 1 000, U = 50 mV</td></tr>
+    <tr><td>Exigence</td><td>erreur sur la distance ≤ 10 % à 20 m</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Émission et réception</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Type de modulation <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>La porteuse est émise puis coupée. De quelle modulation s'agit-il ? Quel est son taux de modulation ? Calculer la part du temps où l'appareil émet : quel est l'intérêt ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On se demande quelle grandeur de la porteuse change : ici son <strong>amplitude</strong>, qui vaut tout ou rien. Taux : <span class="fx">m = (S<sub>max</sub> − S<sub>min</sub>) / (S<sub>max</sub> + S<sub>min</sub>)</span> avec S<sub>min</sub> = 0.</div>
+  <p><span class="b">0,5</span>Modulation d'amplitude tout ou rien (OOK).<br>
+  <span class="b">0,5</span>m = 1, soit 100 %.<br>
+  <span class="b">0,5</span><span class="fx">0,100 / 1,0 = 0,10</span> : 10 % du temps. La pile dure plus longtemps, et on peut distinguer plusieurs victimes grâce à leurs impulsions décalées.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Antenne <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la longueur d'onde et la longueur d'une antenne quart d'onde. Pourquoi utilise-t-on un petit barreau de ferrite ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">λ = c / f</span>, avec f en hertz : 457 kHz = 457 000 Hz.</div>
+  <p><span class="b">0,5</span><span class="fx">λ = 3,0 × 10<sup>8</sup> / 457 000 ≈ 656 m</span>.<br>
+  <span class="b">0,5</span><span class="fx">656 / 4 = 164 m</span> : impossible à porter sur soi !<br>
+  <span class="b">0,5</span>À quelques dizaines de mètres, on est très près de l'émetteur devant λ : on capte le <strong>champ magnétique</strong> avec une bobine, que la ferrite concentre.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Circuit d'accord <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la capacité qui accorde le circuit sur 457 kHz. Que se passe-t-il si le condensateur dérive de 5 % à cause du froid ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">C = 1 / ((2π·f<sub>0</sub>)² · L)</span>. Pour une petite variation : f<sub>0</sub> dépend de 1/√C, donc une hausse de 5 % de C baisse f<sub>0</sub> <strong>d'environ la moitié</strong>, soit 2,5 %.</div>
+  <p><span class="b">1,25</span><span class="fx">C = 1 / ((2 × π × 457 000)² × 1,0 × 10<sup>−3</sup>) ≈ 1,21 × 10<sup>−10</sup> F</span>, soit 121 pF.<br>
+  <span class="b">0,75</span><span class="fx">457 × 0,025 ≈ 11,4 kHz</span> de décalage : le signal reçu s'affaiblit et la portée diminue. On choisit donc des condensateurs stables en température.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Changement de fréquence <span class="niv">· expliquer</span><span class="pts">2 pts</span></h3>
+  <p>Le mélangeur multiplie le signal reçu par celui de l'oscillateur à 455 kHz. Quelles fréquences obtient-on ? Laquelle garde-t-on et avec quel filtre ? Quel est l'intérêt pour la numérisation ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Multiplier deux sinusoïdes donne leur <strong>somme</strong> et leur <strong>différence</strong> de fréquences. C'est le principe de tous les récepteurs radio.</div>
+  <p><span class="b">0,75</span><span class="fx">457 − 455 = 2 kHz</span> et <span class="fx">457 + 455 = 912 kHz</span>.<br>
+  <span class="b">0,5</span>On garde 2 kHz avec un filtre passe-bas (ou passe-bande étroit).<br>
+  <span class="b">0,75</span>Pour numériser directement 457 kHz, il faudrait plus de <span class="fx">2 × 457 = 914 kHz</span> d'échantillonnage. À 2 kHz, un convertisseur lent et économe suffit.</p>
+  <div class="cons"><strong>Conseil.</strong> 2 kHz est aussi une fréquence audible : les premiers DVA envoyaient directement ce « bip » dans un écouteur.</div></div>
+</section>
+
+<h2>Partie B – Traitement du signal</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Détection de l'enveloppe <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>On extrait l'enveloppe des impulsions à 2 kHz avec R = 100 kΩ et C = 47 nF. Vérifier la condition sur R · C, la durée de l'impulsion étant de 100 ms.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">T<sub>p</sub> ≪ R · C ≪ durée du message</span> : garder le niveau entre deux crêtes, mais redescendre assez vite à la fin de l'impulsion. « ≪ » signifie environ 10 fois plus petit.</div>
+  <p><span class="b">0,5</span><span class="fx">T<sub>p</sub> = 1 / 2 000 = 0,0005 s</span>, soit 0,5 ms.<br>
+  <span class="b">0,75</span><span class="fx">R · C = 100 000 × 47 × 10<sup>−9</sup> = 0,0047 s</span>, soit 4,7 ms.<br>
+  <span class="b">0,75</span>4,7 ms est environ 9 fois plus grand que 0,5 ms et 21 fois plus petit que 100 ms : convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Échantillonnage et quantification <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Vérifier la condition de Shannon pour le signal à 2 kHz. Combien d'échantillons a-t-on par période et par impulsion ? Calculer le quantum et le nombre obtenu pour une amplitude de 50 mV.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Shannon : f<sub>e</sub> > 2 · f<sub>max</sub>. En pratique, on prend bien plus pour mesurer correctement une <strong>amplitude</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">2 × 2 = 4 kHz</span>, inférieur à 16 kHz : respectée.<br>
+  <span class="b">0,5</span><span class="fx">16 / 2 = 8</span> échantillons par période ; <span class="fx">16 000 × 0,100 = 1 600</span> par impulsion.<br>
+  <span class="b">0,5</span><span class="fx">q = 3 300 / 4 096 ≈ 0,806 mV</span>.<br>
+  <span class="b">0,5</span><span class="fx">50 / 0,806 ≈ 62</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> De la tension à la distance <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire la distance d en fonction de U, sachant que U = 50 mV à 10 m. Calculer d pour U = 400 mV, puis U pour d = 40 m. Que remarque-t-on, et à quoi sert le gain réglable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Comme <span class="fx">U · d³</span> est constant, <span class="fx">d = 10 × (50 / U)<sup>1/3</sup></span>. La racine cubique se calcule en élevant à la puissance 1/3.</div>
+  <p><span class="b">0,75</span>d = 10 × ∛(50 / U), avec U en mV.<br>
+  <span class="b">0,5</span><span class="fx">50 / 400 = 0,125</span>, dont la racine cubique est 0,5 : <span class="fx">d = 10 × 0,5 = 5,0 m</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 50 / 4³ ≈ 0,781 mV</span> à 40 m : moins d'un quantum !<br>
+  <span class="b">0,75</span>Le signal varie énormément. On augmente le gain au loin pour rester au-dessus du quantum, et on le diminue près de la victime pour éviter la saturation.</p></div>
+</section>
+
+<h2>Partie C – Essais et écarts</h2>
+
+<p>Sur la neige, un émetteur est enterré à 20,0 m du récepteur, distance mesurée au mètre ruban avec u<sub>réf</sub> = 0,05 m. Le DVA affiche :</p>
+<table class="c"><tr><th>Mesure</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>d (m)</th><td>21,2</td><td>20,6</td><td>21,5</td><td>20,9</td><td>20,8</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Résultat des mesures <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la moyenne, l'écart-type et l'incertitude-type u. Écrire le résultat avec U = 2u.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Écarts à la moyenne : 0,2 ; −0,4 ; 0,5 ; −0,1 ; −0,2. Leur somme doit être <strong>nulle</strong> : c'est un bon contrôle avant de continuer.</div>
+  <p><span class="b">0,5</span><span class="fx">(21,2 + 20,6 + 21,5 + 20,9 + 20,8) / 5 = 21,0 m</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = √((0,2² + 0,4² + 0,5² + 0,1² + 0,2²) / 4) ≈ 0,354 m</span>.<br>
+  <span class="b">0,75</span><span class="fx">u = 0,354 / √5 ≈ 0,158 m</span> ; <span class="fx">U = 2 × 0,158 = 0,316 m</span> : d = 21,0 ± 0,4 m.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Écart avec la référence <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'écart relatif par rapport à la distance réelle. L'exigence est-elle respectée ? Calculer z en tenant compte des deux incertitudes. L'écart est-il dû au hasard ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Deux questions différentes : l'écart est-il <strong>acceptable</strong> (exigence) ? Est-il <strong>significatif</strong> (z) ? On peut répondre oui aux deux.</div>
+  <p><span class="b">0,75</span><span class="fx">(21,0 − 20,0) / 20,0 = 0,05</span>, soit +5 %, inférieur à 10 % : exigence respectée.<br>
+  <span class="b">0,75</span><span class="fx">u = √(0,158² + 0,05²) ≈ 0,166 m</span>, donc <span class="fx">z = 1,0 / 0,166 ≈ 6,0</span>.<br>
+  <span class="b">0,5</span>z > 2 : l'écart n'est pas dû au hasard, il est systématique. Il reste cependant acceptable pour l'usage.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Chercher la cause <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>La pile de l'émetteur est usée : l'amplitude émise a baissé. Montrer que cela explique le sens de l'écart. Calculer la baisse d'amplitude correspondante. Pourquoi ne faut-il pas corriger ce défaut dans le programme ? Que conseiller aux skieurs ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On inverse la loi : U est proportionnel à 1/d³. Le récepteur « croit » être à 21 m alors qu'il est à 20 m : le rapport des amplitudes vaut <span class="fx">(20 / 21)³</span>.</div>
+  <p><span class="b">0,5</span>Un signal plus faible est interprété comme une distance plus grande : le sens est correct.<br>
+  <span class="b">1</span><span class="fx">(20,0 / 21,0)³ ≈ 0,864</span> : baisse de 14 %.<br>
+  <span class="b">0,5</span>La cause dépend de l'appareil de la victime, inconnue du récepteur. Une correction fixe fausserait les mesures avec les autres appareils.<br>
+  <span class="b">0,5</span>Remplacer les piles et tester les appareils en groupe avant chaque sortie.</p>
+  <div class="cons"><strong>Conseil.</strong> Une baisse de 14 % du signal ne crée que 5 % d'erreur : la loi en 1/d³ rend la distance peu sensible à l'amplitude. C'est un avantage de ce système.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier une modulation</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une longueur d'onde</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Dimensionner un circuit LC</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Expliquer un récepteur à changement de fréquence</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Dimensionner un détecteur d'enveloppe</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Vérifier Shannon et calculer un quantum</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Exploiter une loi non linéaire</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une incertitude de type A</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Calculer un écart relatif et un écart normalisé</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Relier un écart à une cause physique</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 7, la racine cubique peut être calculée par essais successifs.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

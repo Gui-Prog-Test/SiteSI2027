@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Volant d'inertie : stocker de l'énergie dans un rotor qui tourne</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique et dynamique</div>
+  <h1>Volant d'inertie : stocker de l'énergie dans un rotor qui tourne</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un centre de données doit rester alimenté pendant les coupures de courant, le temps que le groupe électrogène démarre. Il utilise un <strong>volant d'inertie</strong> : un rotor lourd tourne très vite dans une enceinte sous vide. Le rotor stocke de l'énergie sous forme d'énergie cinétique de rotation. Une machine électrique, montée sur le même arbre, fonctionne en <strong>moteur</strong> pour accélérer le rotor (charge) et en <strong>génératrice</strong> pour le freiner et produire de l'électricité (décharge).</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Rotor</td><td>moment d'inertie J = 2,5 kg·m² ; rayon extérieur 0,30 m</td></tr>
+    <tr><td>Plage de fonctionnement</td><td>de N<sub>min</sub> = 10 000 tr/min à N<sub>max</sub> = 20 000 tr/min</td></tr>
+    <tr><td>Matériau du rotor</td><td>vitesse périphérique maximale admissible 800 m/s</td></tr>
+    <tr><td>Charge</td><td>couple moteur constant C = 50 N·m</td></tr>
+    <tr><td>Pertes</td><td>couple de frottement des paliers magnétiques C<sub>f</sub> = 0,02 N·m (négligé sauf en Q7)</td></tr>
+    <tr><td>Décharge</td><td>puissance fournie au centre de données 50 kW, constante (rendement 1)</td></tr>
+  </table>
+  <p>Énergie cinétique d'un solide en rotation : <span class="fx">E<sub>c</sub> = ½·J·ω²</span>. PFD en rotation : <span class="fx">ΣC = J·θ̈</span>. Puissance : <span class="fx">P = C·ω</span>.</p>
+</section>
+
+<h2>Partie A – L'énergie stockée</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Vitesses angulaires <span class="niv">· convertir</span><span class="pts">2 pts</span></h3>
+  <p>Convertir N<sub>min</sub> et N<sub>max</sub> en rad/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω<sub>min</sub> = N<sub>min</sub> · 2π / 60 = 10 000 × 2π / 60 ≈ 1 047 rad/s</span>.<br>
+  <span class="b">1</span><span class="fx">ω<sub>max</sub> = N<sub>max</sub> · 2π / 60 = 20 000 × 2π / 60 ≈ 2 094 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Énergie utile <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'énergie cinétique du rotor à N<sub>max</sub> et à N<sub>min</sub>. En déduire l'énergie utile, en J puis en kWh. Pourquoi ne descend-on pas jusqu'à l'arrêt ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>max</sub> = ½ · J · ω<sub>max</sub>² = ½ × 2,5 × 2 094² ≈ 5,48 MJ</span> ; <span class="fx">E<sub>min</sub> = ½ · J · ω<sub>min</sub>² = ½ × 2,5 × 1 047² ≈ 1,37 MJ</span>.<br>
+  <span class="b">1</span><span class="fx">E<sub>utile</sub> = E<sub>max</sub> − E<sub>min</sub> = 5,48 − 1,37 ≈ 4,11 MJ</span>, soit <span class="fx">4,11 × 10<sup>6</sup> / 3,6 × 10<sup>6</sup> ≈ 1,14 kWh</span>.<br>
+  <span class="b">1</span>À basse vitesse, il reste peu d'énergie (elle varie comme ω²) et la génératrice ne peut plus fournir la puissance demandée sans un couple trop grand (C = P / ω).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Tenue du rotor <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse d'un point à la périphérie du rotor à N<sub>max</sub>. Le matériau le supporte-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = R · ω<sub>max</sub> = 0,30 × 2 094 ≈ 628 m/s</span>.<br>
+  <span class="b">0,5</span>628 m/s &lt; 800 m/s : oui, avec une marge d'environ <span class="fx">(800 − 628) / 800 ≈ 20 %</span>.</p></div>
+</section>
+
+<h2>Partie B – La charge</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Durée de la charge <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le moteur accélère le rotor de N<sub>min</sub> à N<sub>max</sub> avec un couple constant de 50 N·m. Appliquer le PFD en rotation pour calculer l'accélération angulaire, puis la durée de la charge.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Frottements négligés : <span class="fx">C = J · θ̈</span>, donc <span class="fx">θ̈ = C / J = 50 / 2,5 = 20 rad/s²</span>.<br>
+  <span class="b">1,5</span>Accélération constante : <span class="fx">t = (ω<sub>max</sub> − ω<sub>min</sub>) / θ̈ = (2 094 − 1 047) / 20 ≈ 52,4 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Nombre de tours <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Combien de tours le rotor fait-il pendant la charge ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La vitesse croît linéairement : vitesse moyenne <span class="fx">N<sub>moy</sub> = (N<sub>min</sub> + N<sub>max</sub>) / 2 = 15 000 tr/min = 250 tr/s</span>.<br>
+  <span class="b">1</span><span class="fx">n = N<sub>moy</sub> · t = 250 × 52,4 ≈ 13 100 tours</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Puissance pendant la charge <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance du moteur au début et à la fin de la charge. Vérifier que l'énergie fournie pendant la charge correspond à l'énergie utile.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Début : <span class="fx">P = C · ω<sub>min</sub> = 50 × 1 047 ≈ 52,4 kW</span>. Fin : <span class="fx">P = C · ω<sub>max</sub> = 50 × 2 094 ≈ 105 kW</span>.<br>
+  <span class="b">1,5</span>La puissance croît linéairement : <span class="fx">P<sub>moy</sub> = (52,4 + 105) / 2 ≈ 78,5 kW</span> ; <span class="fx">E = P<sub>moy</sub> · t = 78,5 × 10<sup>3</sup> × 52,4 ≈ 4,11 MJ</span>, c'est bien l'énergie utile.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Autodécharge <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le rotor tourne à N<sub>max</sub> et la machine électrique est déconnectée. Seul le couple de frottement C<sub>f</sub> le ralentit. Calculer la décélération angulaire, puis le temps pour redescendre à N<sub>min</sub>. Pourquoi le rotor est-il placé sous vide ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Seul le frottement agit : <span class="fx">−C<sub>f</sub> = J · θ̈</span>, donc <span class="fx">θ̈ = −C<sub>f</sub> / J = −0,02 / 2,5 = −0,008 rad/s²</span>.<br>
+  <span class="b">1</span><span class="fx">t = (ω<sub>max</sub> − ω<sub>min</sub>) / |θ̈| = 1 047 / 0,008 ≈ 131 000 s</span>, soit <span class="fx">131 000 / 3 600 ≈ 36 h</span>.<br>
+  <span class="b">0,5</span>Sans air, il n'y a presque pas de frottement : le volant garde son énergie longtemps.</p></div>
+</section>
+
+<h2>Partie C – La décharge pendant une coupure</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Autonomie <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Pendant une coupure, le volant fournit 50 kW. Combien de temps peut-il alimenter le centre de données ? Le groupe électrogène démarre en 15 s : est-ce suffisant ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t = E<sub>utile</sub> / P = 4,11 × 10<sup>6</sup> / 50 000 ≈ 82 s</span>.<br>
+  <span class="b">1</span>82 s &gt; 15 s : oui, avec une large marge.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Couple de la génératrice <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le couple de freinage de la génératrice au début et à la fin de la décharge. Comment évolue-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">P = C · ω</span>, on tire <span class="fx">C = P / ω</span> : début <span class="fx">C = P / ω<sub>max</sub> = 50 000 / 2 094 ≈ 23,9 N·m</span> ; fin <span class="fx">C = P / ω<sub>min</sub> = 50 000 / 1 047 ≈ 47,7 N·m</span>.<br>
+  <span class="b">1</span>À puissance constante, le couple augmente quand la vitesse diminue : il double entre N<sub>max</sub> et N<sub>min</sub>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Convertir une vitesse angulaire</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer une énergie cinétique de rotation</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Vérifier une limite de matériau</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Appliquer le PFD en rotation</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter un mouvement de rotation uniformément varié</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Calculer une puissance mécanique</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Appliquer le PFD en rotation</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une durée à partir d'une énergie</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Relier puissance, couple et vitesse angulaire</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis des vitesses angulaires. En Q6, accepter aussi la vérification par ΔE<sub>c</sub> = C × Δθ (Δθ en radians).</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

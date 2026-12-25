@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Vélo générateur : produire son électricité en pédalant</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance et rendement</div>
+  <h1>Vélo générateur : produire son électricité en pédalant</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Lors d'une fête de la science, un lycée présente un <strong>vélo d'appartement générateur</strong>. En pédalant, on fait tourner une génératrice qui charge une batterie de 12 V. La batterie sert ensuite à recharger des téléphones. Le pédalier entraîne la génératrice par une courroie qui multiplie la vitesse.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Cycliste</td><td>couple sur le pédalier C = 20 N·m ; 60 tr/min ; rendement des muscles 0,25</td></tr>
+    <tr><td>Courroie</td><td>multiplie la vitesse par 10 ; rendement 0,95</td></tr>
+    <tr><td>Génératrice</td><td>rendement 0,80 ; tension 12 V</td></tr>
+    <tr><td>Charge de la batterie</td><td>rendement 0,90</td></tr>
+    <tr><td>Téléphone</td><td>batterie de 15 Wh</td></tr>
+    <tr><td>Électricité du réseau</td><td>0,25 € le kWh ; 1 kcal = 4 184 J</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">P = C · ω</span> ; <span class="fx">P = U · I</span> ; <span class="fx">E = P · t</span> ; <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Puissance du cycliste <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance mécanique fournie par le cycliste sur le pédalier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω = N · 2π / 60 = 60 × 2π / 60 ≈ 6,28 rad/s</span>.<br>
+  <span class="b">1,5</span><span class="fx">P<sub>c</sub> = C · ω = 20 × 6,28 ≈ 126 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Côté génératrice <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la fréquence de rotation de la génératrice et le couple sur son arbre.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La courroie multiplie la vitesse par r = 10 : <span class="fx">N<sub>g</sub> = r · N = 10 × 60 = 600 tr/min</span>.<br>
+  <span class="b">2</span>Le couple est divisé par r, aux pertes près : <span class="fx">C<sub>g</sub> = η · C / r = 0,95 × 20 / 10 = 1,9 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance électrique produite <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance électrique fournie par la génératrice.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>On descend la chaîne en multipliant par chaque rendement :<br>
+  <span class="fx">P<sub>élec</sub> = P<sub>c</sub> · η<sub>courroie</sub> · η<sub>gén</sub> = 126 × 0,95 × 0,80 ≈ 95,5 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Courant de charge <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le courant fourni par la génératrice sous 12 V.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>De <span class="fx">P = U · I</span>, on tire <span class="fx">I = P<sub>élec</sub> / U = 95,5 / 12 ≈ 8 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Une heure de pédalage <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le cycliste pédale 1 h. Calculer l'énergie stockée dans la batterie, en Wh.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">E<sub>stockée</sub> = P<sub>élec</sub> · η<sub>charge</sub> · t = 95,5 × 0,90 × 1 ≈ 86 Wh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Recharger un téléphone <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Combien de temps faut-il pédaler pour stocker l'énergie d'une recharge complète de téléphone ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>La batterie se charge à <span class="fx">P = 86 W</span> (86 Wh par heure) : <span class="fx">t = E<sub>tél</sub> / P = 15 / 86 ≈ 0,17 h</span>, soit <span class="fx">0,17 × 60 ≈ 10,5 min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> L'effort du cycliste <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'énergie que le corps du cycliste dépense en 1 h, en J puis en kilocalories.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">P<sub>corps</sub> = P<sub>c</sub> / η<sub>muscles</sub> = 126 / 0,25 ≈ 503 W</span> ; <span class="fx">E = P<sub>corps</sub> · t = 503 × 3 600 ≈ 1,81 × 10<sup>6</sup> J</span>.<br>
+  <span class="b">1,5</span><span class="fx">E<sub>kcal</sub> = E / 4 184 = 1,81 × 10<sup>6</sup> / 4 184 ≈ 430 kcal</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Valeur de l'énergie produite <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Combien coûterait l'énergie stockée en 1 h (86 Wh) si on la prenait sur le réseau ? Calculer le rendement global, des muscles à la batterie. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">Coût = E · prix = 0,086 × 0,25 ≈ 0,02 €</span>, environ 2 centimes.<br>
+  <span class="b">1</span><span class="fx">η<sub>g</sub> = E<sub>stockée</sub> / E<sub>corps</sub> = 86 / 503 ≈ 0,17</span> (en Wh pour 1 h).<br>
+  <span class="b">0,5</span>Une heure d'effort ne vaut que 2 centimes d'électricité : le vélo générateur fait surtout prendre conscience de la valeur de l'énergie.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance mécanique de rotation</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Exploiter un rapport de transmission</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Exploiter des rendements</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer une puissance électrique</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Calculer une énergie stockée</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Relier énergie, puissance et durée</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Exploiter un rendement</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Comparer des énergies</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

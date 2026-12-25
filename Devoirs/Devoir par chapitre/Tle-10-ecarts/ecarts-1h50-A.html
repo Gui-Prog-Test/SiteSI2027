@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Scooter électrique : autonomie annoncée, mesurée et simulée</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse des écarts</div>
+  <h1>Scooter électrique : autonomie annoncée, mesurée et simulée</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un constructeur développe un <strong>scooter électrique</strong> équivalent 50 cm³ (vitesse maximale 45 km/h). Le cahier des charges impose une autonomie d'au moins 60 km sur un cycle urbain normalisé. Le bureau d'études a construit un modèle numérique du scooter ; le service essais a fait des mesures sur piste.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Scooter + pilote</td><td>M = 180 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Batterie</td><td>énergie utilisable 2,0 kWh (± 3 % selon la température et le vieillissement)</td></tr>
+    <tr><td>Modèle des résistances</td><td><span class="fx">F = C<sub>rr</sub>·M·g + ½·ρ·SC<sub>x</sub>·v²</span> ; valeurs prises dans le modèle : C<sub>rr</sub> = 0,012 ; SC<sub>x</sub> = 0,60 m² ; ρ = 1,2 kg/m³</td></tr>
+    <tr><td>Chaîne de traction</td><td>rendement batterie → roue : 0,85</td></tr>
+    <tr><td>Essai d'autonomie sur piste plate, à 45 km/h constants (5 essais)</td><td>64 km ; 67 km ; 62 km ; 66 km ; 65 km</td></tr>
+    <tr><td>Essai de décélération en roue libre (moteur débrayé)</td><td>à 45 km/h : 0,52 m/s² ; à 20 km/h : 0,20 m/s²</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Prévision du modèle</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Les trois domaines <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Identifier, dans les données, ce qui relève du domaine souhaité, du domaine réel et du domaine simulé.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Souhaité : autonomie ≥ 60 km sur cycle urbain. Réel : essais sur piste (autonomie, décélération). Simulé : modèle numérique (C<sub>rr</sub>, SC<sub>x</sub>, rendement).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Efforts résistants <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer, avec le modèle, la résistance au roulement, la traînée aérodynamique et l'effort total à 45 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">v = 45 / 3,6 = 12,5 m/s</span> ; <span class="fx">F<sub>r</sub> = C<sub>rr</sub> · M · g = 0,012 × 180 × 9,81 ≈ 21,2 N</span> ; <span class="fx">F<sub>a</sub> = ½ · ρ · SC<sub>x</sub> · v² = 0,5 × 1,2 × 0,60 × 12,5² ≈ 56,3 N</span> ; <span class="fx">F = F<sub>r</sub> + F<sub>a</sub> = 21,2 + 56,3 ≈ 77,5 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Autonomie simulée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie prise à la batterie par kilomètre (en Wh/km), puis l'autonomie simulée à 45 km/h constants.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Travail sur 1 km ramené à la batterie : <span class="fx">E = F · d / η = 77,5 × 1 000 / 0,85 ≈ 91 200 J</span>, soit <span class="fx">91 200 / 3 600 ≈ 25,3 Wh/km</span>.<br>
+  <span class="b">0,5</span><span class="fx">d = E<sub>bat</sub> / E = 2 000 / 25,3 ≈ 79 km</span>.</p></div>
+</section>
+
+<h2>Partie B – Exploitation des mesures</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Moyenne et écart-type <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'autonomie moyenne mesurée et l'écart-type expérimental s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">d̄ = Σ d<sub>i</sub> / n = (64 + 67 + 62 + 66 + 65) / 5 = 324 / 5 = 64,8 km</span>.<br>
+  <span class="b">1</span><span class="fx">s = √(Σ (d<sub>i</sub> − d̄)² / (n − 1))</span> : écarts −0,8 ; 2,2 ; −2,8 ; 1,2 ; 0,2 → somme des carrés 14,8 ; <span class="fx">s = √(14,8 / 4) ≈ 1,92 km</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Incertitude <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'incertitude-type sur la moyenne <span class="fx">u = s / √n</span> et l'incertitude élargie U = 2u. Écrire le résultat de mesure. Citer deux causes de dispersion des essais.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">u = s / √n = 1,92 / √5 ≈ 0,86 km</span> ; <span class="fx">U = 2u ≈ 1,7 km</span> → <span class="fx">d = 64,8 ± 1,7 km</span>.<br>
+  <span class="b">0,5</span>Vent, température extérieure (batterie, pneus), pression des pneus, régulation de vitesse imparfaite, pilote différent.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Écart réel–simulé <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'écart relatif entre l'autonomie simulée et l'autonomie mesurée (par rapport à la mesure). Est-il significatif ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ε = (d<sub>sim</sub> − d<sub>réel</sub>) / d<sub>réel</sub> = (79 − 64,8) / 64,8 ≈ +22 %</span>, très supérieur à l'incertitude relative (<span class="fx">U / d̄ = 1,7 / 64,8 ≈ 2,6 %</span>) : significatif, le modèle est trop optimiste.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Écart souhaité–réel <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Peut-on conclure que le cahier des charges (60 km) est respecté puisque l'essai donne 64,8 km ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Non : les conditions sont différentes. L'essai est fait à vitesse constante sur piste plate ; le cahier des charges porte sur un cycle urbain (arrêts, accélérations, feux) qui consomme davantage par kilomètre. Il faut comparer dans les mêmes conditions.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Causes de l'écart <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Proposer deux causes possibles de l'écart entre le modèle et la mesure, en lien avec ses paramètres.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>SC<sub>x</sub> sous-estimé (posture du pilote assis droit, vêtements, rétroviseurs) ; C<sub>rr</sub> sous-estimé (pneus, roulements) ; rendement de la chaîne de traction surestimé à 45 km/h ; énergie utilisable de la batterie inférieure à 2,0 kWh.</p></div>
+</section>
+
+<h2>Partie C – Recalage du modèle</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Principe de l'essai de décélération <span class="niv">· expliquer</span><span class="pts">1 pt</span></h3>
+  <p>Expliquer pourquoi la mesure de la décélération en roue libre permet de mesurer l'effort résistant total, sans dépendre du moteur ni de la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>En roue libre, seule la résistance à l'avancement agit (sur le plat) : le PFD donne <span class="fx">F = M × a</span>. On mesure ainsi directement les efforts résistants à chaque vitesse, sans faire intervenir le rendement de la chaîne de traction.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Efforts mesurés <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'effort résistant à 45 km/h et à 20 km/h. Comparer l'effort à 45 km/h avec celui du modèle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F = M · a</span> : à 45 km/h, <span class="fx">F = 180 × 0,52 = 93,6 N</span> ; à 20 km/h, <span class="fx">F = 180 × 0,20 = 36,0 N</span>.<br>
+  <span class="b">0,5</span>Le modèle donnait 77,5 N : <span class="fx">(77,5 − 93,6) / 93,6 ≈ −17 %</span>, il sous-estime l'effort.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Identification des paramètres <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec F = A + B·v², écrire les deux équations (v en m/s), calculer A et B, puis en déduire C<sub>rr</sub> et SC<sub>x</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Avec v = 12,5 m/s et v = 20 / 3,6 = 5,556 m/s : <span class="fx">93,6 = A + 156,25 B</span> et <span class="fx">36,0 = A + 30,86 B</span>. Par soustraction : <span class="fx">B = (93,6 − 36,0) / (156,25 − 30,86) = 57,6 / 125,39 ≈ 0,459 kg/m</span> ; <span class="fx">A = 36,0 − 30,86 B ≈ 36,0 − 14,2 = 21,8 N</span>.<br>
+  <span class="b">0,75</span>Par identification <span class="fx">A = C<sub>rr</sub> M g</span> et <span class="fx">B = ½ ρ SC<sub>x</sub></span> : <span class="fx">C<sub>rr</sub> = A / (M g) = 21,8 / (180 × 9,81) ≈ 0,0124</span> (proche du modèle) ; <span class="fx">SC<sub>x</sub> = 2B / ρ = 2 × 0,459 / 1,2 ≈ 0,77 m²</span> (au lieu de 0,60 m²).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Validation du modèle recalé <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'autonomie à 45 km/h prévue par le modèle recalé. Comparer à la mesure en tenant compte de l'incertitude. Le modèle est-il validé ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E = F · d / η = 93,6 × 1 000 / 0,85 ≈ 110 100 J ≈ 30,6 Wh/km</span> → <span class="fx">d = 2 000 / 30,6 ≈ 65,4 km</span>.<br>
+  <span class="b">0,5</span>Écart <span class="fx">(65,4 − 64,8) / 64,8 ≈ +0,9 %</span>, dans l'intervalle 64,8 ± 1,7 km : le modèle recalé est validé pour cet essai.</p></div>
+</section>
+
+<h2>Partie D – Retour au cahier des charges</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Cycle urbain <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le modèle recalé, appliqué au cycle urbain, donne une consommation de 35,7 Wh/km sans récupération d'énergie. Le freinage récupératif réduit la consommation de 8 %. Calculer l'autonomie sur cycle urbain dans les deux cas.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Sans récupération : <span class="fx">d = E<sub>bat</sub> / e = 2 000 / 35,7 ≈ 56 km</span>.<br>
+  <span class="b">0,75</span>Avec : <span class="fx">e' = e × (1 − 0,08) = 35,7 × 0,92 ≈ 32,8 Wh/km</span> → <span class="fx">d' = 2 000 / 32,8 ≈ 61 km</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Effet de l'incertitude batterie <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>L'énergie utilisable de la batterie est connue à ± 3 %. Calculer l'intervalle d'autonomie avec récupération. Le cahier des charges est-il respecté avec certitude ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>L'autonomie est proportionnelle à l'énergie : <span class="fx">d<sub>min</sub> = 61 × 0,97 ≈ 59,2 km</span> à <span class="fx">d<sub>max</sub> = 61 × 1,03 ≈ 62,8 km</span>.<br>
+  <span class="b">0,5</span>Non : la borne basse est sous 60 km. Le respect n'est pas garanti par temps froid ou avec une batterie vieillie.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure et proposer deux solutions pour garantir l'autonomie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le modèle initial était trop optimiste (SC<sub>x</sub> sous-estimé) ; recalé, il montre que l'autonomie est juste à la limite. Solutions : augmenter la capacité de la batterie (≈ +5 %), améliorer l'aérodynamique (carénage, bulle), renforcer la récupération d'énergie, réduire la masse.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les domaines souhaité, réel et simulé</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer des efforts résistants</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une autonomie</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter une série de mesures</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Évaluer une incertitude de mesure</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer un écart entre modèle et réel</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Analyser la comparabilité de deux résultats</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Rechercher les causes d'un écart</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Expliquer un protocole d'identification</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Exploiter un essai</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Identifier les paramètres d'un modèle</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Valider un modèle recalé</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Exploiter un modèle validé</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Prendre en compte une incertitude pour conclure</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Proposer des solutions à partir d'une analyse d'écarts</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

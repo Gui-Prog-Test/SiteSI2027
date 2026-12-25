@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – ADSL, 4G ou fibre : choisir son accès à internet</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>ADSL, 4G ou fibre : choisir son accès à internet</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une famille de 4 personnes hésite entre trois accès à internet. Elle télécharge des jeux vidéo, regarde des films en streaming et fait du télétravail en visioconférence. On compare les trois offres.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Accès</th><th>Débit descendant</th><th>Débit montant</th><th>Ping vers un serveur de jeu</th></tr>
+    <tr><td>ADSL</td><td>15 Mbit/s</td><td>1 Mbit/s</td><td>35 ms</td></tr>
+    <tr><td>Box 4G</td><td>40 Mbit/s</td><td>10 Mbit/s</td><td>45 ms</td></tr>
+    <tr><td>Fibre optique</td><td>1 Gbit/s</td><td>700 Mbit/s</td><td>8 ms</td></tr>
+  </table>
+  <p>Jeu à télécharger : 4 Go = 4 × 10<sup>9</sup> octets. Visioconférence : 3 Mbit/s dans chaque sens. Film en 4K : 25 Mbit/s.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Taille du jeu <span class="niv">· convertir</span><span class="pts">2 pts</span></h3>
+  <p>Convertir la taille du jeu en bits.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Un octet vaut 8 bits : on multiplie le nombre d'octets par 8.<br>
+  <span class="fx">N<sub>bits</sub> = 8 · N<sub>octets</sub> = 8 × 4 × 10<sup>9</sup> = 32 × 10<sup>9</sup> bits = 32 Gbit</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durées de téléchargement <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la durée minimale de téléchargement du jeu avec chaque accès.</p>
+  <div class="rep"></div>
+  <div class="corr"><p>La durée de transmission est la quantité de données divisée par le débit : <span class="fx">t = N<sub>bits</sub> / D</span>.<br>
+  <span class="b">1</span>ADSL : <span class="fx">t = N<sub>bits</sub> / D<sub>ADSL</sub> = 32 × 10<sup>9</sup> / 15 × 10<sup>6</sup> ≈ 2 133 s ≈ 36 min</span>.<br>
+  <span class="b">1</span>4G : <span class="fx">t = N<sub>bits</sub> / D<sub>4G</sub> = 32 × 10<sup>9</sup> / 40 × 10<sup>6</sup> = 800 s ≈ 13 min</span>.<br>
+  <span class="b">1</span>Fibre : <span class="fx">t = N<sub>bits</sub> / D<sub>fibre</sub> = 32 × 10<sup>9</sup> / 10<sup>9</sup> = 32 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Débit réel <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>En pratique, la fibre n'atteint que 80 % de son débit. Combien de temps dure alors le téléchargement ? Donner une raison de cet écart.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le débit réel vaut 80 % du débit théorique, donc la durée est divisée par 0,8 :<br>
+  <span class="fx">t<sub>réel</sub> = t / 0,8 = 32 / 0,8 = 40 s</span>.<br>
+  <span class="b">1</span>Les en-têtes des paquets prennent une partie du débit, et le serveur ou le Wi-Fi de la maison peuvent être plus lents.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Supports physiques <span class="niv">· restituer</span><span class="pts">2,5 pts</span></h3>
+  <p>Sur quel support physique l'information circule-t-elle pour chaque accès ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>ADSL : signaux électriques sur la paire de fils de cuivre du téléphone.<br>
+  <span class="b">0,5</span>4G : ondes radio, qui se propagent dans l'air.<br>
+  <span class="b">1</span>Fibre : lumière guidée dans un fil de verre.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Le ping et le jeu en ligne <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Que mesure le ping ? Pour un jeu en ligne rapide, quel accès est le meilleur ? Le débit compte-t-il beaucoup pour jouer ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le ping mesure le temps d'un aller-retour d'un petit message entre l'ordinateur et le serveur.<br>
+  <span class="b">1</span>La fibre (8 ms, contre 35 ms et 45 ms) : les actions du joueur arrivent plus vite au serveur.<br>
+  <span class="b">0,5</span>Non : un jeu échange peu de données ; c'est surtout le ping qui compte.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Traceroute <span class="niv">· expliquer</span><span class="pts">2,5 pts</span></h3>
+  <p>La commande traceroute vers le serveur de jeu affiche 12 lignes. Expliquer son principe à l'aide du champ TTL. Que représentent ces 12 lignes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Chaque routeur diminue le TTL de 1. Traceroute envoie des paquets avec un TTL de 1, puis 2, puis 3… Le routeur où le TTL tombe à 0 détruit le paquet et renvoie un message d'erreur, ce qui révèle son adresse.<br>
+  <span class="b">1</span>Chaque ligne est un routeur traversé (la dernière étant le serveur) : le paquet passe par environ 12 étapes.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Télétravail <span class="niv">· vérifier</span><span class="pts">3 pts</span></h3>
+  <p>Un parent fait une visioconférence. Quel accès ne convient pas ? Pourquoi la visioconférence utilise-t-elle plutôt UDP que TCP ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Il faut comparer le débit montant de chaque accès au besoin de 3 Mbit/s. ADSL : <span class="fx">D<sub>montant</sub> = 1 Mbit/s &lt; 3 Mbit/s</span> : l'image envoyée sera saccadée. La 4G (10 Mbit/s) et la fibre (700 Mbit/s) conviennent.<br>
+  <span class="b">1,5</span>En direct, il vaut mieux perdre une image que l'attendre : UDP ne renvoie pas les paquets perdus, il n'ajoute donc pas de retard. TCP, lui, attendrait les paquets perdus et bloquerait l'image.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Toute la famille <span class="niv">· choisir</span><span class="pts">2,5 pts</span></h3>
+  <p>Le soir, les 4 membres de la famille regardent chacun un film en 4K. Calculer le débit nécessaire et choisir l'accès.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les débits des 4 films s'additionnent :<br>
+  <span class="fx">D<sub>total</sub> = n · D<sub>film</sub> = 4 × 25 = 100 Mbit/s</span>.<br>
+  <span class="b">1,5</span>Seule la fibre convient : ADSL (15 Mbit/s) et 4G (40 Mbit/s) sont inférieurs à 100 Mbit/s.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Convertir une quantité de données</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer une durée de transmission</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Analyser un écart entre débit théorique et réel</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Caractériser des supports de transmission</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter une mesure de ping</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Expliquer le principe d'une commande de diagnostic</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Vérifier un besoin de débit</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Choisir une solution à partir d'un besoin</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

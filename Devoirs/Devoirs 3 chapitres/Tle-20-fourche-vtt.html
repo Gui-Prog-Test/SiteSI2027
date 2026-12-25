@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Fourche suspendue d'un VTT</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Résistance des matériaux · Modélisation multiphysique</div>
+  <h1>Fourche suspendue d'un VTT</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>La <strong>fourche suspendue</strong> d'un VTT absorbe les chocs du terrain. Chacun de ses deux bras contient un tube coulissant. Un ressort supporte la charge et un <strong>amortisseur</strong> à huile empêche le vélo de rebondir. On étudie le freinage, la résistance des tubes et le comportement de la suspension.</p>
+  <figure>
+    <svg viewBox="0 0 620 240" role="img" aria-label="VTT au freinage avec centre de gravité G, distances 0,65 m et 1,05 m, et modèle masse, ressort, amortisseur">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <line x1="20" y1="205" x2="370" y2="205" stroke="#1c2033" stroke-width="2"/><g fill="none" stroke="#1c2033" stroke-width="3"><circle cx="90" cy="168" r="37"/><circle cx="290" cy="168" r="37"/></g><path d="M90,168 L160,165 L240,108 L150,108 L90,168 M150,108 L160,165" fill="none" stroke="#2f6fdf" stroke-width="4"/><path d="M290,168 L252,86" stroke="#1d7a3a" stroke-width="6"/>
+      <circle cx="177" cy="50" r="6" fill="#1c2033"/><line x1="177" y1="50" x2="177" y2="100" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/><line x1="290" y1="205" x2="232" y2="205" stroke="#c2410c" stroke-width="4" marker-end="url(#f)"/>
+      <g stroke="#5b6275"><line x1="177" y1="24" x2="290" y2="24"/><line x1="290" y1="18" x2="290" y2="126" stroke-dasharray="4 4"/><line x1="177" y1="18" x2="177" y2="42"/><line x1="352" y1="50" x2="352" y2="205"/><line x1="190" y1="50" x2="358" y2="50" stroke-dasharray="4 4"/></g>
+      <rect x="460" y="40" width="90" height="44" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><path d="M480,84 V100 L470,106 L490,116 L470,126 L490,136 L470,146 L480,152 V176" fill="none" stroke="#1c2033" stroke-width="2"/><path d="M530,84 V122 M518,122 H542 M514,112 V142 H546 V112 M530,142 V176" fill="none" stroke="#1c2033" stroke-width="2"/><line x1="450" y1="176" x2="560" y2="176" stroke="#1c2033" stroke-width="3"/>
+      <g font-size="13"><text x="156" y="46" font-weight="700">G</text><text x="233" y="17" text-anchor="middle" fill="#5b6275">0,65 m</text><text x="360" y="134" fill="#5b6275">1,05 m</text><text x="194" y="90" fill="#c2410c">P</text><text x="222" y="233" fill="#c2410c">freinage F</text><text x="505" y="67" text-anchor="middle">m = 55 kg</text><text x="452" y="130">k</text><text x="556" y="132">c</text><text x="505" y="200" text-anchor="middle">modèle de la suspension</text></g>
+    </svg>
+    <figcaption>Figure 1 – VTT au freinage (à gauche) et modèle de la suspension avant (à droite).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Vélo et cycliste</td><td>100 kg ; G à 0,65 m en arrière de l'axe de la roue avant et à 1,05 m du sol ; g = 9,81 m/s²</td></tr>
+    <tr><td>Freinage</td><td>frein avant seul ; vitesse initiale 30 km/h ; adhérence μ = 0,70</td></tr>
+    <tr><td>Tubes de la fourche</td><td>2 tubes en aluminium : D = 34 mm, d = 30 mm ; R<sub>e</sub> = 480 MPa ; E = 72 000 MPa ; coefficient de sécurité ≥ 3 ; bras de levier 500 mm</td></tr>
+    <tr><td>Disque de frein</td><td>rayon d'action 80 mm ; roue de rayon 0,35 m ; étrier fixé par 2 vis de section 20,1 mm² ; résistance au cisaillement R<sub>pe</sub> = 320 MPa</td></tr>
+    <tr><td>Suspension avant</td><td>masse portée m = 55 kg ; k = 14 000 N/m ; c = 600 N·s/m ; course totale 150 mm</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique du freinage</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Décélération limite <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Au freinage, le vélo peut basculer autour de la roue avant. À la limite, la roue arrière ne touche plus le sol. En écrivant l'équilibre des moments autour du point de contact avant, montrer que a = g × 0,65 / 1,05. Calculer a.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On ajoute au poids la force d'inertie m · a, appliquée en G et dirigée <strong>vers l'avant</strong> : elle fait basculer, tandis que le poids retient. À la limite, les deux moments sont égaux et la réaction arrière est nulle.</div>
+  <p><span class="b">0,75</span>Moment qui fait basculer : <span class="fx">m · a × 1,05</span>.<br>
+  <span class="b">0,75</span>Moment qui retient : <span class="fx">m · g × 0,65</span>.<br>
+  <span class="b">0,5</span>Égalité : la masse se simplifie, a = g × 0,65 / 1,05.<br>
+  <span class="b">0,5</span><span class="fx">a = 9,81 × 0,65 / 1,05 ≈ 6,07 m/s²</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> La masse disparaît : un cycliste léger et un cycliste lourd basculent pour la même décélération. En revanche, reculer et baisser son corps l'augmente.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Glisser ou basculer <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la décélération maximale permise par l'adhérence quand tout le poids est sur la roue avant. Que se passe-t-il en premier : le glissement ou le basculement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">F ≤ μ · m · g</span>, donc <span class="fx">a ≤ μ · g</span>. La limite atteinte en premier est la <strong>plus petite</strong> des deux.</div>
+  <p><span class="b">0,75</span><span class="fx">a = 0,70 × 9,81 ≈ 6,87 m/s²</span>.<br>
+  <span class="b">0,75</span>6,07 &lt; 6,87 : le vélo bascule avant de glisser. Sur sol humide (μ = 0,4), ce serait l'inverse.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Force et distance de freinage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la force de freinage à la limite du basculement et la distance d'arrêt depuis 30 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> PFD : F = m · a. Distance d'arrêt : <span class="fx">d = v² / (2 · a)</span>, avec v en m/s.</div>
+  <p><span class="b">0,5</span><span class="fx">F = 100 × 6,07 = 607 N</span>.<br>
+  <span class="b">0,25</span><span class="fx">v = 30 / 3,6 ≈ 8,33 m/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = 8,33² / (2 × 6,07) ≈ 5,72 m</span>.</p></div>
+</section>
+
+<h2>Partie B – Résistance de la fourche</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Contrainte dans les tubes <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>La force de freinage de 607 N se partage entre les deux tubes, avec un bras de levier de 500 mm. Calculer le moment de flexion, le module I/v, la contrainte et le coefficient de sécurité.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Chaque tube est une <strong>console</strong> encastrée dans le té supérieur. <span class="fx">I = π·(D⁴ − d⁴) / 64</span>, puis I/v avec v = D/2.</div>
+  <p><span class="b">0,5</span><span class="fx">Mf = 607 / 2 × 500 = 151 750 N·mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = π × (34⁴ − 30⁴) / 64 ≈ 25 840 mm⁴</span>.<br>
+  <span class="b">0,25</span><span class="fx">I / v = 25 840 / 17 = 1 520 mm³</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ = 151 750 / 1 520 ≈ 99,8 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 480 / 99,8 ≈ 4,8</span>, supérieur à 3 : convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Flèche en bas de fourche <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la flèche à l'extrémité de chaque tube : f = F·L³ / (3·E·I). Quelle dimension modifier en priorité pour rigidifier la fourche sans l'alourdir ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On travaille avec l'effort d'<strong>un</strong> tube (303,5 N). La rigidité dépend de I, qui varie comme le diamètre à la puissance 4 pour un tube plein, et comme D³ à épaisseur fixée.</div>
+  <p><span class="b">1</span><span class="fx">f = 303,5 × 500³ / (3 × 72 000 × 25 840) ≈ 6,80 mm</span>.<br>
+  <span class="b">0,5</span>Augmenter le <strong>diamètre</strong> extérieur en réduisant un peu l'épaisseur : la matière est plus loin du centre, donc plus efficace.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Vis de l'étrier <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le couple de freinage sur la roue, la force exercée par le disque sur l'étrier, puis la contrainte de cisaillement dans les vis. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La roue est en équilibre entre le sol (607 N à 0,35 m) et le disque (force inconnue à 0,080 m) : les deux couples sont égaux. Puis <span class="fx">τ = T / S</span>, avec la section des <strong>deux</strong> vis.</div>
+  <p><span class="b">0,5</span><span class="fx">C = 607 × 0,35 ≈ 212 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 212 / 0,080 = 2 650 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">τ = 2 650 / (2 × 20,1) ≈ 65,9 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 320 / 65,9 ≈ 4,9</span> : les vis résistent.</p></div>
+</section>
+
+<h2>Partie C – Modèle de la suspension</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Enfoncement statique <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'enfoncement de la fourche quand le cycliste est assis, immobile, et sa part de la course. Les réglages conseillés sont de 20 à 30 %.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À l'équilibre, le ressort porte le poids : <span class="fx">k · x = m · g</span>.</div>
+  <p><span class="b">1</span><span class="fx">x = 55 × 9,81 / 14 000 ≈ 0,0385 m</span>, soit 38,5 mm ; <span class="fx">38,5 / 150 ≈ 0,257</span> : 26 %, réglage correct.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Équation et schéma-blocs <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>On note z l'écart à la position d'équilibre. Écrire l'équation du mouvement avec le ressort et l'amortisseur. Décrire les blocs Simulink. Quels sont les équivalents électriques du ressort, de l'amortisseur et de la masse, si la vitesse correspond à la tension ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> PFD : <span class="fx">m · a = somme des forces</span>. Le ressort rappelle (−k · z), l'amortisseur freine (−c · v). Il faut <strong>deux intégrateurs</strong> : accélération → vitesse → position.</div>
+  <p><span class="b">0,5</span>m · z'' = −k · z − c · z'.<br>
+  <span class="b">0,75</span>Sommateur, gain 1/m, intégrateur (z'), intégrateur (z), retours par les gains c et k.<br>
+  <span class="b">0,75</span>Avec vitesse ↔ tension (across) et force ↔ courant (through) : amortisseur ↔ résistance, masse ↔ condensateur, ressort ↔ bobine.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Fréquence propre et amortissement <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la pulsation propre, la fréquence propre, puis le coefficient d'amortissement ξ = c / (2·√(k·m)). La suspension oscille-t-elle après un choc ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">ω<sub>0</sub> = √(k / m)</span>. Si ξ &lt; 1, il y a des oscillations amorties ; si ξ ≥ 1, retour sans oscillation. Une bonne suspension se situe vers 0,3 à 0,5.</div>
+  <p><span class="b">0,75</span><span class="fx">ω<sub>0</sub> = √(14 000 / 55) ≈ 15,95 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">f<sub>0</sub> = 15,95 / (2 × π) ≈ 2,54 Hz</span>.<br>
+  <span class="b">0,75</span><span class="fx">ξ = 600 / (2 × √(14 000 × 55)) ≈ 0,342</span> : une ou deux oscillations vite amorties.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Piste ondulée <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La piste présente des bosses régulières espacées de 2,0 m. À quelle vitesse la fourche entre-t-elle en résonance ? Que faire en pratique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Fréquence des chocs = vitesse / espacement. La résonance a lieu quand elle est égale à f<sub>0</sub>.</div>
+  <p><span class="b">1</span><span class="fx">v = f<sub>0</sub> · 2,0 = 2,54 × 2,0 = 5,08 m/s</span>, soit <span class="fx">5,08 × 3,6 ≈ 18,3 km/h</span>.<br>
+  <span class="b">0,5</span>Rouler nettement plus vite ou plus lentement, ou augmenter l'amortissement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Réception d'un saut <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Le vélo retombe de 0,40 m. Calculer la vitesse à l'impact et l'énergie cinétique de la masse de 55 kg. La simulation donne un enfoncement de 218 mm sans amortisseur et de 137 mm avec. Interpréter ces deux résultats par rapport à la course de 150 mm.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Conservation de l'énergie pendant la chute : <span class="fx">v = √(2 · g · h)</span>. Sans amortisseur, <strong>toute</strong> l'énergie est stockée dans le ressort, puis rendue.</div>
+  <p><span class="b">0,5</span><span class="fx">v = √(2 × 9,81 × 0,40) ≈ 2,80 m/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">E<sub>c</sub> = 0,5 × 55 × 2,80² ≈ 216 J</span>.<br>
+  <span class="b">0,5</span>Sans amortisseur : 218 mm > 150 mm, la fourche tape en butée.<br>
+  <span class="b">0,5</span>Avec : 137 mm &lt; 150 mm, elle utilise presque toute sa course sans choc. L'amortisseur transforme une partie de l'énergie en chaleur.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Étudier un basculement en dynamique</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Comparer deux limites physiques</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD et la cinématique</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Vérifier un tube en flexion</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une flèche</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Vérifier des vis au cisaillement</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Exploiter un modèle de ressort</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Établir un modèle masse-ressort-amortisseur</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Caractériser un second ordre</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Analyser une résonance</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Interpréter une simulation</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 1, accepter une démonstration par le théorème du moment dynamique ou par la force d'inertie.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

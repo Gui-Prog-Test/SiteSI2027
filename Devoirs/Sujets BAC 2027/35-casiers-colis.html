@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bac SI 2027 – Entraînement 35 – Consigne à colis automatique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}
+.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+svg{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+figure svg.large{max-width:860px}
+.garde{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:26px 22px;text-align:center}
+.garde h1{color:var(--enc);font-size:1.7rem;margin:6px 0}.garde .sys{font-size:1.25rem;font-weight:700;margin:14px 0 6px}
+.garde table{max-width:460px;margin:14px auto}.garde .ident{text-align:left}
+.partie{background:var(--enc);color:#fff;border-radius:10px;padding:12px 20px;margin:34px 0 14px;font-size:1.35rem}
+.sp{flex:1}.sspartie{border-bottom:2px solid var(--enc);padding-bottom:4px;margin-top:32px}.obj{font-style:italic;color:var(--mu);margin:4px 0 10px}
+.txt{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:12px 22px;margin:14px 0}
+section.q{background:#eef0f6;border-color:#c9cede}.dr{font-size:.78rem;font-weight:700;color:#8a5a00;background:#fff6e0;border:1px solid #d99a00;border-radius:5px;padding:0 6px}
+.drp{background:var(--carte);border:2px dashed #d99a00;border-radius:12px;padding:12px 22px;margin:18px 0}.drp h2{margin-top:4px}
+.tb{overflow-x:auto}td{min-width:44px}.drp td{height:32px}
+@media(max-width:600px){figure{overflow-x:auto}figure svg.large{width:640px;max-width:none}.txt,section.q,section.bloc,.drp,.garde{padding:12px 13px}}
+@media print{.partie{background:#fff;color:#000;border:2px solid #000}.partie,.drp{break-before:page}@page{margin:14mm}main{padding:0 4px!important}.txt{border:0;padding:0;break-inside:auto}figure,table,pre{break-inside:avoid}section.q{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sspartie,h3{break-after:avoid}.garde{border:0}.bareme{break-before:page}body:not(.voir-corr) .bareme{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f6fdf"/></marker><marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker><marker id="fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker><marker id="fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b6275"/></marker><marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b7791f"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7c3aed"/></marker><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5b6275"/></marker></defs></svg>
+<main>
+<header class="garde">
+  <div class="chap">Baccalauréat général · Épreuve d'enseignement de spécialité</div>
+  <h1>Sciences de l'ingénieur</h1>
+  <div class="meta">Sujet d'entraînement n° 35 – Préparation de la session 2027 (sujet non officiel)</div>
+  <div class="sys">Consigne à colis automatique</div>
+  <p>Durée de l'épreuve : <strong>3 heures 30</strong><br>Partie sciences de l'ingénieur : durée indicative de 2 h 30<br>Partie sciences physiques : durée indicative de 1 h</p>
+  <p class="meta">L'usage de la calculatrice avec mode examen actif est autorisé.<br>L'usage de la calculatrice sans mémoire, « type collège », est autorisé.</p>
+  <table><tr><td>Partie 1 – Sciences de l'ingénieur</td><td>20 points</td></tr><tr><td>Partie 2 – Sciences physiques</td><td>20 points</td></tr></table>
+  <p><strong>Le candidat traite les deux parties, sur des copies séparées.</strong><br>Le document réponse DR1 est à rendre avec la copie.</p>
+  <div class="ident"><label>Nom et prénom<input type="text" autocomplete="off"></label><label>Classe<input type="text" autocomplete="off"></label></div>
+</header>
+<div class="barre" role="toolbar" aria-label="Outils du sujet">
+  <span id="chrono" aria-live="off">3:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<h2 class="partie">Partie 1 – Sciences de l'ingénieur</h2>
+<div class="txt"><h3>Présentation du système</h3>
+<p>Une <strong>consigne automatique</strong> stocke des colis dans une armoire fermée. Le client saisit un code. Un portique à deux axes va chercher le colis sur son étagère et le dépose derrière une petite porte. Les colis sont rangés selon leur hauteur, pour gagner de la place.</p>
+<figure><svg viewBox="0 0 680 320" role="img" aria-label="Armoire avec étagères, portique à deux axes, chariot et porte de retrait"><polyline points="30,306 650,306" fill="none" stroke="#1c2033" stroke-width="4"/><rect x="60" y="20" width="480" height="280" rx="6.0" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="74" y="34" width="452" height="252" rx="2.0" fill="#fff" stroke="#1c2033" stroke-width="2"/><polyline points="74,90 526,90" fill="none" stroke="#5b6275" stroke-width="3"/><polyline points="74,140 526,140" fill="none" stroke="#5b6275" stroke-width="3"/><polyline points="74,200 526,200" fill="none" stroke="#5b6275" stroke-width="3"/><polyline points="74,246 526,246" fill="none" stroke="#5b6275" stroke-width="3"/><rect x="90" y="56" width="50" height="34" rx="2.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="160" y="66" width="70" height="24" rx="2.0" fill="#fff6e0" stroke="#d99a00" stroke-width="2"/><rect x="300" y="50" width="60" height="40" rx="2.0" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="420" y="60" width="60" height="30" rx="2.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="100" y="106" width="44" height="34" rx="2.0" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="380" y="112" width="90" height="28" rx="2.0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="90" y="160" width="60" height="40" rx="2.0" fill="#fff6e0" stroke="#d99a00" stroke-width="2"/><rect x="170" y="170" width="40" height="30" rx="2.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="400" y="156" width="60" height="44" rx="2.0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="160" y="216" width="60" height="30" rx="2.0" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><polyline points="262,36 262,284" fill="none" stroke="#1c2033" stroke-width="8"/><polyline points="76,38 524,38" fill="none" stroke="#5b6275" stroke-width="6"/><polyline points="76,282 524,282" fill="none" stroke="#5b6275" stroke-width="6"/><rect x="238" y="168" width="48" height="18" rx="3.0" fill="#5b6275" stroke="#5b6275" stroke-width="2"/><rect x="242" y="146" width="40" height="22" rx="2.0" fill="#fff6e0" stroke="#d99a00" stroke-width="2"/><path d="M292,158 L330,158" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#fr)"/><text x="338" y="154" text-anchor="start" font-size="14" fill="#c2410c" font-weight="700">x</text><path d="M262,140 L262,104" fill="none" stroke="#2f6fdf" stroke-width="3" marker-end="url(#fb)"/><text x="270" y="100" text-anchor="start" font-size="14" fill="#2f6fdf" font-weight="700">z</text><rect x="560" y="120" width="60" height="60" rx="4.0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="590" y="154" text-anchor="middle" font-size="13" fill="#1c2033">écran</text><rect x="562" y="200" width="60" height="50" rx="4.0" fill="#1c2033" stroke="#1c2033" stroke-width="2"/><text x="592" y="266" text-anchor="middle" font-size="13" fill="#1c2033">porte de retrait</text><text x="300" y="14" text-anchor="middle" font-size="13" fill="#1c2033">armoire de 3,0 m × 2,0 m</text><text x="296" y="190" text-anchor="start" font-size="13" fill="#1c2033">chariot</text></svg><figcaption>Figure 1 – intérieur de la consigne (vue de face)</figcaption></figure>
+<figure><svg viewBox="0 0 900 297" role="img" aria-label="Diagramme partiel des exigences : Remettre un colis. 1.1 Être rapide : colis remis en moins de 20 s ; 1.2 Se positionner : ± 1 mm ; 1.3 Stocker : 150 colis au moins ; 1.4 Être sûre : code à usage unique ; 1.5 Sobre : moins de 2 kWh par jour" class="large"><rect x="1" y="1" width="898" height="295" fill="#fff" stroke="#5b6275"/><path d="M1,20H150l10,-10V1" fill="none" stroke="#5b6275"/><text x="8" y="14" text-anchor="start" font-size="11" fill="#1c2033">req [exigences]</text><rect x="285" y="30" width="330" height="46" rx="0" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><text x="450" y="44" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»  Id = "1"</text><text x="450" y="64" text-anchor="middle" font-size="13" fill="#1c2033" font-weight="700">Remettre un colis</text><path d="M450.0,84V98 M93.2,98H806.8" stroke="#1c2033" stroke-width="1.5" fill="none"/><circle cx="450.0" cy="81" r="5" fill="#fff" stroke="#1c2033"/><path d="M445.0,81h10M450.0,76v10" stroke="#1c2033"/><path d="M93.2,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="10" y="112" width="166.4" height="87" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="93.2" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="93.2" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Être rapide</text><path d="M10,146h166.4" stroke="#1c2033"/><text x="16" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.1"</text><text x="16" y="176" text-anchor="start" font-size="11" fill="#1c2033">« colis remis en moins de</text><text x="16" y="191" text-anchor="start" font-size="11" fill="#1c2033">20 s »</text><path d="M93.2,199v14" stroke="#1c2033" stroke-width="1.5"/><rect x="10" y="213" width="166.4" height="72" rx="0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="93.2" y="226" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="93.2" y="241" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Charge</text><path d="M10,247h166.4" stroke="#1c2033"/><text x="16" y="262" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.1.1"</text><text x="16" y="277" text-anchor="start" font-size="11" fill="#1c2033">« colis de 15 kg au plus »</text><path d="M271.6,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="188.4" y="112" width="166.4" height="72" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="271.6" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="271.6" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Se positionner</text><path d="M188.4,146h166.4" stroke="#1c2033"/><text x="194.4" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.2"</text><text x="194.4" y="176" text-anchor="start" font-size="11" fill="#1c2033">« ± 1 mm »</text><path d="M450,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="366.8" y="112" width="166.4" height="72" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="450" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="450" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Stocker</text><path d="M366.8,146h166.4" stroke="#1c2033"/><text x="372.8" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.3"</text><text x="372.8" y="176" text-anchor="start" font-size="11" fill="#1c2033">« 150 colis au moins »</text><path d="M628.4,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="545.2" y="112" width="166.4" height="72" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="628.4" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="628.4" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Être sûre</text><path d="M545.2,146h166.4" stroke="#1c2033"/><text x="551.2" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.4"</text><text x="551.2" y="176" text-anchor="start" font-size="11" fill="#1c2033">« code à usage unique »</text><path d="M628.4,184v14" stroke="#1c2033" stroke-width="1.5"/><rect x="545.2" y="198" width="166.4" height="72" rx="0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="628.4" y="211" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="628.4" y="226" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Lire</text><path d="M545.2,232h166.4" stroke="#1c2033"/><text x="551.2" y="247" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.4.1"</text><text x="551.2" y="262" text-anchor="start" font-size="11" fill="#1c2033">« code-barres vérifié »</text><path d="M806.8,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="723.6" y="112" width="166.4" height="87" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="806.8" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="806.8" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Sobre</text><path d="M723.6,146h166.4" stroke="#1c2033"/><text x="729.6" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.5"</text><text x="729.6" y="176" text-anchor="start" font-size="11" fill="#1c2033">« moins de 2 kWh par jour</text><text x="729.6" y="191" text-anchor="start" font-size="11" fill="#1c2033">»</text></svg><figcaption>Figure 2 – diagramme partiel des exigences</figcaption></figure></div>
+<h2 class="sspartie">Sous-partie 1 – Déplacer un colis rapidement</h2><p class="obj">Objectif : vérifier la motorisation des deux axes et le temps de remise.</p>
+<div class="txt"><p>L'axe horizontal x déplace le mât (32 kg), le chariot (8 kg) et le colis (15 kg). Il est entraîné par une courroie crantée et une poulie de 24 dents au pas de 5 mm. Frottements : 30 N. g = 9,81 m·s⁻².</p></div>
+<section class="q"><h3><span class="num">Question 1.1</span><span class="pts">1,5 pts</span></h3><p>L'accélération est de 1,5 m/s². <strong>Calculer</strong> la force dans la courroie, puis le couple du moteur (transmission directe, rendement 0,95).</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">F = m·a + frottements</span>. Le rayon de la poulie se déduit de son périmètre : 24 × 5 = 120 mm.</div>
+<p><span class="b">0,5</span><span class="fx">F = (32 + 8 + 15) × 1,5 + 30 = 112,5 N</span>.<br><span class="b">0,5</span><span class="fx">R = 120 / (2 × π) ≈ 19,1 mm</span>.<br><span class="b">0,5</span><span class="fx">C = 112,5 × 0,0191 / 0,95 ≈ 2,26 N·m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span><span class="pts">1,5 pts</span></h3><p>L'axe vertical z lève le chariot et le colis avec une courroie identique. <strong>Calculer</strong> le couple du moteur pour une accélération de 1,0 m/s² vers le haut (rendement 0,95). Un contrepoids de 15 kg est ajouté : quel est alors le couple nécessaire à vitesse constante ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Vers le haut : F = m·(g + a). Le contrepoids retire son poids de l'effort.</div>
+<p><span class="b">0,75</span><span class="fx">C = 23 × (9,81 + 1,0) × 0,0191 / 0,95 ≈ 5,0 N·m</span>.<br><span class="b">0,75</span><span class="fx">(23 − 15) × 9,81 × 0,0191 / 0,95 ≈ 1,58 N·m</span>.</p></div></section>
+<div class="txt"><figure><svg viewBox="0 0 638 300" role="img" aria-label="Graphique : v (m/s) en fonction de t (s)"><g stroke="#d9dce6" stroke-width="1"><path d="M62,26V256"/><path d="M108.67,26V256"/><path d="M155.33,26V256"/><path d="M202,26V256"/><path d="M248.67,26V256"/><path d="M295.33,26V256"/><path d="M342,26V256"/><path d="M388.67,26V256"/><path d="M435.33,26V256"/><path d="M482,26V256"/><path d="M528.67,26V256"/><path d="M575.33,26V256"/><path d="M622,26V256"/><path d="M62,256H622"/><path d="M62,223.14H622"/><path d="M62,190.29H622"/><path d="M62,157.43H622"/><path d="M62,124.57H622"/><path d="M62,91.714H622"/><path d="M62,58.857H622"/><path d="M62,26H622"/></g><path d="M62,26V256 M62,256H622" stroke="#1c2033" stroke-width="2" fill="none"/><text x="62" y="274" text-anchor="middle" font-size="12" fill="#1c2033">0</text><text x="108.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">0,25</text><text x="155.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">0,5</text><text x="202" y="274" text-anchor="middle" font-size="12" fill="#1c2033">0,75</text><text x="248.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">1</text><text x="295.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">1,25</text><text x="342" y="274" text-anchor="middle" font-size="12" fill="#1c2033">1,5</text><text x="388.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">1,75</text><text x="435.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">2</text><text x="482" y="274" text-anchor="middle" font-size="12" fill="#1c2033">2,25</text><text x="528.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">2,5</text><text x="575.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">2,75</text><text x="622" y="274" text-anchor="middle" font-size="12" fill="#1c2033">3</text><text x="55" y="260" text-anchor="end" font-size="12" fill="#1c2033">0</text><text x="55" y="227.14" text-anchor="end" font-size="12" fill="#1c2033">0,2</text><text x="55" y="194.29" text-anchor="end" font-size="12" fill="#1c2033">0,4</text><text x="55" y="161.43" text-anchor="end" font-size="12" fill="#1c2033">0,6</text><text x="55" y="128.57" text-anchor="end" font-size="12" fill="#1c2033">0,8</text><text x="55" y="95.714" text-anchor="end" font-size="12" fill="#1c2033">1</text><text x="55" y="62.857" text-anchor="end" font-size="12" fill="#1c2033">1,2</text><text x="55" y="30" text-anchor="end" font-size="12" fill="#1c2033">1,4</text><text x="622" y="292" text-anchor="end" font-size="13" fill="#1c2033">t (s)</text><text x="8" y="14" text-anchor="start" font-size="13" fill="#1c2033">v (m/s)</text><path d="M62,256 L211.3,58.86 L435.3,58.86 L584.7,256 L622,256" fill="none" stroke="#2f6fdf" stroke-width="2.6" stroke-linejoin="round"/><path d="M62,288h26" stroke="#2f6fdf" stroke-width="3"/><text x="94" y="292" text-anchor="start" font-size="12" fill="#1c2033">vitesse</text></svg><figcaption>Figure 3 – vitesse de l'axe x pour un déplacement de 2,4 m</figcaption></figure></div>
+<section class="q"><h3><span class="num">Question 1.3</span><span class="pts">1,5 pts</span></h3><p>À partir de la figure&nbsp;3, <strong>vérifier</strong> l'accélération et la distance. L'axe z parcourt 1,5 m en 2,9 s, en même temps que l'axe x. Quelle est la durée du déplacement ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Aire du trapèze pour la distance ; les deux axes bougent ensemble.</div>
+<p><span class="b">0,5</span><span class="fx">1,2 / 0,8 = 1,5 m/s²</span>.<br><span class="b">0,5</span><span class="fx">1,2 × (2,8 + 1,2) / 2 = 2,4 m</span>.<br><span class="b">0,5</span>2,9 s : c'est l'axe le plus lent qui compte.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span><span class="pts">1 pt</span></h3><p>Une remise comprend : aller à l'étagère (2,9 s), prise (4,0 s), retour (2,9 s), dépose (4,0 s), ouverture de la porte (1,5 s). L'exigence 1.1 est-elle respectée ? Quelle étape améliorer en priorité ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On additionne, puis on cherche les plus longues.</div>
+<p><span class="b">0,5</span><span class="fx">2,9 + 4,0 + 2,9 + 4,0 + 1,5 = 15,3 s</span> : respectée.<br><span class="b">0,5</span>La prise et la dépose : 8 s sur 15,3 s.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.5</span><span class="pts">1,5 pts</span></h3><p>Les moteurs pas à pas font 200 pas par tour, avec 8 micro-pas. <strong>Calculer</strong> le déplacement par micro-pas et la fréquence des impulsions à 1,2 m/s. L'exigence 1.2 est-elle respectée ? <strong>Citer</strong> une cause d'erreur que ce calcul oublie.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Un tour de poulie = 120 mm.</div>
+<p><span class="b">0,5</span><span class="fx">120 / (200 × 8) = 0,075 mm</span>.<br><span class="b">0,5</span><span class="fx">1 200 / 0,075 = 16 000</span> impulsions par seconde ; la précision est largement suffisante.<br><span class="b">0,5</span>L'élasticité de la courroie, la flexion du mât, ou des pas perdus en cas de choc.</p></div></section>
+
+<h2 class="sspartie">Sous-partie 2 – Stocker plus et consommer peu</h2><p class="obj">Objectif : valider le rangement par hauteur et le bilan d'énergie.</p>
+
+<section class="q"><h3><span class="num">Question 1.6</span><span class="pts">1,5 pts</span></h3><p>Des casiers fixes auraient tous une hauteur de 400 mm. Ici, un colis de hauteur h occupe h + 25 mm. La hauteur moyenne d'un colis est de 155 mm. <strong>Calculer</strong> le gain de place. L'armoire a 6 colonnes de 1,80 m de haut sur 5 niveaux de profondeur : <strong>calculer</strong> le nombre de colis et <strong>conclure</strong> sur l'exigence 1.3.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Nombre par colonne = hauteur utile / hauteur occupée.</div>
+<p><span class="b">0,5</span><span class="fx">400 / (155 + 25) ≈ 2,22</span> : plus de deux fois plus de colis.<br><span class="b">1</span><span class="fx">6 × 5 × 1 800 / 180 = 300</span> colis, supérieur à 150 : respectée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span><span class="pts">1,5 pts</span></h3><p>Une remise consomme 1,1 Wh. La consigne en fait 160 par jour (dépôts et retraits). L'électronique consomme 28 W, l'écran 15 W pendant 6 h. <strong>Calculer</strong> l'énergie d'une journée. L'exigence 1.5 est-elle respectée ? Quel est le premier poste de consommation ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On met tout en Wh.</div>
+<p><span class="b">0,75</span><span class="fx">160 × 1,1 + 28 × 24 + 15 × 6 = 938 Wh</span> : respectée.<br><span class="b">0,75</span>L'électronique en veille : <span class="fx">28 × 24 / 938 ≈ 0,716</span>, soit 72 %. Il faut réduire la veille, pas les moteurs.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.8</span><span class="pts">1 pt</span></h3><p>On veut alimenter la consigne avec des panneaux solaires. En décembre, 1 kWc produit 1,1 kWh par jour. Quelle puissance faut-il installer ? Est-ce réaliste sur un toit de 3,0 m² (200 Wc par m²) ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Puissance crête = énergie quotidienne / production d'un kWc.</div>
+<p><span class="b">0,5</span><span class="fx">0,938 / 1,1 ≈ 0,853 kWc</span>.<br><span class="b">0,5</span>Le toit ne permet que <span class="fx">3,0 × 0,2 = 0,6 kWc</span> : non, sauf en réduisant la veille.</p></div></section>
+
+<h2 class="sspartie">Sous-partie 3 – Identifier le colis et le client</h2><p class="obj">Objectif : valider la lecture du code-barres, le code secret et la communication.</p>
+<div class="txt"><p>Le code-barres contient 12 chiffres et une clé. On additionne les chiffres de rang impair et trois fois les chiffres de rang pair (le premier est de rang 1). La clé est le nombre à ajouter pour atteindre le multiple de 10 suivant.</p></div>
+<section class="q"><h3><span class="num">Question 1.9</span><span class="pts">1 pt</span></h3><p><strong>Calculer</strong> la clé du code 3 7 6 0 1 2 3 4 5 6 7 8.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Rangs impairs : 3, 6, 1, 3, 5, 7. Rangs pairs : 7, 0, 2, 4, 6, 8.</div>
+<p><span class="b">0,5</span><span class="fx">(3 + 6 + 1 + 3 + 5 + 7) + 3 × (7 + 0 + 2 + 4 + 6 + 8) = 106</span>.<br><span class="b">0,5</span><span class="fx">110 − 106 = 4</span> : la clé est 4.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span><span class=dr>DR1</span><span class="pts">2,5 pts</span></h3><p><strong>Compléter</strong> la fonction du DR1, qui vérifie un code de 13 chiffres. Une erreur sur un seul chiffre est-elle toujours détectée ? Et l'échange de deux chiffres voisins ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> En Python, l'indice commence à 0 : les rangs impairs ont un indice pair.</div>
+<pre>def valide(code):
+    somme = 0
+    for i in range(12):
+        if i % 2 == 0:
+            somme = somme + code[i]
+        else:
+            somme = somme + 3 * code[i]
+    cle = (10 - somme % 10) % 10
+    return cle == code[12]</pre>
+<p><span class="b">1,5</span>Programme.<br><span class="b">1</span>Oui pour un seul chiffre faux. Pour un échange, la somme change de deux fois l'écart entre les chiffres : si l'écart est de 5, elle change de 10 et l'erreur n'est pas détectée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span><span class="pts">1,5 pts</span></h3><p>Le client reçoit un code de 6 chiffres. <strong>Calculer</strong> le nombre de codes possibles. Avec 300 colis présents, quelle est la probabilité d'ouvrir une porte en tapant un code au hasard ? L'appareil se bloque 10 min après 3 essais faux : combien d'essais par jour au maximum ? <strong>Conclure</strong>.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Probabilité = codes valables / codes possibles.</div>
+<p><span class="b">0,5</span><span class="fx">10<sup>6</sup> = 1 000 000</span> ; <span class="fx">300 / 1 000 000 = 0,0003</span>.<br><span class="b">0,5</span><span class="fx">3 × 24 × 60 / 10 = 432</span> essais par jour.<br><span class="b">0,5</span>En moyenne, 0,13 colis par jour pourrait être volé par un robot tapant sans arrêt : demander aussi le nom, ou utiliser un code plus long.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span><span class="pts">1,5 pts</span></h3><p>Un message envoyé au serveur contient 64 octets de données et 78 octets d'en-têtes. La consigne échange 4 messages par remise. <strong>Calculer</strong> les données échangées en un mois de 30 jours, en Mo. Un forfait de 50 Mo suffit-il ? <strong>Calculer</strong> la part utile d'un message.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> 160 remises par jour. 1 Mo = 1 000 000 octets.</div>
+<p><span class="b">1</span><span class="fx">(64 + 78) × 4 × 160 × 30 / 1 000 000 ≈ 2,73 Mo</span> : oui.<br><span class="b">0,5</span><span class="fx">64 / 142 ≈ 0,451</span>, soit 45 %.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span><span class="pts">1,5 pts</span></h3><p>La liaison avec le serveur est coupée. <strong>Proposer</strong> un fonctionnement qui permet quand même les retraits. <strong>Expliquer</strong> une précaution pour qu'un code ne serve pas deux fois.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On réfléchit aux données que la consigne doit garder dans sa mémoire.</div>
+<p><span class="b">1</span>La consigne garde la liste des codes valables (chiffrés) et la position des colis. Elle autorise le retrait, puis garde l'événement en mémoire.<br><span class="b">0,5</span>Elle efface le code dès l'ouverture, et envoie les événements au serveur dès le retour de la liaison.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span><span class="pts">1 pt</span></h3><p><strong>Conclure</strong> sur les avantages de cette consigne par rapport à des casiers classiques et sur une limite.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On compare place, vitesse, consommation et panne.</div>
+<p><span class="b">1</span>Deux fois plus de colis, une seule porte à surveiller, remise en 15 s. Mais si le portique tombe en panne, plus aucun colis n'est accessible, alors que des casiers sont indépendants.</p></div></section>
+
+<section class="drp"><h2>Document réponse DR1</h2>
+<h3>Contrôle d'un code-barres (liste de 13 chiffres)</h3>
+<pre>def valide(code):
+    somme = 0
+    for i in range( ........ ):
+        if i % 2 == ........ :
+            somme = somme + ................
+        else:
+            somme = somme + ................
+    cle = (10 - somme % ........ ) % 10
+    return cle == ................</pre>
+</section>
+
+<h2 class="partie">Partie 2 – Sciences physiques</h2>
+
+<h2 class="sspartie">Exercice A – Lire un code-barres avec un laser</h2>
+<div class="txt"><p>Le lecteur éclaire le code avec un laser de longueur d'onde λ = 650 nm. Sa fente de sortie a une largeur a = 0,40 mm. On observe une tache de diffraction sur un écran à D = 1,50 m.</p>
+<figure><svg viewBox="0 0 560 190" role="img" aria-label="Laser, fente et écran avec tache centrale"><rect x="20" y="80" width="80" height="30" rx="4.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><polyline points="100,95 190,95" fill="none" stroke="#c2410c" stroke-width="2"/><rect x="190" y="30" width="8" height="58" rx="0.0" fill="#1c2033" stroke="#1c2033" stroke-width="2"/><rect x="190" y="102" width="8" height="58" rx="0.0" fill="#1c2033" stroke="#1c2033" stroke-width="2"/><polyline points="198,95 480,60" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6 4"/><polyline points="198,95 480,130" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="480" y="20" width="10" height="150" rx="0.0" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><polyline points="480,62 480,128" fill="none" stroke="#c2410c" stroke-width="8"/><path d="M198,176L480,176" stroke="#5b6275" stroke-width="1.4" marker-start="url(#fd)" marker-end="url(#fd)"/><text x="339" y="170" text-anchor="middle" font-size="12" fill="#5b6275">D = 1,50 m</text><path d="M512,60L512,130" stroke="#5b6275" stroke-width="1.4" marker-start="url(#fd)" marker-end="url(#fd)"/><text x="519" y="99" text-anchor="start" font-size="12" fill="#5b6275">L</text><text x="60" y="72" text-anchor="middle" font-size="13" fill="#1c2033">laser 650 nm</text><text x="194" y="22" text-anchor="middle" font-size="13" fill="#1c2033">fente a</text><text x="300" y="74" text-anchor="start" font-size="13" fill="#1c2033">θ</text></svg><figcaption>Figure 1 – tache centrale observée sur l'écran</figcaption></figure></div>
+<section class="q"><h3><span class="num">Q1</span><span class="pts">2,5 pts</span></h3><p><strong>Calculer</strong> l'angle θ, puis la largeur L de la tache centrale.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">θ = λ / a</span> ; <span class="fx">L = 2·D·θ</span> pour un petit angle.</div>
+<p><span class="b">1</span><span class="fx">θ = 650 × 10<sup>−9</sup> / (0,40 × 10<sup>−3</sup>) ≈ 0,00163 rad</span>.<br><span class="b">1,5</span><span class="fx">L = 2 × 1,50 × 0,00163 ≈ 0,00489 m</span>, soit 4,9 mm.</p></div></section>
+
+<section class="q"><h3><span class="num">Q2</span><span class="pts">2,5 pts</span></h3><p>Les barres les plus fines mesurent 0,33 mm. Le code est lu à 8 cm. En supposant que la tache a au départ la largeur de la fente, <strong>vérifier</strong> que son élargissement reste acceptable.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule l'élargissement 2·D·θ à la distance de lecture.</div>
+<p><span class="b">1,5</span><span class="fx">2 × 80 × 0,00163 ≈ 0,26 mm</span>.<br><span class="b">1</span>La tache mesure <span class="fx">0,40 + 0,26 = 0,66 mm</span>, plus que la barre de 0,33 mm : c'est trop large. Il faut une lentille qui concentre le faisceau sur le code.</p></div></section>
+
+<section class="q"><h3><span class="num">Q3</span><span class="pts">3 pts</span></h3><p>Sur l'écran, on mesure 5 fois la largeur de la tache (en mm) : 4,9 ; 4,8 ; 5,0 ; 4,9 ; 4,7. L'écart-type vaut 0,114 mm. <strong>Calculer</strong> la moyenne, l'incertitude-type et <strong>comparer</strong> à la valeur théorique.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">u = s / √n</span>, puis écart normalisé.</div>
+<p><span class="b">1</span><span class="fx">(4,9 + 4,8 + 5,0 + 4,9 + 4,7) / 5 = 4,86 mm</span>.<br><span class="b">1</span><span class="fx">0,114 / √5 ≈ 0,051 mm</span>.<br><span class="b">1</span><span class="fx">(4,89 − 4,86) / 0,051 ≈ 0,59</span>, inférieur à 2 : les deux valeurs sont compatibles.</p></div></section>
+
+<h2 class="sspartie exo">Exercice B – La batterie de secours et l'écran</h2>
+<div class="txt"><p>L'écran de la consigne est éclairé par des LED blanches. Une LED bleue (λ = 455 nm) est traversée par 20 mA sous 3,1 V et émet 25 mW de lumière. h = 6,63·10<sup>−34</sup> J·s ; c = 3,00·10<sup>8</sup> m·s⁻¹ ; e = 1,60·10<sup>−19</sup> C.</p></div>
+<section class="q"><h3><span class="num">Q1</span><span class="pts">2,5 pts</span></h3><p><strong>Calculer</strong> le rendement énergétique de la LED, puis l'énergie d'un photon émis en eV.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Rendement = puissance lumineuse / puissance électrique.</div>
+<p><span class="b">1,25</span><span class="fx">η = 0,025 / (3,1 × 0,020) ≈ 0,403</span>, soit 40 %.<br><span class="b">1,25</span><span class="fx">6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup> / (455 × 10<sup>−9</sup> × 1,60 × 10<sup>−19</sup>) ≈ 2,73 eV</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Q2</span><span class="pts">3 pts</span></h3><p><strong>Comparer</strong> cette énergie à celle qu'un électron reçoit sous 3,1 V. <strong>Calculer</strong> le nombre de photons émis pour 100 électrons.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Un électron traversant 3,1 V reçoit 3,1 eV.</div>
+<p><span class="b">1</span>2,73 eV &lt; 3,1 eV : l'énergie électrique suffit pour créer un photon ; le reste chauffe la LED.<br><span class="b">2</span>Rapport : <span class="fx">0,403 × 3,1 / 2,73 ≈ 0,458</span>, soit environ 46 photons pour 100 électrons.</p></div></section>
+
+<section class="q"><h3><span class="num">Q3</span><span class="pts">3 pts</span></h3><p>L'écran contient 80 LED identiques. <strong>Calculer</strong> la puissance électrique et le flux de chaleur à évacuer. La résistance thermique entre l'écran et l'air est de 4,5 K·W⁻¹ : quelle est la température de l'écran s'il fait 35 °C ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> La chaleur est la part de puissance qui n'est pas transformée en lumière.</div>
+<p><span class="b">1</span><span class="fx">80 × 3,1 × 0,020 = 4,96 W</span>.<br><span class="b">1</span><span class="fx">4,96 × (1 − 0,403) ≈ 2,96 W</span>.<br><span class="b">1</span><span class="fx">35 + 4,5 × 2,96 ≈ 48,3 °C</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Q4</span><span class="pts">3,5 pts</span></h3><p>En plein Soleil, l'écran absorbe en plus 18 W. <strong>Calculer</strong> sa température et <strong>comparer</strong> à la limite de 70 °C. On propose un petit auvent ou un ventilateur qui divise la résistance thermique par 2 : <strong>comparer</strong> les deux solutions.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Les puissances s'ajoutent ; on garde T = T<sub>air</sub> + R<sub>th</sub>·P.</div>
+<p><span class="b">1</span><span class="fx">35 + 4,5 × (2,96 + 18) ≈ 129 °C</span> : bien au-dessus de la limite.<br><span class="b">1</span>Ventilateur : <span class="fx">35 + 2,25 × 20,96 ≈ 82,2 °C</span> : encore trop chaud.<br><span class="b">1,5</span>L'auvent supprime les 18 W : 48 °C, sans consommer d'énergie. C'est la meilleure solution, et l'écran devient plus lisible.</p></div></section>
+
+<section class="bloc bareme corr-seul"><h2>Barème</h2><p>Résultats acceptés à 3 % près, plus ou moins une demi-graduation pour les lectures de courbes. Une erreur reportée n'est pénalisée qu'une fois.</p><table><tr><th>Question</th><th>Points</th></tr><tr><td>Question 1.1</td><td>1,5</td></tr><tr><td>Question 1.2</td><td>1,5</td></tr><tr><td>Question 1.3</td><td>1,5</td></tr><tr><td>Question 1.4</td><td>1</td></tr><tr><td>Question 1.5</td><td>1,5</td></tr><tr><td>Question 1.6</td><td>1,5</td></tr><tr><td>Question 1.7</td><td>1,5</td></tr><tr><td>Question 1.8</td><td>1</td></tr><tr><td>Question 1.9</td><td>1</td></tr><tr><td>Question 1.10</td><td>2,5</td></tr><tr><td>Question 1.11</td><td>1,5</td></tr><tr><td>Question 1.12</td><td>1,5</td></tr><tr><td>Question 1.13</td><td>1,5</td></tr><tr><td>Question 1.14</td><td>1</td></tr><tr><td>A – Q1</td><td>2,5</td></tr><tr><td>A – Q2</td><td>2,5</td></tr><tr><td>A – Q3</td><td>3</td></tr><tr><td>B – Q1</td><td>2,5</td></tr><tr><td>B – Q2</td><td>3</td></tr><tr><td>B – Q3</td><td>3</td></tr><tr><td>B – Q4</td><td>3,5</td></tr></table></section>
+</main>
+<script>
+(function(){
+const DUREE=210*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=900)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

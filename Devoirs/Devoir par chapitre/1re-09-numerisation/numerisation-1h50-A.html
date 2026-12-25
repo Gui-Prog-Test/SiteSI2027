@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Bras de robot collaboratif : codeurs incrémental et absolu</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Numérisation de l'information</div>
+  <h1>Bras de robot collaboratif : codeurs incrémental et absolu</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>bras de robot collaboratif</strong> travaille à côté d'opérateurs dans un atelier d'assemblage. Chaque articulation est motorisée et doit connaître sa position angulaire avec précision. Deux capteurs sont étudiés :</p>
+  <ul>
+    <li>un <strong>codeur incrémental</strong> sur l'arbre du moteur, qui délivre deux signaux carrés A et B décalés d'un quart de période ;</li>
+    <li>un <strong>codeur absolu</strong> sur l'arbre de sortie de l'articulation, qui délivre directement un mot binaire en <strong>code Gray</strong>.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 520 170" role="img" aria-label="Signaux A et B d'un codeur incrémental décalés d'un quart de période">
+      <text x="10" y="50" font-size="14" font-weight="700">A</text>
+      <path d="M40,60 H80 V25 H130 V60 H180 V25 H230 V60 H280 V25 H330 V60 H380 V25 H430 V60 H480" fill="none" stroke="#2f6fdf" stroke-width="2.5"/>
+      <text x="10" y="125" font-size="14" font-weight="700">B</text>
+      <path d="M40,135 H105 V100 H155 V135 H205 V100 H255 V135 H305 V100 H355 V135 H405 V100 H455 V135 H480" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+      <line x1="80" y1="150" x2="180" y2="150" stroke="#5b6275"/><text x="130" y="165" font-size="12" text-anchor="middle" fill="#5b6275">1 période (1 trait)</text>
+    </svg>
+    <figcaption>Figure 1 – Signaux du codeur incrémental pour une rotation dans le sens positif (A en avance sur B).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Codeur incrémental</td><td>500 traits par tour ; le microcontrôleur compte tous les fronts de A et de B</td></tr>
+    <tr><td>Réducteur de l'articulation</td><td>rapport 1/100 (réducteur à onde de déformation, sans jeu)</td></tr>
+    <tr><td>Codeur absolu</td><td>12 bits, code Gray</td></tr>
+    <tr><td>Vitesse maximale du moteur</td><td>3 000 tr/min</td></tr>
+    <tr><td>Bras</td><td>longueur entre l'articulation étudiée et l'outil : 0,80 m</td></tr>
+    <tr><td>Exigence</td><td>précision de positionnement de l'outil : ±0,1 mm</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Codeur incrémental</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nombre d'incréments <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Combien de fronts (montants et descendants, sur A et B) le microcontrôleur compte-t-il par tour du moteur ? En déduire la résolution angulaire sur l'arbre moteur en degrés.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Chaque trait donne 2 fronts sur A et 2 fronts sur B : <span class="fx">n = 4 × N<sub>traits</sub> = 4 × 500 = 2 000</span> incréments par tour.<br>
+  <span class="b">0,75</span><span class="fx">Δθ<sub>m</sub> = 360° / n = 360 / 2 000 = 0,18°</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Résolution en sortie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la résolution angulaire sur l'arbre de sortie de l'articulation, puis le déplacement correspondant de l'outil (on assimile l'arc à une longueur : d = R·θ, θ en radians).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Le réducteur divise l'angle par 100 : <span class="fx">Δθ<sub>s</sub> = Δθ<sub>m</sub> × r = 0,18 / 100 = 0,0018°</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = R · θ = R · Δθ<sub>s</sub> · π / 180 = 0,80 × 0,0018 × π / 180 ≈ 2,5 × 10<sup>−5</sup> m = 0,025 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Exigence de précision <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>La résolution du codeur permet-elle de respecter l'exigence de précision ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>0,025 mm &lt; 0,1 mm : oui, la résolution est <span class="fx">0,1 / 0,025 = 4</span> fois plus fine que la précision exigée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Sens de rotation <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer comment le microcontrôleur détermine le sens de rotation à partir de A et B. Quel est l'état de B au moment d'un front montant de A dans le sens positif (figure 1) ? dans le sens négatif ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>On regarde l'état de B à chaque front de A. Sens positif (A en avance) : au front montant de A, B vaut <strong>0</strong> → on incrémente. Sens négatif : B est en avance, il vaut <strong>1</strong> au front montant de A → on décrémente.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Fréquence des signaux <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence des signaux A et B à la vitesse maximale, puis la fréquence des incréments à compter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Une période par trait : <span class="fx">f<sub>A</sub> = N<sub>traits</sub> × N / 60 = 500 × 3 000 / 60 = 25 000 Hz = 25 kHz</span>.<br>
+  <span class="b">0,75</span>Incréments : <span class="fx">f<sub>inc</sub> = 4 × f<sub>A</sub> = 4 × 25 = 100 kHz</span> (un incrément toutes les <span class="fx">1 / f<sub>inc</sub> = 10 µs</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Comptage par le microcontrôleur <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Un programme qui teste les signaux dans sa boucle principale prend environ 50 µs par tour de boucle. Peut-il compter les incréments ? Quelle solution matérielle utiliser ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Non : 50 µs &gt; 10 µs, des fronts seraient perdus. Il faut un compteur matériel de quadrature (périphérique du microcontrôleur) ou des interruptions sur les fronts.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Inconvénient à la mise sous tension <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Quel est le principal inconvénient du codeur incrémental à la mise sous tension du robot ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Il ne mesure que des <strong>variations</strong> de position : à la mise sous tension, la position est inconnue. Il faudrait une prise d'origine (déplacement jusqu'à une butée ou un capteur), dangereuse à côté d'opérateurs. D'où le codeur absolu en sortie.</p></div>
+</section>
+
+<h2>Partie B – Codeur absolu en code Gray</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Résolution du codeur absolu <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le nombre de positions par tour et la résolution angulaire du codeur absolu. Quel déplacement de l'outil cela représente-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">2<sup>n</sup> = 2<sup>12</sup> = 4 096</span> positions ; <span class="fx">Δθ = 360° / 2<sup>n</sup> = 360 / 4 096 ≈ 0,088°</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = R · Δθ · π / 180 = 0,80 × 0,088 × π / 180 ≈ 1,23 × 10<sup>−3</sup> m ≈ 1,2 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Rôle des deux codeurs <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le codeur absolu ne respecte pas seul l'exigence de 0,1 mm. Expliquer comment les deux codeurs sont utilisés ensemble.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>À la mise sous tension, le codeur absolu donne la position de l'articulation à 1,2 mm près, sans prise d'origine. Pendant le fonctionnement, le codeur incrémental du moteur affine la position (0,025 mm). Le codeur absolu sert aussi de vérification de sécurité (détection d'un glissement ou d'une casse du réducteur).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Code Gray <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle est la propriété du code Gray ? Expliquer, sur l'exemple du passage de 7 à 8 en binaire naturel (0111 → 1000), le problème qu'il évite.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>En code Gray, deux valeurs consécutives ne diffèrent que d'<strong>un seul bit</strong>.<br>
+  <span class="b">1</span>De 0111 à 1000, les 4 bits changent ; en pratique ils ne basculent pas exactement au même instant : une lecture pendant la transition peut donner une valeur fausse (par exemple 1111 = 15). En Gray (0100 → 1100), un seul bit change : la lecture vaut 7 ou 8, jamais une valeur aberrante.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Conversion Gray → binaire <span class="niv">· convertir</span><span class="pts">1,5 pts</span></h3>
+  <p>Règle de conversion : le bit de poids fort binaire est égal au bit de poids fort Gray ; chaque bit binaire suivant est le OU exclusif du bit binaire précédent et du bit Gray de même rang. Convertir le mot Gray (sur 12 bits) <code>0110 1010 0011</code> en binaire, puis en décimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>On applique <span class="fx">b<sub>11</sub> = g<sub>11</sub></span> puis <span class="fx">b<sub>i</sub> = b<sub>i+1</sub> ⊕ g<sub>i</sub></span> de gauche à droite : Gray <span class="fx">0110 1010 0011</span> → binaire <span class="fx">0100 1100 0010</span>.<br>
+  <span class="b">0,5</span>Somme des poids des bits à 1 : <span class="fx">2<sup>10</sup> + 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>1</sup> = 1 024 + 128 + 64 + 2 = 1 218</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Angle mesuré <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'angle correspondant à la valeur décimale trouvée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">θ = N × 360° / 2<sup>12</sup> = 1 218 × 360 / 4 096 ≈ 107,05°</span>.</p></div>
+</section>
+
+<h2>Partie C – Transmission des positions</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Trame de données <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le robot a 6 articulations. Toutes les millisecondes, le contrôleur reçoit pour chacune la position incrémentale (compteur sur 32 bits) et la position absolue (12 bits, transmise sur 2 octets). Calculer le nombre d'octets de données utiles par milliseconde, puis le débit utile en Mbit/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Par articulation : 32 bits = 4 octets et 2 octets, soit <span class="fx">4 + 2 = 6 octets</span> ; total : <span class="fx">6 articulations × 6 = 36 octets</span>.<br>
+  <span class="b">0,75</span><span class="fx">D = n<sub>octets</sub> × 8 / T = 36 × 8 / 0,001 = 288 000 bit/s = 0,288 Mbit/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Choix du bus <span class="niv">· choisir</span><span class="pts">1,5 pts</span></h3>
+  <p>On ajoute 50 % d'octets de protocole (en-têtes, contrôle d'erreur). Choisir, entre un bus CAN à 1 Mbit/s et un bus I²C à 100 kbit/s, celui qui convient.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Débit total : <span class="fx">D<sub>tot</sub> = 1,5 × D = 0,288 × 1,5 ≈ 0,43 Mbit/s</span>.<br>
+  <span class="b">0,75</span>I²C à 0,1 Mbit/s est insuffisant ; le bus CAN à 1 Mbit/s convient (taux d'occupation <span class="fx">0,43 / 1 = 43 %</span>), il est en plus robuste aux perturbations industrielles.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur la capacité de la chaîne d'information à respecter l'exigence de précision et la sécurité des opérateurs.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le codeur incrémental donne 0,025 mm de résolution à l'outil (exigence 0,1 mm) ; le codeur absolu en code Gray donne la position dès la mise sous tension sans mouvement dangereux et permet de détecter une incohérence ; le bus CAN transmet les positions toutes les millisecondes avec de la marge.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter les signaux d'un codeur incrémental</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Relier résolution et rapport de réduction</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Comparer une résolution à une exigence</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Exploiter des signaux en quadrature</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une fréquence de signal</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Justifier un choix matériel</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Analyser une limite d'un capteur</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Calculer la résolution d'un codeur absolu</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Analyser une architecture de capteurs</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Justifier l'intérêt du code Gray</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Convertir un code Gray en binaire</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Exploiter une valeur numérique de capteur</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Calculer une taille de trame</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Choisir un support de transmission</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur une chaîne d'information</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions doivent être exactes. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

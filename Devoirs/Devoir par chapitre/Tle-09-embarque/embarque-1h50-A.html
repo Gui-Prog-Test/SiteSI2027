@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ascenseur privatif de maison : machine à états, tâches périodiques et chien de garde</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Systèmes embarqués</div>
+  <h1>Ascenseur privatif de maison : machine à états, tâches périodiques et chien de garde</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>ascenseur privatif</strong> dessert les deux niveaux d'une maison (rez-de-chaussée et étage) pour une personne à mobilité réduite. La cabine est déplacée par un moteur et une vis. Le programme du microcontrôleur (langage Arduino) gère les appels, la porte, les fins de course et les sécurités.</p>
+  <h3>Entrées et sorties</h3>
+  <table>
+    <tr><th>Nom</th><th>Rôle</th></tr>
+    <tr><td>appelBas, appelHaut</td><td>boutons d'appel (cabine et paliers)</td></tr>
+    <tr><td>fcBas, fcHaut</td><td>fins de course : cabine arrivée en bas / en haut</td></tr>
+    <tr><td>porteFermee</td><td>contact de porte palière fermée et verrouillée</td></tr>
+    <tr><td>arretUrgence</td><td>bouton d'arrêt d'urgence (aussi câblé directement sur le contacteur du moteur)</td></tr>
+    <tr><td>MONTER, DESCENDRE</td><td>commandes du moteur</td></tr>
+  </table>
+  <h3>Organisation du programme</h3>
+<pre>volatile bool urgence = false;
+void isrUrgence() { urgence = true; }        // interruption sur arretUrgence
+
+void setup() {
+  attachInterrupt(digitalPinToInterrupt(2), isrUrgence, FALLING);
+  wdt_enable(WDTO_250MS);                    // chien de garde : 250 ms
+}
+
+unsigned long t10 = 0, t100 = 0;
+void loop() {
+  unsigned long t = millis();
+  if (t - t10 &gt;= 10)  { t10 = t;  lireEntrees(); machineEtats(); }
+  if (t - t100 &gt;= 100) { t100 = t; afficherEtat(); journaliser(); }
+  wdt_reset();
+}</pre>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Course de la cabine</td><td>3,0 m ; vitesse 0,15 m/s</td></tr>
+    <tr><td>Durées d'exécution mesurées</td><td>lireEntrees + machineEtats : 1,2 ms ; afficherEtat : 6 ms ; journaliser : 3 ms (jusqu'à 40 ms lors de l'écriture d'un bloc en mémoire flash)</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Machine à états</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> États <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Proposer la liste des états de la machine à états de l'ascenseur (au moins 5), en incluant un état de défaut.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>ARRÊT_BAS, ARRÊT_HAUT, MONTÉE, DESCENTE, DÉFAUT (on peut ajouter ARRÊT_URGENCE, distinct de DÉFAUT, ou un état INITIALISATION au démarrage).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Graphe d'états <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Dessiner le graphe d'états avec les conditions de transition et les actions associées (commande du moteur).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>ARRÊT_BAS → MONTÉE : appelHaut ET porteFermee (MONTER = 1). MONTÉE → ARRÊT_HAUT : fcHaut (MONTER = 0). ARRÊT_HAUT → DESCENTE : appelBas ET porteFermee (DESCENDRE = 1). DESCENTE → ARRÊT_BAS : fcBas (DESCENDRE = 0). MONTÉE ou DESCENTE → DÉFAUT : NON porteFermee, urgence ou durée de trajet trop longue (moteur arrêté).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Programme d'une transition <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire le cas <code>MONTEE</code> de l'instruction <code>switch</code> de <code>machineEtats()</code>, avec la variable <code>debutTrajet</code> mémorisée au départ.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><code>case MONTEE:</code><br><code>&nbsp;&nbsp;if (urgence || !porteFermee || millis() - debutTrajet &gt; 30000) {</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;digitalWrite(MONTER, LOW); etat = DEFAUT; }</code><br><code>&nbsp;&nbsp;else if (fcHaut) { digitalWrite(MONTER, LOW); etat = ARRET_HAUT; }</code><br><code>&nbsp;&nbsp;break;</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Durée maximale du trajet <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la durée normale d'un trajet. Justifier la valeur de 30 s choisie pour la détection d'un trajet trop long.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Mouvement uniforme : <span class="fx">t = course / v = 3,0 / 0,15 = 20 s</span>. Avec une marge de 50 % (charge, tension, démarrage) : <span class="fx">1,5 × 20 = 30 s</span> ; au-delà, la cabine est bloquée ou un fin de course est en panne.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Erreur de conception <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Un premier programme passait de ARRÊT_BAS à MONTÉE dès que <code>appelHaut</code> était vrai, sans tester <code>porteFermee</code>. Décrire le scénario dangereux et la règle de conception à retenir.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Une personne entre dans la cabine pendant que quelqu'un appelle à l'étage : la cabine monte porte ouverte, risque de chute ou d'écrasement. Règle : toute transition qui met le moteur en marche doit être conditionnée par toutes les sécurités (porte, urgence) ; l'état sûr est l'arrêt.</p></div>
+</section>
+
+<h2>Partie B – Tâches périodiques</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Ordonnancement <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer comment la fonction <code>loop()</code> exécute deux groupes de tâches à des périodes différentes sans utiliser <code>delay()</code>. Pourquoi ne pas utiliser <code>delay()</code> ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>À chaque tour, on compare le temps écoulé depuis la dernière exécution de chaque groupe à sa période (10 ms, 100 ms) ; on n'exécute que les groupes dont la période est écoulée. <span class="fx">delay()</span> bloquerait le programme : pendant ce temps, les entrées (fin de course) ne seraient plus lues.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Charge du processeur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer, en fonctionnement normal, le pourcentage du temps processeur occupé par les tâches.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Charge d'une tâche périodique : <span class="fx">U = durée d'exécution / période</span>. Tâches à 10 ms : <span class="fx">1,2 / 10 = 0,12</span> ; tâches à 100 ms : <span class="fx">(6 + 3) / 100 = 0,09</span> ; total <span class="fx">U = 0,12 + 0,09 = 0,21</span>, soit 21 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Retard de réaction <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Lors d'une écriture en flash, journaliser() dure 40 ms. Quel est alors le retard maximal de lecture de <code>fcHaut</code> ? Quelle distance parcourt la cabine pendant ce retard ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Si l'écriture commence juste après une lecture : <span class="fx">Δt = T<sub>10</sub> + t<sub>affichage</sub> + t<sub>flash</sub> = 10 + 6 + 40 ≈ 56 ms</span> au pire avant la lecture suivante.<br>
+  <span class="b">0,75</span><span class="fx">d = v × Δt = 0,15 × 0,056 ≈ 8,4 × 10<sup>−3</sup> m = 8,4 mm</span> de dépassement du fin de course.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Amélioration <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Proposer deux solutions pour que le dépassement soit limité, même pendant une écriture en flash.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Câbler les fins de course sur des interruptions (arrêt immédiat du moteur) ; découper l'écriture en flash en petites étapes de moins de 2 ms ; écrire le journal seulement à l'arrêt de la cabine ; doubler le fin de course par un fin de course de sécurité câblé sur le contacteur.</p></div>
+</section>
+
+<h2>Partie C – Interruption et chien de garde</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Variable volatile <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Pourquoi la variable <code>urgence</code> est-elle déclarée <code>volatile</code> ? Pourquoi la fonction d'interruption est-elle si courte ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Elle est modifiée par l'interruption, en dehors du déroulement normal : <span class="fx">volatile</span> oblige le compilateur à la relire en mémoire à chaque utilisation. La fonction d'interruption doit être très courte pour ne pas bloquer le reste du programme ; le traitement est fait dans la machine à états.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Double sécurité <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>L'arrêt d'urgence agit à la fois sur une interruption du programme et directement sur le contacteur du moteur. Justifier cette double action.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Si le programme est bloqué ou défaillant, le logiciel ne peut pas arrêter le moteur : la coupure câblée agit sans lui. L'interruption permet au programme de savoir que l'arrêt a eu lieu, de passer en état de défaut et de ne pas relancer le moteur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Chien de garde <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer le fonctionnement du chien de garde (watchdog) réglé à 250 ms. Que se passe-t-il si le programme reste bloqué dans une boucle infinie ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Un compteur matériel indépendant décompte 250 ms ; <span class="fx">wdt_reset()</span>, appelée à chaque tour de <span class="fx">loop()</span>, le remet à zéro. Si le programme est bloqué, <span class="fx">wdt_reset()</span> n'est plus appelée : au bout de 250 ms, le chien de garde redémarre le microcontrôleur, qui revient dans un état sûr (sorties à 0 au démarrage).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Réglage du chien de garde <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>Vérifier que 250 ms est compatible avec la durée maximale d'un tour de boucle. Que se passerait-il avec un réglage à 30 ms ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Tour le plus long (les deux groupes de tâches dans le même tour, avec écriture en flash) : <span class="fx">t = 1,2 + 6 + 40 ≈ 47 ms</span> &lt; 250 ms : compatible. À 30 ms, le chien de garde redémarrerait la carte à chaque écriture en flash, alors que le programme fonctionne normalement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Redémarrage <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Après un redémarrage par le chien de garde, la cabine peut se trouver entre deux étages. Que doit faire le programme au démarrage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Lire les fins de course : si aucun n'est actif, la position est inconnue ; passer dans un état INITIALISATION qui attend un appel puis ramène la cabine en bas à vitesse réduite (porte fermée), et enregistrer le redémarrage dans le journal pour la maintenance.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur les moyens mis en œuvre pour que le logiciel de l'ascenseur soit sûr.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Machine à états où chaque mise en marche est conditionnée par les sécurités ; tâches périodiques non bloquantes ; temporisation de trajet ; interruption et coupure câblée pour l'urgence ; chien de garde contre les blocages. Point à améliorer : le temps de réaction pendant l'écriture en flash.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les états d'un système</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Représenter une machine à états</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Programmer une machine à états</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Dimensionner une temporisation</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Analyser un défaut de conception</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Expliquer un ordonnancement de tâches</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une charge de processeur</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Évaluer un temps de réaction</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Proposer une amélioration d'architecture</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Justifier une déclaration de variable</td><td>1</td></tr>
+    <tr><td>Q11</td><td>Justifier une redondance de sécurité</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Expliquer le fonctionnement d'un chien de garde</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Vérifier le réglage d'un chien de garde</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Analyser un redémarrage</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur la sûreté d'un système embarqué</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute écriture C/Arduino correcte est acceptée. Le graphe d'états est évalué sur la cohérence des transitions et des sécurités.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

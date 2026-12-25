@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot de télé-échographie : modéliser et vérifier un système communicant</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse fonctionnelle et SysML</div>
+  <h1>Robot de télé-échographie : modéliser et vérifier un système communicant</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans les zones éloignées des hôpitaux, un <strong>robot de télé-échographie</strong> permet à un médecin expert de réaliser une échographie à distance. Sur le site patient, un assistant place le robot sur le patient ; le robot porte la <strong>sonde échographique</strong> et l'oriente grâce à trois <strong>motoréducteurs</strong> (trois rotations). Sur le site expert, le médecin manipule une <strong>sonde fictive</strong> instrumentée : ses mouvements sont mesurés, transmis par Internet (liaison 4G sur le site patient) et reproduits par le robot. L'image échographique et la vidéo du patient reviennent vers le médecin. Un <strong>capteur d'effort</strong> mesure la force d'appui de la sonde sur le patient.</p>
+  <h3>Cas d'utilisation (description)</h3>
+  <p>Acteurs : médecin expert, assistant, patient. Cas : « Réaliser un examen à distance » (médecin, assistant, patient), « Établir la connexion » (toujours effectué au début d'un examen), « Enregistrer les images » (effectué seulement si le médecin le demande), « Installer le robot » (assistant).</p>
+  <h3>Extrait du cahier des charges</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>1</td><td>Reproduire les gestes du médecin</td><td>résolution angulaire de l'orientation de la sonde ≤ 0,01°</td></tr>
+    <tr><td>2</td><td>Transmettre l'image</td><td>vidéo 640 × 480 pixels, 8 bits par pixel, 25 images/s</td></tr>
+    <tr><td>2.1</td><td>Délai de l'image</td><td>délai entre l'acquisition d'une image et son affichage chez le médecin ≤ 200 ms</td></tr>
+    <tr><td>2.2</td><td>Délai geste – image</td><td>délai entre un geste du médecin et l'affichage de l'image correspondante ≤ 300 ms</td></tr>
+    <tr><td>3</td><td>Protéger le patient</td><td>force d'appui de la sonde ≤ 20 N</td></tr>
+  </table>
+  <h3>Données techniques</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Codeur incrémental (sur chaque moteur)</td><td>4 096 points par tour moteur</td></tr>
+    <tr><td>Réducteur</td><td>rapport 1/100</td></tr>
+    <tr><td>Distance entre le centre de rotation et l'extrémité de la sonde</td><td>R = 0,15 m</td></tr>
+    <tr><td>Liaison 4G montante (site patient → expert)</td><td>débit utile garanti 10 Mbit/s</td></tr>
+    <tr><td>Durées de traitement</td><td>mesure du geste 10 ms ; mouvement du robot 50 ms ; acquisition de l'image 20 ms ; compression 40 ms ; transmission réseau 60 ms dans chaque sens ; décompression et affichage 30 ms</td></tr>
+    <tr><td>Capteur d'effort</td><td>tension de sortie 0 à 5 V proportionnelle à la force, de 0 à 50 N ; lu par un CAN 10 bits de référence 5 V</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Besoin et exigences</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Acteurs <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Le patient est-il un acteur du système ? Le réseau 4G fait-il partie du système étudié ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Oui : le patient interagit avec le système (la sonde agit sur lui, il est concerné par l'examen) ; c'est un acteur secondaire.<br>
+  <span class="b">0,5</span>Non : le réseau 4G est fourni par un opérateur, il est <strong>extérieur</strong> au système ; on peut le représenter comme un acteur (système externe) ou comme un élément du milieu extérieur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Inclusion et extension <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Représenter les cas « Réaliser un examen à distance », « Établir la connexion » et « Enregistrer les images » avec les relations «include» ou «extend» qui conviennent. Justifier chaque choix.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>« Réaliser un examen » - - «include» - -&gt; « Établir la connexion » : la connexion est <strong>toujours</strong> réalisée.<br>
+  <span class="b">0,75</span>« Enregistrer les images » - - «extend» - -&gt; « Réaliser un examen » : l'enregistrement est <strong>optionnel</strong>, il complète l'examen sous condition (demande du médecin). La flèche part du cas optionnel.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Exigences <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle relation relie les exigences 2.1 et 2.2 à l'exigence 2 ? L'exigence 2 est-elle une exigence fonctionnelle ou de performance ? Pourquoi l'exigence 2.2 est-elle plus difficile à satisfaire que l'exigence 2.1 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Relation de <strong>contenance</strong> (décomposition) : 2.1 et 2.2 précisent l'exigence 2.<br>
+  <span class="b">0,5</span>L'exigence 2 est fonctionnelle (transmettre l'image) assortie de caractéristiques chiffrées du flux vidéo.<br>
+  <span class="b">0,5</span>2.2 cumule l'aller (geste → robot) et le retour (image → médecin) : deux traversées du réseau et le mouvement du robot s'ajoutent.</p></div>
+</section>
+
+<h2>Partie B – Architecture</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Diagramme de blocs <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Représenter le diagramme de définition de blocs du « Robot porte-sonde » : il est composé d'un bâti, de trois motoréducteurs, de trois codeurs, d'un capteur d'effort, d'une carte de commande et d'un modem 4G. La sonde échographique est fournie par un autre fabricant. Préciser les multiplicités.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Bloc « Robot porte-sonde » relié par des <strong>compositions</strong> (losange noir côté robot) à : Bâti (1), Motoréducteur (3), Codeur (3), Capteur d'effort (1), Carte de commande (1), Modem 4G (1).<br>
+  <span class="b">0,5</span>La sonde, produit d'un autre fabricant que l'on peut retirer, est reliée par une <strong>agrégation</strong> (losange blanc) ou une association, multiplicité 1.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Chaîne d'information du site patient <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Associer aux fonctions acquérir, traiter et communiquer les composants du site patient qui les réalisent. Quelles informations le modem 4G reçoit-il et émet-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Acquérir : codeurs (positions), capteur d'effort (force), sonde (image), caméra. Traiter : carte de commande. Communiquer : modem 4G.<br>
+  <span class="b">0,75</span>Le modem <strong>reçoit</strong> les consignes d'orientation issues de la sonde fictive ; il <strong>émet</strong> l'image échographique, la vidéo et les mesures (effort, positions).</p></div>
+</section>
+
+<h2>Partie C – Vérification des performances</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Résolution angulaire <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la plus petite rotation de la sonde détectable par un codeur. L'exigence 1 est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Un point codeur correspond à <span class="fx">Δθ<sub>m</sub> = 360° / 4 096 ≈ 0,0879°</span> de rotation du moteur.<br>
+  <span class="b">0,5</span>Après le réducteur : <span class="fx">Δθ<sub>s</sub> = Δθ<sub>m</sub> × r = 0,0879 / 100 ≈ 0,00088°</span> de rotation de la sonde.<br>
+  <span class="b">0,5</span>0,00088° ≤ 0,01° : exigence 1 <strong>respectée</strong> (plus de dix fois meilleure).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Précision du déplacement <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>En déduire le plus petit déplacement détectable de l'extrémité de la sonde (relation de l'arc <span class="fx">s = R·θ</span>, θ en radians).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Conversion en radians : <span class="fx">θ = Δθ<sub>s</sub> × π / 180 = 0,00088 × π / 180 ≈ 1,53 × 10<sup>−5</sup> rad</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = R · θ = 0,15 × 1,53 × 10<sup>−5</sup> ≈ 2,3 × 10<sup>−6</sup> m ≈ 2,3 µm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Débit vidéo <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le débit de la vidéo non compressée en Mbit/s. Peut-elle passer telle quelle par la liaison 4G ? Calculer le taux de compression minimal nécessaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">D = L × H × n<sub>bits</sub> × f<sub>images</sub> = 640 × 480 × 8 × 25 = 61 440 000 bit/s ≈ 61,4 Mbit/s</span>.<br>
+  <span class="b">0,5</span>61,4 Mbit/s &gt; 10 Mbit/s : la vidéo brute ne passe pas.<br>
+  <span class="b">0,5</span>Taux de compression minimal : <span class="fx">τ = D / D<sub>4G</sub> = 61,4 / 10 ≈ 6,2</span> ; en pratique on vise davantage pour laisser de la place aux autres données (mesures, vidéo du patient).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Délai de l'image <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le délai entre l'acquisition d'une image et son affichage. L'exigence 2.1 est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les durées s'ajoutent : <span class="fx">t = t<sub>acq</sub> + t<sub>comp</sub> + t<sub>réseau</sub> + t<sub>aff</sub> = 20 + 40 + 60 + 30 = 150 ms</span>.<br>
+  <span class="b">0,5</span>150 ms ≤ 200 ms : exigence 2.1 <strong>respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Délai geste – image <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le délai entre un geste du médecin et l'affichage de l'image correspondante. L'exigence 2.2 est-elle respectée ? Quelle marge reste-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Aller : <span class="fx">t<sub>mesure</sub> + t<sub>réseau</sub> + t<sub>robot</sub> = 10 + 60 + 50 = 120 ms</span> ; retour : 150 ms ; total <span class="fx">120 + 150 = 270 ms</span>.<br>
+  <span class="b">0,5</span>270 ms ≤ 300 ms : exigence 2.2 <strong>respectée</strong>, avec une marge de <span class="fx">300 − 270 = 30 ms</span> seulement : une dégradation du réseau (temps de transmission plus long) suffirait à ne plus la respecter.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Seuil de force <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la sensibilité du capteur d'effort en V/N, puis la tension correspondant à 20 N. Quelle valeur numérique N le programme doit-il utiliser comme seuil ? Quelle est la plus petite variation de force détectable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">s = U<sub>max</sub> / F<sub>max</sub> = 5 / 50 = 0,1 V/N</span> ; à 20 N : <span class="fx">U = s · F = 0,1 × 20 = 2,0 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">q = V<sub>réf</sub> / 2<sup>10</sup> = 5 / 1 024 ≈ 4,88 mV</span> ; <span class="fx">N = U / q = 2,0 / 0,004 88 ≈ 409</span>.<br>
+  <span class="b">0,5</span>Plus petite variation détectable : <span class="fx">ΔF = q / s = 0,004 88 / 0,1 ≈ 0,049 N</span>.</p></div>
+</section>
+
+<h2>Partie D – Comportement</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Diagramme d'états de sécurité <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Le robot possède les états : Déconnecté, Connecté (robot immobile), Pilotage, Arrêt d'urgence. Tracer le diagramme d'états en prenant en compte : la connexion, le début et la fin du pilotage par le médecin, une force supérieure à 20 N (N &gt; 409) et une perte de la liaison pendant plus de 0,5 s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Initial → Déconnecté → [connexion établie] → Connecté ; Connecté → [médecin active le pilotage] → Pilotage ; Pilotage → [médecin arrête] → Connecté.<br>
+  <span class="b">0,5</span>Pilotage → [N &gt; 409] → Arrêt d'urgence ; Pilotage → [pas de message depuis 0,5 s] → Arrêt d'urgence.<br>
+  <span class="b">0,5</span>Arrêt d'urgence avec « entry / bloquer les moteurs », sortie seulement par une action volontaire (acquittement de l'assistant) vers Connecté.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Diagramme de séquence <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer le diagramme de séquence d'un pas de pilotage, avec les lignes de vie : Médecin, Sonde fictive, Réseau, Carte de commande, Motoréducteurs, Sonde échographique. Le pas se répète tant que le pilotage est actif.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Six lignes de vie verticales ; un fragment <strong>loop [pilotage actif]</strong> encadre les messages.<br>
+  <span class="b">1</span>Médecin → Sonde fictive : geste ; Sonde fictive → Réseau → Carte : consigne d'orientation ; Carte → Motoréducteurs : consignes de position ; Sonde échographique → Carte : image ; Carte → Réseau → Médecin : image affichée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Faire le bilan des exigences vérifiées. Quelle exigence est la plus fragile et pourquoi ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les exigences 1, 2.1, 2.2 et 3 (par le seuil de 409) sont satisfaites, à condition de compresser la vidéo d'un facteur 6,2 au moins. L'exigence la plus fragile est 2.2 (marge de 30 ms) : elle dépend de la qualité du réseau 4G, qui n'est pas maîtrisée par le concepteur.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les acteurs et la frontière du système</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Utiliser les relations include et extend</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Analyser l'organisation d'un diagramme d'exigences</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Représenter un diagramme de définition de blocs</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Identifier les fonctions de la chaîne d'information</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une résolution à travers un réducteur</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Passer d'une résolution angulaire à une résolution linéaire</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Calculer un débit numérique et un taux de compression</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Vérifier une exigence de délai par un bilan de durées</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Vérifier une exigence de délai aller-retour</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Exploiter la caractéristique d'un capteur et d'un CAN</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Construire un diagramme d'états</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Représenter un diagramme de séquence</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Conclure sur la satisfaction des exigences</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les diagrammes (Q2, Q4, Q12, Q13) sont évalués sur le respect des conventions SysML (losanges, flèches pointillées, gardes entre crochets, fragments). En Q11, on accepte N = 409 ou 410 selon l'arrondi.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

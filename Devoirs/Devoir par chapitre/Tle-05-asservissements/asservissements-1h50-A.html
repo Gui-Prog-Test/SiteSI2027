@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Réservoir d'eau potable d'un village : régulation de niveau et choix du correcteur</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Asservissements</div>
+  <h1>Réservoir d'eau potable d'un village : régulation de niveau et choix du correcteur</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un village de montagne est alimenté en eau par un <strong>réservoir</strong> rempli par une <strong>pompe</strong> à vitesse variable, qui puise dans une source en contrebas. La consommation des habitants varie au cours de la journée. Un <strong>capteur de pression</strong> au fond du réservoir mesure la hauteur d'eau ; un automate commande la vitesse de la pompe pour maintenir le niveau à la consigne.</p>
+  <h3>Exigences</h3>
+  <table>
+    <tr><th>Id</th><th>Critère</th><th>Exigence</th></tr>
+    <tr><td>E1</td><td>Précision</td><td>en régime établi, le niveau reste à ±5 cm de la consigne, même lorsque la consommation varie</td></tr>
+    <tr><td>E2</td><td>Rapidité</td><td>temps de réponse à 5 % ≤ 20 min après un changement de consigne de 1 m</td></tr>
+    <tr><td>E3</td><td>Stabilité</td><td>dépassement ≤ 15 cm (risque de débordement par le trop-plein)</td></tr>
+  </table>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Réservoir</td><td>cylindrique, section S = 50 m² ; hauteur utile 4 m</td></tr>
+    <tr><td>Capteur de pression</td><td>4 à 20 mA pour 0 à 0,5 bar ; ρ = 1 000 kg/m³ ; g = 9,81 m/s²</td></tr>
+    <tr><td>Pompe</td><td>débit maximal 90 m³/h</td></tr>
+  </table>
+  <figure>
+    <svg viewBox="0 -14 560 314" role="img" aria-label="Deux réponses du niveau à un échelon de consigne de 2 à 3 m : correcteur P et correcteur PI, avec perturbation à 40 min">
+      <g font-size="11" fill="#5b6275">
+        <line x1="60" y1="260" x2="540" y2="260" stroke="#1c2033"/><line x1="60" y1="260" x2="60" y2="-6" stroke="#1c2033"/>
+        <text x="540" y="292" text-anchor="end">t (min)</text><text x="66" y="-4">h (m)</text>
+        <line x1="60" y1="10" x2="540" y2="10" stroke="#e3e6ef"/>
+        <g stroke="#e3e6ef"><line x1="140" y1="20" x2="140" y2="260"/><line x1="220" y1="20" x2="220" y2="260"/><line x1="300" y1="20" x2="300" y2="260"/><line x1="380" y1="20" x2="380" y2="260"/><line x1="460" y1="20" x2="460" y2="260"/><line x1="60" y1="210" x2="540" y2="210"/><line x1="60" y1="160" x2="540" y2="160"/><line x1="60" y1="110" x2="540" y2="110"/><line x1="60" y1="60" x2="540" y2="60"/></g>
+        <text x="140" y="274" text-anchor="middle">10</text><text x="220" y="274" text-anchor="middle">20</text><text x="300" y="274" text-anchor="middle">30</text><text x="380" y="274" text-anchor="middle">40</text><text x="460" y="274" text-anchor="middle">50</text><text x="540" y="274" text-anchor="middle">60</text>
+        <text x="56" y="264" text-anchor="end">2,0</text><text x="56" y="214" text-anchor="end">2,2</text><text x="56" y="164" text-anchor="end">2,4</text><text x="56" y="114" text-anchor="end">2,6</text><text x="56" y="64" text-anchor="end">2,8</text><text x="56" y="14" text-anchor="end">3,0</text>
+      </g>
+      <polyline points="60,260 60,10 540,10" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <path d="M60,260 C120,120 170,60 220,48 C260,40 340,40 380,40 C400,52 420,58 460,60 C500,61 520,60 540,60" fill="none" stroke="#2f6fdf" stroke-width="2.4"/>
+      <path d="M60,260 C110,90 150,10 200,0 C240,-4 260,14 300,12 C330,10 360,10 380,10 C400,22 420,24 450,16 C480,11 510,10 540,10" fill="none" stroke="#1d7a3a" stroke-width="2.4"/>
+      <text x="470" y="80" font-size="12" fill="#2f6fdf">correcteur P</text><text x="430" y="34" font-size="12" fill="#1d7a3a">correcteur PI</text>
+      <line x1="380" y1="20" x2="380" y2="260" stroke="#5b6275" stroke-dasharray="2 3"/><text x="384" y="250" font-size="11" fill="#5b6275">hausse de consommation</text>
+    </svg>
+    <figcaption>Figure 1 – Niveau d'eau pour un échelon de consigne de 2,0 m à 3,0 m à t = 0, puis une hausse de la consommation à t = 40 min. Graduations verticales tous les 0,2 m.</figcaption>
+  </figure>
+</section>
+
+<h2>Partie A – Chaîne de mesure</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Pression au fond <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la pression relative au fond pour une hauteur d'eau de 3,0 m (<span class="fx">p = ρ·g·h</span>) en Pa et en bar. Le capteur convient-il pour toute la hauteur utile ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">p = ρ · g · h = 1 000 × 9,81 × 3,0 ≈ 29 430 Pa</span>, soit <span class="fx">29 430 / 10<sup>5</sup> ≈ 0,294 bar</span>.<br>
+  <span class="b">0,75</span>Pour 4 m : <span class="fx">p = 1 000 × 9,81 × 4 = 39 240 Pa ≈ 0,392 bar</span> ≤ 0,5 bar : le capteur convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Signal du capteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir la relation entre le courant i (mA) et la hauteur h (m). Calculer le courant pour h = 3,0 m.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Capteur linéaire : <span class="fx">i = 4 + 16 × p / 0,5</span> et <span class="fx">p = ρ g h / 10<sup>5</sup> = 0,0981 h</span> (bar) → <span class="fx">i = 4 + 16 × 0,0981 h / 0,5 = 4 + 3,139 h</span>.<br>
+  <span class="b">0,5</span><span class="fx">i(3,0) = 4 + 3,139 × 3,0 ≈ 13,4 mA</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Intérêt du 4–20 mA <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Pourquoi utilise-t-on un signal 4–20 mA plutôt que 0–20 mA ou une tension ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Un courant n'est pas affaibli par la résistance d'un long câble ; le zéro à 4 mA permet de détecter une rupture du câble (0 mA = défaut) et d'alimenter le capteur par la boucle.</p></div>
+</section>
+
+<h2>Partie B – Modélisation du réservoir</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Équation du réservoir <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>En faisant un bilan de volume, montrer que <span class="fx">S·dh/dt = Q<sub>p</sub> − Q<sub>c</sub></span> (Q<sub>p</sub> : débit de la pompe ; Q<sub>c</sub> : débit consommé).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Pendant dt, le volume entrant est <span class="fx">Q<sub>p</sub> dt</span>, le volume sortant <span class="fx">Q<sub>c</sub> dt</span>. La variation de volume est <span class="fx">dV = S dh = (Q<sub>p</sub> − Q<sub>c</sub>) dt</span>, d'où <span class="fx">S·dh/dt = Q<sub>p</sub> − Q<sub>c</sub></span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vitesse maximale de remplissage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse maximale de montée du niveau (en m/min) quand la consommation vaut 30 m³/h. En déduire la durée minimale pour monter de 1 m.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">dh/dt = (Q<sub>p,max</sub> − Q<sub>c</sub>) / S = (90 − 30) / 50 = 1,2 m/h</span>, soit <span class="fx">1,2 / 60 = 0,02 m/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">t = Δh / (dh/dt) = 1 / 0,02 = 50 min</span> : avec cette pompe, aucun correcteur ne peut monter de 1 m en moins de 50 min !</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Cohérence avec la figure <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>D'après la figure, le niveau monte de 2,0 à 2,8 m en environ 15 min avec le correcteur P. Est-ce cohérent avec la question précédente ? Quelle hypothèse a pu être faite pour tracer ces courbes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Non : <span class="fx">0,8 / 15 ≈ 0,053 m/min</span> est plus de <span class="fx">0,053 / 0,02 ≈ 2,7</span> fois le maximum possible. Les courbes ont été simulées sans limiter le débit de la pompe (pas de saturation dans le modèle) : la simulation est trop optimiste, l'exigence E2 ne peut pas être respectée avec cette pompe.</p></div>
+</section>
+
+<h2>Partie C – Analyse des réponses</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Correcteur P : précision <span class="niv">· mesurer</span><span class="pts">1,5 pts</span></h3>
+  <p>Relever le niveau final atteint avec le correcteur P avant 40 min, puis après la hausse de consommation. Calculer les écarts statiques et conclure sur E1.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avant 40 min : h<sub>∞</sub> ≈ 2,88 m → écart <span class="fx">ε = h<sub>c</sub> − h<sub>∞</sub> = 3,0 − 2,88 = 0,12 m</span> ; après : ≈ 2,80 m → écart <span class="fx">3,0 − 2,80 = 0,20 m</span>.<br>
+  <span class="b">0,5</span>Écarts &gt; 5 cm : E1 <strong>non respectée</strong>, et l'écart augmente avec la consommation.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Correcteur P : origine de l'écart <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer pourquoi un correcteur proportionnel laisse un écart statique dans ce système, et pourquoi cet écart augmente quand la consommation augmente.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>En régime établi, le niveau ne varie plus : la pompe doit débiter exactement Q<sub>c</sub>. Avec un correcteur P, sa commande vaut <span class="fx">K × écart</span> : il faut un écart non nul pour que la pompe débite (<span class="fx">écart = Q<sub>c</sub> / K</span>). Plus Q<sub>c</sub> est grand, plus le débit nécessaire est grand, donc plus l'écart doit être grand.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Correcteur PI : précision <span class="niv">· mesurer</span><span class="pts">1,5 pts</span></h3>
+  <p>Relever le niveau final avec le correcteur PI avant et après la perturbation. Conclure sur E1.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le niveau revient à 3,0 m dans les deux cas : écart statique nul, la perturbation est rejetée. E1 <strong>respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Correcteur PI : dépassement <span class="niv">· mesurer</span><span class="pts">1,5 pts</span></h3>
+  <p>Relever le niveau maximal avec le correcteur PI et calculer le dépassement. Conclure sur E3.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Maximum ≈ 3,04 m (vers 18 min) → dépassement <span class="fx">D = h<sub>max</sub> − h<sub>∞</sub> = 3,04 − 3,00 ≈ 4 cm</span>.<br>
+  <span class="b">0,5</span>4 ≤ 15 cm : E3 respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Temps de réponse PI <span class="niv">· mesurer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer les limites de la bande à ±5 % et déterminer le temps de réponse à 5 % du correcteur PI (selon la simulation).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>±5 % de la variation Δh = 1 m : <span class="fx">0,05 × 1 = ±5 cm</span> → bande <span class="fx">[3,0 − 0,05 ; 3,0 + 0,05] = [2,95 ; 3,05] m</span>.<br>
+  <span class="b">0,75</span>La courbe y entre vers 12 min et y reste : <span class="fx">t<sub>5%</sub> ≈ 12 min</span> (selon la simulation sans saturation).</p></div>
+</section>
+
+<h2>Partie D – Conclusion</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Effet de l'intégrale <span class="niv">· expliquer</span><span class="pts">1 pt</span></h3>
+  <p>Expliquer comment l'action intégrale annule l'écart statique.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La commande intégrale est proportionnelle à la somme des écarts passés : tant que l'écart n'est pas nul, elle continue de croître ou de décroître. À l'équilibre, elle a « mémorisé » le débit nécessaire et l'écart peut être nul.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Saturation de la pompe <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec une pompe réellement limitée à 90 m³/h, l'action intégrale continue d'augmenter pendant toute la montée alors que la pompe est déjà au maximum. Quel risque cela crée-t-il à l'arrivée au niveau de consigne ? Comment l'éviter ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>L'intégrale accumule une valeur très grande : quand le niveau atteint la consigne, la commande reste élevée et la pompe continue au maximum, d'où un fort <strong>dépassement</strong> (risque de débordement). Solution : un dispositif « anti-emballement » de l'intégrale (on bloque l'intégration quand la pompe est saturée).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Bilan <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Faire le bilan des exigences pour la solution PI et conclure sur l'exigence de rapidité.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le PI respecte E1 (écart nul) et E3 (4 cm). E2 est respectée en simulation (12 min), mais pas en réalité : la pompe ne peut pas monter de 1 m en moins de 50 min. Il faut soit revoir l'exigence E2, soit une pompe plus puissante : <span class="fx">Q<sub>p</sub> = S · Δh / t + Q<sub>c</sub> = 50 × 1 / (1/3 h) + 30 = 180 m³/h</span> pour 20 min.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Relier pression et hauteur d'eau</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Exploiter un capteur à sortie courant</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Justifier un choix de signal</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Établir l'équation d'un système</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter un modèle</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Confronter un modèle et une courbe</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Lire un écart statique</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Expliquer l'origine d'un écart statique</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Lire une courbe de réponse</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Lire un dépassement</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Déterminer un temps de réponse à 5 %</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Expliquer l'effet d'un correcteur intégral</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Analyser une limite d'actionneur</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Conclure sur un cahier des charges</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les lectures graphiques sont acceptées à ±0,03 m et ±2 min près, si le raisonnement est correct.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

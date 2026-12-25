@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ascenseur à récupération d'énergie : bilan sur un cycle</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes</div>
+  <h1>Ascenseur à récupération d'énergie : bilan sur un cycle</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un immeuble de bureaux remplace son ascenseur. Le nouveau modèle possède un <strong>contrepoids</strong> et un <strong>variateur régénératif</strong> : quand le moteur est entraîné par la charge, il fonctionne en génératrice et renvoie l'énergie sur le réseau au lieu de la brûler dans une résistance de freinage.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Cabine chargée</td><td>1 000 kg</td></tr>
+    <tr><td>Contrepoids</td><td>800 kg</td></tr>
+    <tr><td>Course</td><td>15 m, à vitesse constante v = 1 m/s</td></tr>
+    <tr><td>Poulie motrice</td><td>rayon R = 0,25 m ; réducteur de rapport 1/20, η = 0,90</td></tr>
+    <tr><td>Moteur et variateur</td><td>η = 0,90 dans les deux sens de fonctionnement</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">E<sub>p</sub> = m · g · h</span> ; <span class="fx">P = F · v = C · ω</span> ; g = 9,81 m/s² ; on néglige les frottements des guides et les phases d'accélération.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rôle du contrepoids <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie potentielle à fournir pour monter la cabine chargée de 15 m, sans contrepoids, puis avec le contrepoids. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Sans contrepoids, il faut fournir toute l'énergie potentielle de la cabine :<br>
+  <span class="fx">E<sub>p</sub> = m<sub>cab</sub> · g · h = 1 000 × 9,81 × 15 = 147 150 J</span>.</p>
+  <p><span class="b">1</span>Avec le contrepoids, quand la cabine monte de h, le contrepoids descend de h : seule la différence de masse est à soulever.<br>
+  <span class="fx">E<sub>p</sub> = (m<sub>cab</sub> − m<sub>cp</sub>) · g · h = (1 000 − 800) × 9,81 × 15 = 29 430 J</span>.</p>
+  <p><span class="b">0,5</span><span class="fx">147 150 / 29 430 = 5</span> : le contrepoids divise par 5 l'énergie à fournir.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Puissance utile <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance utile pendant la montée et sa durée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La force utile est le poids de la masse non équilibrée, déplacée à la vitesse v :<br>
+  <span class="fx">P<sub>u</sub> = (m<sub>cab</sub> − m<sub>cp</sub>) · g · v = 200 × 9,81 × 1 = 1 962 W</span>.</p>
+  <p><span class="b">1</span>Mouvement uniforme : <span class="fx">t = h / v = 15 / 1 = 15 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Énergie électrique à la montée <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement global de la chaîne, puis l'énergie électrique consommée pour la montée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Moteur-variateur et réducteur sont en série :<br>
+  <span class="fx">η = η<sub>mot</sub> · η<sub>réd</sub> = 0,90 × 0,90 = 0,81</span>.</p>
+  <p><span class="b">1,5</span>On remonte la chaîne en divisant par le rendement :<br>
+  <span class="fx">E<sub>élec</sub> = E<sub>p</sub> / η = 29 430 / 0,81 ≈ 36 300 J</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couples <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la vitesse angulaire et le couple de la poulie, puis la vitesse angulaire et le couple du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le câble avance à v sur la poulie de rayon R :<br>
+  <span class="fx">ω<sub>p</sub> = v / R = 1 / 0,25 = 4 rad/s</span> ;<br>
+  <span class="fx">C<sub>p</sub> = P<sub>u</sub> / ω<sub>p</sub> = 1 962 / 4 ≈ 490 N·m</span> (ou F · R = 1 962 × 0,25).</p>
+  <p><span class="b">1</span>Le réducteur divise la vitesse par 20 : le moteur tourne 20 fois plus vite.<br>
+  <span class="fx">ω<sub>m</sub> = ω<sub>p</sub> / r = 4 × 20 = 80 rad/s</span>.<br>
+  Puissance mécanique du moteur : <span class="fx">P<sub>m</sub> = P<sub>u</sub> / η<sub>réd</sub> = 1 962 / 0,90 = 2 180 W</span>.</p>
+  <p><span class="b">1</span><span class="fx">C<sub>m</sub> = P<sub>m</sub> / ω<sub>m</sub> = 2 180 / 80 ≈ 27 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Énergie récupérée à la descente <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>La cabine chargée redescend de 15 m. La charge entraîne le moteur. Calculer l'énergie renvoyée sur le réseau.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La cabine (plus lourde que le contrepoids) descend : elle libère l'énergie potentielle de la masse non équilibrée,<br>
+  <span class="fx">E<sub>lib</sub> = (m<sub>cab</sub> − m<sub>cp</sub>) · g · h = 29 430 J</span>.</p>
+  <p><span class="b">1,5</span>Cette énergie traverse la chaîne dans l'autre sens (poulie → réducteur → machine → réseau) : on multiplie par le rendement.<br>
+  <span class="fx">E<sub>réc</sub> = E<sub>lib</sub> · η = 29 430 × 0,81 ≈ 23 800 J</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Bilan d'un aller-retour <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie nette consommée pour un aller-retour, avec récupération, puis sans récupération (énergie de descente brûlée dans une résistance). Quelle économie la récupération permet-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avec récupération : <span class="fx">E<sub>nette</sub> = E<sub>élec</sub> − E<sub>réc</sub> = 36 300 − 23 800 = 12 500 J</span>.</p>
+  <p><span class="b">0,5</span>Sans récupération, rien ne revient : <span class="fx">E<sub>nette</sub> = E<sub>élec</sub> = 36 300 J</span>.</p>
+  <p><span class="b">1</span>Économie relative : <span class="fx">E<sub>réc</sub> / E<sub>élec</sub> = 23 800 / 36 300 ≈ 0,66</span>, soit 66 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Sur une journée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>L'ascenseur effectue 200 allers-retours de ce type par jour. Calculer l'énergie nette consommée par jour, en kWh.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>jour</sub> = n · E<sub>nette</sub> = 200 × 12 500 = 2,5 × 10<sup>6</sup> J</span>.</p>
+  <p><span class="b">1</span>Conversion (1 kWh = 3,6 × 10<sup>6</sup> J) : <span class="fx">E<sub>jour</sub> = 2,5 × 10<sup>6</sup> / 3,6 × 10<sup>6</sup> ≈ 0,69 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Où passe l'énergie ? <span class="niv">· représenter</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour la montée, indiquer la puissance à chaque étape de la chaîne (réseau, sortie du moteur, poulie) et la nature des pertes. Pourquoi faut-il quand même un frein mécanique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Réseau : <span class="fx">P<sub>élec</sub> = P<sub>u</sub> / η = 1 962 / 0,81 ≈ 2 420 W</span> → pertes du moteur et du variateur (Joule, fer, commutation) <span class="fx">≈ 2 420 − 2 180 = 240 W</span> → sortie moteur <span class="fx">2 180 W</span> → pertes du réducteur (frottements) <span class="fx">2 180 − 1 962 = 218 W</span> → poulie <span class="fx">1 962 W</span>.</p>
+  <p><span class="b">1</span>Le frein mécanique maintient la cabine à l'arrêt et la retient en sécurité en cas de coupure de courant.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Analyser une solution d'économie d'énergie</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une puissance</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Remonter une chaîne de puissance</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Relier puissance, couple et vitesse angulaire</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer une énergie récupérée</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Établir un bilan d'énergie sur un cycle</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une énergie</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Représenter un bilan de puissance</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis. La formule littérale doit apparaître avant l'application numérique.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

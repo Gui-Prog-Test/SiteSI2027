@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Drone d'inspection d'ouvrages d'art : moteurs brushless, variateurs et batterie</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Machines électriques et convertisseurs</div>
+  <h1>Drone d'inspection d'ouvrages d'art : moteurs brushless, variateurs et batterie</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un bureau d'études utilise un <strong>drone quadrirotor</strong> pour inspecter les piles d'un viaduc. Chaque hélice est entraînée directement par un <strong>moteur sans balais (brushless)</strong> à aimants permanents, piloté par un <strong>variateur électronique (ESC)</strong> qui transforme la tension continue de la batterie en tensions triphasées. On vérifie que la motorisation permet le vol stationnaire avec la caméra et estime l'autonomie.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Drone</td><td>masse au décollage 2,4 kg (batterie et caméra comprises) ; g = 9,81 m/s²</td></tr>
+    <tr><td>Moteurs (×4)</td><td>constante de vitesse K<sub>v</sub> = 400 tr/min/V (vitesse à vide par volt) ; résistance entre phases R = 0,12 Ω ; courant à vide 0,5 A ; courant maximal 25 A</td></tr>
+    <tr><td>Hélices</td><td>poussée <span class="fx">T = k<sub>T</sub>·N²</span> avec k<sub>T</sub> = 2,0 × 10<sup>−6</sup> N/(tr/min)² ; puissance mécanique absorbée <span class="fx">P = k<sub>P</sub>·N³</span> avec k<sub>P</sub> = 1,6 × 10<sup>−8</sup> W/(tr/min)³</td></tr>
+    <tr><td>Batterie lithium-polymère</td><td>6 éléments en série (6S), 3,7 V nominal par élément ; capacité 5 000 mAh ; on ne décharge qu'à 80 %</td></tr>
+    <tr><td>ESC</td><td>rendement 0,95 ; découpage MLI à 24 kHz</td></tr>
+    <tr><td>Électronique (caméra, transmission, autopilote)</td><td>15 W</td></tr>
+  </table>
+  <p>Modèle simplifié du moteur brushless, analogue à un moteur à courant continu : <span class="fx">U = E + R·I</span>, <span class="fx">E = N / K<sub>v</sub></span> (N en tr/min), <span class="fx">C = k·(I − I<sub>0</sub>)</span> avec <span class="fx">k = 60 / (2π·K<sub>v</sub>)</span> (en N·m/A).</p>
+</section>
+
+<h2>Partie A – Vol stationnaire</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Poussée par moteur <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>En vol stationnaire, quelle poussée doit produire chaque hélice ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Équilibre vertical : <span class="fx">4T = m · g</span>, donc <span class="fx">T = m · g / 4 = 2,4 × 9,81 / 4 ≈ 5,89 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse de rotation <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation des hélices en vol stationnaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>De <span class="fx">T = k<sub>T</sub> · N²</span>, on tire <span class="fx">N = √(T / k<sub>T</sub>) = √(5,89 / 2,0 × 10<sup>−6</sup>) = √(2,945 × 10<sup>6</sup>) ≈ 1 716 tr/min</span> (grandes hélices lentes, adaptées au vol stationnaire).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance mécanique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance mécanique absorbée par une hélice, puis le couple sur l'arbre moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P = k<sub>P</sub> · N³ = 1,6 × 10<sup>−8</sup> × 1 716³ ≈ 80,8 W</span>.<br>
+  <span class="b">0,75</span>De <span class="fx">P = C · Ω</span>, on tire <span class="fx">C = P / Ω = P / (N · 2π / 60) = 80,8 / (1 716 × 2π / 60) ≈ 0,450 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Courant moteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la constante de couple k, puis le courant absorbé par un moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">k = 60 / (2π · K<sub>v</sub>) = 60 / (2π × 400) ≈ 0,0239 N·m/A</span>.<br>
+  <span class="b">0,75</span>De <span class="fx">C = k · (I − I<sub>0</sub>)</span>, on tire <span class="fx">I = C / k + I<sub>0</sub> = 0,450 / 0,0239 + 0,5 ≈ 18,8 + 0,5 ≈ 19,3 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Tension nécessaire <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la f.é.m. et la tension moyenne nécessaire aux bornes du moteur. Comparer à la tension de la batterie et calculer le rapport cyclique de l'ESC.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">E = N / K<sub>v</sub> = 1 716 / 400 ≈ 4,29 V</span> ; <span class="fx">U = E + R · I = 4,29 + 0,12 × 19,3 ≈ 6,61 V</span>.<br>
+  <span class="b">0,75</span>Batterie : <span class="fx">U<sub>bat</sub> = 6 × 3,7 = 22,2 V</span> ; <span class="fx">α = U / U<sub>bat</sub> = 6,61 / 22,2 ≈ 0,30</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rendement du moteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance électrique absorbée par un moteur et son rendement. Quelle part des pertes est due à l'effet Joule ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P<sub>a</sub> = U · I = 6,61 × 19,3 ≈ 127,6 W</span> ; <span class="fx">η = P / P<sub>a</sub> = 80,8 / 127,6 ≈ 0,63</span>.<br>
+  <span class="b">0,75</span>Joule : <span class="fx">P<sub>J</sub> = R · I² = 0,12 × 19,3² ≈ 44,7 W</span> sur <span class="fx">P<sub>a</sub> − P = 127,6 − 80,8 = 46,8 W</span> de pertes, soit <span class="fx">44,7 / 46,8 ≈ 95 %</span> : le moteur fonctionne loin de son meilleur rendement (vitesse faible, couple élevé).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Choix du K<sub>v</sub> <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Un moteur de K<sub>v</sub> = 200 tr/min/V (même taille, R = 0,40 Ω) donnerait k deux fois plus grand. Calculer son courant, ses pertes Joule et sa tension. Quel moteur choisir ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">k' = 60 / (2π × 200) ≈ 0,0477 N·m/A</span> ; <span class="fx">I' = C / k' + I<sub>0</sub> = 0,450 / 0,0477 + 0,5 ≈ 9,4 + 0,5 ≈ 9,9 A</span> ; Joule <span class="fx">R' · I'² = 0,40 × 9,9² ≈ 39,2 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">E' = N / K<sub>v</sub>' = 1 716 / 200 = 8,58 V</span> ; <span class="fx">U' = E' + R' · I' = 8,58 + 0,40 × 9,9 ≈ 8,58 + 3,96 ≈ 12,5 V</span> ≤ 22,2 V. Pertes Joule un peu plus faibles et courant moitié moindre (câbles et ESC moins sollicités) : le moteur à faible K<sub>v</sub> est mieux adapté aux grandes hélices lentes.</p></div>
+</section>
+
+<h2>Partie B – Variateur et batterie</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Rôle de l'ESC <span class="niv">· expliquer</span><span class="pts">1 pt</span></h3>
+  <p>Expliquer pourquoi un moteur brushless a besoin d'un variateur électronique (ESC), alors qu'un moteur à courant continu à balais peut tourner directement sur une batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Dans un moteur à balais, le collecteur commute mécaniquement le courant dans les bobines. Un brushless n'a pas de collecteur : l'ESC (onduleur triphasé) commute électroniquement les phases au bon moment selon la position du rotor, et règle la tension par MLI.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Courant batterie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec les moteurs initiaux, calculer la puissance totale prise à la batterie (4 moteurs, ESC, électronique) et le courant de la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P = 4 · P<sub>a</sub> / η<sub>ESC</sub> + P<sub>élec</sub> = 4 × 127,6 / 0,95 + 15 ≈ 537 + 15 = 552 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">I<sub>bat</sub> = P / U<sub>bat</sub> = 552 / 22,2 ≈ 24,9 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Autonomie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie utilisable de la batterie et l'autonomie en vol stationnaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">W = U<sub>bat</sub> · Q · 0,80 = 22,2 × 5 × 0,80 ≈ 88,8 Wh</span>.<br>
+  <span class="b">0,75</span><span class="fx">t = W / P = 88,8 / 552 ≈ 0,161 h</span>, soit <span class="fx">0,161 × 60 ≈ 9,7 min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Effet de la masse <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Montrer qu'avec ce modèle d'hélice, la puissance mécanique varie comme la masse à la puissance 3/2. On ajoute une batterie de 600 g identique en parallèle (énergie doublée). Calculer la nouvelle puissance mécanique par hélice et conclure qualitativement sur l'autonomie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">T ∝ N²</span> donc <span class="fx">N ∝ T<sup>1/2</sup></span> ; <span class="fx">P ∝ N³</span> donc <span class="fx">P ∝ T<sup>3/2</sup></span>, et comme T ∝ m : <span class="fx">P ∝ m<sup>3/2</sup></span>.<br>
+  <span class="b">0,75</span><span class="fx">P' = P · (m' / m)<sup>3/2</sup> = 80,8 × (3,0 / 2,4)<sup>1,5</sup> ≈ 112,9 W</span> (+40 %) pour une énergie doublée : l'autonomie augmente, mais nettement moins que deux fois (de l'ordre de +40 % en tenant compte des pertes Joule qui augmentent aussi).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Fréquence de découpage <span class="niv">· justifier</span><span class="pts">0,5 pt</span></h3>
+  <p>Pourquoi l'ESC découpe-t-il la tension à 24 kHz ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Au-delà de 20 kHz, le découpage n'est pas audible ; l'inductance des bobinages lisse mieux le courant (moins d'ondulations, moins de pertes et de vibrations). Une fréquence plus élevée augmenterait les pertes de commutation dans les transistors.</p></div>
+</section>
+
+<h2>Partie C – Marge de manœuvre</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Poussée maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour piloter le drone dans le vent, la poussée totale doit pouvoir atteindre 2 fois le poids. Calculer la vitesse de rotation correspondante et la puissance mécanique par hélice.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">T<sub>max</sub> = 2 × 5,89 ≈ 11,8 N</span> ; <span class="fx">N ∝ √T</span>, donc <span class="fx">N<sub>max</sub> = √2 · N = √2 × 1 716 ≈ 2 427 tr/min</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>max</sub> = k<sub>P</sub> · N<sub>max</sub>³ = 1,6 × 10<sup>−8</sup> × 2 427³ ≈ 228,7 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Courant maximal <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le courant d'un moteur (K<sub>v</sub> = 400) à cette vitesse. Le courant maximal de 25 A est-il respecté ? Et avec le moteur K<sub>v</sub> = 200 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">C = P<sub>max</sub> / Ω = 228,7 / (2 427 × 2π / 60) ≈ 0,90 N·m</span> ; <span class="fx">I = C / k + I<sub>0</sub> = 0,90 / 0,0239 + 0,5 ≈ 38,2 A</span> &gt; 25 A : <strong>non respecté</strong>.<br>
+  <span class="b">0,75</span>K<sub>v</sub> = 200 : <span class="fx">I' = C / k' + I<sub>0</sub> = 0,90 / 0,0477 + 0,5 ≈ 19,4 A</span> ≤ 25 A : respecté.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur le choix du moteur et sur l'autonomie du drone.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le moteur K<sub>v</sub> = 400 permet le vol stationnaire mais pas la marge de poussée exigée (38 A pour 25 A). Le moteur K<sub>v</sub> = 200 convient (19,4 A au maximum) et réduit le courant en stationnaire. L'autonomie (≈ 10 min) reste limitée : il faudra prévoir plusieurs batteries pour une inspection.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer le PFS à un véhicule en vol</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Exploiter une loi de comportement</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une puissance mécanique</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter le modèle d'un moteur</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter le modèle électrique d'un moteur</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer un rendement et analyser les pertes</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Analyser l'adaptation moteur-charge</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Expliquer le rôle d'un convertisseur</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Établir un bilan de puissance</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer une autonomie</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Analyser l'influence d'un paramètre</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Justifier un choix de paramètre de commande</td><td>0,5</td></tr>
+    <tr><td>Q13</td><td>Déterminer une performance maximale</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Vérifier une limite d'un composant</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un choix de motorisation</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

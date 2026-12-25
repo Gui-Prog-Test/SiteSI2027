@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Bateau de promenade électrique : vitesse, autonomie et recharge solaire</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes</div>
+  <h1>Bateau de promenade électrique : vitesse, autonomie et recharge solaire</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Sur un canal, un <strong>bateau de promenade</strong> de 12 places fonctionne à l'électricité : pas de bruit ni de fumée. Son toit est couvert de panneaux solaires. Le loueur veut connaître l'autonomie du bateau et savoir si le soleil suffit à le recharger.</p>
+  <figure>
+    <svg viewBox="0 0 620 150" role="img" aria-label="Chaîne de puissance : batterie, variateur, moteur, hélice, bateau, avec la dérivation vers les auxiliaires">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="10" y="20" width="100" height="46" rx="6"/><rect x="150" y="20" width="100" height="46" rx="6"/><rect x="290" y="20" width="100" height="46" rx="6"/><rect x="430" y="20" width="80" height="46" rx="6"/></g><rect x="150" y="98" width="150" height="40" rx="6" fill="#fff6e0" stroke="#d99a00" stroke-width="2"/>
+      <g stroke="#c2410c" stroke-width="3" fill="none"><line x1="110" y1="43" x2="147" y2="43" marker-end="url(#f)"/><line x1="250" y1="43" x2="287" y2="43" marker-end="url(#f)"/><line x1="390" y1="43" x2="427" y2="43" marker-end="url(#f)"/><line x1="510" y1="43" x2="547" y2="43" marker-end="url(#f)"/><path d="M60,66 V118 H147" marker-end="url(#f)"/></g>
+      <g font-size="13" text-anchor="middle"><text x="60" y="48">Batterie</text><text x="200" y="40">Variateur</text><text x="200" y="57" font-size="12">η = 0,96</text><text x="340" y="40">Moteur</text><text x="340" y="57" font-size="12">η = 0,90</text><text x="470" y="40">Hélice</text><text x="470" y="57" font-size="12">η = 0,55</text><text x="582" y="48">bateau</text><text x="225" y="123">Auxiliaires : 150 W</text></g>
+    </svg>
+    <figcaption>Figure 1 – Chaîne de puissance du bateau.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Résistance de l'eau</td><td>F = k·v², avec k = 120 N·s²/m²</td></tr>
+    <tr><td>Batterie</td><td>48 V ; 400 Ah ; utilisable à 80 % ; résistance des câbles 4,0 mΩ</td></tr>
+    <tr><td>Variateur</td><td>résistance thermique 0,30 °C/W ; température maximale 85 °C ; air du compartiment à 35 °C</td></tr>
+    <tr><td>Panneaux solaires</td><td>12 m² ; rendement 20 % ; rendement de charge 85 %</td></tr>
+    <tr><td>Énergie solaire reçue</td><td>juillet : 5,0 kWh/m² par jour ; mars : 2,5 kWh/m² par jour</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Puissance pour avancer <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Le bateau navigue à 8 km/h. Calculer la force de résistance de l'eau, puis la puissance utile nécessaire pour avancer. Pourquoi cette puissance varie-t-elle comme v³ ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On convertit d'abord la vitesse en m/s. À vitesse constante, la force de poussée est égale à la résistance de l'eau, et <span class="fx">P = F·v</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">v = 8 / 3,6 ≈ 2,22 m/s</span>.<br>
+  <span class="b">1</span><span class="fx">F = k·v² = 120 × 2,222² ≈ 592 N</span>.<br>
+  <span class="b">1</span><span class="fx">P<sub>u</sub> = F·v = 592 × 2,222 ≈ 1 316 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>u</sub> = k·v² × v = k·v³</span> : la force augmente comme v² et on la multiplie encore par v.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Puissance prise à la batterie <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Calculer le rendement global de la propulsion, puis la puissance fournie par la batterie, auxiliaires compris. Quel élément faut-il améliorer en priorité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En série, les rendements se <strong>multiplient</strong>. Quand on remonte vers la source, on <strong>divise</strong> par le rendement. Les auxiliaires ne passent pas par cette chaîne : on les ajoute à la fin.</div>
+  <p><span class="b">1</span><span class="fx">η = η<sub>var</sub>·η<sub>mot</sub>·η<sub>hel</sub> = 0,96 × 0,90 × 0,55 ≈ 0,475</span>.<br>
+  <span class="b">1</span><span class="fx">P<sub>prop</sub> = P<sub>u</sub> / η = 1 316 / 0,475 ≈ 2 770 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>bat</sub> = P<sub>prop</sub> + P<sub>aux</sub> = 2 770 + 150 = 2 920 W</span>.<br>
+  <span class="b">1</span>L'hélice : elle perd 45 % de la puissance qu'elle reçoit. Gagner quelques points sur le moteur changerait très peu le total.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Autonomie à 8 km/h <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Calculer l'énergie stockée puis l'énergie utilisable de la batterie. En déduire l'autonomie en heures et la distance possible. Pourquoi n'utilise-t-on que 80 % de la capacité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">E = Q·U</span> donne des Wh si Q est en Ah. Autonomie en heures = énergie utilisable (Wh) / puissance (W).</div>
+  <p><span class="b">1</span><span class="fx">E = Q·U = 400 × 48 = 19 200 Wh</span> ; <span class="fx">E<sub>ut</sub> = 0,80 × 19 200 = 15 360 Wh</span>.<br>
+  <span class="b">1</span><span class="fx">t = E<sub>ut</sub> / P<sub>bat</sub> = 15 360 / 2 920 ≈ 5,26 h</span>, soit 5 h 16 min environ.<br>
+  <span class="b">0,75</span><span class="fx">d = v·t = 8 × 5,26 ≈ 42,1 km</span>.<br>
+  <span class="b">0,75</span>Une décharge complète use vite la batterie. On garde aussi une réserve pour rentrer au port.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Naviguer moins vite <span class="niv">· analyser</span><span class="pts">4 pts</span></h3>
+  <p>Le loueur limite la vitesse à 6 km/h. Sans refaire tous les calculs, déterminer la nouvelle puissance de propulsion (rendements inchangés), puis l'autonomie et la distance possible. Pourquoi le gain sur l'autonomie est-il plus grand que le gain sur la distance ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La puissance de propulsion est proportionnelle à v³ : on la multiplie par <strong>(6/8)³</strong>. Attention, les 150 W des auxiliaires ne changent pas.</div>
+  <p><span class="b">1,5</span><span class="fx">P<sub>prop</sub> = 2 770 × (6 / 8)³ ≈ 1 169 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>bat</sub> = 1 169 + 150 = 1 319 W</span>.<br>
+  <span class="b">1</span><span class="fx">t = 15 360 / 1 319 ≈ 11,6 h</span> ; <span class="fx">d = 6 × 11,6 ≈ 69,6 km</span>.<br>
+  <span class="b">1</span>L'autonomie est multipliée par 2,2, mais la distance seulement par 1,65 : on navigue plus longtemps, mais plus lentement.</p>
+  <div class="cons"><strong>Conseil.</strong> Aller 25 % moins vite divise la consommation de la propulsion par plus de 2. Ce raisonnement vaut aussi pour un vélo ou une voiture à grande vitesse.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Câbles et variateur <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>À 8 km/h, calculer le courant de la batterie et les pertes Joule dans les câbles. Calculer les pertes du variateur, puis sa température. Est-elle acceptable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pertes du variateur = (1 − η) × puissance qu'il reçoit. Ensuite <span class="fx">T = T<sub>amb</sub> + R<sub>th</sub>·P<sub>pertes</sub></span>.</div>
+  <p><span class="b">0,5</span><span class="fx">I = P<sub>bat</sub> / U = 2 920 / 48 ≈ 60,8 A</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>J</sub> = R·I² = 0,0040 × 60,8² ≈ 14,8 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>var</sub> = (1 − η<sub>var</sub>)·P<sub>prop</sub> = (1 − 0,96) × 2 770 ≈ 111 W</span>.<br>
+  <span class="b">1</span><span class="fx">T = 35 + 0,30 × 111 ≈ 68,3 °C</span>, inférieure à 85 °C : acceptable.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Recharge par le soleil <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Le bateau navigue 3 h par jour à 8 km/h. Calculer l'énergie dépensée par jour, puis l'énergie que les panneaux mettent dans la batterie en juillet et en mars. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Énergie solaire utile = énergie reçue par m² × surface × rendement des panneaux × rendement de charge.</div>
+  <p><span class="b">0,75</span><span class="fx">E<sub>jour</sub> = P<sub>bat</sub>·t = 2,92 × 3 = 8,76 kWh</span>.<br>
+  <span class="b">1</span>Juillet : <span class="fx">E<sub>sol</sub> = 5,0 × 12 × 0,20 × 0,85 = 10,2 kWh</span>.<br>
+  <span class="b">0,5</span>Mars : <span class="fx">E<sub>sol</sub> = 2,5 × 12 × 0,20 × 0,85 = 5,1 kWh</span>.<br>
+  <span class="b">0,75</span>En juillet, le soleil suffit. En mars, il manque 3,66 kWh par jour : on complète sur une prise du port, ou on navigue à 6 km/h.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance mécanique</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Remonter une chaîne de puissance</td><td>3,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une autonomie</td><td>3,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter une loi en v³</td><td>4</td></tr>
+    <tr><td>Q5</td><td>Calculer des pertes et un échauffement</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Comparer une énergie produite et un besoin</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

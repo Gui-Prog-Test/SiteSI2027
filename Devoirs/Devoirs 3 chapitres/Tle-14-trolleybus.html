@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Trolleybus à batterie</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Énergétique des systèmes · Machines électriques et convertisseurs</div>
+  <h1>Trolleybus à batterie</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une ville met en service des <strong>trolleybus</strong>. Ils prennent l'électricité sur deux câbles aériens et disposent d'une batterie pour traverser le centre ancien, sans câbles. Au freinage, le moteur asynchrone recharge la batterie.</p>
+  <figure>
+    <svg viewBox="0 0 620 200" role="img" aria-label="Trolleybus avec perches sur la ligne aérienne, essieu moteur à l'arrière, force motrice et résistances">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker></defs>
+      <path d="M20,18 H600" stroke="#1c2033" stroke-width="2"/><path d="M330,64 L170,20" stroke="#5b6275" stroke-width="3"/><rect x="130" y="64" width="330" height="82" rx="10" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <g fill="#fff" stroke="#2f6fdf"><rect x="150" y="78" width="54" height="28"/><rect x="214" y="78" width="54" height="28"/><rect x="278" y="78" width="54" height="28"/><rect x="342" y="78" width="54" height="28"/><rect x="408" y="78" width="44" height="28"/></g>
+      <circle cx="195" cy="148" r="20" fill="#e3e6ef" stroke="#1d7a3a" stroke-width="4"/><circle cx="400" cy="148" r="20" fill="#e3e6ef" stroke="#1c2033" stroke-width="3"/><line x1="30" y1="168" x2="600" y2="168" stroke="#1c2033" stroke-width="2"/>
+      <line x1="195" y1="168" x2="280" y2="168" stroke="#1d7a3a" stroke-width="4" marker-end="url(#g)"/><line x1="545" y1="105" x2="475" y2="105" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/>
+      <g font-size="13"><text x="195" y="195" fill="#1d7a3a">force motrice F</text><text x="478" y="92" fill="#c2410c">résistances</text><text x="470" y="36">ligne 600 V continu</text><text x="300" y="132" text-anchor="middle">batterie et variateur</text></g>
+    </svg>
+    <figcaption>Figure 1 – Trolleybus.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Véhicule chargé</td><td>m = 20 000 kg, dont 11 000 kg sur l'essieu moteur ; g = 9,81 m/s²</td></tr>
+    <tr><td>Résistances</td><td>roulement : 0,8 % du poids ; air : ½·ρ·S·C<sub>x</sub>·v² avec ρ = 1,2 kg/m³ et S·C<sub>x</sub> = 5,0 m²</td></tr>
+    <tr><td>Performances</td><td>50 km/h ; accélération 1,0 m/s² ; pente de 8 % à 36 km/h</td></tr>
+    <tr><td>Transmission</td><td>roues de rayon 0,48 m ; réduction 10 ; rendement 0,96</td></tr>
+    <tr><td>Moteur asynchrone</td><td>3 paires de pôles ; 350 kW au maximum ; 1 200 N·m au maximum</td></tr>
+    <tr><td>Rendement batterie → roues</td><td>0,85 ; l'énergie de freinage renvoyée à la batterie vaut 60 % de l'énergie cinétique</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Force au démarrage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la résistance au roulement, puis la force motrice nécessaire pour accélérer à 1,0 m/s² sur le plat (air négligé).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole le véhicule et on projette sur la route : <span class="fx">F − F<sub>r</sub> = m · a</span>. On néglige l'air au démarrage, car il dépend de v².</div>
+  <p><span class="b">0,5</span><span class="fx">F<sub>r</sub> = 0,008 × 20 000 × 9,81 ≈ 1 570 N</span>.<br>
+  <span class="b">1</span><span class="fx">F = 20 000 × 1,0 + 1 570 = 21 570 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Adhérence sur route froide <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Vérifier l'adhérence de l'essieu moteur sur route sèche (μ = 0,70). Sur route verglacée (μ = 0,15), quelle est l'accélération maximale possible ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le sol ne peut pas pousser plus fort que <span class="fx">μ · N</span>, avec N la charge de l'<strong>essieu moteur</strong>. Si la demande dépasse cette limite, la roue patine et c'est la limite qui fixe l'accélération.</div>
+  <p><span class="b">0,5</span><span class="fx">N = 11 000 × 9,81 = 107 910 N</span>.<br>
+  <span class="b">0,5</span>Sec : <span class="fx">0,70 × 107 910 ≈ 75 540 N</span>, supérieur à 21 570 N : pas de patinage.<br>
+  <span class="b">0,5</span>Verglas : <span class="fx">0,15 × 107 910 ≈ 16 190 N</span>, inférieur à 21 570 N : la roue patinerait.<br>
+  <span class="b">0,5</span><span class="fx">a = (16 190 − 1 570) / 20 000 ≈ 0,731 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Montée d'une côte <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le bus monte une pente de 8 % à 36 km/h constants. Calculer la force motrice (air négligé), puis la puissance aux roues.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pente de 8 % : on monte de 8 m tous les 100 m. Pour un petit angle, sin α ≈ 0,08. À vitesse constante, la force motrice équilibre <strong>pente + roulement</strong>.</div>
+  <p><span class="b">0,75</span>Pente : <span class="fx">20 000 × 9,81 × 0,08 = 15 696 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">F = 15 696 + 1 570 = 17 266 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">v = 36 / 3,6 = 10 m/s</span>, donc <span class="fx">P = 17 266 × 10 = 172 660 W</span>, soit 173 kW.</p>
+  <div class="cons"><strong>Conseil.</strong> Pour passer des km/h aux m/s, on divise par 3,6. Gardez en tête le repère 36 km/h = 10 m/s : il aide à repérer une erreur.</div></div>
+</section>
+
+<h2>Partie B – Machine et convertisseur</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couple et puissance du moteur <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple moteur au démarrage (F = 21 570 N), la vitesse angulaire du moteur à 50 km/h, puis la puissance du moteur en fin d'accélération. Le moteur convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On ramène à l'arbre du moteur : couple <strong>divisé</strong> par la réduction et le rendement, vitesse <strong>multipliée</strong> par la réduction. On vérifie couple et puissance.</div>
+  <p><span class="b">0,75</span><span class="fx">C<sub>m</sub> = 21 570 × 0,48 / (10 × 0,96) ≈ 1 079 N·m</span>.<br>
+  <span class="b">0,75</span><span class="fx">v = 50 / 3,6 ≈ 13,89 m/s</span>, donc <span class="fx">ω = 10 × 13,89 / 0,48 ≈ 289 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">P = 1 079 × 289 ≈ 311 800 W</span>, soit 312 kW.<br>
+  <span class="b">0,5</span>1 079 &lt; 1 200 N·m et 312 &lt; 350 kW : le moteur convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Fréquence d'alimentation <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>À 289 rad/s, le glissement est de 1,5 %. Calculer la vitesse du moteur en tr/min, la vitesse de synchronisme et la fréquence fournie par l'onduleur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">n<sub>s</sub> = n / (1 − g)</span> puis <span class="fx">f = p · n<sub>s</sub> / 60</span>. La fréquence dépasse 50 Hz : c'est possible, car c'est l'onduleur qui la fabrique.</div>
+  <p><span class="b">0,75</span><span class="fx">n = 60 × 289 / (2 × π) ≈ 2 760 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">n<sub>s</sub> = 2 760 / (1 − 0,015) ≈ 2 802 tr/min</span>.<br>
+  <span class="b">0,75</span><span class="fx">f = 3 × 2 802 / 60 ≈ 140 Hz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Convertisseurs et freinage <span class="niv">· expliquer</span><span class="pts">2 pts</span></h3>
+  <p>La ligne fournit du continu. Quel convertisseur alimente le moteur ? Lequel relie la batterie de 400 V au bus de 600 V ? Au freinage, que devient le glissement et dans quel sens circule l'énergie ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On nomme chaque convertisseur par son entrée et sa sortie. Une machine asynchrone freine quand le rotor tourne <strong>plus vite</strong> que le champ.</div>
+  <p><span class="b">0,5</span>Moteur : onduleur (continu → alternatif de fréquence variable).<br>
+  <span class="b">0,5</span>Batterie : hacheur réversible (continu → continu).<br>
+  <span class="b">0,5</span>Au freinage, l'onduleur baisse la fréquence : n > n<sub>s</sub>, le glissement devient négatif, la machine est génératrice.<br>
+  <span class="b">0,5</span>L'énergie va des roues vers la batterie. L'onduleur, réversible, fonctionne alors en redresseur.</p></div>
+</section>
+
+<h2>Partie C – Bilan énergétique</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Consommation à vitesse constante <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>À 50 km/h sur le plat, calculer la force résistante totale, puis l'énergie électrique consommée pour 10 km.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le plus rapide est de passer par le <strong>travail</strong> : énergie = force × distance. On divise par le rendement, puis par 3 600 000 pour passer des joules aux kWh.</div>
+  <p><span class="b">0,5</span>Air : <span class="fx">0,5 × 1,2 × 5,0 × 13,89² ≈ 579 N</span>.<br>
+  <span class="b">0,25</span>Total : <span class="fx">579 + 1 570 = 2 149 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">E = 2 149 × 10 000 / 0,85 ≈ 25 280 000 J</span>.<br>
+  <span class="b">0,5</span><span class="fx">25 280 000 / 3 600 000 ≈ 7,02 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Énergie des arrêts <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie cinétique à 50 km/h en kWh. Sur 10 km, le bus s'arrête 25 fois. Calculer l'énergie électrique nécessaire aux redémarrages, puis l'énergie récupérée au freinage.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À chaque redémarrage, il faut fournir E<sub>c</sub> / η. À chaque freinage, on récupère 60 % de E<sub>c</sub>. On multiplie ensuite par le nombre d'arrêts.</div>
+  <p><span class="b">0,5</span><span class="fx">E<sub>c</sub> = 0,5 × 20 000 × 13,89² ≈ 1 929 000 J</span>.<br>
+  <span class="b">0,5</span><span class="fx">1 929 000 / 3 600 000 ≈ 0,536 kWh</span>.<br>
+  <span class="b">0,75</span>Redémarrages : <span class="fx">25 × 0,536 / 0,85 ≈ 15,8 kWh</span>.<br>
+  <span class="b">0,75</span>Récupération : <span class="fx">25 × 0,536 × 0,60 ≈ 8,04 kWh</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> En ville, relancer le bus coûte deux fois plus que vaincre les frottements : la récupération au freinage est donc bien plus utile que sur autoroute.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Consommation au kilomètre <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Le chauffage et les équipements consomment 8,0 kWh sur ces 10 km. Calculer la consommation nette en kWh/km avec et sans récupération, et le gain en %.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On additionne tous les postes : roulage, redémarrages, équipements. On retranche la récupération. Le gain se calcule <strong>par rapport à la solution sans</strong> récupération.</div>
+  <p><span class="b">0,5</span>Sans : <span class="fx">(7,02 + 15,8 + 8,0) / 10 ≈ 3,08 kWh/km</span>.<br>
+  <span class="b">0,5</span>Avec : <span class="fx">(30,8 − 8,04) / 10 ≈ 2,28 kWh/km</span>.<br>
+  <span class="b">0,5</span><span class="fx">(3,08 − 2,28) / 3,08 ≈ 0,26</span> : 26 % d'économie.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Batterie pour le centre ancien <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Le tronçon sans câbles mesure 4,0 km. On n'utilise que 50 % de la batterie pour la faire durer. Calculer la capacité à installer en kWh, puis en A·h sous 400 V. Pourquoi une si petite batterie, comparée aux 300 kWh d'un bus électrique classique, est-elle un avantage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Énergie nécessaire = consommation × distance. Si seule la moitié est utilisable, il faut installer <strong>le double</strong>. Puis <span class="fx">Q = E / U</span>, avec E en Wh.</div>
+  <p><span class="b">0,5</span><span class="fx">2,28 × 4,0 = 9,12 kWh</span>.<br>
+  <span class="b">0,5</span><span class="fx">9,12 / 0,50 ≈ 18,2 kWh</span>.<br>
+  <span class="b">0,5</span><span class="fx">18 200 / 400 = 45,5 A·h</span>.<br>
+  <span class="b">0,5</span>Batterie plus légère, moins chère, avec moins de matières premières, rechargée en roulant sous les câbles. En contrepartie, il faut construire et entretenir la ligne aérienne.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer le PFD en translation</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Appliquer la loi de Coulomb</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer un effort et une puissance en côte</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Valider un moteur</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Relier vitesse, glissement et fréquence</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Identifier des convertisseurs et leur réversibilité</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Calculer une énergie consommée</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Évaluer un gain de récupération</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Établir un bilan complet</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Dimensionner une batterie</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Les valeurs intermédiaires de l'énoncé peuvent être utilisées sans pénalité.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

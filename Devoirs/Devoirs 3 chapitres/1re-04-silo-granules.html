@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Silo à granulés pesé d'une chaufferie bois</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Statique du solide · Numérisation de l'information · Programmation et algorithmique</div>
+  <h1>Silo à granulés pesé d'une chaufferie bois</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>La chaufferie d'un collège brûle des <strong>granulés de bois</strong> stockés dans un silo. Le silo repose sur deux appuis A et B équipés chacun d'un <strong>capteur de force</strong>. Un microcontrôleur calcule la masse de granulés restante et commande la livraison quand le stock est bas.</p>
+  <figure>
+    <svg viewBox="0 0 560 260" role="img" aria-label="Silo sur deux appuis A et B distants de 1,60 m, centre de gravité G à 0,60 m de A">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <path d="M170,30 L370,30 L370,120 L290,175 L235,175 L170,120Z" fill="#fdf3dd" stroke="#1c2033" stroke-width="2"/>
+      <path d="M170,120 L160,205 M370,120 L380,205" stroke="#1c2033" stroke-width="5"/>
+      <rect x="145" y="205" width="30" height="12" fill="#1d7a3a"/><rect x="365" y="205" width="30" height="12" fill="#1d7a3a"/><line x1="90" y1="218" x2="450" y2="218" stroke="#1c2033" stroke-width="2"/>
+      <circle cx="243" cy="90" r="4" fill="#1c2033"/><line x1="243" y1="94" x2="243" y2="150" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/>
+      <line x1="60" y1="80" x2="165" y2="80" stroke="#2f6fdf" stroke-width="2.4" stroke-dasharray="6 4"/><text x="62" y="70" font-size="12" fill="#2f6fdf">vent V (Q4)</text>
+      <g font-size="14" font-weight="700"><text x="130" y="208">A</text><text x="402" y="208">B</text><text x="250" y="84">G</text><text x="250" y="142" fill="#c2410c">P</text></g>
+      <g stroke="#5b6275"><line x1="160" y1="240" x2="380" y2="240"/><line x1="160" y1="222" x2="160" y2="246"/><line x1="380" y1="222" x2="380" y2="246"/><line x1="243" y1="154" x2="243" y2="246" stroke-dasharray="3 3"/></g>
+      <g font-size="12" fill="#5b6275"><text x="180" y="256">0,60 m</text><text x="296" y="256">AB = 1,60 m</text></g>
+    </svg>
+    <figcaption>Figure 1 – Silo sur ses deux appuis (échelle non respectée).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Silo vide</td><td>200 kg</td></tr>
+    <tr><td>Granulés au maximum</td><td>1 000 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Capteurs de force</td><td>étendue 0 à 10 kN ; après amplification, 3,0 V pour 10 kN (capteur linéaire, 0 V pour 0 N)</td></tr>
+    <tr><td>Convertisseur (CAN)</td><td>12 bits, V<sub>réf</sub> = 3,3 V, quantum q = V<sub>réf</sub> / 2<sup>n</sup></td></tr>
+    <tr><td>Enregistrement</td><td>une mesure des deux capteurs toutes les 10 min</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Actions sur les appuis</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Modèle des appuis <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Le silo plein (1 200 kg au total) est isolé. Les appuis A et B n'exercent que des forces verticales. Faire le bilan des actions et calculer le poids. Ce problème est-il soluble avec les équations de la statique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compte les <strong>inconnues</strong> et les <strong>équations utiles</strong>. Dans le plan il y a 3 équations, mais si toutes les forces sont verticales, l'équation sur x donne 0 = 0 : il n'en reste que 2.</div>
+  <p><span class="b">0,5</span>Poids en G : <span class="fx">P = m · g = 1 200 × 9,81 = 11 772 N</span>, vertical vers le bas.<br>
+  <span class="b">0,5</span>F<sub>A</sub> en A et F<sub>B</sub> en B, verticales, normes inconnues.<br>
+  <span class="b">0,5</span>2 inconnues, 2 équations utiles (résultante sur y et moment) : le problème est soluble.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Action en B <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Appliquer l'équation des moments en A et calculer F<sub>B</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On écrit les moments au point où agit l'une des inconnues : en A, le moment de F<sub>A</sub> est nul et <strong>une seule inconnue</strong> reste. Bras de levier = distance horizontale, puisque les forces sont verticales.</div>
+  <p><span class="b">0,75</span><span class="fx">F<sub>B</sub> · AB − P · 0,60 = 0</span>, donc <span class="fx">F<sub>B</sub> = P · 0,60 / AB</span>.<br>
+  <span class="b">0,75</span><span class="fx">F<sub>B</sub> = 11 772 × 0,60 / 1,60 ≈ 4 415 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Action en A <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer F<sub>A</sub>. Pourquoi est-elle plus grande que F<sub>B</sub> ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Résultante sur y : la somme des forces vers le haut est égale au poids.</div>
+  <p><span class="b">0,5</span><span class="fx">F<sub>A</sub> = P − F<sub>B</sub> = 11 772 − 4 415 = 7 357 N</span>.<br>
+  <span class="b">0,5</span>G est plus proche de A que de B : l'appui A porte la plus grande part.</p>
+  <div class="cons"><strong>Conseil.</strong> Contrôle : écrire les moments en B donne F<sub>A</sub> = 11 772 × 1,00 / 1,60 = 7 357 N. Deux calculs indépendants, même résultat.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Effet du vent <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Le vent exerce une force horizontale V = 800 N, dirigée vers la droite, à 1,50 m au-dessus de la ligne AB. De combien F<sub>A</sub> et F<sub>B</sub> varient-elles ? La somme F<sub>A</sub> + F<sub>B</sub> change-t-elle ? En déduire pourquoi on utilise deux capteurs.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule <strong>seulement la variation</strong> due au vent : c'est plus rapide que de tout refaire. Le vent crée un moment en A, compensé par une variation de F<sub>B</sub>. Une force horizontale n'intervient pas dans l'équation sur y.</div>
+  <p><span class="b">0,5</span>Moment du vent en A : <span class="fx">V × 1,50 = 800 × 1,50 = 1 200 N·m</span>, il tend à appuyer le silo sur B.<br>
+  <span class="b">0,5</span><span class="fx">ΔF<sub>B</sub> = 1 200 / 1,60 = 750 N</span> ; donc F<sub>B</sub> augmente de 750 N et F<sub>A</sub> diminue de 750 N.<br>
+  <span class="b">0,5</span>La somme reste égale au poids : elle ne change pas.<br>
+  <span class="b">0,5</span>Avec deux capteurs, F<sub>A</sub> + F<sub>B</sub> donne le poids exact, quels que soient le vent et la position de G. Un seul capteur se tromperait.</p>
+  <div class="cons"><strong>Conseil.</strong> L'effort horizontal du vent est repris par le boulonnage des pieds. L'énoncé le néglige pour les capteurs, qui ne mesurent que la composante verticale.</div></div>
+</section>
+
+<h2>Partie B – Numérisation de la mesure</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Du newton au volt <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la sensibilité de la chaîne de mesure en V/kN, puis la tension délivrée pour une force de 7,36 kN.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Capteur linéaire qui passe par zéro : la tension est <strong>proportionnelle</strong> à la force. La sensibilité est la pente de la droite.</div>
+  <p><span class="b">0,5</span><span class="fx">s = 3,0 / 10 = 0,30 V/kN</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = s · F = 0,30 × 7,36 ≈ 2,21 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Quantum et nombre converti <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le quantum du CAN, puis le nombre N obtenu pour U = 2,21 V.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le quantum est la <strong>hauteur d'une marche</strong>. N est le nombre de marches entières contenues dans U : on divise puis on garde la <strong>partie entière</strong>, sans arrondir au plus proche.</div>
+  <p><span class="b">1</span><span class="fx">q = V<sub>réf</sub> / 2<sup>n</sup> = 3,3 / 4 096 ≈ 0,000806 V</span>, soit 0,806 mV.<br>
+  <span class="b">1</span><span class="fx">U / q = 2,21 × 4 096 / 3,3 ≈ 2 743,08</span>, donc N = 2 743.</p>
+  <div class="cons"><strong>Conseil.</strong> Gardez le quantum exact (3,3 / 4 096) dans la calculatrice. Avec 0,000806 arrondi, on trouve 2 741 : l'erreur d'arrondi suffit à changer N.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Binaire et hexadécimal <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire N = 2 743 en binaire sur 12 bits, puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On retire les puissances de 2, de la plus grande à la plus petite : 2 048, 1 024, 512, 256… Un 1 si on peut retirer, un 0 sinon. Pour l'hexadécimal, on regroupe les bits <strong>par paquets de 4 en partant de la droite</strong>.</div>
+  <p><span class="b">1</span><span class="fx">2 743 = 2 048 + 512 + 128 + 32 + 16 + 4 + 2 + 1</span>, d'où 1010 1011 0111.<br>
+  <span class="b">0,5</span>1010 = A, 1011 = B, 0111 = 7 : N = 0xAB7.</p>
+  <div class="cons"><strong>Conseil.</strong> Vérifiez en revenant en arrière : 10 × 256 + 11 × 16 + 7 = 2 743.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Résolution en kilogrammes <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle est la plus petite variation de masse détectable par un capteur ? Est-ce suffisant pour gérer un stock de 1 000 kg à 5 kg près ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un quantum de tension correspond à une force, puis à une masse. On <strong>remonte</strong> la chaîne de mesure en divisant par la sensibilité, puis par g.</div>
+  <p><span class="b">1</span><span class="fx">ΔF = q / s = 0,000806 / 0,30 ≈ 0,00269 kN</span>, soit 2,69 N, donc <span class="fx">Δm = ΔF / g = 2,69 / 9,81 ≈ 0,274 kg</span>.<br>
+  <span class="b">0,5</span>0,27 kg est très inférieur à 5 kg : la résolution suffit largement.</p></div>
+</section>
+
+<h2>Partie C – Programme de gestion du stock</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Fonction de conversion <span class="niv">· programmer</span><span class="pts">2 pts</span></h3>
+  <p>Écrire une fonction <code>force(N)</code> qui renvoie la force en newtons à partir du nombre N du CAN, puis une fonction <code>masse(NA, NB)</code> qui renvoie la masse de granulés en kg.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On écrit d'abord la <strong>suite des calculs sur papier</strong> : N → tension → force, puis somme des deux forces → masse totale → on retire la masse du silo vide. Chaque étape devient une ligne.</div>
+  <pre>def force(N):
+    u = N * 3.3 / 4096        # tension en volts
+    return u / 0.30 * 1000    # force en newtons (0,30 V par kN)
+
+def masse(NA, NB):
+    total = (force(NA) + force(NB)) / 9.81
+    return total - 200        # on retire le silo vide</pre>
+  <p><span class="b">1</span>Fonction force : tension puis conversion en newtons.<br>
+  <span class="b">1</span>Fonction masse : somme des deux forces, division par g, retrait de 200 kg.</p>
+  <div class="cons"><strong>Conseil.</strong> Commentez vos lignes avec les unités : c'est ce que vérifie le correcteur en premier, et cela vous évite l'oubli du facteur 1 000.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Moyenne de plusieurs mesures <span class="niv">· programmer</span><span class="pts">1,5 pts</span></h3>
+  <p>Les vibrations perturbent la mesure. Écrire une fonction <code>moyenne(L)</code> qui renvoie la moyenne des valeurs de la liste L, sans utiliser <code>sum</code>.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> C'est l'algorithme de l'<strong>accumulateur</strong> : on part de 0, on ajoute chaque valeur dans une boucle, et on divise <strong>après</strong> la boucle.</div>
+  <pre>def moyenne(L):
+    s = 0
+    for x in L:
+        s = s + x
+    return s / len(L)</pre>
+  <p><span class="b">0,5</span>Initialisation avant la boucle.<br>
+  <span class="b">0,5</span>Parcours de la liste et cumul.<br>
+  <span class="b">0,5</span>Division par le nombre de valeurs, en dehors de la boucle.</p>
+  <div class="cons"><strong>Conseil.</strong> Si le <span class="fx">return</span> est décalé dans la boucle, la fonction s'arrête au premier tour. Surveillez l'indentation.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Commande de livraison à deux seuils <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>L'alerte s'allume si la masse passe sous 150 kg et ne s'éteint que si elle dépasse 250 kg.</p>
+<pre>alerte = False
+for m in [300, 180, 148, 160, 240, 260, 200]:
+    if m &lt; 150:
+        alerte = True
+    elif m > 250:
+        alerte = False
+    print(m, alerte)</pre>
+  <p>a) Donner l'affichage pour chaque masse. b) Que se passerait-il avec un seul seuil à 150 kg si la masse mesurée oscillait entre 149 et 151 kg ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On dresse un <strong>tableau de suivi</strong> avec une ligne par tour de boucle. Quand aucune condition n'est vraie, la variable <strong>garde sa valeur</strong> : c'est le point clé.</div>
+  <table class="c"><tr><th>m</th><td>300</td><td>180</td><td>148</td><td>160</td><td>240</td><td>260</td><td>200</td></tr><tr><th>alerte</th><td>False</td><td>False</td><td>True</td><td>True</td><td>True</td><td>False</td><td>False</td></tr></table>
+  <p><span class="b">1</span>Avant 150 kg : False, False, puis True à 148.<br>
+  <span class="b">1</span>À 160 et 240, aucune condition n'est vraie : l'alerte reste True. À 260 elle s'éteint, et à 200 elle reste False.<br>
+  <span class="b">1</span>Avec un seul seuil, l'alerte s'allumerait et s'éteindrait sans arrêt (« battement »), et plusieurs commandes pourraient partir. Les deux seuils créent une mémoire : c'est l'hystérésis.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Volume de données <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Chaque mesure est enregistrée sur 2 octets par capteur. Calculer la taille des données d'une année, en ko (1 ko = 1 000 octets).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Nombre de mesures × nombre de capteurs × octets par valeur. On commence par le nombre de mesures <strong>par heure</strong>.</div>
+  <p><span class="b">0,75</span>6 mesures par heure : <span class="fx">6 × 24 × 365 = 52 560</span> mesures par an.<br>
+  <span class="b">0,75</span><span class="fx">52 560 × 2 × 2 = 210 240 octets</span>, soit environ 210 ko : une petite carte mémoire suffit.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Modéliser des actions mécaniques</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Appliquer le théorème du moment statique</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer le théorème de la résultante statique</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Analyser l'effet d'une action supplémentaire</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter la sensibilité d'un capteur</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Convertir une tension en nombre</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Coder un nombre entier</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Qualifier une résolution</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Écrire une fonction en Python</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Écrire une boucle</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Analyser un algorithme à hystérésis</td><td>3</td></tr>
+    <tr><td>Q12</td><td>Calculer une taille de données</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour N, accepter 2 735 à 2 750 selon les arrondis. Toute écriture algorithmique correcte est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

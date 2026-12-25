@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Vélo à assistance électrique : monter un col</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance, rendement</div>
+  <h1>Vélo à assistance électrique : monter un col</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un cycliste gravit un col avec un <strong>vélo à assistance électrique</strong>. Le moteur, placé au pédalier, ajoute sa puissance à celle du cycliste ; il est alimenté par une batterie lithium-ion à travers un contrôleur. On souhaite savoir si la batterie suffit pour la montée et ce que coûte la recharge.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Masse vélo + cycliste</td><td>m = 100 kg</td></tr>
+    <tr><td>Montée</td><td>longueur 10 km ; dénivelé 600 m ; vitesse constante 15 km/h</td></tr>
+    <tr><td>Résistance à l'avancement (frottements, air)</td><td>F<sub>r</sub> = 15 N, constante</td></tr>
+    <tr><td>Puissance mécanique fournie par le cycliste</td><td>100 W</td></tr>
+    <tr><td>Moteur</td><td>puissance mécanique maximale 250 W</td></tr>
+    <tr><td>Rendement global batterie → roue</td><td>0,75</td></tr>
+    <tr><td>Batterie</td><td>36 V ; 14 A·h</td></tr>
+    <tr><td>Chargeur</td><td>rendement 0,85 ; prix de l'électricité 0,25 €/kWh</td></tr>
+  </table>
+  <p>On prendra g = 9,81 N/kg.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Formes d'énergie <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Citer, dans l'ordre, les formes d'énergie rencontrées de la batterie jusqu'au mouvement du vélo. Où se produisent les pertes et sous quelle forme ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Énergie chimique (batterie) → électrique (contrôleur) → mécanique de rotation (moteur, transmission) → mécanique de translation (énergie cinétique et potentielle du vélo).<br>
+  <span class="b">1</span>Pertes dans chaque constituant, essentiellement sous forme de <strong>chaleur</strong> (effet Joule dans la batterie, le contrôleur et le moteur ; frottements dans la transmission).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Énergie potentielle <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie potentielle de pesanteur gagnée pendant la montée, en joules puis en wattheures.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Énergie potentielle de pesanteur gagnée en s'élevant de h : <span class="fx">ΔE<sub>p</sub> = m · g · h = 100 × 9,81 × 600 = 588 600 J</span>.<br>
+  <span class="b">1</span>Avec 1 W·h = 3 600 J : <span class="fx">ΔE<sub>p</sub> = 588 600 / 3 600 ≈ 163,5 W·h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance nécessaire <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la durée de la montée, puis la puissance moyenne nécessaire pour gagner cette énergie potentielle. Ajouter la puissance nécessaire pour vaincre la résistance à l'avancement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Mouvement à vitesse constante : <span class="fx">t = d / v = 10 / 15 = 0,667 h = 2 400 s</span>.<br>
+  <span class="b">1</span>Puissance moyenne = énergie / durée : <span class="fx">P<sub>p</sub> = ΔE<sub>p</sub> / t = 588 600 / 2 400 ≈ 245 W</span>.<br>
+  <span class="b">1</span><span class="fx">v = 15 / 3,6 ≈ 4,17 m/s</span> ; puissance d'une force : <span class="fx">P<sub>r</sub> = F<sub>r</sub> · v = 15 × 4,17 ≈ 62,5 W</span> ; total <span class="fx">P = P<sub>p</sub> + P<sub>r</sub> = 245 + 62,5 ≈ 307,5 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Part du moteur <span class="niv">· vérifier</span><span class="pts">2 pts</span></h3>
+  <p>Quelle puissance mécanique le moteur doit-il fournir ? Le moteur convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le moteur fournit ce que le cycliste ne fournit pas : <span class="fx">P<sub>moteur</sub> = P − P<sub>cycliste</sub> = 307,5 − 100 ≈ 207,5 W</span>.<br>
+  <span class="b">1</span>207,5 W ≤ 250 W : le moteur convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Consommation de la batterie <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la puissance prélevée sur la batterie, puis l'énergie consommée pendant la montée en W·h. Calculer l'énergie stockée dans la batterie et le pourcentage utilisé.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">η = P<sub>u</sub> / P<sub>abs</sub></span>, on tire <span class="fx">P<sub>bat</sub> = P<sub>moteur</sub> / η = 207,5 / 0,75 ≈ 276,7 W</span>.<br>
+  <span class="b">1</span><span class="fx">E = P<sub>bat</sub> · t = 276,7 × 0,667 ≈ 184,5 W·h</span>.<br>
+  <span class="b">1</span>Énergie stockée : <span class="fx">E<sub>bat</sub> = U · Q = 36 × 14 = 504 W·h</span> ; part utilisée : <span class="fx">E / E<sub>bat</sub> = 184,5 / 504 ≈ 0,37</span>, soit 37 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> La descente <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>À la descente, le cycliste freine pour rouler à vitesse constante. Calculer l'énergie cinétique du vélo à 25 km/h et la comparer à l'énergie potentielle perdue pendant la descente. Que devient cette énergie ? Ce vélo, dont le moteur ne peut pas fonctionner en générateur, peut-il la récupérer ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 25 / 3,6 ≈ 6,94 m/s</span> ; <span class="fx">E<sub>c</sub> = ½ · m · v² = ½ × 100 × 6,94² ≈ 2 411 J</span>, environ <span class="fx">588 600 / 2 411 ≈ 240</span> fois moins que l'énergie potentielle perdue.<br>
+  <span class="b">1</span>L'énergie potentielle n'est pas stockée en vitesse (vitesse constante) : elle est dissipée en <strong>chaleur</strong> dans les freins et par la résistance de l'air.<br>
+  <span class="b">0,5</span>Non : sans moteur réversible (freinage récupératif), elle est perdue.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Coût de la recharge <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'énergie prélevée sur le réseau pour recharger l'énergie consommée pendant la montée, puis le coût de cette recharge.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le chargeur perd 15 % : <span class="fx">E<sub>réseau</sub> = E / η<sub>ch</sub> = 184,5 / 0,85 ≈ 217 W·h = 0,217 kW·h</span>.<br>
+  <span class="b">1,5</span><span class="fx">Coût = E<sub>réseau</sub> · prix = 0,217 × 0,25 ≈ 0,054 €</span>, environ 5 centimes.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Part du cycliste <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie mécanique fournie par le cycliste pendant la montée, puis l'énergie mécanique totale reçue par le vélo. Quelle part le cycliste a-t-il fournie ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>cycliste</sub> = P<sub>cycliste</sub> · t = 100 × 2 400 = 240 000 J</span>.<br>
+  <span class="b">0,75</span><span class="fx">E<sub>totale</sub> = P · t = 307,5 × 2 400 ≈ 738 000 J</span>.<br>
+  <span class="b">0,75</span>Part du cycliste : <span class="fx">E<sub>cycliste</sub> / E<sub>totale</sub> = 240 000 / 738 000 ≈ 0,33</span>, soit 33 %. Le moteur a fourni les deux tiers de l'effort.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les formes d'énergie et les pertes d'une chaîne</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer une variation d'énergie potentielle</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une puissance moyenne</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Vérifier qu'un actionneur convient</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Calculer une énergie consommée et la comparer à une capacité</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Analyser une conversion d'énergie</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une énergie prélevée au réseau et un coût</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Exploiter un bilan d'énergie</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats intermédiaires arrondis sont acceptés (par exemple 307 ou 308 W). Une erreur reportée n'est pénalisée qu'une fois. Un résultat sans unité perd la moitié des points de la ligne.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

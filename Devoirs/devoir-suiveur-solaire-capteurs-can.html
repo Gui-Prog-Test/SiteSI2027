@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Suiveur solaire : capteurs, ponts diviseurs et CAN</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:70px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  table.c td, table.c th { text-align:center; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  pre { background:#1c2033; color:#e8ebff; border-radius:8px; padding:12px 14px; overflow-x:auto; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  .corr pre { margin:6px 0; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:70px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+    pre { background:#f2f2f2; color:#000; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Suiveur solaire : capteurs, ponts diviseurs et CAN</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un panneau photovoltaïque de 400 W crête est monté sur un <strong>suiveur solaire</strong> à un axe : un motoréducteur le fait pivoter d'est en ouest pour qu'il reste face au soleil au cours de la journée. L'angle d'inclinaison θ du panneau varie de −60° (tourné vers l'est) à +60° (tourné vers l'ouest).</p>
+  <ul>
+    <li>Un <strong>potentiomètre</strong> rotatif, monté sur l'axe du panneau, mesure l'angle θ.</li>
+    <li>Deux <strong>photorésistances</strong> (LDR), séparées par une cloison opaque, détectent de quel côté se trouve le soleil : si le panneau n'est pas face au soleil, la cloison fait de l'ombre sur l'une d'elles.</li>
+  </ul>
+  <p>Les deux capteurs sont montés en ponts diviseurs de tension et reliés au CAN d'un microcontrôleur.</p>
+  <figure>
+    <svg id="fig-suiveur" viewBox="0 0 760 330" role="img" aria-label="Suiveur solaire, montage du potentiomètre et montage des deux photorésistances"></svg>
+    <figcaption>Figure 1 – À gauche : le panneau et ses capteurs. Au centre : montage du potentiomètre (entrée A0). À droite : pont des deux photorésistances (entrée A1).</figcaption>
+  </figure>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Potentiomètre</td><td>piste linéaire de résistance totale R = 10 kΩ ; course électrique 300°. L'angle α du curseur (mesuré depuis la borne reliée à la masse) vaut <span class="fx">α = 150° + θ</span> : le panneau est horizontal (θ = 0) quand le curseur est au milieu de la piste.</td></tr>
+    <tr><td>Photorésistances</td><td>identiques ; la résistance diminue quand l'éclairement E augmente (tableau ci-dessous). Pour deux éclairements E<sub>1</sub> et E<sub>2</sub> : <span class="fx">R<sub>1</sub> / R<sub>2</sub> = (E<sub>1</sub> / E<sub>2</sub>)<sup>−0,7</sup></span></td></tr>
+    <tr><td>Alimentation des ponts</td><td>V<sub>cc</sub> = 3,3 V</td></tr>
+    <tr><td>CAN du microcontrôleur</td><td>12 bits, tension de référence V<sub>ref</sub> = V<sub>cc</sub> = 3,3 V ; <span class="fx">N = partie entière de (U / q)</span>, q étant le quantum</td></tr>
+  </table>
+  <table class="c">
+    <tr><th>Éclairement E (lux)</th><td>1 000</td><td>5 000</td><td>10 000</td><td>50 000</td></tr>
+    <tr><th>Résistance d'une LDR (kΩ)</th><td>4,00</td><td>1,30</td><td>0,80</td><td>0,26</td></tr>
+  </table>
+  <h2>Extrait du cahier des charges</h2>
+  <table>
+    <tr><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>Étendue de mesure de l'angle</td><td>−60° à +60°</td></tr>
+    <tr><td>Précision de la mesure d'angle</td><td>erreur ≤ 0,5°</td></tr>
+    <tr><td>Stabilité</td><td>le panneau ne doit pas bouger tant que l'écart d'éclairement entre les deux LDR reste inférieur à 10 %</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Mesure de l'angle par potentiomètre</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rôle du potentiomètre <span class="niv">· restituer</span><span class="pts">1 pt</span></h3>
+  <p>Préciser la grandeur d'entrée et la grandeur de sortie du potentiomètre, s'il s'agit d'un capteur analogique ou numérique, et la fonction de la chaîne d'information qu'il réalise. Expliquer pourquoi on peut dire qu'un potentiomètre est un pont diviseur de tension.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>Entrée : la position angulaire du panneau ; sortie : une tension U. Capteur <strong>analogique</strong> (U varie de façon continue). Fonction <strong>acquérir</strong>.<br>
+    <span class="b">0,5</span>Le curseur partage la piste en deux résistances en série (côté masse et côté V<sub>cc</sub>) dont la somme vaut toujours R : c'est un pont diviseur dont le rapport change avec la position du curseur.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Tension fournie par le potentiomètre <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Exprimer la résistance R<sub>b</sub> de la portion de piste comprise entre la masse et le curseur en fonction de R et α. En déduire l'expression de U<sub>0</sub> en fonction de V<sub>cc</sub> et α, puis en fonction de V<sub>cc</sub> et θ. Préciser l'hypothèse utilisée.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>Piste linéaire : <span class="fx">R<sub>b</sub> = R·α / 300</span>.<br>
+    <span class="b">0,5</span>Courant de curseur négligeable (entrée du CAN) : <span class="fx">U<sub>0</sub> = V<sub>cc</sub>·R<sub>b</sub> / R = V<sub>cc</sub>·α / 300</span>.<br>
+    <span class="b">0,5</span><span class="fx">U<sub>0</sub> = V<sub>cc</sub>·(150 + θ) / 300</span>, avec θ en degrés.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Tensions et sensibilité <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer U<sub>0</sub> pour θ = −60°, 0° et +60°. Calculer la sensibilité du capteur, en mV par degré.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span><span class="fx">U<sub>0</sub>(−60°) = 3,3 × 90 / 300 = 0,99 V</span> ; <span class="fx">U<sub>0</sub>(0°) = 3,3 × 150 / 300 = 1,65 V</span> ; <span class="fx">U<sub>0</sub>(+60°) = 3,3 × 210 / 300 = 2,31 V</span>.<br>
+    <span class="b">0,5</span>Sensibilité : <span class="fx">s = V<sub>cc</sub> / 300 = 3,3 / 300 = 11 mV/°</span> (ou (2,31 − 0,99) / 120).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Caractéristiques du CAN <span class="niv">· appliquer</span><span class="pts">2 pts</span></h3>
+  <p>Déterminer le nombre de valeurs que fournit le CAN et son quantum q. Calculer la valeur N<sub>0</sub> obtenue quand le panneau est horizontal et l'écrire en binaire puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span><span class="fx">2<sup>12</sup> = 4 096 valeurs</span> (de 0 à 4 095).<br>
+    <span class="b">0,5</span><span class="fx">q = 3,3 / 4 096 ≈ 0,806 mV</span>.<br>
+    <span class="b">0,5</span><span class="fx">N<sub>0</sub> = 1,65 / (3,3 / 4 096) = 2 048</span> (la moitié de la plage).<br>
+    <span class="b">0,5</span>2 048 = 2<sup>11</sup> → <span class="fx">1000 0000 0000</span> sur 12 bits, soit <span class="fx">0x800</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Plage exploitée et résolution <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer les valeurs N obtenues pour θ = −60° et θ = +60°. Quelle proportion des valeurs du CAN est utilisée ? Calculer la résolution de la mesure d'angle (variation d'angle correspondant à une unité de N).</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span><span class="fx">N(−60°) = partie entière de (0,99 × 4 096 / 3,3) = partie entière de 1 228,8 = 1 228</span> ; <span class="fx">N(+60°) = partie entière de 2 867,2 = 2 867</span>.<br>
+    <span class="b">0,5</span>2 867 − 1 228 = 1 639 valeurs utilisées sur 4 096, soit <span class="fx">≈ 40 %</span> : le potentiomètre n'utilise que 120° de ses 300° de course.<br>
+    <span class="b">0,5</span>Résolution : <span class="fx">q / s = 0,806 / 11 ≈ 0,073°</span> (ou 120° / 1 639).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Calcul de l'angle par le programme <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>En admettant que <span class="fx">U<sub>0</sub> = V<sub>ref</sub>·N / 4 096</span>, montrer que <span class="fx">θ = 300·N / 4 096 − 150</span>. Compléter la ligne 2 du programme, puis calculer l'angle affiché lorsque N = 2 500.</p>
+<pre>int N = analogRead(A0);               // valeur du CAN (0 à 4095)
+float theta = ..................... ; // angle du panneau en degrés</pre>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>V<sub>ref</sub>·N / 4 096 = V<sub>cc</sub>·(150 + θ) / 300 avec V<sub>ref</sub> = V<sub>cc</sub>, donc 150 + θ = 300·N / 4 096 et <span class="fx">θ = 300·N / 4 096 − 150</span>.<br>
+    <span class="b">0,5</span><code>float theta = 300.0 * N / 4096 - 150;</code><br>
+    <span class="b">0,75</span><span class="fx">θ = 300 × 2 500 / 4 096 − 150 ≈ 183,1 − 150 = 33,1°</span> : le panneau est tourné vers l'ouest (après-midi).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Effet de charge du CAN <span class="niv">· analyser, conclure</span><span class="pts">2 pts</span></h3>
+  <p>En réalité, l'entrée du CAN se comporte comme une résistance R<sub>e</sub> = 1 MΩ branchée entre le curseur et la masse. Pour θ = +60°, calculer la tension U<sub>0</sub> réellement mesurée, puis l'erreur d'angle qui en résulte. Conclure vis-à-vis de l'exigence de précision et proposer une solution.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>Pour θ = +60° : R<sub>b</sub> = 7 kΩ, R<sub>h</sub> = 3 kΩ. R<sub>e</sub> est en parallèle sur R<sub>b</sub> : <span class="fx">R<sub>b</sub> // R<sub>e</sub> = 7 × 1 000 / 1 007 ≈ 6,951 kΩ</span>.<br>
+    <span class="b">0,75</span><span class="fx">U<sub>0</sub> = 3,3 × 6,951 / (3 + 6,951) ≈ 2,305 V</span> au lieu de 2,310 V, soit un écart d'environ 4,9 mV.<br>
+    <span class="b">0,75</span>Erreur d'angle : <span class="fx">4,9 / 11 ≈ 0,44°</span>. Elle reste inférieure à 0,5°, mais en y ajoutant la résolution (0,07°) on atteint la limite : l'exigence n'est pas garantie avec marge. Solutions : intercaler un <strong>montage suiveur</strong> (amplificateur opérationnel) entre le curseur et le CAN, choisir un potentiomètre de plus faible résistance (1 kΩ : erreur divisée par 10), ou corriger l'erreur par un étalonnage logiciel.</p>
+  </div>
+</section>
+
+<h2>Partie B – Détection du soleil par deux photorésistances</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Pont de deux photorésistances <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>La photorésistance LDR<sub>1</sub>, placée côté est, est reliée à V<sub>cc</sub> ; LDR<sub>2</sub>, côté ouest, est reliée à la masse. Exprimer U<sub>1</sub> en fonction de V<sub>cc</sub>, R<sub>1</sub> et R<sub>2</sub>. Montrer que, si les deux LDR reçoivent le même éclairement, U<sub>1</sub> et N<sub>1</sub> ne dépendent pas de cet éclairement (soleil ou nuage). Calculer U<sub>1</sub> et N<sub>1</sub> lorsque LDR<sub>1</sub> reçoit 50 000 lux et LDR<sub>2</sub>, à l'ombre de la cloison, 10 000 lux. Dans quel sens faut-il tourner le panneau ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span><span class="fx">U<sub>1</sub> = V<sub>cc</sub>·R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span>.<br>
+    <span class="b">0,75</span>Même éclairement : R<sub>1</sub> = R<sub>2</sub>, donc <span class="fx">U<sub>1</sub> = V<sub>cc</sub> / 2 = 1,65 V</span> et N<sub>1</sub> = 2 048, quelle que soit la valeur commune de la résistance, donc quel que soit l'éclairement. Le montage compare les deux éclairements.<br>
+    <span class="b">0,75</span>R<sub>1</sub> = 0,26 kΩ, R<sub>2</sub> = 0,80 kΩ : <span class="fx">U<sub>1</sub> = 3,3 × 0,80 / 1,06 ≈ 2,49 V</span> ; <span class="fx">N<sub>1</sub> = partie entière de (2,49 × 4 096 / 3,3) ≈ 3 091</span>.<br>
+    <span class="b">0,5</span>U<sub>1</sub> &gt; V<sub>cc</sub> / 2 : le côté est est le plus éclairé, le soleil est à l'est du panneau. Il faut tourner le panneau <strong>vers l'est</strong> (θ diminue).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Zone morte de l'asservissement <span class="niv">· modéliser, programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour respecter l'exigence de stabilité, le programme ne fait tourner le panneau que si N<sub>1</sub> s'écarte de 2 048 de plus d'une valeur D. Montrer que <span class="fx">U<sub>1</sub> / V<sub>cc</sub> = 1 / (1 + R<sub>1</sub>/R<sub>2</sub>)</span>, puis calculer N<sub>1</sub> lorsque LDR<sub>1</sub> reçoit 10 % de lumière de plus que LDR<sub>2</sub>. En déduire la valeur de D. Compléter les conditions du programme.</p>
+<pre>int N1 = analogRead(A1);
+if ( .................... )      { tournerEst();   }
+else if ( .................... ) { tournerOuest(); }
+else                             { arreter();      }</pre>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>On divise numérateur et dénominateur par R<sub>2</sub> : <span class="fx">U<sub>1</sub> / V<sub>cc</sub> = R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>) = 1 / (1 + R<sub>1</sub>/R<sub>2</sub>)</span>.<br>
+    <span class="b">0,5</span>E<sub>1</sub> = 1,1·E<sub>2</sub> : <span class="fx">R<sub>1</sub>/R<sub>2</sub> = 1,1<sup>−0,7</sup> ≈ 0,935</span>, donc <span class="fx">U<sub>1</sub>/V<sub>cc</sub> = 1 / 1,935 ≈ 0,517</span>.<br>
+    <span class="b">0,75</span><span class="fx">N<sub>1</sub> ≈ 0,5167 × 4 096 ≈ 2 116</span>, d'où <span class="fx">D ≈ 2 116 − 2 048 = 68</span> (par symétrie, on trouve 1 979 quand LDR<sub>2</sub> est la plus éclairée : D ≈ 69). On retient D ≈ 68.<br>
+    <span class="b">0,75</span>Conditions :</p>
+<pre>if (N1 > 2048 + D)      { tournerEst();   }   // côté est plus éclairé
+else if (N1 < 2048 - D) { tournerOuest(); }   // côté ouest plus éclairé
+else                    { arreter();      }</pre>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Intérêt du suiveur et exigence de précision <span class="niv">· justifier, critiquer</span><span class="pts">3 pts</span></h3>
+  <p>La puissance produite par le panneau vaut <span class="fx">P = P<sub>max</sub>·cos δ</span>, δ étant l'écart angulaire entre la direction du soleil et la perpendiculaire au panneau.</p>
+  <p>a) Calculer la perte de puissance relative (en %) pour δ = 0,5°, δ = 5° et δ = 45° (panneau fixe orienté plein sud, soleil en début de matinée).</p>
+  <p>b) Sur une journée, le panneau fixe produit 2,0 kWh et le suiveur augmente la production de 30 %. Le motoréducteur du suiveur absorbe 12 W pendant 3 minutes au total par jour. Calculer le gain d'énergie net par jour.</p>
+  <p>c) L'exigence de précision de 0,5° vous paraît-elle justifiée sur le plan énergétique ? Argumenter.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1,25</span>a) Perte relative = 1 − cos δ : <span class="fx">δ = 0,5° : 0,004 %</span> ; <span class="fx">δ = 5° : 0,38 %</span> ; <span class="fx">δ = 45° : 29,3 %</span>.<br>
+    <span class="b">1</span>b) Gain brut : 0,30 × 2,0 = 0,6 kWh = 600 Wh. Consommation du suiveur : <span class="fx">12 × 3/60 = 0,6 Wh</span>. Gain net ≈ <strong>599 Wh par jour</strong> : la consommation du suiveur est négligeable.<br>
+    <span class="b">0,75</span>c) Une erreur de 5° ne coûte que 0,4 % de production : une précision de 0,5° n'apporte presque rien sur le plan énergétique. L'essentiel du gain vient du fait de suivre le soleil, pas de la précision. L'exigence pourrait être assouplie (quelques degrés), ce qui autoriserait un capteur moins cher et moins de mouvements du moteur. Elle peut se justifier par d'autres raisons (concentrateurs optiques, stabilité mécanique, symétrie avec la zone morte), à condition de les expliciter.</p>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier un capteur et sa place dans la chaîne d'information</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Établir la relation de sortie d'un potentiomètre</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer des tensions et une sensibilité</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Déterminer le quantum, coder une valeur en binaire et en hexadécimal</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Analyser l'utilisation de la plage du CAN, calculer une résolution</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Inverser un modèle, traduire une relation dans un programme</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Évaluer l'effet de charge, proposer une solution</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Analyser un pont de deux capteurs, interpréter une mesure</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Modéliser un seuil, écrire une structure conditionnelle</td><td>2,5</td></tr>
+    <tr><td>Q10</td><td>Réaliser un bilan énergétique, critiquer une exigence du cahier des charges</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul">
+    <p><strong>Consignes de correction.</strong> Un résultat numérique sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois. En Q5, on accepte les valeurs arrondies au plus proche (1 229 et 2 867). En Q9, toute valeur de D comprise entre 65 et 70 est acceptée ; les conditions inversées sont acceptées si le sens de rotation est justifié. En Q10 c), on évalue la qualité de l'argumentation, pas la réponse oui ou non.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- outils SVG ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (txt !== undefined) e.textContent = txt;
+  svg.appendChild(e);
+  return e;
+}
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c) {
+  ligne(svg, x1, y1, x2, y2, c, 1.6);
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 8;
+  el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" });
+}
+function resistance(svg, x, y1, y2) { // résistance verticale entre y1 et y2
+  const m = (y1 + y2) / 2;
+  ligne(svg, x, y1, x, m - 26); ligne(svg, x, m + 26, x, y2);
+  el(svg, "rect", { x: x - 11, y: m - 26, width: 22, height: 52, fill: "#fff", stroke: "#1c2033", "stroke-width": 2 });
+  return m;
+}
+function masse(svg, x, y) { ligne(svg, x - 14, y, x + 14, y, "#1c2033", 2.5); ligne(svg, x - 9, y + 5, x + 9, y + 5); ligne(svg, x - 4, y + 10, x + 4, y + 10, "#1c2033", 1.6); }
+
+/* ---------- figure 1 ---------- */
+(function () {
+  const s = document.getElementById("fig-suiveur");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", M = "#5b6275", K = "#1c2033", Y = "#d9a400";
+  // --- panneau ---
+  el(s, "circle", { cx: 40, cy: 50, r: 18, fill: "#ffe27a", stroke: Y, "stroke-width": 2 });
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ligne(s, 40 + 22 * Math.cos(a), 50 + 22 * Math.sin(a), 40 + 30 * Math.cos(a), 50 + 30 * Math.sin(a), Y, 2); }
+  const cx = 130, cy = 170, th = -25 * Math.PI / 180;
+  const px = (d, h) => [cx + d * Math.cos(th) - h * Math.sin(th), cy + d * Math.sin(th) + h * Math.cos(th)];
+  const P = [px(-90, -6), px(90, -6), px(90, 6), px(-90, 6)];
+  el(s, "polygon", { points: P.map(p => p.join(",")).join(" "), fill: "#cfe0ff", stroke: B, "stroke-width": 2 });
+  const c1 = px(0, -6), c2 = px(0, -30);
+  ligne(s, c1[0], c1[1], c2[0], c2[1], K, 2.5);
+  const l1 = px(-12, -12), l2 = px(12, -12);
+  el(s, "circle", { cx: l1[0], cy: l1[1], r: 5, fill: O });
+  el(s, "circle", { cx: l2[0], cy: l2[1], r: 5, fill: O });
+  ligne(s, cx, cy, cx, 270, K, 4); el(s, "circle", { cx, cy, r: 7, fill: "#fff", stroke: K, "stroke-width": 2 });
+  el(s, "rect", { x: cx - 30, y: 270, width: 60, height: 14, fill: M });
+  texte(s, cx, 304, "axe + potentiomètre", { s: 11, c: M });
+  texte(s, 60, 230, "est", { s: 12, b: 1 }); texte(s, 205, 230, "ouest", { s: 12, b: 1 });
+  texte(s, l2[0] + 26, l2[1] - 22, "LDR et cloison", { s: 11, c: O });
+  // angle θ
+  ligne(s, cx - 80, cy, cx + 80, cy, M, 1, "4 4");
+  texte(s, cx + 88, cy - 18, "θ", { s: 14, i: 1, a: "start" });
+  // --- potentiomètre ---
+  const xp = 360;
+  texte(s, xp, 22, "+3,3 V", { b: 1, s: 12, c: O }); ligne(s, xp - 16, 30, xp + 16, 30, K, 2.5);
+  resistance(s, xp, 30, 250);
+  masse(s, xp, 250);
+  fleche(s, xp + 50, 160, xp + 14, 160, K);
+  ligne(s, xp + 50, 160, xp + 50, 110); ligne(s, xp + 50, 110, xp + 80, 110);
+  el(s, "rect", { x: xp + 80, y: 96, width: 52, height: 28, rx: 5, fill: "#e6ebfa", stroke: B, "stroke-width": 2 });
+  texte(s, xp + 106, 115, "A0", { b: 1, s: 12 });
+  texte(s, xp - 18, 138, "R = 10 kΩ", { a: "end", s: 11 });
+  texte(s, xp - 18, 154, "300°", { a: "end", s: 11 });
+  fleche(s, xp + 66, 248, xp + 66, 118, G); texte(s, xp + 72, 200, "U₀", { a: "start", s: 13, b: 1, c: G, i: 1 });
+  ligne(s, xp, 250, xp + 66, 250, K, 1, "3 3");
+  texte(s, xp + 20, 205, "α", { s: 13, i: 1, a: "start", c: M });
+  // --- pont LDR ---
+  const xl = 600;
+  texte(s, xl, 22, "+3,3 V", { b: 1, s: 12, c: O }); ligne(s, xl - 16, 30, xl + 16, 30, K, 2.5);
+  const m1 = resistance(s, xl, 30, 140), m2 = resistance(s, xl, 140, 250);
+  [m1, m2].forEach(m => { fleche(s, xl - 34, m - 22, xl - 16, m - 8, Y); fleche(s, xl - 40, m - 12, xl - 22, m + 2, Y); });
+  texte(s, xl + 18, m1 + 4, "LDR₁ (est)", { a: "start", s: 11 });
+  texte(s, xl + 18, m2 + 4, "LDR₂ (ouest)", { a: "start", s: 11 });
+  masse(s, xl, 250);
+  el(s, "circle", { cx: xl, cy: 140, r: 3.5, fill: K });
+  ligne(s, xl, 140, xl + 100, 140);
+  el(s, "rect", { x: xl + 100, y: 126, width: 52, height: 28, rx: 5, fill: "#e6ebfa", stroke: B, "stroke-width": 2 });
+  texte(s, xl + 126, 145, "A1", { b: 1, s: 12 });
+  fleche(s, xl + 86, 248, xl + 86, 148, G); texte(s, xl + 92, 210, "U₁", { a: "start", s: 13, b: 1, c: G, i: 1 });
+  ligne(s, xl, 250, xl + 86, 250, K, 1, "3 3");
+})();
+
+/* ---------- chronomètre et corrigé ---------- */
+(function () {
+  const DUREE = 50 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const m = Math.floor(reste / 60), s = reste % 60; aff.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 300); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => {
+    const on = document.body.classList.toggle("voir-corr");
+    bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé";
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

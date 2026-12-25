@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Station de surveillance de la qualité de l'air d'une école : du capteur au tableau de bord</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Traitement et transmission de l'information</div>
+  <h1>Station de surveillance de la qualité de l'air d'une école : du capteur au tableau de bord</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une commune installe dans chaque salle de classe un <strong>capteur de qualité de l'air</strong> qui mesure le taux de CO<sub>2</sub> (indicateur de confinement), la température et l'humidité. Un voyant tricolore invite à aérer, et les données sont transmises à un tableau de bord consulté par les services techniques. Le boîtier comprend un capteur de CO<sub>2</sub> à sortie analogique, un capteur de température et d'humidité sur bus <strong>I²C</strong>, un microcontrôleur et un module <strong>Wi-Fi</strong>.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Capteur de CO<sub>2</sub></td><td>étendue 400 à 5 000 ppm ; sortie 0,4 V à 2,0 V (linéaire)</td></tr>
+    <tr><td>CAN du microcontrôleur</td><td>12 bits ; V<sub>ref</sub> = 3,3 V</td></tr>
+    <tr><td>Seuils d'affichage</td><td>vert &lt; 800 ppm ; orange de 800 à 1 500 ppm ; rouge ≥ 1 500 ppm</td></tr>
+    <tr><td>Capteur T/HR (I²C)</td><td>adresse 0x44 ; renvoie la température sur 16 bits : <span class="fx">θ = −45 + 175·N / 65 535</span></td></tr>
+    <tr><td>Envoi</td><td>une mesure toutes les 2 min ; message JSON d'environ 90 octets</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Acquisition et conversion</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Caractéristique du capteur <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir la relation entre la tension u (V) et le taux de CO<sub>2</sub> c (ppm). Calculer la sensibilité en mV/ppm.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Droite passant par (400 ppm ; 0,4 V) et (5 000 ppm ; 2,0 V) : <span class="fx">u = 0,4 + (2,0 − 0,4) × (c − 400) / (5 000 − 400)</span>, soit <span class="fx">u = 0,4 + 3,478 × 10<sup>−4</sup> (c − 400)</span>.<br>
+  <span class="b">0,5</span>Sensibilité : <span class="fx">s = 1,6 V / 4 600 ppm ≈ 3,48 × 10<sup>−4</sup> V/ppm = 0,348 mV/ppm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Résolution <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le quantum du CAN et la résolution en ppm. Est-elle suffisante pour distinguer les seuils ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">q = V<sub>ref</sub> / 2<sup>12</sup> = 3,3 / 4 096 ≈ 0,806 mV</span> → résolution <span class="fx">Δc = q / s = 0,806 / 0,348 ≈ 2,3 ppm</span>.<br>
+  <span class="b">0,5</span>Largement suffisante : les seuils sont espacés de plusieurs centaines de ppm.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Seuils numériques <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer les valeurs N du CAN correspondant aux seuils de 800 et 1 500 ppm.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>800 ppm : <span class="fx">u = 0,4 + 3,478 × 10<sup>−4</sup> × (800 − 400) = 0,4 + 0,139 = 0,539 V</span> → <span class="fx">N = u / q = 0,539 / 0,000 806 ≈ 669</span>.<br>
+  <span class="b">0,75</span>1 500 ppm : <span class="fx">u = 0,4 + 3,478 × 10<sup>−4</sup> × 1 100 = 0,4 + 0,383 = 0,783 V</span> → <span class="fx">N = 0,783 / 0,000 806 ≈ 971</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Utilisation de la plage <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Quelle proportion de la plage du CAN est utilisée ? Proposer une amélioration du conditionnement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le signal va de 0,4 à 2,0 V sur 3,3 V : <span class="fx">(2,0 − 0,4) / 3,3 ≈ 48 %</span> de la plage. On pourrait retirer le décalage de 0,4 V et amplifier (gain <span class="fx">3,3 / 1,6 ≈ 2</span>) pour utiliser toute la plage, mais la résolution actuelle suffit.</p></div>
+</section>
+
+<h2>Partie B – Bus I²C</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Principe du bus <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer le principe du bus I²C : nombre de fils, rôle du maître et des esclaves, rôle de l'adresse.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Deux fils (SDA : données, SCL : horloge) plus la masse. Le microcontrôleur (maître) génère l'horloge et commence chaque échange ; plusieurs capteurs (esclaves) partagent le bus ; chacun a une adresse unique de 7 bits, et seul celui dont l'adresse est appelée répond.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Adresse en binaire <span class="niv">· convertir</span><span class="pts">1 pt</span></h3>
+  <p>Écrire l'adresse 0x44 en binaire sur 7 bits et en décimal. Le premier octet envoyé est l'adresse suivie du bit de lecture (1) : l'écrire en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Chaque chiffre hexadécimal donne 4 bits : <span class="fx">0x44 = 100 0100</span> ; <span class="fx">4 × 16 + 4 = 68</span> ; octet de lecture : adresse décalée + bit 1, <span class="fx">1000 1001 = 0x89</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Calcul de la température <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le capteur renvoie les octets 0x63 puis 0x5A (poids fort d'abord). Calculer N puis la température.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">N = 0x635A = 6 × 16<sup>3</sup> + 3 × 16<sup>2</sup> + 5 × 16 + 10 = 6 × 4 096 + 3 × 256 + 80 + 10 = 25 434</span>.<br>
+  <span class="b">0,75</span><span class="fx">θ = −45 + 175 × N / 65 535 = −45 + 175 × 25 434 / 65 535 ≈ −45 + 67,9 ≈ 22,9 °C</span>.</p></div>
+</section>
+
+<h2>Partie C – Traitement</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Lissage <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La mesure de CO<sub>2</sub> varie brusquement quand un élève souffle près du boîtier. Le programme calcule la moyenne des 10 dernières mesures (une mesure toutes les 2 s). Quel est le retard introduit ? Est-ce gênant pour cette application ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Fenêtre <span class="fx">n × T<sub>e</sub> = 10 × 2 s = 20 s</span>, retard ≈ <span class="fx">20 / 2 = 10 s</span>. Ce n'est pas gênant : le confinement d'une salle évolue en plusieurs minutes. Le filtrage évite que le voyant passe au rouge à cause d'un souffle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Hystérésis <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour éviter que le voyant clignote entre vert et orange autour de 800 ppm, on applique une hystérésis de 50 ppm : passage à l'orange au-dessus de 800 ppm, retour au vert en dessous de 750 ppm. Écrire en Python la mise à jour de la variable <code>couleur</code> pour ces deux états (sans le rouge).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><code>if couleur == "vert" and co2 &gt; 800:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;couleur = "orange"</code><br><code>elif couleur == "orange" and co2 &lt; 750:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;couleur = "vert"</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Indicateur de confinement <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Sur une journée de cours de 8 h, le voyant a été vert 3 h 20, orange 3 h 40 et rouge 1 h. Calculer le pourcentage du temps où la qualité de l'air est jugée insuffisante (orange ou rouge). Proposer une action.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">(t<sub>orange</sub> + t<sub>rouge</sub>) / t<sub>total</sub> = (3 h 40 + 1 h) / 8 h = 280 min / 480 min ≈ 58 %</span>.<br>
+  <span class="b">0,5</span>Aérer 5 minutes toutes les heures, ouvrir les fenêtres pendant les récréations ; installer une ventilation mécanique si cela ne suffit pas.</p></div>
+</section>
+
+<h2>Partie D – Transmission</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Message JSON <span class="niv">· écrire</span><span class="pts">1 pt</span></h3>
+  <p>Écrire un exemple de message JSON contenant l'identifiant de la salle (« B12 »), le CO<sub>2</sub> (1 120 ppm), la température (22,9 °C) et l'humidité (48 %).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">{"salle": "B12", "co2": 1120, "temp": 22.9, "hr": 48}</span> (noms de champs libres, nombres sans guillemets, point décimal).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Volume de données <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le volume de données utiles envoyé par une salle en une année scolaire (180 jours de 10 h de fonctionnement), puis pour les 45 salles de l'école, en Mo.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Une mesure toutes les 2 min = 30 messages/h. Par salle : <span class="fx">V = 30 × 10 h × 180 j × 90 octets = 4 860 000 octets ≈ 4,86 Mo</span>.<br>
+  <span class="b">0,75</span>École : <span class="fx">45 × 4,86 ≈ 219 Mo</span> : très faible pour un réseau Wi-Fi.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Choix du réseau <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le Wi-Fi de l'école est coupé la nuit et pendant les vacances. Comparer l'usage du Wi-Fi existant et d'un réseau LoRaWAN de la commune (portée, consommation, dépendance à l'infrastructure).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Wi-Fi : déjà installé, gratuit, débit inutilement élevé, consommation importante (boîtier alimenté sur secteur), dépend des coupures et de la sécurité du réseau de l'école. LoRaWAN : longue portée, très faible consommation (fonctionnement sur pile possible), indépendant du réseau de l'école, mais petit débit (largement suffisant ici) et abonnement ou passerelle à installer.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Données manquantes <span class="niv">· proposer</span><span class="pts">1 pt</span></h3>
+  <p>Proposer une solution pour ne pas perdre les mesures quand le Wi-Fi est coupé.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Stocker les mesures dans une mémoire tampon (file circulaire en mémoire flash) avec leur horodatage, et les envoyer en lot quand la connexion revient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur l'adaptation de la chaîne d'information au besoin.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Acquisition largement assez précise (2,3 ppm ; <span class="fx">175 / 65 535 ≈ 0,003 °C</span> par unité), traitement adapté (moyenne glissante, hystérésis), données légères ; il faut surtout fiabiliser la transmission (mémoire tampon ou LoRaWAN) pour un suivi continu.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir la caractéristique d'un capteur</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Calculer la résolution d'une chaîne d'acquisition</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Traduire des seuils en valeurs numériques</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Analyser l'adaptation d'un capteur à un CAN</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Expliquer le principe d'un bus série</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Convertir une adresse</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Exploiter une valeur numérique de capteur</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Analyser un filtrage numérique</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Écrire un algorithme de décision</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Exploiter des données traitées</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Structurer des données</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Calculer un volume de données</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Comparer des solutions de transmission</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Proposer une solution de robustesse</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur une chaîne d'information</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions doivent être exactes. Les résultats numériques sont acceptés à 3 % près.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

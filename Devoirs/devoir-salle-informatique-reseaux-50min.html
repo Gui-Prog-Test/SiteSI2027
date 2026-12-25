@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Salle informatique du lycée : adressage, DHCP et débit</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>Salle informatique du lycée : adressage, DHCP et débit</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Le lycée équipe une nouvelle <strong>salle informatique</strong> de 30 ordinateurs, une imprimante et un serveur de fichiers. Tous sont reliés en câble RJ45 à un <strong>commutateur</strong> (switch). Le commutateur est relié au <strong>routeur</strong> du lycée, qui donne accès à internet.</p>
+  <h3>Configuration</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Réseau de la salle</td><td>172.16.10.0 / 24</td></tr>
+    <tr><td>Routeur (passerelle)</td><td>172.16.10.254</td></tr>
+    <tr><td>Serveur DHCP</td><td>distribue les adresses de 172.16.10.100 à 172.16.10.199</td></tr>
+    <tr><td>Serveur de fichiers</td><td>adresse fixe 172.16.10.10</td></tr>
+    <tr><td>Commutateur</td><td>48 ports à 1 Gbit/s ; le serveur est relié par un seul câble à 1 Gbit/s</td></tr>
+  </table>
+  <p>Rappels : 1 octet = 8 bits ; 1 Mo = 10<sup>6</sup> octets ; 1 Gbit/s = 10<sup>9</sup> bit/s.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Commutateur et routeur <span class="niv">· restituer</span><span class="pts">2 pts</span></h3>
+  <p>Quel est le rôle du commutateur ? Celui du routeur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le commutateur relie les équipements d'un même réseau local : il envoie chaque trame vers le port de l'équipement destinataire, grâce à son adresse MAC.<br>
+  <span class="b">1</span>Le routeur relie des réseaux différents (la salle et internet) : il choisit le chemin des paquets d'après leur adresse IP.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Masque, réseau et diffusion <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire le masque /24 en notation décimale pointée. Donner l'adresse du réseau et l'adresse de diffusion.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>/24 signifie 24 bits à 1 puis 8 bits à 0 : 11111111.11111111.11111111.00000000, soit <strong>255.255.255.0</strong>.<br>
+  <span class="b">1,5</span>Adresse du réseau : partie hôte (dernier octet) entièrement à 0 → 172.16.10.0. Adresse de diffusion : partie hôte entièrement à 1 → 172.16.10.255.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Nombre d'adresses <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Combien d'équipements ce réseau peut-il accueillir ? La plage du DHCP suffit-elle pour les 30 ordinateurs ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Il reste <span class="fx">n = 32 − 24 = 8 bits</span> pour les équipements. On retire l'adresse du réseau et celle de diffusion :<br>
+  <span class="fx">N = 2<sup>n</sup> − 2 = 2<sup>8</sup> − 2 = 254</span> équipements.<br>
+  <span class="b">1</span>Plage du DHCP : <span class="fx">N<sub>DHCP</sub> = 199 − 100 + 1 = 100</span> adresses &gt; 30 : oui, elle suffit.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Adresse du serveur <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Pourquoi le serveur a-t-il une adresse fixe ? Pourquoi est-elle choisie en dehors de la plage du DHCP ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Les ordinateurs doivent toujours trouver le serveur à la même adresse ; si elle changeait, les lecteurs réseau ne fonctionneraient plus.<br>
+  <span class="b">1</span>Sinon, le DHCP pourrait donner la même adresse à un ordinateur : il y aurait un conflit d'adresses.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Une erreur de configuration <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Un élève configure son ordinateur à la main avec l'adresse 172.16.11.20 / 24. Il ne peut plus accéder au serveur. Expliquer pourquoi et proposer une correction.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Avec le masque /24, on compare les trois premiers octets : 172.16.11 ≠ 172.16.10. Son réseau est 172.16.11.0 : l'ordinateur croit que le serveur est sur un autre réseau et ne lui parle pas directement.<br>
+  <span class="b">1</span>Il faut repasser en DHCP, ou choisir une adresse libre en 172.16.10.x (hors plage DHCP, hors .0, .10, .254 et .255).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Transfert d'une vidéo <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Un élève copie une vidéo de 600 Mo depuis le serveur. Calculer la durée minimale du transfert à 1 Gbit/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Taille en bits : <span class="fx">N<sub>bits</sub> = 8 · N<sub>octets</sub> = 8 × 600 × 10<sup>6</sup> = 4,8 × 10<sup>9</sup> bits</span>.<br>
+  <span class="b">1,5</span>Durée : <span class="fx">t = N<sub>bits</sub> / D = 4,8 × 10<sup>9</sup> / 10<sup>9</sup> = 4,8 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Toute la classe en même temps <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Les 30 élèves copient la même vidéo en même temps. Combien de temps faut-il au minimum ? Où est le goulot d'étranglement ? Proposer une amélioration.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Toutes les copies passent par le seul câble du serveur, dont le débit est partagé : <span class="fx">t<sub>30</sub> = n · t = 30 × 4,8 = 144 s</span> (2 min 24 s).<br>
+  <span class="b">1</span>Le goulot d'étranglement est la liaison serveur-commutateur, à 1 Gbit/s partagé par 30.<br>
+  <span class="b">1</span>Relier le serveur par un port à 10 Gbit/s (<span class="fx">t = 144 / 10 ≈ 15 s</span>) ou par plusieurs câbles agrégés.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Câblage <span class="niv">· restituer</span><span class="pts">2,5 pts</span></h3>
+  <p>Quelle est la topologie de ce réseau ? Quelle est la longueur maximale d'un câble RJ45 entre un ordinateur et le commutateur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Topologie en <strong>étoile</strong> : chaque équipement est relié au commutateur central par son propre câble.<br>
+  <span class="b">1</span>100 m au maximum pour un câble Ethernet en cuivre.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Distinguer commutateur et routeur</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter un masque de sous-réseau</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Dénombrer les adresses disponibles d'un réseau</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Justifier un choix de configuration</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Analyser un défaut de configuration</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une durée de transmission</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Identifier une limite de débit</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Caractériser un réseau filaire</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. En Q5, toute adresse libre du réseau 172.16.10.0/24 est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Pont roulant d'atelier : lever une charge de 2 tonnes</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance et rendement</div>
+  <h1>Pont roulant d'atelier : lever une charge de 2 tonnes</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un atelier de mécanique, un <strong>pont roulant</strong> déplace des pièces lourdes. Son palan de levage comprend un <strong>moteur asynchrone triphasé</strong>, un <strong>réducteur</strong> et un tambour sur lequel s'enroule le câble. On étudie la montée d'une charge à vitesse constante.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Charge</td><td>m = 2 000 kg ; levée de h = 3 m à la vitesse v = 4 m/min ; g = 9,81 m/s²</td></tr>
+    <tr><td>Réducteur et tambour</td><td>rendement 0,90</td></tr>
+    <tr><td>Moteur</td><td>400 V entre phases ; cos φ = 0,80 ; rendement 0,85 ; vitesse 1 440 tr/min</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">E<sub>p</sub> = m · g · h</span> ; <span class="fx">P = F · v = E / t</span> ; <span class="fx">P = C · ω</span> ; triphasé : <span class="fx">P = √3 · U · I · cos φ</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Énergie potentielle <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie potentielle gagnée par la charge.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">E<sub>p</sub> = m · g · h = 2 000 × 9,81 × 3 = 58 860 J</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durée de la montée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée de la montée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">v = v<sub>m/min</sub> / 60 = 4 / 60 ≈ 0,0667 m/s</span>.<br>
+  <span class="b">1</span>Mouvement uniforme : <span class="fx">t = h / v = 3 / 0,0667 = 45 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance utile <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la puissance utile de levage de deux façons : avec F · v, puis avec E<sub>p</sub> / t.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>À vitesse constante, la force de levage vaut le poids : <span class="fx">F = m · g = 2 000 × 9,81 = 19 620 N</span> ; <span class="fx">P<sub>u</sub> = F · v = 19 620 × 0,0667 ≈ 1 308 W</span>.<br>
+  <span class="b">1,5</span><span class="fx">P<sub>u</sub> = E<sub>p</sub> / t = 58 860 / 45 ≈ 1 308 W</span> : les deux méthodes concordent.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Puissance mécanique du moteur <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance mécanique que doit fournir le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>On remonte la chaîne : <span class="fx">P<sub>méca</sub> = P<sub>u</sub> / η<sub>réd</sub> = 1 308 / 0,90 ≈ 1 453 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance électrique <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance électrique absorbée par le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">P<sub>élec</sub> = P<sub>méca</sub> / η<sub>mot</sub> = 1 453 / 0,85 ≈ 1 710 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Courant de ligne <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le courant dans chaque fil d'alimentation du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">P = √3 · U · I · cos φ</span>, on tire <span class="fx">I = P<sub>élec</sub> / (√3 · U · cos φ)</span>.<br>
+  <span class="b">2</span><span class="fx">I = P<sub>élec</sub> / (√3 · U · cos φ) = 1 710 / (1,732 × 400 × 0,80) ≈ 3,1 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Bilan d'une montée <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le rendement global du palan, l'énergie électrique consommée pendant une montée et l'énergie perdue.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">η = η<sub>réd</sub> · η<sub>mot</sub> = 0,90 × 0,85 = 0,765</span>.<br>
+  <span class="b">1</span><span class="fx">E<sub>élec</sub> = P<sub>élec</sub> · t = 1 710 × 45 ≈ 77 000 J</span>.<br>
+  <span class="b">1</span>Pertes : <span class="fx">E<sub>pertes</sub> = E<sub>élec</sub> − E<sub>p</sub> = 77 000 − 58 860 ≈ 18 100 J</span>, en chaleur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Couple du moteur <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le couple fourni par le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω = N · 2π / 60 = 1 440 × 2π / 60 ≈ 150,8 rad/s</span>.<br>
+  <span class="b">2</span>De <span class="fx">P = C · ω</span>, on tire <span class="fx">C = P<sub>méca</sub> / ω = 1 453 / 150,8 ≈ 9,6 N·m</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une énergie potentielle</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Relier distance, vitesse et durée</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une puissance en translation</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Exploiter un rendement</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter un rendement</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Calculer une puissance électrique en triphasé</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Calculer un rendement global et des pertes</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Relier puissance, couple et vitesse angulaire</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. On néglige les phases de démarrage et d'arrêt.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

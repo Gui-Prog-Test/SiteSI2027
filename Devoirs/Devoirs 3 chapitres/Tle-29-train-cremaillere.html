@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Train à crémaillère de montagne</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Énergétique des systèmes · Traitement et transmission de l'information</div>
+  <h1>Train à crémaillère de montagne</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>train à crémaillère</strong> conduit les touristes au sommet d'une montagne, 800 m plus haut. La pente est trop forte pour des roues ordinaires : un pignon denté s'engrène sur un rail denté. À la descente, les moteurs freinent le train et renvoient de l'électricité au réseau.</p>
+  <figure>
+    <svg viewBox="0 0 620 210" role="img" aria-label="Train sur une pente de 20 pour cent, pignon et crémaillère, poids et force motrice">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker></defs>
+      <line x1="40" y1="190" x2="560" y2="190" stroke="#5b6275" stroke-dasharray="5 4"/><line x1="40" y1="190" x2="560" y2="86" stroke="#1c2033" stroke-width="3"/><path d="M560,86 V190" stroke="#5b6275" stroke-dasharray="5 4"/>
+      <g transform="translate(300,138) rotate(-11.3)"><rect x="-120" y="-66" width="240" height="48" rx="8" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><g fill="#fff" stroke="#2f6fdf"><rect x="-104" y="-58" width="40" height="20"/><rect x="-54" y="-58" width="40" height="20"/><rect x="-4" y="-58" width="40" height="20"/><rect x="46" y="-58" width="40" height="20"/></g><g fill="#e3e6ef" stroke="#1c2033" stroke-width="2"><circle cx="-86" cy="-10" r="9"/><circle cx="86" cy="-10" r="9"/></g><circle cx="0" cy="-10" r="12" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="3" stroke-dasharray="4 3"/><line x1="14" y1="-6" x2="74" y2="-6" stroke="#1d7a3a" stroke-width="3" marker-end="url(#g)"/></g>
+      <line x1="292" y1="98" x2="292" y2="176" stroke="#c2410c" stroke-width="3" marker-end="url(#f)"/>
+      <g font-size="13"><text x="308" y="170" fill="#c2410c">P</text><text x="390" y="154" fill="#1d7a3a">F, sur la crémaillère</text><text x="110" y="206" fill="#5b6275">pente de 20 % : angle α</text><text x="484" y="206" fill="#5b6275">sin α = 0,196</text></g>
+    </svg>
+    <figcaption>Figure 1 – Train en montée. Le pignon vert s'engrène sur la crémaillère.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Train chargé</td><td>60 000 kg ; roulement 0,8 % de la force d'appui ; g = 9,81 m/s²</td></tr>
+    <tr><td>Ligne</td><td>pente 20 % : sin α = 0,196 et cos α = 0,981 ; dénivelé 800 m ; v = 4,0 m/s</td></tr>
+    <tr><td>Adhérence roue-rail</td><td>sec μ = 0,25 ; mouillé μ = 0,12</td></tr>
+    <tr><td>Rendements</td><td>0,85 du réseau au pignon ; 0,80 du pignon au réseau en descente</td></tr>
+    <tr><td>Freins à disque de secours</td><td>400 kg de fonte ; c = 460 J/(kg·K)</td></tr>
+    <tr><td>Pignon et codeur</td><td>20 dents, pas de la crémaillère 100 mm ; codeur 500 impulsions par tour</td></tr>
+    <tr><td>Bus CAN du train</td><td>250 kbit/s ; trame de 8 octets utiles : 130 bits au maximum</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Effort de traction <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'effort nécessaire pour monter à vitesse constante.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On projette sur la pente : composante du poids <span class="fx">m·g·sin α</span> et roulement <span class="fx">0,008 · m·g·cos α</span>. À vitesse constante, l'effort moteur est égal à leur <strong>somme</strong>.</div>
+  <p><span class="b">1</span>Pente : <span class="fx">60 000 × 9,81 × 0,196 ≈ 115 370 N</span>.<br>
+  <span class="b">0,5</span>Roulement : <span class="fx">0,008 × 60 000 × 9,81 × 0,981 ≈ 4 619 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">F = 115 370 + 4 619 ≈ 120 000 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Pourquoi une crémaillère ? <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>On suppose que toutes les roues sont motrices. Calculer l'effort maximal transmissible par adhérence, sur rail sec puis mouillé. Justifier la crémaillère.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">F<sub>max</sub> = μ · m·g·cos α</span>. On étudie toujours <strong>le cas le plus défavorable</strong> : en montagne, pluie, givre et feuilles mortes sont fréquents.</div>
+  <p><span class="b">0,75</span>Sec : <span class="fx">0,25 × 60 000 × 9,81 × 0,981 ≈ 144 350 N</span>, supérieur à 120 000 N : possible, mais avec peu de marge.<br>
+  <span class="b">0,75</span>Mouillé : <span class="fx">0,12 × 60 000 × 9,81 × 0,981 ≈ 69 290 N</span>, inférieur à 120 000 N : le train glisserait vers le bas.<br>
+  <span class="b">0,5</span>La crémaillère transmet l'effort par obstacle, quelle que soit la météo.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Démarrage en côte <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le train démarre en montée avec une accélération de 0,20 m/s². Calculer l'effort au pignon et la durée pour atteindre 4,0 m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> PFD : <span class="fx">F − 120 000 = m · a</span>. L'effort s'ajoute à celui de la vitesse constante.</div>
+  <p><span class="b">1</span><span class="fx">F = 120 000 + 60 000 × 0,20 = 132 000 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">t = 4,0 / 0,20 = 20 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Arrêt d'urgence en descente <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>En descente à 4,0 m/s, le train doit s'arrêter en 10 m. Calculer la décélération, puis l'effort de freinage. (Pente : 115 370 N ; roulement : 4 619 N.)</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En descente, la pente <strong>pousse</strong> le train et le roulement aide à freiner. Le frein doit donc fournir : effort de pente − roulement + m · a.</div>
+  <p><span class="b">0,75</span><span class="fx">a = 4,0² / (2 × 10) = 0,80 m/s²</span>.<br>
+  <span class="b">1,25</span><span class="fx">F = 115 370 − 4 619 + 60 000 × 0,80 ≈ 158 750 N</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> L'essentiel de l'effort sert à retenir le train ; un tiers seulement sert à le ralentir. C'est l'inverse d'un freinage sur le plat.</div></div>
+</section>
+
+<h2>Partie B – Énergétique</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance et énergie de la montée <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance au pignon et la puissance prise au réseau. Calculer la longueur de la ligne, la durée de la montée, puis l'énergie consommée en kWh.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">P = F · v</span>, puis on divise par le rendement. Longueur le long de la pente : <span class="fx">L = dénivelé / sin α</span>. Énergie = puissance × durée.</div>
+  <p><span class="b">0,75</span><span class="fx">P = 120 000 × 4,0 = 480 000 W</span> ; réseau : <span class="fx">480 / 0,85 ≈ 565 kW</span>.<br>
+  <span class="b">0,75</span><span class="fx">L = 800 / 0,196 ≈ 4 082 m</span> ; <span class="fx">t = 4 082 / 4,0 ≈ 1 020 s</span>, soit 17 min.<br>
+  <span class="b">1</span><span class="fx">E = 565 × 1 020 / 3 600 ≈ 160 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Récupération en descente <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>En descente à vitesse constante, calculer l'effort retenu par le pignon, l'énergie renvoyée au réseau et la part de l'énergie de montée ainsi récupérée.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'effort disponible est la pente <strong>moins</strong> le roulement. L'énergie va du pignon vers le réseau : on <strong>multiplie</strong> par 0,80.</div>
+  <p><span class="b">0,5</span><span class="fx">115 370 − 4 619 = 110 751 N</span>.<br>
+  <span class="b">1</span><span class="fx">E = 110 751 × 4 082 × 0,80 / 3 600 000 ≈ 100 kWh</span>.<br>
+  <span class="b">0,5</span><span class="fx">100 / 160 = 0,625</span> : 62,5 % récupérés. Un train qui descend fournit plus de la moitié de l'énergie d'un train qui monte.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Freins à disque seuls <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Si le réseau est coupé, les freins à disque dissipent l'énergie. Calculer l'échauffement des disques pour toute la descente, sans refroidissement. Conclure. Calculer aussi l'échauffement pour un seul arrêt d'urgence sur 10 m (158 750 N).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">E = m · c · ΔT</span>, donc <span class="fx">ΔT = E / (m · c)</span>. On compare à la température que supportent les garnitures, environ 400 °C.</div>
+  <p><span class="b">1</span><span class="fx">ΔT = 110 751 × 4 082 / (400 × 460) ≈ 2 457 °C</span> : les freins fondraient.<br>
+  <span class="b">0,5</span>Arrêt d'urgence : <span class="fx">158 750 × 10 / (400 × 460) ≈ 8,63 °C</span> : sans danger.<br>
+  <span class="b">0,5</span>Les disques servent donc à arrêter, jamais à retenir. Sans réseau, l'énergie est envoyée dans des résistances de freinage ventilées sur le toit.</p></div>
+</section>
+
+<h2>Partie C – Mesure et transmission</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Codeur de vitesse <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la distance parcourue par tour de pignon, puis par impulsion. Calculer la fréquence des impulsions à 4,0 m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Sur une crémaillère, le pignon ne glisse pas : distance par tour = nombre de dents × pas. C'est un avantage pour la <strong>précision</strong> de la mesure.</div>
+  <p><span class="b">0,75</span><span class="fx">20 × 0,100 = 2,0 m</span> par tour.<br>
+  <span class="b">0,5</span><span class="fx">2,0 / 500 = 0,004 m</span>, soit 4 mm par impulsion.<br>
+  <span class="b">0,75</span><span class="fx">f = 4,0 / 0,004 = 1 000 Hz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Précision de la mesure de vitesse <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>L'automate compte les impulsions pendant 100 ms. Combien en compte-t-il à 4,0 m/s ? Quelle est la résolution en m/s ? Et à 0,20 m/s, en relatif ? Proposer une meilleure méthode à basse vitesse.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compte un nombre <strong>entier</strong> d'impulsions : l'erreur est d'une impulsion. En relatif, elle devient énorme quand il y en a peu.</div>
+  <p><span class="b">0,5</span><span class="fx">1 000 × 0,100 = 100</span> impulsions.<br>
+  <span class="b">0,5</span><span class="fx">0,004 / 0,100 = 0,04 m/s</span>, soit 1 % à 4,0 m/s.<br>
+  <span class="b">0,5</span>À 0,20 m/s : <span class="fx">0,04 / 0,20 = 0,20</span>, soit 20 % : inutilisable.<br>
+  <span class="b">0,5</span>À basse vitesse, on mesure la <strong>durée entre deux impulsions</strong>. Ici : <span class="fx">0,004 / 0,20 = 0,020 s</span>, mesurée à la microseconde près.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Bus CAN du train <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Dix messages sont envoyés toutes les 20 ms et vingt autres toutes les 200 ms. Calculer la durée d'une trame, puis le taux d'occupation du bus. Le message « arrêt d'urgence » a l'identifiant 0x005 et la « température de la cabine » 0x4A0 : que se passe-t-il s'ils partent en même temps ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Taux d'occupation = (nombre de trames par seconde × bits par trame) / débit. Sur un bus CAN, l'<strong>identifiant le plus petit</strong> est prioritaire, car le bit 0 est dominant.</div>
+  <p><span class="b">0,5</span><span class="fx">130 / 250 000 = 0,00052 s</span>, soit 0,52 ms.<br>
+  <span class="b">0,75</span><span class="fx">10 / 0,020 + 20 / 0,200 = 600</span> trames/s ; <span class="fx">600 × 130 / 250 000 = 0,312</span> : 31 %.<br>
+  <span class="b">0,75</span>0x005 gagne l'arbitrage et passe tout de suite. L'autre message n'est pas détruit : il est renvoyé juste après. L'attente maximale de l'arrêt d'urgence est donc d'une trame, soit 0,52 ms.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir un bilan d'efforts en pente</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Appliquer la loi de Coulomb</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD en translation</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Appliquer le PFD au freinage</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance et une énergie électriques</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une énergie récupérée</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Calculer un échauffement</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Exploiter un codeur incrémental</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Analyser une résolution de mesure</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Calculer un taux d'occupation de bus</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 5, accepter le calcul de l'énergie par le travail : F · L / η.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

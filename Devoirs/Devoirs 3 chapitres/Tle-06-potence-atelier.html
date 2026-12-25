@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Potence de levage d'atelier</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Machines électriques et convertisseurs · Écarts de performances</div>
+  <h1>Potence de levage d'atelier</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un atelier, une <strong>potence</strong> fixée à un poteau soulève des pièces de 500 kg. Un <strong>palan électrique</strong> se déplace sous une poutre horizontale. On vérifie la poutre, on choisit le moteur du palan, puis on compare la flèche calculée à la flèche mesurée.</p>
+  <figure>
+    <svg viewBox="0 0 600 220" role="img" aria-label="Potence : poutre IPE 200 encastrée dans un poteau, charge F à l'extrémité à 3 m">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="70" y="20" width="34" height="185" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="104" y="50" width="400" height="24" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><path d="M104,56 H504 M104,68 H504" stroke="#2f6fdf"/>
+      <rect x="470" y="78" width="32" height="26" rx="4" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><line x1="486" y1="104" x2="486" y2="135" stroke="#1c2033" stroke-width="2"/><line x1="486" y1="138" x2="486" y2="188" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/>
+      <path d="M104,74 Q340,78 504,98" fill="none" stroke="#c2410c" stroke-dasharray="5 4"/>
+      <g font-size="13"><text x="496" y="180" fill="#c2410c">F = 5 000 N</text><text x="250" y="44">IPE 200</text><text x="514" y="98">palan</text><text x="112" y="120">encastrement A</text><text x="300" y="104" font-size="12" fill="#c2410c">déformée (exagérée)</text></g>
+      <g stroke="#5b6275"><line x1="104" y1="30" x2="486" y2="30"/><line x1="104" y1="24" x2="104" y2="46"/><line x1="486" y1="24" x2="486" y2="46"/></g><text x="290" y="24" font-size="12" fill="#5b6275" text-anchor="middle">L = 3,0 m</text>
+    </svg>
+    <figcaption>Figure 1 – Potence, charge à l'extrémité de la poutre.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Poutre IPE 200</td><td>I = 1,943 × 10<sup>7</sup> mm⁴ ; I/v = 194 300 mm³ ; 22,4 kg/m</td></tr>
+    <tr><td>Acier S235</td><td>R<sub>e</sub> = 235 MPa ; E = 210 000 MPa ; g = 9,81 m/s²</td></tr>
+    <tr><td>Formules (console)</td><td>charge à l'extrémité : f = F·L³ / (3·E·I) ; charge répartie q : Mf = q·L² / 2 et f = q·L⁴ / (8·E·I)</td></tr>
+    <tr><td>Exigences</td><td>coefficient de sécurité ≥ 2,5 ; flèche totale ≤ L/250 ; vitesses de levage 4 m/min et 1 m/min</td></tr>
+    <tr><td>Palan</td><td>tambour Ø 100 mm ; rendement mécanique 0,80</td></tr>
+    <tr><td>Moteurs disponibles (4 pôles, 400 V, 50 Hz)</td><td>0,37 kW – 0,55 kW – 0,75 kW ; vitesse 1 400 tr/min ; rendement 0,74 ; cos φ = 0,72</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Résistance de la poutre</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Moment de flexion <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On néglige d'abord le poids de la poutre. Où le moment de flexion est-il maximal ? Calculer sa valeur en N·mm et tracer l'allure du diagramme.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On coupe la poutre à la distance x de la charge et on isole le morceau <strong>du côté libre</strong> : aucune réaction d'encastrement à calculer. Le moment vaut F × x : il grandit en s'éloignant de la charge.</div>
+  <p><span class="b">0,5</span>Maximal à l'encastrement A.<br>
+  <span class="b">0,5</span><span class="fx">Mf = F · L = 5 000 × 3 000 = 15 000 000 N·mm</span>.<br>
+  <span class="b">0,5</span>Diagramme : une droite, de 0 au point de charge à 15 kN·m en A.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Contrainte maximale <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la contrainte due à la charge, puis ajouter celle due au poids propre de la poutre.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">σ = Mf / (I / v)</span>. Le poids propre est une charge répartie : on calcule q en N/mm, puis son moment à l'encastrement. Les moments de même sens s'ajoutent <strong>avant</strong> de calculer σ.</div>
+  <p><span class="b">0,5</span>Charge seule : <span class="fx">15 000 000 / 194 300 ≈ 77,2 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">q = 22,4 × 9,81 / 1 000 ≈ 0,220 N/mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">q · L² / 2 = 0,220 × 3 000² / 2 = 990 000 N·mm</span>.<br>
+  <span class="b">0,5</span>Total : <span class="fx">(15 000 000 + 990 000) / 194 300 ≈ 82,3 MPa</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Coefficient de sécurité <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le coefficient de sécurité et conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le matériau reste élastique tant que σ ≤ R<sub>e</sub>. Le coefficient de sécurité dit <strong>combien de fois</strong> on pourrait augmenter la charge avant d'atteindre cette limite.</div>
+  <p><span class="b">1</span><span class="fx">s = R<sub>e</sub> / σ = 235 / 82,3 ≈ 2,86</span>, supérieur à 2,5 : la résistance est suffisante.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Flèche <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la flèche due à la charge, celle due au poids propre, puis la flèche totale. Comparer à la limite L/250.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On garde <strong>N, mm et MPa</strong> : la flèche sort directement en mm. En élasticité, les flèches de plusieurs charges s'ajoutent (principe de superposition).</div>
+  <p><span class="b">1</span><span class="fx">f<sub>1</sub> = F · L³ / (3 · E · I) = 5 000 × 3 000³ / (3 × 210 000 × 1,943 × 10<sup>7</sup>) ≈ 11,0 mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">f<sub>2</sub> = 0,220 × 3 000⁴ / (8 × 210 000 × 1,943 × 10<sup>7</sup>) ≈ 0,546 mm</span>.<br>
+  <span class="b">0,25</span><span class="fx">f = 11,0 + 0,546 ≈ 11,6 mm</span>.<br>
+  <span class="b">0,5</span>Limite : <span class="fx">3 000 / 250 = 12 mm</span>. La flèche est acceptable, mais avec très peu de marge.</p>
+  <div class="cons"><strong>Conseil.</strong> Ici, c'est la <strong>déformation</strong> qui dimensionne, pas la résistance. C'est fréquent pour les poutres longues : vérifiez toujours les deux critères.</div></div>
+</section>
+
+<h2>Partie B – Motorisation du palan</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance et choix du moteur <span class="niv">· choisir</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance utile à 4 m/min, puis la puissance mécanique demandée au moteur. Choisir le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Convertir la vitesse en m/s, calculer F · v, diviser par le rendement, puis choisir la puissance normalisée <strong>immédiatement supérieure</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">v = 4 / 60 ≈ 0,0667 m/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>u</sub> = 5 000 × 0,0667 ≈ 333 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>m</sub> = 333 / 0,80 ≈ 416 W</span>.<br>
+  <span class="b">0,5</span>0,37 kW ne suffit pas : on choisit 0,55 kW.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rapport de réduction <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire du tambour, celle du moteur, puis le rapport de réduction nécessaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le câble s'enroule sans glisser : <span class="fx">v = R · ω</span>, avec le <strong>rayon</strong> du tambour (50 mm). Le rapport de réduction compare les deux vitesses de rotation.</div>
+  <p><span class="b">0,5</span><span class="fx">ω<sub>t</sub> = 0,0667 / 0,050 ≈ 1,33 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">ω<sub>m</sub> = 2 × π × 1 400 / 60 ≈ 146,6 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">146,6 / 1,333 ≈ 110</span> : réduction de 1/110.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Glissement et courant <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le glissement du moteur, puis la puissance électrique absorbée et le courant de ligne pendant le levage (416 W sur l'arbre).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 4 pôles = <strong>2 paires</strong> de pôles, donc n<sub>s</sub> = 1 500 tr/min. Le courant se calcule avec la puissance <strong>réellement demandée</strong> (416 W), pas avec celle de la plaque.</div>
+  <p><span class="b">0,75</span><span class="fx">g = (1 500 − 1 400) / 1 500 ≈ 0,0667</span>, soit 6,7 %.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>a</sub> = 416 / 0,74 ≈ 562 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = 562 / (√3 × 400 × 0,72) ≈ 1,13 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Petite vitesse <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Un variateur donne la vitesse d'approche de 1 m/min. Quelle fréquence et quelle tension applique-t-il, avec une loi U/f constante ? Pourquoi un frein mécanique reste-t-il obligatoire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Vitesse divisée par 4, donc fréquence divisée par 4 ; U/f constant, donc tension divisée par 4 aussi.</div>
+  <p><span class="b">0,5</span><span class="fx">f = 50 / 4 = 12,5 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 400 / 4 = 100 V</span>.<br>
+  <span class="b">0,5</span>En cas de coupure de courant, le moteur ne fournit plus de couple : le frein, serré par un ressort, retient la charge.</p>
+  <div class="cons"><strong>Conseil.</strong> Un frein de levage est toujours « à manque de courant » : il faut du courant pour le <strong>desserrer</strong>. Une panne le met donc en position sûre.</div></div>
+</section>
+
+<h2>Partie C – Écarts entre calcul et mesure</h2>
+
+<p>On mesure cinq fois la flèche avec 500 kg à l'extrémité de la poutre :</p>
+<table class="c"><tr><th>Mesure</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Flèche (mm)</th><td>12,9</td><td>13,1</td><td>13,0</td><td>12,8</td><td>13,2</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Exploiter les mesures <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la moyenne, l'écart-type et l'incertitude-type u. Écrire le résultat avec U = 2u. L'exigence de 12 mm est-elle tenue ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">u = s / √n</span>. Pour conclure, on compare <strong>l'intervalle</strong> complet à la limite, et pas seulement la moyenne.</div>
+  <p><span class="b">0,5</span>Moyenne : <span class="fx">(12,9 + 13,1 + 13,0 + 12,8 + 13,2) / 5 = 13,0 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = √((0,1² + 0,1² + 0² + 0,2² + 0,2²) / 4) ≈ 0,158 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">u = 0,158 / √5 ≈ 0,071 mm</span>, donc <span class="fx">U = 2 × 0,071 = 0,142 mm</span> : f = 13,00 ± 0,15 mm.<br>
+  <span class="b">0,5</span>Tout l'intervalle est au-dessus de 12 mm : l'exigence n'est pas tenue.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Écart avec le modèle <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'écart relatif du modèle (11,6 mm) par rapport à la mesure, puis l'écart normalisé z. L'hypothèse « encastrement parfait » est-elle en cause ? Calculer l'angle dont le poteau devrait tourner en A pour expliquer l'écart.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On cherche l'<strong>hypothèse la plus fragile</strong> du modèle et on calcule ce qu'il faudrait pour expliquer l'écart. Si la valeur trouvée est réaliste, l'explication est crédible. Pour un petit angle : <span class="fx">θ = déplacement / longueur</span>, en radians.</div>
+  <p><span class="b">0,5</span><span class="fx">(11,6 − 13,0) / 13,0 ≈ −0,108</span>, soit −10,8 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 1,4 / 0,071 ≈ 19,7</span>, très supérieur à 2 : l'écart ne vient pas de la mesure.<br>
+  <span class="b">0,75</span><span class="fx">θ = 1,4 / 3 000 ≈ 0,000467 rad</span>, soit <span class="fx">0,000467 × 180 / π ≈ 0,0268°</span>.<br>
+  <span class="b">0,75</span>Une rotation de 0,03° du poteau suffit : c'est très plausible (poteau et platine un peu souples). L'encastrement n'est pas parfait.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Correction <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>On remplace la poutre par un IPE 220 (I = 2,772 × 10<sup>7</sup> mm⁴, 26,2 kg/m, soit 0,257 N/mm). En conservant les 1,4 mm dus au poteau, calculer la nouvelle flèche totale et conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La flèche est <strong>inversement proportionnelle</strong> à I : pas besoin de tout recalculer pour la charge. La part due au poteau, elle, ne change pas.</div>
+  <p><span class="b">0,5</span>Charge : <span class="fx">11,0 × 1,943 / 2,772 ≈ 7,71 mm</span>.<br>
+  <span class="b">0,5</span>Poids propre : <span class="fx">0,257 × 3 000⁴ / (8 × 210 000 × 2,772 × 10<sup>7</sup>) ≈ 0,447 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">7,71 + 0,447 + 1,4 ≈ 9,56 mm</span>, inférieur à 12 mm : exigence tenue pour 11 kg d'acier de plus.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Déterminer un moment de flexion</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une contrainte de flexion</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Appliquer un critère de résistance</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Calculer une flèche</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Choisir un moteur</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Calculer un rapport de réduction</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Caractériser un moteur asynchrone</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Commander un moteur par variateur</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer une incertitude de type A</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Calculer et expliquer un écart</td><td>2,5</td></tr>
+    <tr><td>Q11</td><td>Réduire un écart et valider</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Accepter toute cause d'écart argumentée (jeu des boulons, souplesse du poteau, masse du palan oubliée).</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

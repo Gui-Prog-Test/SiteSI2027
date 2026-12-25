@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Serre connectée : lire, compléter et corriger un programme Python</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Programmation et algorithmique</div>
+  <h1>Serre connectée : lire, compléter et corriger un programme Python</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>serre connectée</strong> de jardin pédagogique ouvre automatiquement son lanterneau (fenêtre de toit) et déclenche l'arrosage. Un microcontrôleur programmé en <strong>MicroPython</strong> lit un capteur de température et un capteur d'humidité du sol, puis commande un servomoteur (lanterneau) et une électrovanne (arrosage).</p>
+  <h3>Règles de fonctionnement</h3>
+  <ul>
+    <li>Si la température dépasse 28 °C, le lanterneau s'ouvre ; il se referme quand la température redescend sous 24 °C (entre les deux, il garde son état).</li>
+    <li>L'arrosage est déclenché quand l'humidité du sol est inférieure à 35 %, sauf la nuit (entre 21 h et 7 h).</li>
+  </ul>
+  <h3>Programme fourni (extrait)</h3>
+<pre>def lire_temperature():
+    n = capteur_t.read()          # valeur du CAN, 0 à 4095
+    return n * 3.3 / 4095 * 100   # capteur : 10 mV/°C
+
+ouvert = False
+while True:
+    t = lire_temperature()
+    h = lire_humidite()           # en %
+    heure = horloge.heure()       # entier de 0 à 23
+    if t &gt; 28:
+        ouvert = True
+    elif t &lt; 24:
+        ouvert = False
+    servo.angle(90 if ouvert else 0)
+    # ----- arrosage : à compléter -----
+    sleep(60)</pre>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Fonction de conversion <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le CAN renvoie n = 335. Quelle température la fonction <code>lire_temperature()</code> renvoie-t-elle ? Que représente la valeur 4095 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Tension lue : <span class="fx">u = n × U<sub>réf</sub> / n<sub>max</sub> = 335 × 3,3 / 4 095 ≈ 0,270 V</span> ; température : <span class="fx">θ = u / s = 0,270 / 0,010 = 27,0 °C</span> (diviser par 0,010 V/°C revient à multiplier par 100, d'où le facteur 100 du programme).<br>
+  <span class="b">1</span>4 095 = <span class="fx">2<sup>12</sup> − 1</span> : valeur maximale d'un CAN 12 bits, obtenue pour 3,3 V.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Valeur pour 25 °C <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Quelle valeur n le CAN renvoie-t-il pour 25 °C ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">u = s × θ = 0,010 × 25 = 0,25 V</span> ; on inverse la conversion : <span class="fx">n = u × n<sub>max</sub> / U<sub>réf</sub> = 0,25 × 4 095 / 3,3 ≈ 310</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Hystérésis <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Recopier et compléter le tableau en suivant le programme (ouvert vaut False au départ). Expliquer l'intérêt d'avoir deux seuils (24 et 28 °C) au lieu d'un seul.</p>
+  <table><tr><th>Mesure n°</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>t (°C)</td><td>26</td><td>29</td><td>26</td><td>23</td><td>25</td></tr><tr><td>ouvert</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>False, True, True, False, False.<br>
+  <span class="b">1,5</span>C'est une <strong>hystérésis</strong> : avec un seul seuil, autour de 28 °C le lanterneau s'ouvrirait et se fermerait à chaque mesure (usure du servomoteur). L'écart de 4 °C stabilise le fonctionnement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Condition de nuit <span class="niv">· écrire</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire une expression Python qui vaut True quand il fait nuit (de 21 h à 6 h 59), en utilisant la variable <code>heure</code>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">heure &gt;= 21 or heure &lt; 7</span> (attention : <span class="fx">and</span> ne convient pas, car aucune heure n'est à la fois ≥ 21 et &lt; 7).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Arrosage <span class="niv">· écrire</span><span class="pts">3 pts</span></h3>
+  <p>Écrire les lignes manquantes qui ouvrent l'électrovanne (<code>vanne.on()</code>) ou la ferment (<code>vanne.off()</code>) selon les règles de fonctionnement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><code>nuit = heure &gt;= 21 or heure &lt; 7</code><br><code>if h &lt; 35 and not nuit:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;vanne.on()</code><br><code>else:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;vanne.off()</code><br>
+  <span class="b">1</span>Indentation correcte et ordre cohérent avec la boucle (avant <span class="fx">sleep(60)</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Durée de la boucle <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Avec <code>sleep(60)</code>, toutes les combien de secondes la boucle s'exécute-t-elle ? Quelle conséquence sur l'arrosage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Environ toutes les 60 s (plus le temps d'exécution, négligeable). L'arrosage dure au minimum une minute et s'arrête au plus une minute après que l'humidité dépasse 35 % : c'est acceptable pour une serre.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Comptage de l'eau <span class="niv">· écrire</span><span class="pts">2,5 pts</span></h3>
+  <p>L'électrovanne débite 4 L/min. Expliquer quelles lignes ajouter pour calculer le volume d'eau consommé depuis le démarrage (variable <code>volume</code>, en litres).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avant la boucle : <span class="fx">volume = 0</span>.<br>
+  <span class="b">1,5</span>Dans le <span class="fx">if</span> qui ouvre la vanne : <span class="fx">volume = volume + 4</span>, car à chaque tour la vanne reste ouverte une minute et <span class="fx">V = Q × t = 4 L/min × 1 min = 4 L</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Erreur de programmation <span class="niv">· corriger</span><span class="pts">2,5 pts</span></h3>
+  <p>Un élève a écrit <code>if t &gt; 28: ouvert = True</code> puis <code>if t &lt; 24: ouvert = False</code> puis <code>else: ouvert = False</code>. Quel est le problème ? Corriger.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le <span class="fx">else</span> se rattache au second <span class="fx">if</span> : dès que t ≥ 24, ouvert repasse à False, même juste après avoir été mis à True quand t &gt; 28. Le lanterneau ne s'ouvre jamais.<br>
+  <span class="b">1</span>Correction : <span class="fx">if t &gt; 28: … elif t &lt; 24: …</span> sans <span class="fx">else</span> (l'état est conservé entre 24 et 28 °C).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exécuter une fonction à la main</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Inverser une relation de calcul</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Analyser une structure conditionnelle</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Écrire une expression booléenne</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Écrire une structure conditionnelle</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Analyser le comportement temporel d'un programme</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Utiliser une variable compteur</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Identifier et corriger une erreur</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les réponses en Python sont acceptées avec des noms de variables différents si la logique est correcte. La syntaxe (deux-points, indentation) est exigée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

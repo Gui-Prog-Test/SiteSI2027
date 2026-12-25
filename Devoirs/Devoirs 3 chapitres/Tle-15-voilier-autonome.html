@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Voilier autonome de mesure en mer</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modulation et démodulation · Asservissements · Programmation embarquée</div>
+  <h1>Voilier autonome de mesure en mer</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un laboratoire utilise un <strong>voilier sans équipage</strong> de 2 m pour mesurer la température et la salinité de l'eau. Un pilote automatique maintient le cap grâce à une boussole électronique et à un servomoteur de gouvernail. Près des côtes, le bateau échange des données par radio avec la station.</p>
+  <figure>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Schéma-bloc du pilote automatique : écart de cap, correcteur Kp, bateau 0,5 sur p, perturbation du vent, retour par la boussole">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#fff" stroke="#1c2033" stroke-width="2"><circle cx="110" cy="66" r="15"/><circle cx="420" cy="66" r="15"/></g>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="180" y="44" width="70" height="44" rx="6"/><rect x="300" y="44" width="80" height="44" rx="6"/><rect x="470" y="44" width="60" height="44" rx="6"/></g><rect x="270" y="114" width="110" height="34" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="24" y1="66" x2="93" y2="66" marker-end="url(#f)"/><line x1="125" y1="66" x2="178" y2="66" marker-end="url(#f)"/><line x1="250" y1="66" x2="298" y2="66" marker-end="url(#f)"/><line x1="380" y1="66" x2="403" y2="66" marker-end="url(#f)"/><line x1="435" y1="66" x2="468" y2="66" marker-end="url(#f)"/><line x1="530" y1="66" x2="620" y2="66" marker-end="url(#f)"/><line x1="420" y1="20" x2="420" y2="49" marker-end="url(#f)"/><path d="M570,66 V131 H382" marker-end="url(#f)"/><path d="M270,131 H110 V83" marker-end="url(#f)"/></g>
+      <g font-size="13" text-anchor="middle"><text x="215" y="71">Kp</text><text x="340" y="71">K = 0,5</text><text x="500" y="71">1 / p</text><text x="325" y="136">boussole : 1</text><text x="50" y="54">cap θc</text><text x="152" y="56">ε</text><text x="274" y="56">β</text><text x="592" y="54">cap θ</text><text x="420" y="14">vent : d (°/s)</text><text x="88" y="54">+</text><text x="124" y="96">−</text></g>
+    </svg>
+    <figcaption>Figure 1 – Pilote automatique. β est l'angle du gouvernail ; le bateau tourne à la vitesse K·β, plus l'effet d du vent.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Bateau</td><td>K = 0,50 (°/s) par degré de gouvernail ; gouvernail limité à ± 35°</td></tr>
+    <tr><td>Exigences du pilote</td><td>temps de réponse à 5 % ≤ 6 s ; écart de cap ≤ 3° sous l'effet du vent ; dépassement ≤ 10 %</td></tr>
+    <tr><td>Radio</td><td>porteuse 433,9 MHz ; modulation FSK ; Δf = 4,5 kHz ; débit 9 600 bit/s ; canal de 25 kHz ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+    <tr><td>Message</td><td>64 octets, toutes les 10 s</td></tr>
+    <tr><td>Servomoteur</td><td>impulsion de 1,0 ms pour −35° ; 2,0 ms pour +35° ; période 20 ms</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Liaison radio</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Principe de la FSK <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Donner les deux fréquences émises. Pourquoi cette modulation est-elle bien adaptée à un bateau que les vagues font bouger sans cesse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En FSK, chaque valeur binaire est représentée par <strong>une fréquence</strong>, de part et d'autre de la porteuse. L'amplitude ne porte aucune information.</div>
+  <p><span class="b">0,75</span><span class="fx">433,9 − 0,0045 = 433,8955 MHz</span> pour un 0 et <span class="fx">433,9 + 0,0045 = 433,9045 MHz</span> pour un 1.<br>
+  <span class="b">0,75</span>Les vagues inclinent l'antenne et font varier l'amplitude reçue. L'information étant dans la fréquence, elle n'est pas altérée tant que le signal reste assez fort.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Bande occupée <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>La fréquence maximale du signal binaire est la moitié du débit. Calculer la bande occupée. Peut-on doubler le débit sans changer de canal ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le signal binaire le plus rapide est une suite 0-1-0-1 : une période dure <strong>2 bits</strong>, d'où f<sub>max</sub> = débit / 2. Puis Carson : <span class="fx">B = 2 · (Δf + f<sub>max</sub>)</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">f<sub>max</sub> = 9 600 / 2 = 4 800 Hz</span>.<br>
+  <span class="b">0,75</span><span class="fx">B = 2 × (4,5 + 4,8) = 18,6 kHz</span>, inférieur à 25 kHz : convient.<br>
+  <span class="b">0,75</span>À 19 200 bit/s : <span class="fx">B = 2 × (4,5 + 9,6) = 28,2 kHz</span>, supérieur à 25 kHz : non, sauf à réduire Δf.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Antenne et circuit d'accord <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la longueur de l'antenne quart d'onde. Le circuit d'accord utilise C = 4,7 pF : calculer L.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">λ = c / f</span>, puis λ / 4. Pour L, on isole dans <span class="fx">f<sub>0</sub> = 1 / (2π·√(L·C))</span> : <span class="fx">L = 1 / ((2π·f<sub>0</sub>)² · C)</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">3,0 × 10<sup>8</sup> / (433,9 × 10<sup>6</sup> × 4) ≈ 0,173 m</span>.<br>
+  <span class="b">1,25</span><span class="fx">L = 1 / ((2 × π × 433,9 × 10<sup>6</sup>)² × 4,7 × 10<sup>−12</sup>) ≈ 2,86 × 10<sup>−8</sup> H</span>, soit 28,6 nH.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Temps d'émission <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>La réglementation limite l'émission à 1 % du temps. Est-ce respecté ? Sinon, quelle période faut-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Durée d'un message = nombre de bits / débit. On la compare à la période d'envoi.</div>
+  <p><span class="b">0,5</span><span class="fx">64 × 8 / 9 600 ≈ 0,0533 s</span>, soit <span class="fx">0,0533 / 10 ≈ 0,00533</span> : 0,53 %.<br>
+  <span class="b">0,5</span>Inférieur à 1 % : respecté. On pourrait descendre jusqu'à une période de <span class="fx">0,0533 / 0,01 = 5,33 s</span>.</p></div>
+</section>
+
+<h2>Partie B – Pilote automatique</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Boucle fermée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Sans vent (d = 0) et avec K<sub>p</sub> = 0,80, établir la fonction de transfert θ / θ<sub>c</sub>. Calculer la constante de temps et le temps de réponse à 5 %. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Chaîne directe : A = K<sub>p</sub> · K / p. <span class="fx">FTBF = A / (1 + A)</span>, que l'on met sous la forme 1 / (1 + τ p).</div>
+  <p><span class="b">0,75</span>FTBF = K<sub>p</sub>·K / (p + K<sub>p</sub>·K) = 1 / (1 + p / (K<sub>p</sub>·K)).<br>
+  <span class="b">0,5</span><span class="fx">τ = 1 / (K<sub>p</sub> · K) = 1 / (0,80 × 0,50) = 2,5 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">t<sub>5%</sub> = 3 × 2,5 = 7,5 s</span>, supérieur à 6 s : non conforme.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Effet du vent <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Un vent régulier fait tourner le bateau à d = 2,0 °/s. En régime permanent, le cap ne varie plus. En déduire l'angle du gouvernail, puis l'écart de cap avec K<sub>p</sub> = 0,80. Quel K<sub>p</sub> donne un écart de 3° ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Cap constant = vitesse de rotation nulle : <span class="fx">K · β + d = 0</span>. Le gouvernail doit <strong>compenser exactement</strong> le vent. Or β = K<sub>p</sub> · ε : il faut donc un écart permanent.</div>
+  <p><span class="b">0,5</span><span class="fx">β = −d / K = −2,0 / 0,50 = −4,0°</span>.<br>
+  <span class="b">0,75</span><span class="fx">|ε| = 4,0 / 0,80 = 5,0°</span>, supérieur à 3° : non conforme.<br>
+  <span class="b">0,75</span><span class="fx">K<sub>p</sub> = 4,0 / 3,0 ≈ 1,33</span>, d'où <span class="fx">τ = 1 / (1,33 × 0,50) ≈ 1,50 s</span> et <span class="fx">3 × 1,50 = 4,5 s</span> : les deux exigences sont tenues.</p>
+  <div class="cons"><strong>Conseil.</strong> L'intégrateur 1/p du bateau annule l'erreur pour un changement de consigne, mais pas pour une perturbation située <strong>avant</strong> lui. C'est une question classique de bac.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Correcteur proportionnel intégral <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>On ajoute une action intégrale. Que devient l'écart dû au vent ? Lors d'un essai, pour un changement de cap de 40°, le cap monte à 46° avant de se stabiliser à 40°. Calculer le dépassement et conclure. Que faut-il régler ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un intégrateur <strong>accumule</strong> l'écart : il continue de braquer tant qu'un écart subsiste. En contrepartie, il réagit en retard et favorise les dépassements.</div>
+  <p><span class="b">0,75</span>L'écart dû au vent devient nul en régime permanent.<br>
+  <span class="b">0,75</span><span class="fx">D = (46 − 40) / 40 = 0,15</span>, soit 15 % : supérieur à 10 %, non conforme.<br>
+  <span class="b">0,5</span>On réduit l'action intégrale, ou on ajoute une action dérivée qui freine l'approche.</p></div>
+</section>
+
+<h2>Partie C – Programme du pilote</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Écart de cap <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le cap va de 0 à 359°. Le bateau est au cap 350° et la consigne est 10°. Que donne le calcul simple consigne − cap ? Quel est le problème ? Expliquer la formule <code>e = (cons - cap + 180) % 360 - 180</code> en l'appliquant à ce cas et au cas inverse (cap 10°, consigne 350°).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Sur un cercle, il y a deux chemins. La formule ramène toujours l'écart entre <strong>−180° et +180°</strong> : c'est le chemin le plus court. En Python, le résultat de % est toujours positif.</div>
+  <p><span class="b">0,75</span><span class="fx">10 − 350 = −340°</span> : le bateau ferait presque un tour complet à gauche au lieu de tourner de 20° à droite.<br>
+  <span class="b">0,75</span>(−340 + 180) = −160 ; −160 % 360 = 200 ; <span class="fx">200 − 180 = 20°</span> : à droite, correct.<br>
+  <span class="b">1</span>Cas inverse : <span class="fx">350 − 10 + 180 = 520</span> ; 520 % 360 = 160 ; <span class="fx">160 − 180 = −20°</span> : 20° à gauche, correct.</p>
+  <div class="cons"><strong>Conseil.</strong> En langage C, % peut donner un résultat négatif. On ajoute alors 360 avant de l'appliquer : <code>(x % 360 + 360) % 360</code>.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Commande du gouvernail <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire la fonction <code>impulsion(e)</code> qui calcule β = 1,33 · e, limite β à ± 35°, puis renvoie la durée de l'impulsion en millisecondes. Donner le résultat pour e = 20° et pour e = 60°.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Trois étapes : calculer, <strong>saturer</strong> (obligatoire : sinon le servomoteur force en butée), convertir. Conversion : 70° correspondent à 1,0 ms, et 0° à 1,5 ms.</div>
+  <pre>def impulsion(e):
+    b = 1.33 * e
+    if b > 35:
+        b = 35
+    if b &lt; -35:
+        b = -35
+    return 1.5 + b / 70</pre>
+  <p><span class="b">1</span>Calcul et double saturation. <span class="b">0,5</span>Conversion correcte.<br>
+  <span class="b">0,5</span>e = 20° : <span class="fx">β = 1,33 × 20 = 26,6°</span>, <span class="fx">1,5 + 26,6 / 70 = 1,88 ms</span>.<br>
+  <span class="b">0,5</span>e = 60° : <span class="fx">1,33 × 60 = 79,8°</span>, limité à 35° : 2,0 ms.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Contrôle des messages <span class="niv">· programmer</span><span class="pts">1,5 pts</span></h3>
+  <p>Chaque message se termine par une somme de contrôle : la somme des octets, modulo 256. Calculer celle des octets 0x5A, 0xC3 et 0x1F. Que fait le récepteur ? Citer une erreur qu'elle ne détecte pas.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On additionne en décimal, puis on ne garde que <strong>les 8 bits de droite</strong> : c'est le rôle du modulo 256, ou d'un ET avec 0xFF.</div>
+  <p><span class="b">0,75</span><span class="fx">90 + 195 + 31 = 316</span> ; <span class="fx">316 − 256 = 60</span>, soit 0x3C.<br>
+  <span class="b">0,75</span>Le récepteur refait le calcul et rejette le message si le résultat diffère. Deux octets échangés donnent la même somme : cette erreur n'est pas vue. Un CRC la détecterait.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Ordonnancement <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Tâches : pilote 4 ms toutes les 50 ms ; GPS 20 ms toutes les 200 ms ; capteurs 15 ms toutes les 500 ms ; radio 60 ms toutes les 10 s. Calculer le taux de charge et conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On additionne les rapports durée / période, <strong>dans la même unité</strong> : 10 s = 10 000 ms.</div>
+  <p><span class="b">1</span><span class="fx">4 / 50 + 20 / 200 + 15 / 500 + 60 / 10 000 = 0,216</span> : 22 % de charge. Le processeur peut dormir près de 80 % du temps, ce qui économise la batterie.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Décrire une modulation numérique</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Appliquer la règle de Carson</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer une antenne et un circuit LC</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer un temps d'occupation</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Calculer une fonction de transfert en boucle fermée</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Étudier l'effet d'une perturbation</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Choisir un correcteur et lire une réponse</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Programmer un calcul avec modulo</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Programmer une commande saturée</td><td>2,5</td></tr>
+    <tr><td>Q10</td><td>Programmer une somme de contrôle</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer un taux de charge</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. En partie B, accepter tout raisonnement correct sur la boucle, même sans la notation en p.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

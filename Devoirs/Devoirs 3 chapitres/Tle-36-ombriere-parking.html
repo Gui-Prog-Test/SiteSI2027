@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ombrière photovoltaïque de parking</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Énergétique des systèmes · Écarts de performances</div>
+  <h1>Ombrière photovoltaïque de parking</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un lycée couvre une partie de son parking avec une <strong>ombrière</strong> : des panneaux solaires posés sur des poutres en acier. Elle protège les voitures et produit de l'électricité pour les recharger. La structure doit supporter la neige.</p>
+  <figure>
+    <svg viewBox="0 0 620 210" role="img" aria-label="Poutre sur deux poteaux, chargée uniformément par les panneaux et la neige, voiture en dessous">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <line x1="60" y1="184" x2="560" y2="184" stroke="#1c2033" stroke-width="3"/><g fill="#e3e6ef" stroke="#1c2033" stroke-width="2"><rect x="120" y="86" width="14" height="98"/><rect x="446" y="86" width="14" height="98"/></g><rect x="120" y="72" width="340" height="14" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="120" y="64" width="340" height="7" fill="#1c2033"/>
+      <g stroke="#c2410c" stroke-width="2"><line x1="127" y1="34" x2="453" y2="34"/><line x1="127" y1="34" x2="127" y2="62" marker-end="url(#f)"/><line x1="181" y1="34" x2="181" y2="62" marker-end="url(#f)"/><line x1="236" y1="34" x2="236" y2="62" marker-end="url(#f)"/><line x1="290" y1="34" x2="290" y2="62" marker-end="url(#f)"/><line x1="344" y1="34" x2="344" y2="62" marker-end="url(#f)"/><line x1="399" y1="34" x2="399" y2="62" marker-end="url(#f)"/><line x1="453" y1="34" x2="453" y2="62" marker-end="url(#f)"/></g>
+      <path d="M210,168 V146 L236,144 L256,124 H316 L340,144 L366,148 V168z" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><g fill="#5b6275"><circle cx="242" cy="170" r="13"/><circle cx="336" cy="170" r="13"/></g><line x1="127" y1="102" x2="453" y2="102" stroke="#5b6275"/>
+      <g font-size="13"><text x="290" y="24" text-anchor="middle" fill="#c2410c">charge répartie q</text><text x="470" y="72">panneaux</text><text x="470" y="90" fill="#2f6fdf">poutre IPE 140</text><text x="290" y="117" text-anchor="middle" fill="#5b6275" font-size="12">L = 5,0 m</text></g>
+    </svg>
+    <figcaption>Figure 1 – Une poutre de l'ombrière, posée sur deux poteaux.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Charges</td><td>panneaux 15 kg/m² ; neige 45 kg/m² ; chaque poutre porte une bande de 2,5 m de large ; g = 9,81 m/s²</td></tr>
+    <tr><td>Poutre IPE 140</td><td>12,9 kg/m ; I = 5 410 000 mm⁴ ; I/v = 77 300 mm³ ; E = 210 000 MPa ; R<sub>e</sub> = 235 MPa ; appuis simples</td></tr>
+    <tr><td>Formules</td><td>Mf = q·L² / 8 ; f = 5·q·L⁴ / (384·E·I)</td></tr>
+    <tr><td>Exigences</td><td>coefficient de sécurité ≥ 2 ; flèche ≤ L/200</td></tr>
+    <tr><td>Panneaux</td><td>60 m² ; rendement 0,20 à 25 °C ; reste de l'installation 0,80 ; soleil reçu : 1 350 kWh/m² par an</td></tr>
+    <tr><td>Voiture électrique</td><td>18 kWh pour 100 km ; rendement de la recharge 0,90</td></tr>
+  </table>
+  <p>Les parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – La poutre</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Charge répartie <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la charge q supportée par la poutre, en N/m puis en N/mm. Ne pas oublier son propre poids.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On passe d'une charge par m² à une charge par <strong>mètre de poutre</strong> en multipliant par la largeur de la bande portée. Puis on ajoute le poids propre.</div>
+  <p><span class="b">1</span>Panneaux et neige : <span class="fx">(15 + 45) × 9,81 × 2,5 ≈ 1 472 N/m</span>.<br>
+  <span class="b">0,5</span>Poutre : <span class="fx">12,9 × 9,81 ≈ 127 N/m</span>.<br>
+  <span class="b">0,5</span><span class="fx">q = 1 472 + 127 = 1 599 N/m</span>, soit 1,60 N/mm.</p>
+  <div class="cons"><strong>Conseil.</strong> 1 N/mm = 1 000 N/m. Une erreur sur cette conversion fausse tout le reste : vérifiez-la.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Contrainte maximale <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Où le moment de flexion est-il maximal ? Calculer sa valeur, la contrainte, puis le coefficient de sécurité. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Poutre sur deux appuis, charge uniforme : par symétrie, le moment est maximal <strong>au milieu</strong> et nul aux appuis. <span class="fx">σ = Mf / (I/v)</span>, en N·mm et mm³.</div>
+  <p><span class="b">0,25</span>Au milieu de la portée.<br>
+  <span class="b">0,75</span><span class="fx">Mf = 1,60 × 5 000² / 8 = 5 000 000 N·mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">σ = 5 000 000 / 77 300 ≈ 64,7 MPa</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = 235 / 64,7 ≈ 3,63</span>, supérieur à 2 : la poutre résiste.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Flèche <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la flèche au milieu et conclure. Quelle grandeur, σ ou f, est la plus proche de sa limite ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L est à la puissance 4. Tapez d'abord le numérateur, puis le dénominateur <strong>entre parenthèses</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">f = 5 × 1,60 × 5 000⁴ / (384 × 210 000 × 5 410 000) ≈ 11,5 mm</span>.<br>
+  <span class="b">0,5</span>Limite : <span class="fx">5 000 / 200 = 25 mm</span> : convient.<br>
+  <span class="b">0,75</span>Contrainte utilisée à <span class="fx">64,7 / (235 / 2) ≈ 0,551</span> de la limite ; flèche à <span class="fx">11,5 / 25 = 0,46</span>. C'est ici la résistance qui dimensionne la poutre, mais de peu.</p></div>
+</section>
+
+<h2>Partie B – Production d'électricité</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Énergie produite par an <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance maximale des panneaux sous 1 000 W/m², puis l'énergie utile produite en un an.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Ne confondez pas la <strong>puissance de crête</strong> (un instant de plein soleil) et l'<strong>énergie annuelle</strong>, qui utilise le soleil reçu en kWh/m² pendant toute l'année.</div>
+  <p><span class="b">1</span>P = éclairement × surface × rendement : <span class="fx">1 000 × 60 × 0,20 = 12 000 W</span>.<br>
+  <span class="b">1,5</span><span class="fx">E = 1 350 × 60 × 0,20 × 0,80 = 12 960 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Kilomètres parcourus <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Combien de kilomètres une voiture électrique peut-elle parcourir avec cette énergie annuelle ? Un jour d'hiver, le soleil n'apporte que 1,0 kWh/m² : combien de kilomètres ce jour-là ? Commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'énergie va des panneaux vers la batterie : on <strong>multiplie</strong> par le rendement de recharge. Puis on divise par la consommation par kilomètre (0,18 kWh/km).</div>
+  <p><span class="b">1</span><span class="fx">12 960 × 0,90 / 0,18 = 64 800 km</span>, soit environ 5 voitures à 12 000 km par an.<br>
+  <span class="b">1</span>Hiver : <span class="fx">1,0 × 60 × 0,20 × 0,80 = 9,6 kWh</span>, donc <span class="fx">9,6 × 0,90 / 0,18 = 48 km</span>.<br>
+  <span class="b">0,5</span>La production d'hiver ne suffit plus : l'ombrière reste raccordée au réseau, qui complète l'hiver et reçoit le surplus l'été.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Temps de retour <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>L'installation coûte 24 000 €. L'électricité produite évite d'acheter des kWh à 0,18 €. Calculer l'économie annuelle et le temps de retour. Citer deux éléments oubliés par ce calcul.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Temps de retour simple = investissement / économie annuelle.</div>
+  <p><span class="b">0,5</span><span class="fx">12 960 × 0,18 ≈ 2 333 €</span> par an.<br>
+  <span class="b">0,75</span><span class="fx">24 000 / 2 333 ≈ 10,3 ans</span>, pour une durée de vie d'au moins 25 ans.<br>
+  <span class="b">0,75</span>L'entretien et la baisse de rendement des panneaux (environ 0,5 % par an) allongent ce temps ; la hausse du prix de l'électricité le raccourcit.</p></div>
+</section>
+
+<h2>Partie C – Comparaison avec la réalité</h2>
+<p>En juillet, le modèle prévoit 1 296 kWh avec le rendement de 0,20. Le compteur indique 1 180 kWh. Ce mois-là, les panneaux étaient en moyenne à 50 °C.</p>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Écart et influence de la température <span class="niv">· analyser</span><span class="pts">3,5 pts</span></h3>
+  <p>Calculer l'écart relatif du modèle par rapport à la mesure. La puissance d'un panneau baisse de 0,40 % par degré au-dessus de 25 °C : calculer le facteur de correction, la production corrigée et le nouvel écart relatif. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 1. Écart relatif = (modèle − mesure) / mesure : le <strong>signe</strong> dit si le modèle est trop optimiste. 2. On cherche un phénomène oublié. 3. On corrige le modèle et on recalcule l'écart.</div>
+  <p><span class="b">0,75</span><span class="fx">(1 296 − 1 180) / 1 180 ≈ 0,0983</span>, soit +9,8 % : modèle trop optimiste.<br>
+  <span class="b">1</span>Facteur : <span class="fx">1 − 0,0040 × (50 − 25) = 0,90</span>.<br>
+  <span class="b">0,5</span><span class="fx">1 296 × 0,90 ≈ 1 166 kWh</span>.<br>
+  <span class="b">0,75</span><span class="fx">(1 166 − 1 180) / 1 180 ≈ −0,0119</span>, soit −1,2 %.<br>
+  <span class="b">0,5</span>La température explique presque tout l'écart : un panneau produit moins quand il est très chaud, même en plein soleil.</p>
+  <div class="cons"><strong>Conseil.</strong> Un modèle valable en mars peut donc être faux en juillet. Précisez toujours les conditions dans lesquelles il a été vérifié.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Le modèle corrigé est-il validé ? <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Le compteur est garanti à ± 1 %. L'ensoleillement utilisé par le modèle est connu à ± 3 %. Calculer les deux incertitudes-types (tolérance / √3), l'incertitude composée, puis z. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une tolérance ± a donne <span class="fx">u = a / √3</span>. Les deux sources sont indépendantes : on additionne <strong>les carrés</strong>, <span class="fx">u<sub>c</sub> = √(u<sub>1</sub>² + u<sub>2</sub>²)</span>. Le modèle est accepté si z = |écart| / u<sub>c</sub> ≤ 2.</div>
+  <p><span class="b">0,75</span>Compteur : <span class="fx">1 180 × 0,01 / √3 ≈ 6,81 kWh</span>.<br>
+  <span class="b">0,75</span>Modèle : <span class="fx">1 166 × 0,03 / √3 ≈ 20,2 kWh</span>.<br>
+  <span class="b">0,75</span><span class="fx">u<sub>c</sub> = √(6,81² + 20,2²) ≈ 21,3 kWh</span>.<br>
+  <span class="b">0,75</span><span class="fx">z = (1 180 − 1 166) / 21,3 ≈ 0,657</span>, inférieur à 2 : le modèle corrigé est validé pour ce mois.</p>
+  <div class="cons"><strong>Conseil.</strong> L'ensoleillement domine l'incertitude. Acheter un compteur plus précis ne servirait à rien ; un capteur de soleil sur place, si.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Modéliser une charge répartie</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Vérifier une poutre en flexion</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Vérifier un critère de déformation</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer une production photovoltaïque</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Convertir une énergie en service rendu</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Évaluer la rentabilité d'un investissement</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Expliquer un écart et recaler un modèle</td><td>3,5</td></tr>
+    <tr><td>Q8</td><td>Comparer un écart aux incertitudes</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

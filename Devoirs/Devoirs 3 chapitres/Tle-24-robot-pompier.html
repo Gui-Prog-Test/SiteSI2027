@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot d'intervention des pompiers</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Modulation et démodulation · Programmation embarquée</div>
+  <h1>Robot d'intervention des pompiers</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Pour les incendies trop dangereux, les pompiers utilisent un <strong>robot à chenilles</strong> télécommandé. Il monte les escaliers, porte une lance à eau et envoie les images de sa caméra. Le pilote reste à l'abri, à plusieurs centaines de mètres.</p>
+  <figure>
+    <svg viewBox="0 0 620 228" role="img" aria-label="Robot à chenilles avec lance à 1 m de hauteur, jet d'eau, recul R et poids P">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <line x1="40" y1="190" x2="590" y2="190" stroke="#1c2033" stroke-width="2"/><rect x="170" y="140" width="220" height="50" rx="25" fill="#e3e6ef" stroke="#1c2033" stroke-width="3"/><g fill="#fff" stroke="#1c2033" stroke-width="2"><circle cx="196" cy="165" r="15"/><circle cx="280" cy="172" r="10"/><circle cx="364" cy="165" r="15"/></g>
+      <rect x="200" y="106" width="160" height="34" rx="5" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="272" y="66" width="16" height="40" fill="#5b6275"/><rect x="262" y="52" width="84" height="16" rx="4" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><path d="M348,60 Q460,46 570,84" fill="none" stroke="#2f6fdf" stroke-width="4" stroke-dasharray="10 5"/>
+      <line x1="260" y1="60" x2="180" y2="60" stroke="#c2410c" stroke-width="3" marker-end="url(#f)"/><circle cx="280" cy="126" r="4" fill="#1c2033"/><line x1="280" y1="126" x2="280" y2="182" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/>
+      <g stroke="#5b6275"><line x1="120" y1="60" x2="120" y2="190"/><line x1="112" y1="60" x2="170" y2="60" stroke-dasharray="4 3"/><line x1="170" y1="206" x2="280" y2="206"/><line x1="170" y1="192" x2="170" y2="212"/><line x1="280" y1="192" x2="280" y2="212"/></g>
+      <g font-size="13"><text x="190" y="48" fill="#c2410c">recul R</text><text x="290" y="122" font-weight="700">G</text><text x="290" y="158" fill="#c2410c">P</text><text x="460" y="42" fill="#2f6fdf">jet d'eau</text><text x="70" y="130" fill="#5b6275">1,0 m</text><text x="225" y="223" text-anchor="middle" fill="#5b6275">0,60 m</text><text x="150" y="184" font-weight="700">A</text></g>
+    </svg>
+    <figcaption>Figure 1 – Robot arrosant devant lui. A est l'arrière de l'appui des chenilles.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Robot</td><td>m = 500 kg ; g = 9,81 m/s² ; moteurs : 2 × 1 000 W utiles aux chenilles</td></tr>
+    <tr><td>Escalier</td><td>pente 30° ; v = 0,50 m/s ; résistance des chenilles : 5 % de la force d'appui ; adhérence μ = 0,80</td></tr>
+    <tr><td>Lance</td><td>débit 2 000 L/min ; vitesse du jet 40 m/s ; adhérence au sol mouillé μ = 0,50</td></tr>
+    <tr><td>Vidéo</td><td>FM à 2,40 GHz ; fréquence maximale du signal vidéo 5,5 MHz ; Δf = 3,5 MHz ; canaux espacés de 20 MHz</td></tr>
+    <tr><td>Commandes</td><td>FSK à 869 MHz ; Δf = 10 kHz ; 19 200 bit/s ; canal de 50 kHz ; message de 12 octets toutes les 50 ms ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Dynamique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Montée de l'escalier <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la force motrice pour monter à vitesse constante, puis la puissance. Les moteurs suffisent-ils ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On projette le poids sur deux axes : <span class="fx">m·g·sin α</span> le long de la pente et <span class="fx">m·g·cos α</span> perpendiculaire (la force d'appui). La résistance des chenilles dépend de <strong>l'appui</strong>, donc du cosinus.</div>
+  <p><span class="b">0,75</span>Pente : <span class="fx">500 × 9,81 × 0,5 = 2 452,5 N</span>.<br>
+  <span class="b">0,75</span>Résistance : <span class="fx">0,05 × 500 × 9,81 × 0,866 ≈ 212 N</span>.<br>
+  <span class="b">0,25</span><span class="fx">F = 2 452,5 + 212 ≈ 2 665 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">P = 2 665 × 0,50 ≈ 1 333 W</span>, inférieur à <span class="fx">2 × 1 000 = 2 000 W</span> : les moteurs suffisent.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Adhérence dans l'escalier <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Les chenilles peuvent-elles transmettre cette force ? Calculer l'accélération maximale possible dans l'escalier sans glisser.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">F ≤ μ · N</span> avec <span class="fx">N = m·g·cos α</span>, plus petit que le poids. La réserve d'adhérence, une fois la pente et la résistance vaincues, peut servir à accélérer.</div>
+  <p><span class="b">0,75</span><span class="fx">F<sub>max</sub> = 0,80 × 500 × 9,81 × 0,866 ≈ 3 398 N</span>, supérieur à 2 665 N : oui.<br>
+  <span class="b">0,75</span><span class="fx">a = (3 398 − 2 665) / 500 ≈ 1,47 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Recul de la lance <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>L'eau est projetée à 40 m/s. Calculer le débit massique, puis la force de recul R (débit massique × vitesse). Le robot glisse-t-il sur un sol mouillé ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pour accélérer l'eau vers l'avant, la lance la pousse. Par le principe des actions réciproques, l'eau pousse le robot <strong>vers l'arrière</strong>. Chaque seconde, une masse q<sub>m</sub> passe de 0 à 40 m/s, d'où <span class="fx">R = q<sub>m</sub> · v</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">2 000 / 60 ≈ 33,3 kg/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">R = 33,3 × 40 = 1 332 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">0,50 × 500 × 9,81 ≈ 2 453 N</span>, supérieur à 1 332 N : le robot ne glisse pas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Risque de basculement <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>La lance est à 1,0 m du sol et le poids passe à 0,60 m de A. Comparer les moments en A. Le robot bascule-t-il ? Quel serait le recul maximal ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le recul tend à faire pivoter le robot <strong>autour de l'arrière des chenilles</strong>, A. Le poids s'y oppose. On compare force × distance pour chacun.</div>
+  <p><span class="b">0,5</span>Recul : <span class="fx">1 332 × 1,0 = 1 332 N·m</span>.<br>
+  <span class="b">0,5</span>Poids : <span class="fx">500 × 9,81 × 0,60 = 2 943 N·m</span>.<br>
+  <span class="b">0,5</span>Le poids l'emporte : pas de basculement, avec un coefficient de <span class="fx">2 943 / 1 332 ≈ 2,2</span>.<br>
+  <span class="b">0,5</span>Recul maximal avant basculement : 2 943 N. Le robot glisserait donc avant (2 453 N), ce qui est moins dangereux.</p></div>
+</section>
+
+<h2>Partie B – Liaisons radio</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Transmission de la vidéo <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la bande occupée par la vidéo en FM. Tient-elle dans un canal ? Quelle bande occuperait une modulation d'amplitude ? Pourquoi choisir tout de même la FM ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> FM : <span class="fx">B = 2 · (Δf + f<sub>max</sub>)</span>. AM : <span class="fx">B = 2 · f<sub>max</sub></span>. On paie la qualité de la FM par une bande plus large.</div>
+  <p><span class="b">0,75</span><span class="fx">B = 2 × (3,5 + 5,5) = 18 MHz</span>, inférieur à 20 MHz : oui.<br>
+  <span class="b">0,5</span>AM : <span class="fx">2 × 5,5 = 11 MHz</span>.<br>
+  <span class="b">0,75</span>Les murs et la fumée font varier l'amplitude reçue ; l'information de la FM, portée par la fréquence, n'est pas touchée. L'image reste nette plus longtemps.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Transmission des commandes <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la bande occupée par les commandes et la comparer au canal. Calculer la durée d'un message et le taux d'occupation.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> f<sub>max</sub> = débit / 2 pour un signal binaire. Attention aux <strong>unités</strong> : tout en kHz. Durée = bits / débit.</div>
+  <p><span class="b">0,75</span><span class="fx">B = 2 × (10 + 9,6) = 39,2 kHz</span>, inférieur à 50 kHz : convient.<br>
+  <span class="b">0,75</span><span class="fx">12 × 8 / 19 200 = 0,005 s</span>, soit 5 ms.<br>
+  <span class="b">0,5</span><span class="fx">5 / 50 = 0,10</span> : 10 % du temps. Un message perdu est remplacé 50 ms plus tard.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Choix des fréquences <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer les longueurs d'antenne quart d'onde à 869 MHz et à 2,40 GHz. Pourquoi transmet-on les commandes à la fréquence la plus basse et la vidéo à la plus haute ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Deux idées : les basses fréquences traversent <strong>mieux les murs</strong> ; les hautes fréquences offrent des <strong>canaux plus larges</strong>. On associe chaque besoin à la bonne bande.</div>
+  <p><span class="b">0,5</span><span class="fx">3,0 × 10<sup>8</sup> / (869 × 10<sup>6</sup> × 4) ≈ 0,0863 m</span>, soit 8,6 cm.<br>
+  <span class="b">0,5</span><span class="fx">3,0 × 10<sup>8</sup> / (2 400 × 10<sup>6</sup> × 4) ≈ 0,0313 m</span>, soit 3,1 cm.<br>
+  <span class="b">1</span>Les commandes sont vitales et demandent peu de débit : on privilégie la portée. La vidéo demande 18 MHz, impossibles à trouver à 869 MHz ; sa perte est moins grave.</p></div>
+</section>
+
+<h2>Partie C – Programme embarqué</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Mélange des commandes <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le pilote donne une vitesse v et une rotation r, chacune entre −100 et 100. La chenille gauche reçoit v + r et la droite v − r, limitées entre −100 et 100. Écrire la fonction <code>chenilles(v, r)</code>. Donner le résultat pour (80, 40). Le virage obtenu est-il celui demandé ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On écrit une petite fonction <code>limite</code> réutilisée deux fois : le programme est plus court et plus facile à vérifier.</div>
+  <pre>def limite(x):
+    return max(-100, min(100, x))
+
+def chenilles(v, r):
+    return limite(v + r), limite(v - r)</pre>
+  <p><span class="b">1</span>Limitation correcte des deux côtés. <span class="b">0,5</span>Mélange correct.<br>
+  <span class="b">0,5</span>(80, 40) : gauche 120, limitée à 100 ; droite 40.<br>
+  <span class="b">0,5</span>L'écart vaut 60 au lieu de 80 : le robot tourne moins que demandé.</p>
+  <div class="cons"><strong>Conseil.</strong> Meilleure solution : réduire les deux valeurs dans la même proportion. (120 ; 40) devient (100 ; 33) : le robot va moins vite, mais suit la bonne trajectoire.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Perte de liaison <span class="niv">· programmer</span><span class="pts">2 pts</span></h3>
+  <p>Si aucun message valide n'arrive pendant 500 ms, le robot doit s'arrêter. Combien de messages consécutifs doivent être perdus ? Compléter la boucle principale. Faut-il aussi couper la lance ?</p>
+<pre>dernier = millis()
+while True:
+    if message_valide():
+        gauche, droite = lire_message()
+        dernier = .................
+    if ............................:
+        gauche, droite = 0, 0
+    commander(gauche, droite)</pre>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On <strong>date</strong> chaque message reçu, puis on compare l'heure actuelle à cette date. On n'utilise surtout pas de pause : le programme serait bloqué et ne verrait pas les nouveaux messages.</div>
+  <p><span class="b">0,5</span><span class="fx">500 / 50 = 10</span> messages.<br>
+  <span class="b">0,5</span><code>dernier = millis()</code><br>
+  <span class="b">0,5</span><code>if millis() - dernier > 500:</code><br>
+  <span class="b">0,5</span>Non : sans déplacement, arroser reste utile et l'eau protège le robot de la chaleur. La position de sécurité dépend de la situation.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> État du robot <span class="niv">· programmer</span><span class="pts">1,5 pts</span></h3>
+  <p>Octet d'état : bit 0 liaison correcte, bit 1 surchauffe, bit 2 batterie faible, bit 6 lance ouverte. Le robot envoie 0x43. Interpréter. Écrire le test « surchauffe OU batterie faible » avec un seul masque.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un masque peut viser <strong>plusieurs bits</strong> à la fois : le résultat du ET est différent de zéro si au moins un des bits visés vaut 1.</div>
+  <p><span class="b">0,75</span>0x43 = 0100 0011 : bits 0, 1 et 6. Liaison correcte, surchauffe, lance ouverte.<br>
+  <span class="b">0,75</span>Masque : bits 1 et 2, soit 0000 0110 = 0x06 ; <code>if etat &amp; 0x06:</code></p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir un bilan d'efforts sur une pente</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Appliquer la loi de Coulomb</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer la conservation de la quantité de mouvement</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Étudier un basculement</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Appliquer la règle de Carson</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Étudier une modulation FSK</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Comparer deux bandes de fréquences</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Programmer un pilotage différentiel</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Programmer une sécurité temporelle</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Exploiter un octet d'état</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

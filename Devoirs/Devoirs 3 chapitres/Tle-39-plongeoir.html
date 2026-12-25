@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Plongeoir instrumenté</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Résistance des matériaux · Traitement et transmission de l'information</div>
+  <h1>Plongeoir instrumenté</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un club de plongeon équipe son <strong>tremplin de 3 m</strong> de jauges de déformation. L'entraîneur voit ainsi, sur une tablette, l'effort exercé par le plongeur pendant l'appel, c'est-à-dire l'appui qui le propulse vers le haut.</p>
+  <figure>
+    <svg viewBox="0 0 620 230" role="img" aria-label="Tremplin encastré qui fléchit sous l'effort du plongeur, au-dessus de l'eau">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="0" y="204" width="620" height="26" fill="#d6ecf7"/><rect x="50" y="96" width="60" height="112" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="50" y="88" width="330" height="9" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><path d="M110,92 Q250,94 376,138" fill="none" stroke="#2f6fdf" stroke-width="2" stroke-dasharray="6 4"/><rect x="116" y="82" width="22" height="6" fill="#c2410c"/>
+      <line x1="370" y1="34" x2="370" y2="84" stroke="#c2410c" stroke-width="3.4" marker-end="url(#f)"/>
+      <g stroke="#5b6275"><line x1="110" y1="66" x2="370" y2="66"/><line x1="110" y1="60" x2="110" y2="72"/><line x1="440" y1="92" x2="440" y2="204"/><line x1="386" y1="92" x2="446" y2="92" stroke-dasharray="4 3"/></g>
+      <g font-size="13"><text x="380" y="46" fill="#c2410c">effort F du plongeur</text><text x="230" y="58" text-anchor="middle" fill="#5b6275">L = 3 000 mm</text><text x="450" y="152" fill="#5b6275">3,0 m</text><text x="116" y="114" fill="#c2410c">jauges</text><text x="290" y="160" fill="#2f6fdf">planche fléchie</text><text x="540" y="222" text-anchor="middle">eau</text></g>
+    </svg>
+    <figcaption>Figure 1 – Tremplin, modélisé par une poutre encastrée.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Plongeur</td><td>70 kg ; saut d'élan de 0,60 m au-dessus de la planche ; g = 9,81 m/s² ; frottements de l'air négligés</td></tr>
+    <tr><td>Planche en aluminium</td><td>L = 3 000 mm ; largeur 500 mm ; épaisseur 30 mm ; E = 70 000 MPa ; R<sub>e</sub> = 250 MPa ; coefficient de sécurité exigé 1,5</td></tr>
+    <tr><td>Jauges (demi-pont)</td><td>V = V<sub>alim</sub>·k·ε / 2 ; V<sub>alim</sub> = 5,0 V ; k = 2,0 ; fréquences utiles jusqu'à 50 Hz</td></tr>
+    <tr><td>Numérisation</td><td>CAN 12 bits ; V<sub>ref</sub> = 3,3 V ; 500 mesures par seconde</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Mouvement du plongeur</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Appui sur la planche <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le plongeur retombe de 0,60 m sur la planche, qui l'arrête en fléchissant de 0,40 m. Calculer sa vitesse au contact, la décélération moyenne, puis l'effort moyen de la planche.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 1. Chute libre : <span class="fx">v = √(2·g·h)</span>. 2. Arrêt sur une distance d : <span class="fx">a = v² / (2·d)</span>. 3. PFD vers le haut : <span class="fx">F − m·g = m·a</span>. La planche doit <strong>porter</strong> le plongeur et <strong>l'arrêter</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">v = √(2 × 9,81 × 0,60) ≈ 3,43 m/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">a = 3,43² / (2 × 0,40) ≈ 14,7 m/s²</span>.<br>
+  <span class="b">1</span><span class="fx">F = 70 × (9,81 + 14,7) ≈ 1 716 N</span>, soit 2,5 fois son poids.</p>
+  <div class="cons"><strong>Conseil.</strong> Oublier le terme m·g est l'erreur la plus fréquente. Un bilan des actions dessiné sur un petit schéma l'évite.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Temps de vol <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le plongeur quitte la planche et monte de 0,60 m, puis tombe jusqu'à l'eau, 3,0 m sous la planche. Calculer la durée totale du vol et la vitesse d'entrée dans l'eau.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On coupe le mouvement au <strong>sommet</strong>, où la vitesse verticale est nulle. Pour chaque partie : <span class="fx">h = ½·g·t²</span>, donc <span class="fx">t = √(2·h / g)</span>. La montée dure autant que la chute de même hauteur.</div>
+  <p><span class="b">0,75</span>Montée : <span class="fx">√(2 × 0,60 / 9,81) ≈ 0,350 s</span>.<br>
+  <span class="b">0,75</span>Descente de 3,6 m : <span class="fx">√(2 × 3,6 / 9,81) ≈ 0,857 s</span>.<br>
+  <span class="b">0,25</span><span class="fx">0,350 + 0,857 ≈ 1,21 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">v = √(2 × 9,81 × 3,6) ≈ 8,40 m/s</span>, soit 30 km/h.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Le salto <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Corps tendu, le plongeur tourne à 3,0 rad/s avec un moment d'inertie de 14 kg·m². Groupé, son moment d'inertie est de 4,0 kg·m². Calculer sa nouvelle vitesse de rotation, puis le nombre de tours faits en 0,90 s.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En vol, le poids s'applique au centre de gravité : son moment y est nul. Le produit <span class="fx">J·ω</span> <strong>reste donc constant</strong>. Si J diminue, ω augmente. (1 tour = 2π rad.)</div>
+  <p><span class="b">1</span><span class="fx">ω = 14 × 3,0 / 4,0 = 10,5 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">10,5 × 0,90 / (2 × π) ≈ 1,50 tour</span>.<br>
+  <span class="b">0,5</span>Pour s'arrêter de tourner vite avant l'eau, il se remet tendu : J augmente, ω diminue.</p></div>
+</section>
+
+<h2>Partie B – La planche</h2>
+<p>La planche se comporte comme un ressort : l'effort maximal est le double de l'effort moyen environ. On prend F<sub>max</sub> = 3 460 N au bout de la planche.</p>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Contrainte dans la planche <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le moment de flexion maximal, le module I/v, la contrainte et le coefficient de sécurité. Conclure. Pourquoi les jauges sont-elles collées près de l'encastrement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Console : <span class="fx">Mf = F·L</span> à l'encastrement. Section rectangulaire : <span class="fx">I/v = b·h²/6</span>, où h est la dimension <strong>dans le sens de la flexion</strong>, donc l'épaisseur (30 mm) et non la largeur.</div>
+  <p><span class="b">0,75</span><span class="fx">Mf = 3 460 × 3 000 = 10 380 000 N·mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">I/v = 500 × 30² / 6 = 75 000 mm³</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ = 10 380 000 / 75 000 ≈ 138 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 250 / 138 ≈ 1,81</span>, supérieur à 1,5 : convient.<br>
+  <span class="b">0,5</span>La déformation y est maximale : le signal des jauges aussi.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Flèche et raideur <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la flèche maximale et la comparer à la valeur de 0,40 m de la question 1. Calculer la raideur de la planche en N/mm.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">I = b·h³/12</span>, puis <span class="fx">f = F·L³ / (3·E·I)</span>. Raideur : <span class="fx">k = F / f</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">I = 500 × 30³ / 12 = 1 125 000 mm⁴</span>.<br>
+  <span class="b">0,75</span><span class="fx">f = 3 460 × 3 000³ / (3 × 70 000 × 1 125 000) ≈ 395 mm</span>.<br>
+  <span class="b">0,25</span>Très proche de 0,40 m : les deux études sont cohérentes.<br>
+  <span class="b">0,5</span><span class="fx">k = 3 460 / 395 ≈ 8,76 N/mm</span>.</p></div>
+</section>
+
+<h2>Partie C – Mesure de l'effort</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Signal et amplification <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Pour σ = 138 MPa, calculer la déformation puis la tension du pont. Quel gain faut-il au maximum pour rester sous 3,3 V ? On choisit un gain de 300 : calculer la tension obtenue.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Hooke : <span class="fx">ε = σ / E</span>. Puis la formule du demi-pont. Gain maximal = tension du CAN / tension du pont. On prend une valeur <strong>un peu plus faible</strong> pour garder une marge.</div>
+  <p><span class="b">0,75</span><span class="fx">ε = 138 / 70 000 ≈ 0,00197</span>.<br>
+  <span class="b">0,75</span><span class="fx">V = 5,0 × 2,0 × 0,00197 / 2 = 0,00985 V</span>, soit 9,9 mV.<br>
+  <span class="b">0,75</span><span class="fx">3,3 / 0,00985 ≈ 335</span>.<br>
+  <span class="b">0,75</span><span class="fx">0,00985 × 300 ≈ 2,96 V</span> : 90 % de la plage, avec une marge pour un plongeur plus lourd.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Échantillonnage et filtre <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>La fréquence de 500 Hz respecte-t-elle le théorème de Shannon ? Quelle est la plus haute fréquence correctement mesurée ? Calculer la résistance d'un filtre RC de coupure 100 Hz avec C = 100 nF. À quoi sert ce filtre et pourquoi le placer avant le CAN ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Shannon : <span class="fx">f<sub>e</sub> > 2·f<sub>max</sub></span>. Filtre : <span class="fx">R = 1 / (2π·f<sub>c</sub>·C)</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">2 × 50 = 100 Hz</span>, inférieur à 500 Hz : oui, avec une bonne marge.<br>
+  <span class="b">0,25</span><span class="fx">500 / 2 = 250 Hz</span>.<br>
+  <span class="b">0,75</span><span class="fx">R = 1 / (2 × π × 100 × 100 × 10<sup>−9</sup>) ≈ 15 900 Ω</span>.<br>
+  <span class="b">1</span>Il atténue les parasites au-dessus de 250 Hz. Après la numérisation, ils apparaîtraient comme de fausses basses fréquences (repliement), <strong>impossibles à enlever</strong> ensuite.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Résolution et volume de données <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le nombre donné par le CAN pour 2,96 V (3 460 N), puis la résolution en newtons. Un enregistrement dure 10 s, avec 2 octets par mesure : quelle est sa taille ? Combien de temps dure l'envoi par Bluetooth à 100 000 bit/s utiles ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">N = V / V<sub>ref</sub> × 2<sup>12</sup></span>. Résolution = effort / nombre de pas. Taille = mesures par seconde × durée × octets par mesure. Pour la durée, on convertit les octets en <strong>bits</strong> (× 8).</div>
+  <p><span class="b">0,5</span><span class="fx">N = 2,96 / 3,3 × 2<sup>12</sup> ≈ 3 674</span>.<br>
+  <span class="b">0,75</span><span class="fx">3 460 / 3 674 ≈ 0,942 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">500 × 10 × 2 = 10 000 octets</span>.<br>
+  <span class="b">0,75</span><span class="fx">10 000 × 8 / 100 000 = 0,8 s</span> : l'entraîneur voit la courbe presque tout de suite.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer le PFD pendant un contact</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Étudier une chute libre</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Utiliser la conservation du moment cinétique</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Vérifier une console en flexion</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer une flèche et une raideur</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Dimensionner un amplificateur de mesure</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Appliquer le théorème de Shannon</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une résolution et un débit</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

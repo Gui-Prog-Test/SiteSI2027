@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Grue de cinéma motorisée</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Asservissements · Programmation embarquée</div>
+  <h1>Grue de cinéma motorisée</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Pour filmer au-dessus d'une foule, une caméra est fixée au bout d'un long <strong>bras en aluminium</strong>. Un moteur fait tourner le bras à gauche et à droite. L'opérateur le pilote avec un joystick. L'image doit être fluide : le bras ne doit ni vibrer, ni s'arrêter brutalement.</p>
+  <figure>
+    <svg viewBox="0 0 620 220" role="img" aria-label="Bras en porte-à-faux de 4 m avec caméra au bout, axe motorisé et contrepoids">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker></defs>
+      <line x1="40" y1="204" x2="580" y2="204" stroke="#1c2033" stroke-width="3"/><path d="M160,96 L120,204 M160,96 L200,204 M160,96 V204" stroke="#5b6275" stroke-width="6"/><rect x="138" y="72" width="44" height="30" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="182" y="78" width="300" height="13" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="96" y="78" width="42" height="13" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="70" y="66" width="28" height="38" fill="#5b6275"/>
+      <rect x="466" y="94" width="40" height="28" fill="#1c2033"/><rect x="506" y="102" width="14" height="12" fill="#5b6275"/><line x1="486" y1="122" x2="486" y2="178" stroke="#c2410c" stroke-width="3" marker-end="url(#f)"/>
+      <path d="M130,50 A32,10 0 1 1 188,54" fill="none" stroke="#1d7a3a" stroke-width="2.6" marker-end="url(#g)"/><line x1="182" y1="142" x2="482" y2="142" stroke="#5b6275"/><line x1="182" y1="96" x2="182" y2="148" stroke="#5b6275"/>
+      <g font-size="13"><text x="496" y="170" fill="#c2410c">F</text><text x="530" y="96">caméra</text><text x="330" y="136" text-anchor="middle" fill="#5b6275">L = 4,0 m</text><text x="320" y="68" text-anchor="middle" fill="#2f6fdf">bras</text><text x="84" y="124" text-anchor="middle" font-size="12">contrepoids</text><text x="214" y="46" fill="#1d7a3a">rotation θ</text></g>
+    </svg>
+    <figcaption>Figure 1 – Grue de cinéma.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Caméra</td><td>12 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Bras (console de 4,0 m)</td><td>tube D = 100 mm, d = 90 mm ; aluminium E = 70 000 MPa ; R<sub>e</sub> = 200 MPa ; ρ = 2 700 kg/m³</td></tr>
+    <tr><td>Formules</td><td>I = π·(D⁴ − d⁴)/64 ; charge répartie : Mf = q·L²/2 et f = q·L⁴/(8·E·I) ; force au bout : Mf = F·L et f = F·L³/(3·E·I)</td></tr>
+    <tr><td>Asservissement de rotation</td><td>FTBO(p) = K<sub>p</sub> / (p·(1 + T·p)) ; T = 0,10 s ; dépassement D % = 100·e<sup>−πξ/√(1 − ξ²)</sup>, soit environ 5 % pour ξ = 0,7</td></tr>
+    <tr><td>Joystick</td><td>CAN 10 bits ; valeur 512 au centre ; vitesse maximale 30 °/s</td></tr>
+    <tr><td>Codeur</td><td>4 096 points par tour du moteur ; réducteur 1/100</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Le bras</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Contrainte maximale <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le poids du bras par mètre, le moment de flexion maximal, la contrainte, puis le coefficient de sécurité. Le bras risque-t-il de casser ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Superposition : moment dû à la caméra <strong>plus</strong> moment dû au poids du bras. Le poids propre est une charge répartie q = ρ·S·g. On travaille en mètres pour q et les moments, puis on convertit en N·mm (× 1 000) pour la contrainte.</div>
+  <p><span class="b">0,75</span><span class="fx">S = π × (0,100² − 0,090²) / 4 ≈ 0,00149 m²</span> ; <span class="fx">q = 2 700 × 0,00149 × 9,81 ≈ 39,5 N/m</span>.<br>
+  <span class="b">0,75</span><span class="fx">Mf = 12 × 9,81 × 4,0 + 39,5 × 4,0² / 2 ≈ 787 N·m</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = π × (100⁴ − 90⁴) / 64 ≈ 1 688 000 mm⁴</span> ; <span class="fx">I/v = 1 688 000 / 50 ≈ 33 760 mm³</span>.<br>
+  <span class="b">0,75</span><span class="fx">σ = 787 000 / 33 760 ≈ 23,3 MPa</span> ; <span class="fx">s = 200 / 23,3 ≈ 8,58</span> : aucun risque.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Flèche au bout du bras <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la flèche due à la caméra, celle due au poids du bras, puis le total. Quel critère, résistance ou rigidité, a guidé le choix du tube ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En N et mm : F = 117,7 N ; q = 0,0395 N/mm (on divise les N/m par 1 000) ; L = 4 000 mm.</div>
+  <p><span class="b">0,75</span><span class="fx">117,7 × 4 000³ / (3 × 70 000 × 1 688 000) ≈ 21,2 mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">0,0395 × 4 000⁴ / (8 × 70 000 × 1 688 000) ≈ 10,7 mm</span>.<br>
+  <span class="b">0,25</span><span class="fx">21,2 + 10,7 = 31,9 mm</span>.<br>
+  <span class="b">0,75</span>La <strong>rigidité</strong> : la contrainte est très faible, alors que le bras fléchit déjà de 3 cm. Un bras souple ferait trembler l'image.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vibration propre <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la raideur du bras à son extrémité, puis la fréquence propre de la caméra au bout du bras (masse du bras négligée).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une poutre qui fléchit est un <strong>ressort</strong> : k = F / f, avec la flèche due à cette force seule. Puis <span class="fx">f<sub>0</sub> = √(k/m) / (2π)</span>, avec k en N/m.</div>
+  <p><span class="b">1</span><span class="fx">k = 117,7 / 0,0212 ≈ 5 550 N/m</span>.<br>
+  <span class="b">1</span><span class="fx">f<sub>0</sub> = √(5 550 / 12) / (2 × π) ≈ 3,42 Hz</span>. En tenant compte de la masse du bras, elle serait un peu plus basse.</p></div>
+</section>
+
+<h2>Partie B – Asservissement de la rotation</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Réglage du gain <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>En boucle fermée, ξ = 1 / (2·√(K<sub>p</sub>·T)) et ω<sub>0</sub> = √(K<sub>p</sub>/T). Calculer ξ et le dépassement pour K<sub>p</sub> = 10 s<sup>−1</sup>. On veut un dépassement de 5 % au plus : calculer K<sub>p</sub>, puis ω<sub>0</sub> et la fréquence correspondante.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On inverse la formule : ξ² = 1/(4·K<sub>p</sub>·T), donc <span class="fx">K<sub>p</sub> = 1 / (4·ξ²·T)</span>. Un amortissement plus fort demande un gain <strong>plus faible</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">ξ = 1 / (2 × √(10 × 0,10)) = 0,50</span>.<br>
+  <span class="b">0,75</span><span class="fx">exp(−π × 0,50 / √(1 − 0,50²)) ≈ 0,163</span> : 16 %, trop.<br>
+  <span class="b">0,75</span><span class="fx">K<sub>p</sub> = 1 / (4 × 0,70² × 0,10) ≈ 5,10 s<sup>−1</sup></span>.<br>
+  <span class="b">1</span><span class="fx">ω<sub>0</sub> = √(5,10 / 0,10) ≈ 7,14 rad/s</span> ; <span class="fx">7,14 / (2 × π) ≈ 1,14 Hz</span> : 3 fois moins que les 3,4 Hz du bras, qui ne sera donc pas excité.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Suivi d'un panoramique <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>L'opérateur demande une rotation régulière à 20 °/s. Calculer le retard angulaire de la caméra avec K<sub>p</sub> = 5,1 s<sup>−1</sup>. Est-ce gênant pour filmer ? Comment le réduire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une intégration dans la boucle ouverte : écart de traînage constant, <span class="fx">ε = vitesse / K<sub>p</sub></span>.</div>
+  <p><span class="b">0,75</span><span class="fx">20 / 5,1 ≈ 3,92°</span>.<br>
+  <span class="b">0,75</span>Peu gênant : l'écart est constant, donc l'image reste fluide. L'opérateur regarde l'écran et corrige lui-même le cadrage.<br>
+  <span class="b">0,5</span>Pour des mouvements programmés, on ajoute une anticipation de vitesse.</p></div>
+</section>
+
+<h2>Partie C – Programme</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Lire le joystick <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>La fonction <code>vitesse(N)</code> renvoie la vitesse de −30 à +30 °/s. Entre 492 et 532, elle renvoie 0. Au-delà, on calcule x de 0 à 1, puis on renvoie 30·x². L'écrire. Calculer la vitesse pour N = 800. Pourquoi mettre x au carré ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule l'écart au centre, on traite son <strong>signe à part</strong>, on retire la zone morte (20), puis on divise par la course restante : 511 − 20 = 491.</div>
+  <pre>def vitesse(N):
+    e = N - 512
+    if abs(e) &lt;= 20:
+        return 0
+    x = (abs(e) - 20) / 491
+    v = 30 * x * x
+    if e &lt; 0:
+        v = -v
+    return v</pre>
+  <p><span class="b">0,5</span>Zone morte. <span class="b">0,75</span>Calcul de x et du signe.<br>
+  <span class="b">0,5</span><span class="fx">x = (288 − 20) / 491 ≈ 0,546</span> ; <span class="fx">30 × 0,546² ≈ 8,94 °/s</span>.<br>
+  <span class="b">0,75</span>Près du centre, la vitesse varie très lentement : l'opérateur est plus précis pour les petits mouvements, sans perdre la vitesse maximale.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Départs et arrêts en douceur <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>La consigne ne doit pas varier de plus de 40 °/s². La fonction est appelée toutes les 20 ms. Calculer la variation maximale par appel. Écrire <code>adoucir(actuelle, voulue)</code>. Combien de temps faut-il pour passer de 0 à 30 °/s ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Variation maximale = accélération × période. On compare l'écart demandé à cette limite <strong>dans les deux sens</strong> : accélérer et freiner.</div>
+  <p><span class="b">0,5</span><span class="fx">40 × 0,020 = 0,80 °/s</span> par appel.</p>
+  <pre>def adoucir(actuelle, voulue):
+    d = voulue - actuelle
+    if d > 0.8:
+        d = 0.8
+    if d &lt; -0.8:
+        d = -0.8
+    return actuelle + d</pre>
+  <p><span class="b">1,5</span>Écart, deux limites et valeur renvoyée.<br>
+  <span class="b">0,5</span><span class="fx">30 / 40 = 0,75 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Compteur de position <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le nombre de points pour un tour du bras, puis la résolution en degrés. Combien de points pour 90° ? Une variable entière signée de 16 bits suffit-elle ? Que se passerait-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le codeur est sur le <strong>moteur</strong> : il fait 100 tours quand le bras en fait un. Un entier signé de 16 bits va de −32 768 à +32 767.</div>
+  <p><span class="b">0,5</span><span class="fx">4 096 × 100 = 409 600</span> points.<br>
+  <span class="b">0,5</span><span class="fx">360 / 409 600 ≈ 0,000879°</span>.<br>
+  <span class="b">0,5</span><span class="fx">409 600 / 4 = 102 400</span> points.<br>
+  <span class="b">1</span>Non : après 32 767, la valeur passe à −32 768. Le programme croirait le bras de l'autre côté et le lancerait à pleine vitesse. Il faut une variable de 32 bits.</p>
+  <div class="cons"><strong>Conseil.</strong> Ces débordements ne se voient pas lors des petits essais. Testez toujours un programme sur toute l'amplitude du mouvement.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Vérifier un tube sous charges combinées</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Calculer une flèche par superposition</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Assimiler une poutre à un ressort</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Régler un système du second ordre</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer un écart de traînage</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Programmer une zone morte et une courbe de réponse</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Limiter une variation de consigne</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Choisir la taille d'une variable</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

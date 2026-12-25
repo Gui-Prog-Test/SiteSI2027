@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Nanosatellite étudiant</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes · Modélisation multiphysique · Modulation et démodulation</div>
+  <h1>Nanosatellite étudiant</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Des étudiants construisent un <strong>nanosatellite</strong> de la taille d'une boîte à chaussures. Il photographie la Terre et envoie ses images par radio. Il fait un tour en 95 minutes, dont 35 dans l'ombre de la Terre. Dans le vide, il ne peut se refroidir que par <strong>rayonnement</strong>.</p>
+  <figure>
+    <svg viewBox="0 0 620 220" role="img" aria-label="Orbite autour de la Terre avec zone d'ombre, soleil à gauche et satellite">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="300" y="60" width="290" height="100" fill="#e3e6ef"/><circle cx="300" cy="110" r="50" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><circle cx="300" cy="110" r="88" fill="none" stroke="#1c2033" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <g stroke="#c2410c" stroke-width="2.4"><line x1="50" y1="50" x2="130" y2="50" marker-end="url(#f)"/><line x1="50" y1="110" x2="130" y2="110" marker-end="url(#f)"/><line x1="50" y1="170" x2="130" y2="170" marker-end="url(#f)"/></g>
+      <g transform="translate(238,48) rotate(-45)"><rect x="-8" y="-14" width="16" height="28" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="-34" y="-7" width="24" height="14" fill="#2f6fdf"/><rect x="10" y="-7" width="24" height="14" fill="#2f6fdf"/></g>
+      <g font-size="13"><text x="300" y="115" text-anchor="middle">Terre</text><text x="50" y="34" fill="#c2410c">rayons du Soleil</text><text x="490" y="105" text-anchor="middle">ombre : 35 min</text><text x="150" y="212">au soleil : 60 min</text><text x="180" y="24">satellite</text></g>
+    </svg>
+    <figcaption>Figure 1 – Orbite du satellite (échelle non respectée).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Soleil</td><td>1 361 W/m²</td></tr>
+    <tr><td>Panneaux</td><td>surface utile moyenne 0,030 m² ; rendement 0,30 ; régulateur de charge 0,90</td></tr>
+    <tr><td>Consommation</td><td>4,0 W en permanence ; émetteur 12 W de plus pendant 10 min par orbite</td></tr>
+    <tr><td>Batterie</td><td>40 Wh ; rendement de décharge 0,90 ; décharge conseillée ≤ 20 % ; température entre 0 et 40 °C</td></tr>
+    <tr><td>Thermique</td><td>puissance solaire absorbée 32,7 W ; C = 3 150 J/K ; puissance rayonnée P<sub>r</sub> = B · T⁴ avec B = 6,35 × 10<sup>−9</sup> W/K⁴ et T en kelvins ; T(K) = T(°C) + 273</td></tr>
+    <tr><td>Radio</td><td>437 MHz ; FSK ; Δf = 3,0 kHz ; 9 600 bit/s ; vitesse du satellite 7 600 m/s ; c = 3,0 × 10<sup>8</sup> m/s ; filtre du récepteur 25 kHz</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Bilan énergétique d'une orbite</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Énergie produite <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance électrique disponible au soleil après le régulateur, puis l'énergie produite pendant une orbite.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Puissance = éclairement × surface × rendements successifs. L'énergie n'est produite que pendant <strong>les 60 minutes de soleil</strong>.</div>
+  <p><span class="b">1,25</span><span class="fx">P = 1 361 × 0,030 × 0,30 × 0,90 ≈ 11,0 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">E = 11,0 × 60 / 60 = 11,0 Wh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Énergie consommée <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'énergie consommée pendant une orbite. Le bilan est-il positif ? Combien de minutes supplémentaires l'émetteur pourrait-il fonctionner ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un satellite est viable si, sur <strong>une orbite complète</strong>, il produit plus qu'il ne consomme. Les durées en minutes sont divisées par 60 pour obtenir des Wh.</div>
+  <p><span class="b">0,75</span>Permanent : <span class="fx">4,0 × 95 / 60 ≈ 6,33 Wh</span> ; émetteur : <span class="fx">12 × 10 / 60 = 2,0 Wh</span>.<br>
+  <span class="b">0,5</span>Total : <span class="fx">6,33 + 2,0 = 8,33 Wh</span>, inférieur à 11,0 Wh : bilan positif.<br>
+  <span class="b">0,75</span>Marge : <span class="fx">11,0 − 8,33 = 2,67 Wh</span>, soit <span class="fx">2,67 / 12 × 60 ≈ 13,4 min</span> au plus.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Batterie pendant l'éclipse <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'énergie prise à la batterie pendant l'éclipse (sans émission) et la profondeur de décharge. Combien de cycles la batterie subit-elle par an ? Expliquer le choix d'une batterie largement surdimensionnée.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Dans l'ombre, tout vient de la batterie : on <strong>divise</strong> par son rendement de décharge. Un cycle par orbite : on compte les orbites d'une année (525 600 minutes).</div>
+  <p><span class="b">0,75</span><span class="fx">4,0 × 35 / 60 / 0,90 ≈ 2,59 Wh</span>.<br>
+  <span class="b">0,25</span><span class="fx">2,59 / 40 ≈ 0,0648</span> : 6,5 %, bien sous 20 %.<br>
+  <span class="b">0,5</span><span class="fx">525 600 / 95 ≈ 5 533</span> cycles par an.<br>
+  <span class="b">0,5</span>Une batterie déchargée à fond ne supporte qu'environ 1 000 cycles. Avec de très petites décharges, elle en supporte des dizaines de milliers, et personne ne peut aller la changer.</p></div>
+</section>
+
+<h2>Partie B – Modèle thermique</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Équation du modèle <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>Écrire le bilan thermique du satellite au soleil, sachant que les 4,0 W consommés deviennent de la chaleur. Ce modèle est-il linéaire ? Décrire les blocs Simulink nécessaires.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Toujours la même structure : <strong>C · dT/dt = ce qui entre − ce qui sort</strong>. Un modèle est linéaire si T n'apparaît qu'à la puissance 1.</div>
+  <p><span class="b">0,75</span>C · dT/dt = 32,7 + 4,0 − B · T⁴.<br>
+  <span class="b">0,5</span>Non linéaire, à cause de T⁴ : on ne peut pas utiliser de constante de temps unique, d'où l'intérêt de la simulation.<br>
+  <span class="b">0,75</span>Constante 36,7, bloc de fonction T⁴, gain B, sommateur, gain 1/C, intégrateur de condition initiale T<sub>0</sub>, retour de T.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Équilibre au soleil <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la température d'équilibre si le satellite restait toujours au soleil, en kelvins puis en °C.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> dT/dt = 0, donc <span class="fx">B · T⁴ = 36,7</span>. Pour isoler T, on prend la racine quatrième, c'est-à-dire <strong>deux fois</strong> la racine carrée.</div>
+  <p><span class="b">0,75</span><span class="fx">36,7 / (6,35 × 10<sup>−9</sup>) ≈ 5,78 × 10<sup>9</sup></span>.<br>
+  <span class="b">0,75</span><span class="fx">T = √(√(5,78 × 10<sup>9</sup>)) ≈ 275,7 K</span>.<br>
+  <span class="b">0,5</span><span class="fx">275,7 − 273 = 2,7 °C</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Le rayonnement s'exprime toujours en kelvins. Avec des degrés Celsius dans T⁴, le résultat n'a aucun sens.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Refroidissement dans l'ombre <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Le satellite entre dans l'ombre à 275,7 K. Avec un pas de 600 s (10 min), calculer sa température après 10 min puis 20 min. La batterie risque-t-elle de geler ? Proposer une solution.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À chaque pas : 1. calculer la puissance rayonnée à la température actuelle ; 2. en déduire dT/dt ; 3. <span class="fx">T<sub>nouveau</sub> = T + dT/dt × Δt</span>. On <strong>recalcule</strong> P<sub>r</sub> à chaque étape, car elle diminue avec T.</div>
+  <p><span class="b">1</span><span class="fx">6,35 × 10<sup>−9</sup> × 275,7⁴ ≈ 36,7 W</span> ; <span class="fx">(4,0 − 36,7) × 600 / 3 150 ≈ −6,23 K</span>, donc <span class="fx">275,7 − 6,23 ≈ 269,5 K</span>.<br>
+  <span class="b">1</span><span class="fx">6,35 × 10<sup>−9</sup> × 269,5⁴ ≈ 33,5 W</span> ; <span class="fx">(4,0 − 33,5) × 600 / 3 150 ≈ −5,62 K</span>, donc <span class="fx">269,5 − 5,62 ≈ 263,9 K</span>, soit −9 °C.<br>
+  <span class="b">1</span>Oui : la batterie doit rester au-dessus de 0 °C. Solutions : l'entourer d'un isolant et la chauffer avec une petite résistance, ou choisir un revêtement qui rayonne moins.</p></div>
+</section>
+
+<h2>Partie C – Liaison radio</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Bande occupée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence maximale du signal binaire et la bande occupée. Comparer au filtre du récepteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">f<sub>max</sub> = débit / 2</span>, puis <span class="fx">B = 2 · (Δf + f<sub>max</sub>)</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">f<sub>max</sub> = 9,6 / 2 = 4,8 kHz</span>.<br>
+  <span class="b">1</span><span class="fx">B = 2 × (3,0 + 4,8) = 15,6 kHz</span>, inférieur à 25 kHz : le signal passe, s'il est bien centré.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Effet Doppler <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Quand le satellite s'approche, la fréquence reçue augmente de f · v / c ; quand il s'éloigne, elle diminue d'autant. Calculer ce décalage. Le signal reste-t-il dans le filtre ? Que doit faire le récepteur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le filtre laisse passer ± 12,5 kHz autour de sa fréquence centrale. Le signal occupe ± 7,8 kHz : il ne tolère donc qu'un <strong>petit décalage</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">437 × 10<sup>6</sup> × 7 600 / (3,0 × 10<sup>8</sup>) ≈ 11 070 Hz</span>, soit 11,1 kHz.<br>
+  <span class="b">0,5</span>Décalage toléré : <span class="fx">12,5 − 7,8 = 4,7 kHz</span>, inférieur à 11,1 kHz : le signal sort en partie du filtre.<br>
+  <span class="b">0,75</span>Le récepteur calcule la vitesse du satellite à chaque instant et corrige sa fréquence d'accord pendant le passage.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Antenne et accord <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la longueur d'une antenne quart d'onde. Est-elle compatible avec un satellite de 30 cm ? Calculer l'inductance qui accorde le circuit d'entrée avec C = 2,2 pF.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">λ / 4 = c / (4 · f)</span>. Accord : <span class="fx">L = 1 / ((2π·f<sub>0</sub>)² · C)</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">3,0 × 10<sup>8</sup> / (4 × 437 × 10<sup>6</sup>) ≈ 0,172 m</span>.<br>
+  <span class="b">0,5</span>Oui : ruban souple enroulé au lancement, puis déployé en orbite.<br>
+  <span class="b">1</span><span class="fx">L = 1 / ((2 × π × 437 × 10<sup>6</sup>)² × 2,2 × 10<sup>−12</sup>) ≈ 6,03 × 10<sup>−8</sup> H</span>, soit 60 nH.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Données par passage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Un passage au-dessus de la station dure 10 min. 80 % du débit porte des données utiles. Combien d'images de 150 ko peut-on recevoir ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Bits = débit × durée en secondes × part utile. On divise par 8 pour obtenir des octets. Une image incomplète ne compte pas.</div>
+  <p><span class="b">1</span><span class="fx">9 600 × 600 × 0,80 / 8 = 576 000 octets</span>, soit 576 ko.<br>
+  <span class="b">0,5</span><span class="fx">576 / 150 ≈ 3,84</span> : 3 images complètes par passage.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une énergie produite</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Établir un bilan sur un cycle</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer une profondeur de décharge</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Établir une équation différentielle</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter un régime permanent non linéaire</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Appliquer la méthode d'Euler</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Appliquer la règle de Carson</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Analyser un décalage de fréquence</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Calculer une antenne et un circuit LC</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Calculer une quantité de données transmises</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 6, accepter un écart de 1 K selon les arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

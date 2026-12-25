@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Imprimante 3D : moteurs pas à pas et résolution du déplacement</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Machines électriques et convertisseurs</div>
+  <h1>Imprimante 3D : moteurs pas à pas et résolution du déplacement</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>imprimante 3D</strong> de fablab dépose un filament fondu couche par couche. Les axes X et Y sont entraînés par des <strong>moteurs pas à pas</strong> et des courroies crantées ; l'axe Z (hauteur) par un moteur pas à pas et une vis trapézoïdale. Les moteurs sont commandés par des drivers en mode <strong>micro-pas</strong>, sans capteur de position (commande en boucle ouverte).</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteurs pas à pas</td><td>200 pas par tour ; couple de maintien 0,45 N·m ; couple disponible à 600 tr/min : 0,25 N·m</td></tr>
+    <tr><td>Drivers</td><td>mode 1/16 de pas</td></tr>
+    <tr><td>Axes X et Y</td><td>poulie de 20 dents, courroie au pas de 2 mm</td></tr>
+    <tr><td>Axe Z</td><td>vis trapézoïdale au pas de 8 mm (4 filets de 2 mm)</td></tr>
+    <tr><td>Chariot de l'axe X</td><td>masse 0,8 kg ; accélération maximale demandée 3 000 mm/s² ; frottements 4 N</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Principe <span class="niv">· expliquer</span><span class="pts">2,5 pts</span></h3>
+  <p>Expliquer le principe de fonctionnement d'un moteur pas à pas. Pourquoi peut-on connaître la position sans capteur ? Quel est le risque ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le rotor (aimanté ou à réluctance) s'aligne sur le champ créé par les bobines du stator ; en alimentant les bobines dans un ordre précis, on fait tourner le champ d'un pas à chaque impulsion, et le rotor suit. Le nombre d'impulsions envoyées donne donc la position.<br>
+  <span class="b">1</span>Si le couple résistant dépasse le couple disponible, le moteur <strong>perd des pas</strong> sans que la commande le sache : la pièce imprimée est décalée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Résolution angulaire <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'angle d'un pas entier, puis celui d'un micro-pas, et le nombre de micro-pas par tour.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Un tour divisé en 200 pas : <span class="fx">θ<sub>pas</sub> = 360° / n<sub>pas</sub> = 360 / 200 = 1,8°</span>.<br>
+  <span class="b">1,5</span><span class="fx">θ<sub>µ</sub> = θ<sub>pas</sub> / 16 = 1,8 / 16 = 0,1125°</span> ; <span class="fx">n<sub>µ</sub> = 200 × 16 = 3 200</span> micro-pas par tour.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Résolution des axes X et Y <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le déplacement de la courroie par tour de poulie, puis la résolution de l'axe X (déplacement par micro-pas).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Par tour, la poulie entraîne autant de dents de courroie qu'elle en a : <span class="fx">L<sub>tour</sub> = Z · p = 20 × 2 = 40 mm</span> par tour.<br>
+  <span class="b">1,5</span><span class="fx">r<sub>X</sub> = L<sub>tour</sub> / n<sub>µ</sub> = 40 / 3 200 = 0,0125 mm</span> par micro-pas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Résolution de l'axe Z <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la résolution de l'axe Z. Combien de micro-pas faut-il pour une couche de 0,2 mm ? Est-ce un nombre entier ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Pas de la vis 8 mm par tour : <span class="fx">r<sub>Z</sub> = p<sub>vis</sub> / n<sub>µ</sub> = 8 / 3 200 = 0,0025 mm</span> par micro-pas.<br>
+  <span class="b">1</span><span class="fx">n = e / r<sub>Z</sub> = 0,2 / 0,0025 = 80</span> micro-pas : entier, la hauteur de couche est exacte.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Fréquence des impulsions <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>L'axe X se déplace à 150 mm/s. Calculer la fréquence de rotation du moteur (tr/min) et la fréquence des impulsions envoyées par le driver.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span><span class="fx">N = v / L<sub>tour</sub> = 150 / 40 = 3,75 tr/s</span>, soit <span class="fx">3,75 × 60 = 225 tr/min</span>.<br>
+  <span class="b">1,25</span><span class="fx">f = N · n<sub>µ</sub> = 3,75 × 3 200 = 12 000 impulsions/s = 12 kHz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Couple nécessaire <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'effort nécessaire pour accélérer le chariot (PFD), puis le couple sur l'arbre du moteur (rayon primitif de la poulie : 40 / 2π mm). On néglige l'inertie du rotor.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span>PFD sur le chariot : <span class="fx">F − F<sub>f</sub> = m · a</span>, donc <span class="fx">F = m · a + F<sub>f</sub> = 0,8 × 3 + 4 = 6,4 N</span> (a = 3 000 mm/s² = 3 m/s²).<br>
+  <span class="b">1,25</span><span class="fx">r = L<sub>tour</sub> / (2π) = 40 / (2π) ≈ 6,37 mm</span> ; <span class="fx">C = F · r = 6,4 × 0,006 37 ≈ 0,041 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Marge de couple <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Le couple disponible baisse quand la vitesse augmente. Le moteur convient-il à 225 tr/min ? (On admet qu'il dispose d'au moins 0,25 N·m jusqu'à 600 tr/min.) Calculer le coefficient de sécurité. Pourquoi prend-on une grande marge pour un moteur pas à pas ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Coefficient de sécurité : <span class="fx">s = C<sub>dispo</sub> / C = 0,25 / 0,041 ≈ 6</span> : le moteur convient largement.<br>
+  <span class="b">1</span>Il n'y a pas de capteur : une perte de pas ne serait pas détectée et la pièce serait ratée. On garde une grande marge pour les frottements imprévus, l'inertie du rotor et les vibrations (résonances).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Avantages et limites <span class="niv">· comparer</span><span class="pts">2,5 pts</span></h3>
+  <p>Comparer le moteur pas à pas à un moteur à courant continu avec codeur (servomoteur) pour cette application : donner un avantage et un inconvénient du pas à pas.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Avantage : positionnement précis et simple en boucle ouverte (pas de capteur ni de réglage d'asservissement), couple de maintien à l'arrêt, faible coût. Inconvénient : risque de perte de pas non détectée, couple qui chute à haute vitesse, consommation même à l'arrêt, bruit et vibrations.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Expliquer le principe d'un moteur pas à pas</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une résolution angulaire</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer la résolution d'un axe linéaire</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter un système vis-écrou</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Relier fréquence de commande et vitesse</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Appliquer le PFD pour dimensionner un couple</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Vérifier un choix de moteur</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Comparer deux technologies de motorisation</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

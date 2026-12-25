@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Collier GPS pour troupeau en estive</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Traitement et transmission de l'information · Modulation et démodulation · Programmation embarquée</div>
+  <h1>Collier GPS pour troupeau en estive</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>En été, les vaches montent en altitude sans surveillance permanente. Chaque animal porte un <strong>collier</strong> qui relève sa position GPS, mesure son activité avec un <strong>accéléromètre</strong> et envoie ses données par radio à une station. L'éleveur est prévenu si une vache sort de la zone ou ne bouge plus.</p>
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-label="Collier : accéléromètre et filtre, GPS en UART, batterie et pont diviseur vers le microcontrôleur, puis émetteur 868 MHz">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="10" y="10" width="120" height="36" rx="6"/><rect x="176" y="10" width="90" height="36" rx="6"/><rect x="10" y="66" width="120" height="36" rx="6"/><rect x="10" y="122" width="120" height="36" rx="6"/><rect x="176" y="122" width="90" height="36" rx="6"/><rect x="330" y="50" width="130" height="68" rx="6"/><rect x="510" y="62" width="110" height="44" rx="6"/></g>
+      <g font-size="12.5" text-anchor="middle"><text x="70" y="33">Accéléromètre</text><text x="221" y="33">Filtre RC</text><text x="70" y="89">GPS</text><text x="70" y="145">Batterie Li-ion</text><text x="221" y="145">Pont diviseur</text><text x="395" y="80">Microcontrôleur</text><text x="395" y="98" font-size="11">CAN 12 bits – 3,3 V</text><text x="565" y="89">Émetteur FSK</text></g>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="130" y1="28" x2="174" y2="28" marker-end="url(#f)"/><path d="M266,28 H300 V66 H328" marker-end="url(#f)"/><line x1="130" y1="84" x2="328" y2="84" marker-end="url(#f)"/><line x1="130" y1="140" x2="174" y2="140" marker-end="url(#f)"/><path d="M266,140 H300 V104 H328" marker-end="url(#f)"/><line x1="460" y1="84" x2="508" y2="84" marker-end="url(#f)"/></g><text x="225" y="78" font-size="11" fill="#5b6275">UART 9 600 bauds</text>
+    </svg>
+    <figcaption>Figure 1 – Architecture du collier.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Accéléromètre</td><td>sortie 1,65 V à 0 g ; sensibilité 0,300 V/g ; mouvements utiles jusqu'à 20 Hz</td></tr>
+    <tr><td>Filtre RC</td><td>R = 33 kΩ ; C = 100 nF ; échantillonnage à 200 Hz</td></tr>
+    <tr><td>Pont diviseur</td><td>R<sub>1</sub> = 100 kΩ (côté batterie) ; R<sub>2</sub> = 200 kΩ (côté masse) ; batterie 4,2 V au maximum</td></tr>
+    <tr><td>Radio</td><td>porteuse 868 MHz ; débit 4 800 bit/s ; excursion Δf = 5 kHz ; canal autorisé de 25 kHz ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+    <tr><td>Message</td><td>40 octets toutes les 15 min</td></tr>
+    <tr><td>Consommation</td><td>GPS actif 30 s : 25 mA ; émission 40 mA ; veille 0,020 mA</td></tr>
+    <tr><td>Batterie</td><td>3 000 mA·h, 80 % utilisables ; autonomie exigée 180 jours</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Acquisition et traitement</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Mesure de l'accélération <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la tension délivrée pour une accélération de 1 g, puis le nombre N fourni par le CAN (quantum V<sub>réf</sub> / 2<sup>n</sup>).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le capteur a un <strong>décalage</strong> de 1,65 V, qui permet de mesurer des accélérations négatives. On ajoute donc décalage + sensibilité × accélération, puis on divise par le quantum.</div>
+  <p><span class="b">0,75</span><span class="fx">U = 1,65 + 0,300 × 1 = 1,95 V</span>.<br>
+  <span class="b">0,75</span><span class="fx">N = 1,95 × 4 096 / 3,3 ≈ 2 420,4</span>, donc N = 2 420.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Filtre anti-repliement <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la fréquence de coupure du filtre RC. Vérifier qu'elle convient au signal utile et à la fréquence d'échantillonnage.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La coupure doit être placée <strong>entre</strong> la plus haute fréquence utile (20 Hz) et la moitié de la fréquence d'échantillonnage (100 Hz). Ainsi, on garde le signal et on supprime ce qui se replierait.</div>
+  <p><span class="b">1</span><span class="fx">f<sub>c</sub> = 1 / (2π · R · C) = 1 / (2 × π × 33 000 × 100 × 10<sup>−9</sup>) ≈ 48,2 Hz</span>.<br>
+  <span class="b">0,5</span>48,2 Hz > 20 Hz : le signal utile passe.<br>
+  <span class="b">0,5</span>48,2 Hz &lt; 100 Hz = f<sub>e</sub> / 2 : la condition de Shannon est respectée pour ce que laisse passer le filtre.</p>
+  <div class="cons"><strong>Conseil.</strong> Un RC du premier ordre atténue doucement : à 100 Hz, il reste encore 43 % du signal. C'est pourquoi on prend une fréquence d'échantillonnage large (200 Hz) alors que 40 Hz suffiraient en théorie.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Surveillance de la batterie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la tension maximale à l'entrée du CAN. Pourquoi ce pont est-il nécessaire ? Pourquoi utilise-t-on des résistances aussi élevées ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">U<sub>s</sub> = V · R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</span>, R<sub>2</sub> étant la résistance aux bornes de laquelle on mesure.</div>
+  <p><span class="b">0,75</span><span class="fx">U<sub>s</sub> = 4,2 × 200 / (100 + 200) = 2,8 V</span>.<br>
+  <span class="b">0,25</span>4,2 V dépasseraient les 3,3 V acceptés par le CAN.<br>
+  <span class="b">0,5</span>Le pont consomme en permanence <span class="fx">4,2 / 300 000 = 0,000014 A</span>, soit 14 µA. Avec des résistances 100 fois plus faibles, il viderait la batterie (1,4 mA).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Liaison avec le GPS <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le GPS envoie une phrase de 72 caractères. Chaque caractère est transmis avec 1 bit de start, 8 bits de données et 1 bit de stop. Calculer la durée de transmission et l'efficacité.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En UART, chaque octet occupe <strong>10 bits</strong> sur la ligne (start + 8 + stop). C'est l'oubli classique : on ne multiplie pas par 8 mais par 10.</div>
+  <p><span class="b">1</span><span class="fx">72 × 10 / 9 600 = 0,075 s</span>, soit 75 ms.<br>
+  <span class="b">0,5</span><span class="fx">8 / 10 = 0,80</span> : 80 % des bits sont utiles.</p></div>
+</section>
+
+<h2>Partie B – Transmission radio</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Pourquoi moduler ? <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la longueur d'une antenne quart d'onde à 868 MHz, puis celle qu'il faudrait pour émettre directement un signal de 2,4 kHz. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une antenne efficace a une longueur de l'ordre de <span class="fx">λ / 4</span>, avec <span class="fx">λ = c / f</span>. Plus la fréquence est basse, plus l'antenne est grande.</div>
+  <p><span class="b">0,5</span>À 868 MHz : <span class="fx">3,0 × 10<sup>8</sup> / (868 × 10<sup>6</sup> × 4) ≈ 0,0864 m</span>, soit 8,6 cm.<br>
+  <span class="b">0,5</span>À 2,4 kHz : <span class="fx">3,0 × 10<sup>8</sup> / (2 400 × 4) = 31 250 m</span>, soit 31 km !<br>
+  <span class="b">0,5</span>On transporte donc le message sur une porteuse de haute fréquence : c'est le rôle de la modulation, qui permet aussi de partager les canaux.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Modulation FSK et occupation du canal <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Expliquer comment la modulation FSK code les 0 et les 1. La fréquence maximale du signal numérique vaut la moitié du débit. Calculer la bande occupée. Le canal de 25 kHz suffit-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> FSK = <em>Frequency Shift Keying</em> : c'est une FM dont le signal modulant n'a que deux niveaux. La règle de Carson s'applique : <span class="fx">B = 2 · (Δf + f<sub>max</sub>)</span>.</div>
+  <p><span class="b">0,5</span>Un 0 est émis à 868 MHz − 5 kHz, un 1 à 868 MHz + 5 kHz : l'amplitude reste constante.<br>
+  <span class="b">0,5</span><span class="fx">f<sub>max</sub> = 4 800 / 2 = 2 400 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">B = 2 × (5 + 2,4) = 14,8 kHz</span>.<br>
+  <span class="b">0,5</span>14,8 kHz &lt; 25 kHz : le canal suffit, avec une marge pour la dérive des oscillateurs.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> AM ou FM ? <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>La vache bouge et se cache derrière des rochers : l'amplitude du signal reçu varie beaucoup. Pourquoi la FSK est-elle préférable à une modulation d'amplitude (ASK) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On cherche <strong>où est cachée l'information</strong> : dans l'amplitude ou dans la fréquence. Puis on regarde ce que la perturbation modifie.</div>
+  <p><span class="b">1</span>Les obstacles modifient l'amplitude du signal reçu, pas sa fréquence. En ASK, un affaiblissement peut être lu comme un 0. En FSK, l'information est dans la fréquence : elle reste lisible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Circuit d'accord <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le circuit d'entrée du récepteur comporte une bobine L = 22 nH. Calculer la capacité C qui l'accorde sur 868 MHz.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">f<sub>0</sub> = 1 / (2π · √(L · C))</span>. Pour isoler C, on élève <strong>au carré</strong> : <span class="fx">L · C = 1 / (2π · f<sub>0</sub>)²</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">C = 1 / ((2π · f<sub>0</sub>)² · L)</span>.<br>
+  <span class="b">0,75</span><span class="fx">C = 1 / ((2 × π × 868 × 10<sup>6</sup>)² × 22 × 10<sup>−9</sup>) ≈ 1,53 × 10<sup>−12</sup> F</span>, soit 1,53 pF.</p></div>
+</section>
+
+<h2>Partie C – Programme embarqué</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Octet d'état <span class="niv">· programmer</span><span class="pts">1,5 pts</span></h3>
+  <p>L'octet d'état du collier contient : bit 0, GPS valide ; bit 1, batterie faible ; bit 2, hors zone ; bit 5, animal immobile. On reçoit 0x25. Que signifie-t-il ? Écrire le test « l'animal est hors zone ».</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On écrit l'octet en binaire et on <strong>numérote à partir de 0 en partant de la droite</strong>. Pour tester un bit, on fait un ET avec un masque qui ne contient qu'un 1, à cette place.</div>
+  <p><span class="b">1</span>0x25 = 0010 0101 : bits 0, 2 et 5 à 1. GPS valide, animal hors zone et immobile ; batterie correcte.<br>
+  <span class="b">0,5</span><code>if etat &amp; (1 &lt;&lt; 2):</code> ou <code>if etat &amp; 0x04:</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Tampon circulaire <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Quand la radio ne passe pas, les positions sont gardées dans un tampon circulaire de 128 cases de 12 octets. a) Calculer la mémoire occupée et la durée couverte. b) Compléter la fonction pour que la plus ancienne position soit écrasée quand le tampon est plein.</p>
+<pre>N = 128
+tampon = [None] * N
+ecr = 0          # prochaine case à écrire
+nb = 0           # nombre de positions stockées
+
+def ajouter(pos):
+    global ecr, nb
+    tampon[ecr] = pos
+    ecr = .......................
+    if .......................:
+        nb = nb + 1</pre>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'opérateur modulo <code>%</code> fait <strong>revenir à 0</strong> après la dernière case : 127 + 1 = 128, et 128 % 128 = 0. Le nombre de positions, lui, plafonne à N.</div>
+  <p><span class="b">0,5</span><span class="fx">128 × 12 = 1 536 octets</span>.<br>
+  <span class="b">0,5</span><span class="fx">128 × 15 / 60 = 32 h</span> d'historique.</p>
+  <pre>    ecr = (ecr + 1) % N
+    if nb &lt; N:
+        nb = nb + 1</pre>
+  <p><span class="b">0,75</span>Indice suivant avec le modulo.<br>
+  <span class="b">0,75</span>Compteur limité à N : au-delà, l'écriture écrase la plus ancienne position.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Courant moyen et autonomie <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Un cycle dure 900 s : GPS 30 s, émission 67 ms, veille le reste du temps. Calculer le courant moyen, puis l'autonomie en jours. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Courant moyen = somme des <strong>charges</strong> (courant × durée) divisée par la durée du cycle. On garde des mA et des secondes partout. Puis autonomie = charge utilisable / courant moyen.</div>
+  <p><span class="b">1</span><span class="fx">I = (25 × 30 + 40 × 0,067 + 0,020 × 869,9) / 900 ≈ 0,856 mA</span>.<br>
+  <span class="b">0,5</span><span class="fx">3 000 × 0,80 / 0,856 ≈ 2 804 h</span>, soit <span class="fx">2 804 / 24 ≈ 117 jours</span>.<br>
+  <span class="b">0,5</span>117 jours &lt; 180 jours : l'exigence n'est pas respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Améliorer l'autonomie <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle est la part du GPS dans la consommation ? Le GPS peut démarrer en 10 s s'il garde en mémoire la position des satellites. Calculer la nouvelle autonomie. Proposer une autre amélioration logicielle.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On améliore d'abord <strong>le poste le plus lourd</strong> : c'est la seule façon d'avoir un gain important.</div>
+  <p><span class="b">0,5</span><span class="fx">25 × 30 = 750</span>, sur un total de <span class="fx">0,856 × 900 ≈ 770</span> : le GPS représente 97 %.<br>
+  <span class="b">0,5</span><span class="fx">I = (25 × 10 + 40 × 0,067 + 0,020 × 889,9) / 900 ≈ 0,301 mA</span>, donc <span class="fx">2 400 / 0,301 / 24 ≈ 332 jours</span> : exigence respectée.<br>
+  <span class="b">0,5</span>N'allumer le GPS que si l'accéléromètre a détecté un mouvement depuis la dernière position.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un capteur analogique et un CAN</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Dimensionner un filtre et vérifier Shannon</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer un pont diviseur</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une durée de transmission série</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Justifier l'emploi d'une modulation</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Appliquer la règle de Carson</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Comparer deux modulations</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Calculer un circuit LC</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Utiliser des masques binaires</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Programmer un tampon circulaire</td><td>2,5</td></tr>
+    <tr><td>Q11</td><td>Calculer l'autonomie d'un objet connecté</td><td>2</td></tr>
+    <tr><td>Q12</td><td>Optimiser une consommation</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

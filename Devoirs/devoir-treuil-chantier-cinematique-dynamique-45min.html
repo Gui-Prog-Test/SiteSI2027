@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Treuil de chantier : levage d'une charge et inertie du tambour</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique et dynamique</div>
+  <h1>Treuil de chantier : levage d'une charge et inertie du tambour</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Sur un chantier, un <strong>treuil électrique</strong> monte des matériaux jusqu'au dernier étage. La charge est suspendue à un câble qui s'enroule sur un <strong>tambour</strong>. Un moteur entraîne le tambour à travers un réducteur. Le mouvement de la charge suit un profil de vitesse en trapèze.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Masse de la charge</td><td>m = 200 kg</td></tr>
+    <tr><td>Hauteur de levage</td><td>H = 10 m</td></tr>
+    <tr><td>Vitesse de levage</td><td>V = 0,5 m/s</td></tr>
+    <tr><td>Accélération et décélération</td><td>a = 1 m/s² (en valeur absolue)</td></tr>
+    <tr><td>Tambour</td><td>rayon R = 0,10 m ; moment d'inertie J = 0,5 kg·m²</td></tr>
+    <tr><td>Réducteur</td><td>rapport 1/20 (le moteur tourne 20 fois plus vite que le tambour), rendement 1</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; câble inextensible de masse négligeable ; frottements négligés</td></tr>
+  </table>
+  <p>T est la tension du câble et C le couple exercé par le réducteur sur le tambour. Pour le tambour en rotation autour d'un axe fixe : <span class="fx">ΣC = J·θ̈</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Durée de la montée <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la durée et la distance de la phase d'accélération, puis la durée totale de la montée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération depuis l'arrêt : <span class="fx">t<sub>1</sub> = V / a = 0,5 / 1 = 0,5 s</span> ; <span class="fx">d<sub>1</sub> = ½ · a · t<sub>1</sub>² = ½ × 1 × 0,5² = 0,125 m</span> (de même pour la décélération).<br>
+  <span class="b">1</span><span class="fx">d<sub>2</sub> = H − 2 · d<sub>1</sub> = 10 − 0,25 = 9,75 m</span> ; <span class="fx">t<sub>2</sub> = d<sub>2</sub> / V = 9,75 / 0,5 = 19,5 s</span>.<br>
+  <span class="b">1</span><span class="fx">T = 2 · t<sub>1</sub> + t<sub>2</sub> = 0,5 + 19,5 + 0,5 = 20,5 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Rotation du tambour et du moteur <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la vitesse angulaire et l'accélération angulaire du tambour, puis la fréquence de rotation du moteur à la vitesse de levage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le câble s'enroule au rayon R : <span class="fx">ω = V / R = 0,5 / 0,10 = 5 rad/s</span>.<br>
+  <span class="b">1</span><span class="fx">θ̈ = a / R = 1 / 0,10 = 10 rad/s²</span>.<br>
+  <span class="b">1</span><span class="fx">ω<sub>moteur</sub> = 20 · ω = 20 × 5 = 100 rad/s</span> ; <span class="fx">N = ω<sub>moteur</sub> · 60 / (2π) = 100 × 60 / (2π) ≈ 955 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Tension du câble <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>On isole la charge. Écrire le PFD en projection sur la verticale pendant la phase d'accélération, et calculer T.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sur la verticale orientée vers le haut, la tension monte et le poids descend : <span class="fx">T − m · g = m · a</span>.<br>
+  <span class="b">1</span><span class="fx">T = m · (g + a) = 200 × (9,81 + 1) = 200 × 10,81 = 2 162 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couple sur le tambour <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>On isole le tambour. Le câble exerce sur lui un couple résistant T × R. Écrire le PFD en rotation pendant l'accélération et calculer le couple C.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sur l'axe du tambour, le couple C entraîne et le câble retient : <span class="fx">C − T · R = J · θ̈</span>.<br>
+  <span class="b">1,5</span><span class="fx">C = T · R + J · θ̈ = 2 162 × 0,10 + 0,5 × 10 = 216,2 + 5 = 221,2 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vitesse constante <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer T et C pendant la phase à vitesse constante. Le moment d'inertie du tambour a-t-il beaucoup d'influence sur ce treuil ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>a = 0 : <span class="fx">T = m · g = 200 × 9,81 = 1 962 N</span>.<br>
+  <span class="b">1</span>θ̈ = 0 : <span class="fx">C = T · R = 1 962 × 0,10 = 196,2 N·m</span> (le terme J·θ̈ est nul).<br>
+  <span class="b">0,5</span>L'inertie du tambour n'ajoute que <span class="fx">J · θ̈ = 5 N·m</span> pendant l'accélération, soit <span class="fx">5 / 221,2 ≈ 2 %</span> : elle a peu d'influence ici.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Côté moteur <span class="niv">· dimensionner</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le couple maximal que doit fournir le moteur, puis sa puissance maximale (juste avant la fin de l'accélération).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Rendement 1 : le couple est divisé par le rapport, <span class="fx">C<sub>moteur</sub> = C / 20 = 221,2 / 20 ≈ 11,1 N·m</span>.<br>
+  <span class="b">1,5</span>Puissance maximale à la vitesse maximale : <span class="fx">P = C · ω = 221,2 × 5 ≈ 1 106 W</span> (ou <span class="fx">C<sub>moteur</sub> · ω<sub>moteur</sub> = 11,1 × 100</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Descente de la charge <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Le treuil redescend la charge à 0,5 m/s constants. Calculer le couple sur le tambour et la puissance en jeu. Le moteur fournit-il de l'énergie ou en reçoit-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Vitesse constante : <span class="fx">C = m · g · R = 200 × 9,81 × 0,10 = 196,2 N·m</span>, toujours dans le sens de la montée, pour retenir la charge.<br>
+  <span class="b">1</span><span class="fx">P = C · ω = 196,2 × 5 ≈ 981 W</span>.<br>
+  <span class="b">1</span>Le couple s'oppose au mouvement : le moteur <strong>reçoit</strong> de l'énergie. Il fonctionne en frein ou en génératrice.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un profil de vitesse en trapèze</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Relier grandeurs de translation et de rotation</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD en translation</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Appliquer le PFD en rotation</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Exploiter le PFD dans différentes phases</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Dimensionner un moteur à partir d'un besoin</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Analyser un fonctionnement réversible</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute convention de signe cohérente est acceptée. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

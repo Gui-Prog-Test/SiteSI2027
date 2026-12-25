@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Machine à café expresso</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modélisation multiphysique · Programmation embarquée · Écarts de performances</div>
+  <h1>Machine à café expresso</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>machine à expresso</strong> chauffe l'eau d'une petite chaudière à 92 °C, puis une pompe la pousse à travers le café moulu sous 9 bar. Un microcontrôleur règle la température et arrête la pompe quand la tasse contient 30 mL.</p>
+  <figure>
+    <svg viewBox="0 0 640 200" role="img" aria-label="Circuit d'eau : réservoir, pompe, débitmètre, chaudière, café, tasse">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f6fdf"/></marker></defs>
+      <rect x="14" y="50" width="76" height="60" fill="#d6ecf7" stroke="#2f6fdf" stroke-width="2"/><circle cx="150" cy="80" r="24" fill="#fff" stroke="#1c2033" stroke-width="2"/><path d="M138,64 L172,80 L138,96z" fill="#dbe6fb" stroke="#1c2033"/><rect x="214" y="58" width="90" height="44" rx="5" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="346" y="42" width="110" height="76" rx="10" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><path d="M362,100 h12 v-10 h12 v10 h12 v-10 h12 v10 h12 v-10 h12 v10" fill="none" stroke="#c2410c" stroke-width="3"/><rect x="510" y="62" width="70" height="36" fill="#8a5a3a"/><path d="M520,140 h50 l-6,40 h-38z" fill="#fff" stroke="#1c2033" stroke-width="2"/>
+      <g stroke="#2f6fdf" stroke-width="3"><line x1="90" y1="80" x2="125" y2="80" marker-end="url(#f)"/><line x1="174" y1="80" x2="213" y2="80" marker-end="url(#f)"/><line x1="304" y1="80" x2="345" y2="80" marker-end="url(#f)"/><line x1="456" y1="80" x2="509" y2="80" marker-end="url(#f)"/><line x1="545" y1="98" x2="545" y2="138" marker-end="url(#f)"/></g>
+      <g font-size="13" text-anchor="middle"><text x="52" y="85">réservoir</text><text x="150" y="124">pompe</text><text x="259" y="85">débitmètre</text><text x="401" y="64">chaudière</text><text x="401" y="81" font-size="12">92 °C</text><text x="545" y="85" fill="#fff">café</text><text x="604" y="166">30 mL</text></g>
+    </svg>
+    <figcaption>Figure 1 – Circuit de l'eau.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Chaudière</td><td>0,30 kg d'eau (4 180 J/(kg·K)) et 0,80 kg de laiton (390 J/(kg·K)) ; puissance 1 200 W ; résistance thermique vers l'air 2,0 K/W ; air à 20 °C</td></tr>
+    <tr><td>Extraction</td><td>30 mL en 25 s sous 9 bar (1 bar = 10<sup>5</sup> Pa)</td></tr>
+    <tr><td>Débitmètre</td><td>2 000 impulsions par litre</td></tr>
+    <tr><td>Régulation</td><td>tout ou rien : marche sous 91 °C, arrêt au-dessus de 93 °C</td></tr>
+    <tr><td>Exigence</td><td>eau à 92 ± 2 °C</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Modèle multiphysique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Durée de chauffe <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la capacité thermique totale de la chaudière, l'énergie pour passer de 20 à 92 °C, puis la durée de chauffe sans tenir compte des pertes. Calculer les pertes à 92 °C : avait-on le droit de les négliger ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'eau et le métal chauffent <strong>ensemble</strong> : leurs capacités m·c s'additionnent. Puis <span class="fx">E = C·ΔT</span> et <span class="fx">t = E / P</span>. Pour justifier une simplification, on compare toujours ce qu'on néglige à ce qu'on garde.</div>
+  <p><span class="b">0,75</span><span class="fx">C = 0,30 × 4 180 + 0,80 × 390 = 1 566 J/K</span>.<br>
+  <span class="b">0,75</span><span class="fx">E = 1 566 × (92 − 20) ≈ 112 800 J</span>.<br>
+  <span class="b">0,5</span><span class="fx">t = 112 800 / 1 200 = 94 s</span>.<br>
+  <span class="b">0,5</span>Pertes à chaud : <span class="fx">(92 − 20) / 2,0 = 36 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">36 / 1 200 = 0,03</span> : 3 % au maximum, et moins au début : négligeable.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Équation et composants <span class="niv">· modéliser</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire l'équation complète de la température, avec les pertes. Calculer la constante de temps. Citer les composants Simscape nécessaires. Que se passerait-il si le thermostat restait bloqué en marche ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> C·dT/dt = puissance reçue − pertes. La température finale s'obtient avec dT/dt = 0.</div>
+  <p><span class="b">0,75</span>C·dT/dt = P − (T − 20) / R<sub>th</sub>.<br>
+  <span class="b">0,5</span><span class="fx">τ = 2,0 × 1 566 = 3 132 s</span>, soit 52 min.<br>
+  <span class="b">0,75</span>Source de flux de chaleur commandée, masse thermique, résistance thermique, source de température (air), capteur de température, référence.<br>
+  <span class="b">0,5</span>Le modèle donnerait <span class="fx">20 + 2,0 × 1 200 = 2 420 °C</span> : absurde, l'eau bout avant. La pression monterait, d'où la soupape et le fusible thermique.</p>
+  <div class="cons"><strong>Conseil.</strong> Un modèle n'est valable que dans un domaine. Ici, il ne contient pas l'ébullition : il ne faut pas l'utiliser au-dessus de 100 °C.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Passage de l'eau dans le café <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le débit en m³/s, la puissance hydraulique, puis la résistance hydraulique du café : R<sub>h</sub> = p / Q. Quelles sont les variables « across » et « through » en hydraulique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Même idée qu'en électricité : la pression joue le rôle de la tension, le débit celui du courant. Donc <span class="fx">P = p·Q</span> et <span class="fx">R<sub>h</sub> = p / Q</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">Q = 30 × 10<sup>−6</sup> / 25 = 1,2 × 10<sup>−6</sup> m³/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">P = 9 × 10<sup>5</sup> × 1,2 × 10<sup>−6</sup> = 1,08 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">R<sub>h</sub> = 9 × 10<sup>5</sup> / (1,2 × 10<sup>−6</sup>) = 7,5 × 10<sup>11</sup> Pa·s/m³</span>.<br>
+  <span class="b">0,5</span>Across : pression ; through : débit volumique.</p></div>
+</section>
+
+<h2>Partie B – Programme</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Thermostat à hystérésis <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire la fonction <code>thermostat(T, etat)</code> qui renvoie le nouvel état du chauffage (<code>True</code> ou <code>False</code>). Expliquer l'intérêt de deux seuils.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Trois zones : sous 91 on allume, au-dessus de 93 on éteint, et <strong>entre les deux on ne change rien</strong>. C'est pourquoi la fonction a besoin de connaître l'état actuel.</div>
+  <pre>def thermostat(T, etat):
+    if T &lt; 91:
+        return True
+    if T > 93:
+        return False
+    return etat</pre>
+  <p><span class="b">1</span>Deux seuils avec la bonne action. <span class="b">0,5</span>État conservé entre les seuils.<br>
+  <span class="b">1</span>Avec un seul seuil, le relais s'ouvrirait et se fermerait sans arrêt autour de 92 °C et s'userait très vite.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Dose de café <span class="niv">· programmer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le nombre d'impulsions pour 30 mL et la précision obtenue. Compléter le programme. Pourquoi compter dans une interruption ?</p>
+<pre>compte = 0
+
+def impulsion():          # appelée à chaque impulsion
+    global compte
+    ....................
+
+def servir(volume_ml):
+    global compte
+    compte = ....................
+    pompe(True)
+    while ....................:
+        thermostat_suivi()
+    pompe(False)</pre>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 2 000 impulsions par litre = 2 par millilitre. On <strong>remet le compteur à zéro</strong> avant de lancer la pompe, puis on attend tant que le compte n'est pas atteint.</div>
+  <p><span class="b">0,5</span><span class="fx">30 × 2 000 / 1 000 = 60 impulsions</span>.<br>
+  <span class="b">0,5</span>Une impulsion : <span class="fx">1 000 / 2 000 = 0,5 mL</span>.</p>
+  <pre>    compte = compte + 1
+
+    compte = 0
+
+    while compte &lt; volume_ml * 2:</pre>
+  <p><span class="b">1,25</span>Les trois lignes justes.<br>
+  <span class="b">0,75</span>Le programme fait autre chose pendant ce temps (régler la température). L'interruption garantit qu'aucune impulsion n'est oubliée.</p>
+  <div class="cons"><strong>Conseil.</strong> Ajoutez une durée maximale à la boucle : si le débitmètre tombe en panne, la pompe ne s'arrêterait jamais.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Préinfusion sans blocage <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Pour mouiller le café, la pompe tourne 2 s, s'arrête 4 s, puis repart. Un élève écrit <code>attendre(4)</code>. Quel est le défaut ? Proposer une solution avec une horloge <code>temps()</code> en secondes.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On note l'heure de début, et à chaque tour de boucle on <strong>compare</strong> le temps écoulé aux durées voulues. Le programme ne s'arrête jamais.</div>
+  <p><span class="b">0,75</span>Pendant l'attente, plus rien ne fonctionne : ni le thermostat, ni le bouton d'arrêt.</p>
+  <pre>debut = temps()
+while temps() - debut &lt; 6:
+    pompe(temps() - debut &lt; 2)
+    thermostat_suivi()
+pompe(True)</pre>
+  <p><span class="b">1,25</span>Heure de départ, comparaison et suivi du thermostat dans la boucle.</p></div>
+</section>
+
+<h2>Partie C – Essais</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Température réelle de l'eau <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Dix mesures à la sortie du café donnent une moyenne de 90,6 °C et un écart-type s = 0,80 °C. Le thermomètre est garanti à ± 0,5 °C. Calculer les incertitudes de types A et B, l'incertitude composée, puis l'intervalle avec U = 2u. La machine respecte-t-elle 92 ± 2 °C ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">u<sub>A</sub> = s/√n</span>, <span class="fx">u<sub>B</sub> = a/√3</span>, <span class="fx">u = √(u<sub>A</sub>² + u<sub>B</sub>²)</span>. L'exigence n'est garantie que si <strong>tout l'intervalle</strong> de mesure est à l'intérieur de [90 ; 94].</div>
+  <p><span class="b">0,5</span><span class="fx">u<sub>A</sub> = 0,80 / √10 ≈ 0,253 °C</span>.<br>
+  <span class="b">0,5</span><span class="fx">u<sub>B</sub> = 0,5 / √3 ≈ 0,289 °C</span>.<br>
+  <span class="b">0,5</span><span class="fx">u = √(0,253² + 0,289²) ≈ 0,384 °C</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 2 × 0,384 ≈ 0,77 °C</span> : entre 89,8 et 91,4 °C.<br>
+  <span class="b">1</span>La moyenne convient, mais l'intervalle dépasse un peu sous 90 °C : la conformité n'est pas garantie. L'eau refroidit entre la chaudière et le café : on relève les seuils de 1 °C environ.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Durée de chauffe mesurée <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>On mesure 108 s pour chauffer de 20 à 92 °C, au lieu de 94 s. Calculer l'écart relatif du modèle, puis la capacité thermique réelle. Quelle masse de laiton a été oubliée ? Est-ce réaliste ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On utilise la formule <strong>à l'envers</strong> : la mesure du temps donne C = P·t / ΔT. L'écart avec la valeur calculée correspond au métal oublié.</div>
+  <p><span class="b">0,5</span><span class="fx">(94 − 108) / 108 ≈ −0,130</span>, soit −13 %.<br>
+  <span class="b">0,5</span><span class="fx">C = 1 200 × 108 / 72 = 1 800 J/K</span>.<br>
+  <span class="b">0,5</span><span class="fx">(1 800 − 1 566) / 390 = 0,60 kg</span>.<br>
+  <span class="b">0,5</span>Oui : le porte-filtre et le groupe en laiton chauffent aussi. Les pertes expliquent une petite partie de l'écart.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une énergie thermique</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Établir un modèle thermique</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Utiliser l'analogie hydraulique</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Programmer une régulation tout ou rien</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Programmer un comptage par interruption</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Remplacer une attente bloquante</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Vérifier une exigence avec son incertitude</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Recaler un paramètre</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

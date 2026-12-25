@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Petite centrale hydroélectrique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes · Traitement et transmission de l'information · Écarts de performances</div>
+  <h1>Petite centrale hydroélectrique</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un ancien moulin est transformé en <strong>petite centrale hydroélectrique</strong>. L'eau de la rivière fait tourner une turbine. Des capteurs surveillent le niveau de l'eau et la puissance produite, car des feuilles et des branches peuvent boucher la grille d'entrée.</p>
+  <figure>
+    <svg viewBox="0 0 640 220" role="img" aria-label="Chute d'eau, grille, turbine, multiplicateur, génératrice et automate">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <path d="M10,78 H190 V170 H250 V214 H10z" fill="#d6ecf7"/><path d="M250,176 H400 V214 H250z" fill="#d6ecf7"/><line x1="10" y1="78" x2="190" y2="78" stroke="#2f6fdf" stroke-width="2"/><line x1="250" y1="176" x2="400" y2="176" stroke="#2f6fdf" stroke-width="2"/><rect x="190" y="44" width="16" height="126" fill="#5b6275"/><g stroke="#c2410c" stroke-width="3"><line x1="150" y1="50" x2="150" y2="212"/><line x1="158" y1="50" x2="158" y2="212"/></g>
+      <circle cx="250" cy="190" r="20" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="3"/><path d="M250,172 V208 M232,190 H268" stroke="#1d7a3a" stroke-width="3"/><line x1="250" y1="170" x2="250" y2="60" stroke="#1c2033" stroke-width="3"/><g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="222" y="18" width="110" height="42" rx="5"/><rect x="366" y="18" width="96" height="42" rx="5"/><rect x="500" y="18" width="110" height="42" rx="5"/></g><rect x="440" y="110" width="110" height="42" rx="5" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/>
+      <g stroke="#1c2033" stroke-width="1.8"><line x1="332" y1="39" x2="365" y2="39" marker-end="url(#f)"/><line x1="462" y1="39" x2="499" y2="39" marker-end="url(#f)"/><line x1="414" y1="60" x2="470" y2="108" stroke-dasharray="5 4" marker-end="url(#f)"/></g><g stroke="#5b6275"><line x1="350" y1="78" x2="350" y2="176"/><line x1="210" y1="78" x2="356" y2="78" stroke-dasharray="4 3"/></g>
+      <g font-size="13"><text x="277" y="44" text-anchor="middle">Multiplicateur</text><text x="414" y="44" text-anchor="middle">Génératrice</text><text x="555" y="44" text-anchor="middle">Réseau</text><text x="495" y="136" text-anchor="middle">Automate</text><text x="358" y="134" fill="#5b6275">H</text><text x="140" y="40" text-anchor="middle" fill="#c2410c">grille</text><text x="280" y="204" fill="#1d7a3a">turbine</text><text x="70" y="120" text-anchor="middle" fill="#2f6fdf">eau</text></g>
+    </svg>
+    <figcaption>Figure 1 – Centrale vue en coupe.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Eau</td><td>chute H = 4,5 m ; débit nominal 1,8 m³/s ; ρ = 1 000 kg/m³ ; g = 9,81 m/s²</td></tr>
+    <tr><td>Rendements</td><td>turbine 0,85 au débit nominal et 0,75 à 1,0 m³/s ; multiplicateur 0,96 ; génératrice 0,93</td></tr>
+    <tr><td>Production</td><td>équivalent à 5 200 h par an à pleine puissance ; un foyer consomme 4 500 kWh par an</td></tr>
+    <tr><td>Capteur de niveau</td><td>0 à 3,0 m → 4 à 20 mA ; résistance 250 Ω ; CAN 10 bits, V<sub>ref</sub> = 5,0 V</td></tr>
+    <tr><td>Bus Modbus RS-485</td><td>9 600 bit/s ; 11 bits par octet ; question de 8 octets et réponse de 7 octets ; 5 ms d'attente par échange ; 10 capteurs</td></tr>
+    <tr><td>Mesures</td><td>wattmètre ± 1 % ; débit connu à ± 4 %</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Énergie de la rivière</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Puissance électrique <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance de l'eau, le rendement global, puis la puissance électrique produite au débit nominal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">P = ρ·g·Q·H</span>. Les machines sont <strong>en série</strong> : leurs rendements se multiplient. L'énergie va de l'eau vers le réseau, donc on multiplie par le rendement global.</div>
+  <p><span class="b">1</span><span class="fx">P = 1 000 × 9,81 × 1,8 × 4,5 ≈ 79 460 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">η = 0,85 × 0,96 × 0,93 ≈ 0,759</span>.<br>
+  <span class="b">0,75</span><span class="fx">79,46 × 0,759 ≈ 60,3 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Production annuelle <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'énergie produite en un an et le nombre de foyers alimentés. Quelle différence avec un panneau solaire de même puissance ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">E = P·t</span>. Une année compte 8 760 h : le rapport 5 200 / 8 760 s'appelle le <strong>facteur de charge</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">60,3 × 5 200 = 313 560 kWh</span>, soit 314 MWh.<br>
+  <span class="b">0,5</span><span class="fx">313 560 / 4 500 ≈ 69,7</span> : environ 70 foyers.<br>
+  <span class="b">0,75</span><span class="fx">5 200 / 8 760 ≈ 0,594</span>, contre 12 à 15 % pour le solaire en France : la rivière coule aussi la nuit et l'hiver.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Été sec <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>En été, il n'y a plus que 1,0 m³/s pour la turbine. Calculer la puissance produite. Pourquoi baisse-t-elle plus vite que le débit ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On refait le calcul avec le nouveau débit <strong>et le nouveau rendement</strong> de la turbine, qui n'est pas constant.</div>
+  <p><span class="b">1</span><span class="fx">1 000 × 9,81 × 1,0 × 4,5 × 0,75 × 0,96 × 0,93 ≈ 29 560 W</span>, soit 29,6 kW.<br>
+  <span class="b">1</span>Débit : <span class="fx">1,0 / 1,8 ≈ 0,556</span> ; puissance : <span class="fx">29,6 / 60,3 ≈ 0,491</span>. La turbine est conçue pour 1,8 m³/s : à faible débit, l'eau n'arrive plus bien sur les pales.</p></div>
+</section>
+
+<h2>Partie B – Surveillance</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Niveau de l'eau <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>L'eau est à 1,95 m. Calculer le courant, la tension et le nombre du CAN. Calculer la résolution en mm. Écrire la formule qui redonne le niveau h à partir de N.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Boucle 4-20 mA : I = 4 + 16·h/3,0. Puis U = R·I. Pour la formule inverse, on refait le chemin <strong>dans l'autre sens</strong> : N → U → on retire 1 V → h.</div>
+  <p><span class="b">0,5</span><span class="fx">I = 4 + 16 × 1,95 / 3,0 = 14,4 mA</span>.<br>
+  <span class="b">0,75</span><span class="fx">U = 250 × 0,0144 = 3,60 V</span> ; <span class="fx">N = 3,60 / 5,0 × 2<sup>10</sup> ≈ 737</span>.<br>
+  <span class="b">0,75</span>De 1 à 5 V, il y a <span class="fx">4,0 / 5,0 × 2<sup>10</sup> ≈ 819</span> pas ; <span class="fx">3 000 / 819 ≈ 3,66 mm</span>.<br>
+  <span class="b">1</span>h = (5,0·N/1 024 − 1,0) × 3,0 / 4,0. Contrôle : <span class="fx">(5,0 × 737 / 1 024 − 1,0) × 3,0 / 4,0 ≈ 1,95 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Bus Modbus <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la durée d'un échange avec un capteur, puis le temps pour interroger les 10 capteurs. L'automate veut toutes les mesures chaque seconde : est-ce possible ? Que se passe-t-il si deux capteurs parlent en même temps, et comment Modbus l'évite-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compte les octets (question + réponse), puis les bits (× 11), puis la durée. On n'oublie pas le <strong>temps d'attente</strong> du capteur.</div>
+  <p><span class="b">0,75</span><span class="fx">(8 + 7) × 11 = 165 bits</span> ; <span class="fx">165 / 9 600 ≈ 0,0172 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">(17,2 + 5) × 10 = 222 ms</span>.<br>
+  <span class="b">0,5</span>Oui : 222 ms &lt; 1 s, il reste de la place pour d'autres capteurs.<br>
+  <span class="b">1</span>Les signaux se mélangeraient sur les mêmes fils : tout serait illisible. En Modbus, un seul <strong>maître</strong> pose les questions ; un capteur ne répond que si son adresse est appelée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Vagues à la surface <span class="niv">· choisir</span><span class="pts">2 pts</span></h3>
+  <p>Des petites vagues font varier la mesure à 1,0 Hz. On utilise un filtre passe-bas de coupure 0,10 Hz. Calculer son gain à 1,0 Hz. Une vague de 40 mm donne quelle variation après le filtre ? Pourquoi ce filtre ne masque-t-il pas une crue ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">Gain = 1 / √(1 + (f/f<sub>c</sub>)²)</span>. Loin au-dessus de la coupure, on peut retenir <strong>gain ≈ f<sub>c</sub>/f</strong> : ici 1/10.</div>
+  <p><span class="b">0,75</span><span class="fx">1 / √(1 + (1,0 / 0,10)²) ≈ 0,0995</span>.<br>
+  <span class="b">0,5</span><span class="fx">40 × 0,0995 ≈ 3,98 mm</span> : à peu près la résolution du capteur.<br>
+  <span class="b">0,75</span>Une crue dure des heures : sa fréquence est très inférieure à 0,10 Hz, elle passe sans atténuation.</p></div>
+</section>
+
+<h2>Partie C – Performances réelles</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Essai de réception <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Au débit nominal, on mesure 57,5 kW au lieu de 60,3 kW. Calculer l'écart relatif du modèle. Calculer l'incertitude-type du wattmètre, celle du modèle due au débit, l'incertitude composée, puis z. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La puissance est proportionnelle au débit : ± 4 % sur Q donne ± 4 % sur la puissance <strong>calculée</strong>. Chaque tolérance est divisée par √3, puis on additionne les carrés.</div>
+  <p><span class="b">0,5</span><span class="fx">(60,3 − 57,5) / 57,5 ≈ 0,0487</span>, soit +4,9 %.<br>
+  <span class="b">0,5</span>Wattmètre : <span class="fx">57,5 × 0,01 / √3 ≈ 0,332 kW</span>.<br>
+  <span class="b">0,5</span>Modèle : <span class="fx">60,3 × 0,04 / √3 ≈ 1,39 kW</span>.<br>
+  <span class="b">0,5</span><span class="fx">√(0,332² + 1,39²) ≈ 1,43 kW</span>.<br>
+  <span class="b">1</span><span class="fx">z = 2,8 / 1,43 ≈ 1,96</span>, juste sous 2 : l'écart est compatible avec les incertitudes, mais à la limite. Il faut mesurer le débit plus précisément avant de conclure pour de bon.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Un mois plus tard <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Un mois plus tard, avec le même débit, on ne mesure plus que 52,0 kW. Calculer la baisse relative. Est-elle significative, sachant que chaque mesure a une incertitude-type de 0,33 kW ? On pense que la grille est bouchée : calculer la hauteur de chute perdue. Comment l'automate peut-il le vérifier ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compare deux mesures faites avec le <strong>même appareil et le même débit</strong> : l'incertitude sur le débit n'intervient plus. Incertitude de la différence : <span class="fx">√(u² + u²)</span>. La puissance est proportionnelle à H.</div>
+  <p><span class="b">0,5</span><span class="fx">(52,0 − 57,5) / 57,5 ≈ −0,0957</span>, soit −9,6 %.<br>
+  <span class="b">0,75</span><span class="fx">√(0,33² + 0,33²) ≈ 0,467 kW</span> ; <span class="fx">z = 5,5 / 0,467 ≈ 11,8</span> : baisse réelle.<br>
+  <span class="b">0,5</span><span class="fx">4,5 × 0,0957 ≈ 0,43 m</span>.<br>
+  <span class="b">0,75</span>Avec un capteur de niveau de chaque côté de la grille : au-delà de 20 cm d'écart par exemple, l'automate lance le nettoyage.</p>
+  <div class="cons"><strong>Conseil.</strong> Un écart suivi dans le temps est très utile pour la maintenance : il montre la panne avant l'arrêt de la machine.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance hydraulique et un rendement global</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une énergie annuelle</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Étudier un fonctionnement à débit réduit</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Exploiter une boucle 4-20 mA et un CAN</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer un temps de cycle sur un bus</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Filtrer une perturbation</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Composer des incertitudes et valider un modèle</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Détecter une dérive de performance</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

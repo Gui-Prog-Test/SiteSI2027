@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Bras de robot d'assistance : asservissement de vitesse d'une articulation</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Asservissements</div>
+  <h1>Bras de robot d'assistance : asservissement de vitesse d'une articulation</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>robot d'assistance</strong> aide des personnes handicapées à manger : son bras amène une cuillère à la bouche de l'utilisateur. Chaque articulation est entraînée par un moteur à courant continu et un réducteur ; la vitesse est mesurée par un <strong>codeur</strong> et asservie par un microcontrôleur. Le mouvement doit être doux et ne pas être perturbé par la charge (cuillère plus ou moins pleine).</p>
+  <h3>Schéma-bloc de l'asservissement de vitesse de l'articulation du coude</h3>
+  <p>Consigne de vitesse ω<sub>c</sub> (rad/s) → adaptateur de gain A → comparateur → écart ε → correcteur C → hacheur + moteur + réducteur (en régime établi : <span class="fx">ω = K<sub>m</sub>·u − K<sub>r</sub>·C<sub>r</sub></span>) → vitesse ω. Retour : ω → codeur et calcul de vitesse, gain B = 50 (unités/(rad/s)).</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Chaîne d'action</td><td>K<sub>m</sub> = 0,010 (rad/s) par unité de commande u ; K<sub>r</sub> = 0,8 (rad/s)/(N·m) : effet du couple résistant C<sub>r</sub> dû à la charge</td></tr>
+    <tr><td>Constante de temps de la chaîne d'action (seule)</td><td>τ<sub>m</sub> = 0,12 s</td></tr>
+    <tr><td>Exigences</td><td>écart statique ≤ 2 % de la consigne ; temps de réponse à 5 % ≤ 0,15 s ; dépassement nul ; une cuillerée (C<sub>r</sub> = 0,5 N·m) ne doit pas modifier la vitesse de plus de 2 %</td></tr>
+    <tr><td>Consigne type</td><td>ω<sub>c</sub> = 1,0 rad/s</td></tr>
+  </table>
+  <h3>Relevé expérimental (correcteur proportionnel C = 20, sans charge)</h3>
+  <table>
+    <tr><th>t (s)</th><th>0</th><th>0,02</th><th>0,04</th><th>0,06</th><th>0,08</th><th>0,10</th><th>0,15</th><th>0,20</th></tr>
+    <tr><td>ω (rad/s)</td><td>0</td><td>0,51</td><td>0,75</td><td>0,86</td><td>0,92</td><td>0,94</td><td>0,95</td><td>0,95</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Comprendre le schéma-bloc</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rôle de l'adaptateur <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Quelle valeur doit avoir le gain A ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">A = B = 50</span> : l'écart <span class="fx">ε = A ω<sub>c</sub> − B ω</span> doit être nul quand la vitesse est égale à la consigne ; l'adaptateur convertit la consigne dans l'unité de la mesure.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Boucle ouverte <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Sans asservissement, on applique directement la commande u = 100 (pour obtenir 1 rad/s à vide). Calculer la vitesse obtenue avec une cuillerée. De combien la vitesse a-t-elle baissé en pourcentage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω = K<sub>m</sub> · u − K<sub>r</sub> · C<sub>r</sub> = 0,010 × 100 − 0,8 × 0,5 = 1,0 − 0,4 = 0,6 rad/s</span>.<br>
+  <span class="b">0,5</span>Baisse <span class="fx">(1,0 − 0,6) / 1,0 = 40 %</span> : la boucle ouverte est très sensible à la charge.</p></div>
+</section>
+
+<h2>Partie B – Correcteur proportionnel</h2>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Équation en régime établi <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec un correcteur proportionnel (u = C·ε), montrer qu'en régime établi : <span class="fx">ω = [C·K<sub>m</sub>·B·ω<sub>c</sub> − K<sub>r</sub>·C<sub>r</sub>] / (1 + C·K<sub>m</sub>·B)</span>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">ε = B(ω<sub>c</sub> − ω)</span> (avec A = B) et <span class="fx">u = C ε</span> ; <span class="fx">ω = K<sub>m</sub> C B (ω<sub>c</sub> − ω) − K<sub>r</sub> C<sub>r</sub></span> → <span class="fx">ω (1 + C K<sub>m</sub> B) = C K<sub>m</sub> B ω<sub>c</sub> − K<sub>r</sub> C<sub>r</sub></span>, d'où la relation.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Gain de boucle <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le gain de boucle K<sub>BO</sub> = C·K<sub>m</sub>·B pour C = 20.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">K<sub>BO</sub> = C · K<sub>m</sub> · B = 20 × 0,010 × 50 = 10</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Écart statique théorique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Sans charge, calculer la vitesse finale et l'écart statique en pourcentage. Comparer au relevé expérimental.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avec C<sub>r</sub> = 0 : <span class="fx">ω = K<sub>BO</sub> / (1 + K<sub>BO</sub>) × ω<sub>c</sub> = 10 / 11 × 1,0 ≈ 0,909 rad/s</span> ; écart <span class="fx">ε<sub>s</sub> = 1 / (1 + K<sub>BO</sub>) = 1 / 11 ≈ 9,1 %</span>.<br>
+  <span class="b">0,5</span>Le relevé donne 0,95 rad/s (écart 5 %) : <span class="fx">1 / (1 + K<sub>BO</sub>) = 0,05</span> donne <span class="fx">K<sub>BO</sub> = 19</span>, d'où un gain K<sub>m</sub> réel plus grand (<span class="fx">19 / (20 × 50) ≈ 0,019</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Écart statique mesuré <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>D'après le relevé, l'exigence de précision est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Écart <span class="fx">(ω<sub>c</sub> − ω<sub>∞</sub>) / ω<sub>c</sub> = (1,0 − 0,95) / 1,0 = 5 %</span> &gt; 2 % : non respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Temps de réponse mesuré <span class="niv">· mesurer</span><span class="pts">1,5 pts</span></h3>
+  <p>À partir du relevé, déterminer le temps de réponse à 5 % (par rapport à la valeur finale mesurée). L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Bande basse : <span class="fx">0,95 × ω<sub>∞</sub> = 0,95 × 0,95 ≈ 0,90 rad/s</span> ; la vitesse dépasse 0,90 entre 0,06 et 0,08 s : <span class="fx">t<sub>5%</sub> ≈ 0,07 s</span>.<br>
+  <span class="b">0,5</span>0,07 ≤ 0,15 s : respectée ; pas de dépassement : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Constante de temps en boucle fermée <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour un premier ordre, la boucle fermée a une constante de temps <span class="fx">τ<sub>BF</sub> = τ<sub>m</sub> / (1 + K<sub>BO</sub>)</span>. Calculer τ<sub>BF</sub> avec K<sub>BO</sub> = 19 et le temps de réponse 3τ<sub>BF</sub>. Comparer à la mesure et à la boucle ouverte.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">τ<sub>BF</sub> = τ<sub>m</sub> / (1 + K<sub>BO</sub>) = 0,12 / (1 + 19) = 0,006 s</span> ; <span class="fx">t<sub>5%</sub> = 3τ<sub>BF</sub> = 0,018 s</span>.<br>
+  <span class="b">0,5</span>La mesure (0,07 s) est plus lente : le hacheur limite le courant (saturation) au démarrage. Boucle ouverte : <span class="fx">3τ<sub>m</sub> = 3 × 0,12 = 0,36 s</span>. Le bouclage accélère nettement le système.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Effet d'une cuillerée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec K<sub>BO</sub> = 19, calculer la baisse de vitesse due à une cuillerée en régime établi. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>D'après la relation de la Q3 : <span class="fx">Δω = K<sub>r</sub> C<sub>r</sub> / (1 + K<sub>BO</sub>) = 0,8 × 0,5 / 20 = 0,4 / 20 = 0,02 rad/s</span>, soit <span class="fx">0,02 / 1,0 = 2 %</span> de la consigne.<br>
+  <span class="b">0,5</span>Tout juste à la limite (2 %) : respectée de justesse, contre 40 % en boucle ouverte.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Augmenter le gain <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Quel gain de boucle faudrait-il pour un écart statique de 2 % ? Quel risque y a-t-il à augmenter autant le gain sur le robot réel ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">ε<sub>s</sub> = 1 / (1 + K<sub>BO</sub>) ≤ 0,02</span> → <span class="fx">1 + K<sub>BO</sub> ≥ 50</span> → <span class="fx">K<sub>BO</sub> ≥ 49</span>.<br>
+  <span class="b">0,75</span>Un gain élevé amplifie le bruit de mesure du codeur (vibrations), sature le hacheur et peut rendre le système oscillant à cause des retards non modélisés (calcul numérique, jeu du réducteur) : mouvement brusque dangereux près du visage.</p></div>
+</section>
+
+<h2>Partie C – Correcteur proportionnel-intégral</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Intérêt du PI <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>On utilise un correcteur PI : u = C·ε + I·∫ε dt. Expliquer pourquoi l'écart statique et l'effet d'une cuillerée deviennent nuls en régime établi.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Tant qu'un écart subsiste, l'intégrale varie et modifie la commande. Le régime établi n'est atteint que lorsque l'écart est nul : la vitesse égale exactement la consigne, quelle que soit la charge (la commande intégrale compense le couple résistant).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Programme <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Le correcteur est exécuté toutes les T<sub>e</sub> = 1 ms. Compléter en Python la fonction appelée à chaque période (la variable globale <code>somme</code> stocke l'intégrale).</p>
+<pre>def correcteur(consigne, mesure):
+    global somme
+    eps = ...
+    somme = ...
+    u = ...
+    return u</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">eps = 50 * consigne − 50 * mesure</span> (ou <span class="fx">A*consigne − B*mesure</span>) ; <span class="fx">somme = somme + eps * 0.001</span> ; <span class="fx">u = C * eps + I * somme</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Saturation de la commande <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>La commande u est limitée à ±255 (MLI sur 8 bits). Que doit faire le programme quand u dépasse ces limites ? Pourquoi faut-il aussi bloquer l'intégrale ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Limiter u à ±255 avant de l'envoyer. Si l'intégrale continue de croître pendant la saturation, elle « s'emballe » et provoque un fort dépassement quand l'écart s'annule : on cesse d'intégrer pendant la saturation (anti-emballement).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Essai du PI <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec le PI réglé, un essai donne : vitesse finale 1,00 rad/s, t<sub>5%</sub> = 0,11 s, dépassement 1,5 %. Une cuillerée provoque une baisse passagère de 6 % qui disparaît en 0,2 s. Vérifier chaque exigence.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Précision : écart nul ✓ ; rapidité : 0,11 ≤ 0,15 s ✓ ; dépassement : 1,5 % alors que l'exigence demande 0 % ✗ (à réduire en diminuant l'action intégrale) ; perturbation : écart nul en régime établi ✓ (la baisse passagère n'est pas visée par l'exigence).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur le correcteur à retenir et sur l'ajustement à faire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le PI est nécessaire : seul il annule l'écart statique et l'effet de la charge. Il faut réduire légèrement le gain intégral pour supprimer le dépassement de 1,5 %, en vérifiant que le temps de réponse reste inférieur à 0,15 s.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Justifier le gain d'un adaptateur</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer un comportement en boucle ouverte</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Établir la relation entrée-sortie d'un système bouclé</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer un gain de boucle</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Calculer un écart statique</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Vérifier une exigence de précision</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Déterminer un temps de réponse à partir de mesures</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Comparer boucle ouverte et boucle fermée</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Évaluer la sensibilité à une perturbation</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Analyser l'influence du gain proportionnel</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Justifier le choix d'un correcteur</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Programmer un correcteur numérique</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Analyser une limite de commande</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Valider un réglage par un essai</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur le choix d'un correcteur</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les lectures dans le tableau sont acceptées à ±0,01 s près. Toute écriture correcte du correcteur en Python est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

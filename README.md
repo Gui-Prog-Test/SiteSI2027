@@ -11,6 +11,7 @@ Site de révision pour la spécialité **Sciences de l'ingénieur**, en Premièr
 - **Formules** regroupées par chapitre
 - **Annales du bac** : sujets et corrigés détaillés
 - **Sujets E3C** : sujets et corrigés détaillés
+- **Devoirs** : 284 devoirs et sujets type bac d'entraînement, avec corrigé
 - **Recherche** sur tout le site et **tchat** qui répond à partir des cours, sans intelligence artificielle
 
 Le site fonctionne sur ordinateur, tablette et téléphone, sans compte ni installation.
@@ -22,6 +23,7 @@ Le site fonctionne sur ordinateur, tablette et téléphone, sans compte ni insta
 | `index.html` | tout le site : cours, simulateurs, outils |
 | `annales/` | sujets du bac et corrigés, classés par année |
 | `E3C/` | sujets E3C et corrigés |
+| `Devoirs/` | devoirs et sujets type bac, avec corrigé |
 | `fiches/` | fiches à consulter ou à imprimer |
 | `.nojekyll` | demande à GitHub Pages de publier les fichiers tels quels |
 

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Distributeur de croquettes connecté : types, registres et machine à états (Arduino)</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Systèmes embarqués</div>
+  <h1>Distributeur de croquettes connecté : types, registres et machine à états (Arduino)</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>distributeur de croquettes</strong> pour chat délivre des rations programmées. Une vis sans fin entraînée par un moteur pousse les croquettes dans la gamelle, qui repose sur un capteur de pesée. Un microcontrôleur programmé en langage Arduino gère les horaires, la pesée et les alarmes.</p>
+  <h3>Extrait du programme</h3>
+<pre>const uint8_t PIN_MOTEUR = 5;
+uint16_t ration_g = 40;          // masse d'une ration (g)
+uint8_t  etat_capteurs;          // bit 0 : réservoir vide, bit 1 : vis bloquée,
+                                 // bit 2 : couvercle ouvert, bit 3 : gamelle présente
+enum Etat {ATTENTE, DISTRIBUTION, ALARME};
+Etat etat = ATTENTE;
+unsigned long debut;
+
+void loop() {
+  int16_t masse = lirePesee();   // masse dans la gamelle (g)
+  switch (etat) {
+    case ATTENTE:
+      if (heureRepas()) { tare = masse; debut = millis();
+                          digitalWrite(PIN_MOTEUR, HIGH); etat = DISTRIBUTION; }
+      break;
+    case DISTRIBUTION:
+      if (masse - tare &gt;= ration_g) { digitalWrite(PIN_MOTEUR, LOW); etat = ATTENTE; }
+      else if (millis() - debut &gt; 20000 || (etat_capteurs &amp; 0x03)) {
+        digitalWrite(PIN_MOTEUR, LOW); etat = ALARME; }
+      break;
+    case ALARME:
+      envoyerAlerte();
+      if (boutonAcquittement()) etat = ATTENTE;
+      break;
+  }
+}</pre>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Choix des types <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Donner la plage de valeurs de <code>uint8_t</code>, <code>uint16_t</code> et <code>int16_t</code>. Justifier le choix de <code>int16_t</code> (signé) pour la masse.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Non signé sur n bits : 0 à <span class="fx">2<sup>n</sup> − 1</span> ; signé : <span class="fx">−2<sup>n−1</sup></span> à <span class="fx">2<sup>n−1</sup> − 1</span>. <span class="fx">uint8_t</span> : 0 à <span class="fx">2<sup>8</sup> − 1 = 255</span> ; <span class="fx">uint16_t</span> : 0 à <span class="fx">2<sup>16</sup> − 1 = 65 535</span> ; <span class="fx">int16_t</span> : <span class="fx">−2<sup>15</sup> = −32 768</span> à <span class="fx">2<sup>15</sup> − 1 = 32 767</span>.<br>
+  <span class="b">1</span>Après la tare ou à cause du bruit, la pesée peut être légèrement négative (gamelle retirée) : il faut un type signé.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Lecture d'un octet d'état <span class="niv">· décoder</span><span class="pts">2,5 pts</span></h3>
+  <p><code>etat_capteurs</code> vaut 0x0A. Écrire sa valeur en binaire et indiquer la situation du distributeur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">0x0A = 0000 1010</span>.<br>
+  <span class="b">1,5</span>Bit 1 = 1 : vis bloquée ; bit 3 = 1 : gamelle présente ; réservoir non vide, couvercle fermé.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Masque <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Que teste l'expression <code>(etat_capteurs &amp; 0x03)</code> ? Écrire l'expression qui teste si le couvercle est ouvert.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">0x03 = 0000 0011</span> : le résultat est non nul si le bit 0 (réservoir vide) ou le bit 1 (vis bloquée) vaut 1.<br>
+  <span class="b">1</span>Couvercle : <span class="fx">(etat_capteurs &amp; 0x04)</span> (ou <span class="fx">&amp; (1 &lt;&lt; 2)</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Graphe d'états <span class="niv">· représenter</span><span class="pts">2,5 pts</span></h3>
+  <p>Dessiner le graphe de la machine à états avec ses trois états et les conditions de chaque transition.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>ATTENTE → DISTRIBUTION : heure du repas (moteur en marche). DISTRIBUTION → ATTENTE : masse distribuée ≥ ration (moteur arrêté). DISTRIBUTION → ALARME : durée &gt; 20 s ou réservoir vide ou vis bloquée (moteur arrêté). ALARME → ATTENTE : bouton d'acquittement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Sécurité temporelle <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Quel problème la condition <code>millis() - debut &gt; 20000</code> évite-t-elle ? Calculer le débit minimal de la vis pour qu'une ration normale se termine avant ce délai.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Si la pesée est en panne ou si les croquettes tombent à côté, le moteur tournerait indéfiniment (gamelle débordante, moteur grillé).<br>
+  <span class="b">1</span>Il faut <span class="fx">t = m / q ≤ 20 s</span>, donc <span class="fx">q<sub>min</sub> = m<sub>ration</sub> / t<sub>max</sub> = 40 / 20 = 2 g/s</span> minimum.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Débordement de millis() <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p><code>millis()</code> renvoie un <code>unsigned long</code> de 32 bits. Au bout de combien de jours revient-il à 0 ? Expliquer pourquoi l'écriture <code>millis() - debut</code> reste correcte lors de ce retour à 0.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t<sub>max</sub> = 2<sup>32</sup> ms ≈ 4,29 × 10<sup>9</sup> ms = 4,29 × 10<sup>6</sup> s</span> ; <span class="fx">4,29 × 10<sup>6</sup> / 86 400 ≈ 49,7 jours</span> (86 400 s par jour).<br>
+  <span class="b">1,5</span>La soustraction de deux entiers non signés se fait modulo 2<sup>32</sup> : même si <span class="fx">millis()</span> est repassé à 0, la différence donne la vraie durée écoulée (tant qu'elle est inférieure à 49,7 jours).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Ration maximale <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le propriétaire règle une ration de 300 g. Que se passerait-il si <code>ration_g</code> était déclarée en <code>uint8_t</code> ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>300 &gt; 255 ne tient pas sur 8 bits : la valeur est stockée modulo 2<sup>8</sup>, <span class="fx">300 mod 256 = 300 − 256 = 44 g</span>. Le distributeur donnerait une ration bien trop petite, sans message d'erreur : d'où le choix de <span class="fx">uint16_t</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Mise en veille <span class="niv">· proposer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le distributeur fonctionne aussi sur piles en cas de coupure de courant. Proposer une modification du fonctionnement de l'état ATTENTE pour économiser l'énergie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>En ATTENTE, mettre le microcontrôleur en veille profonde (pesée et Wi-Fi coupés) et le réveiller par une horloge temps réel (alarme programmée à l'heure du repas) ou par une interruption (bouton, ouverture du couvercle).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Justifier le choix d'un type de variable</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Décoder un mot binaire</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Exploiter un masque binaire</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Représenter une machine à états</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Justifier une sécurité logicielle</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Analyser un débordement de variable</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Analyser les limites d'un type</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Proposer une stratégie d'économie d'énergie</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute écriture C/Arduino correcte est acceptée. Les conversions doivent être exactes.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

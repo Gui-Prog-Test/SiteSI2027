@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Siège releveur électrique : exigences, structure et comportement</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse fonctionnelle et SysML</div>
+  <h1>Siège releveur électrique : exigences, structure et comportement</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>siège releveur</strong> aide une personne âgée à passer de la position assise à la position debout. L'assise est soulevée et inclinée vers l'avant par un <strong>vérin électrique</strong> : un moteur à courant continu entraîne, à travers un réducteur, une vis dont l'écrou pousse l'assise. L'utilisateur commande le siège avec une télécommande à deux boutons (« lever » et « asseoir ») ; le mouvement s'arrête dès qu'il relâche le bouton. Deux capteurs de fin de course détectent les positions basse (FCB) et haute (FCH). L'ensemble est alimenté par une batterie de 24 V, rechargée par un aidant sur le secteur.</p>
+  <div class="duo">
+    <figure>
+      <svg viewBox="0 0 520 250" role="img" aria-label="Diagramme de cas d'utilisation du siège releveur">
+        <rect x="150" y="12" width="230" height="226" rx="10" fill="#f7f8fc" stroke="#1c2033" stroke-width="1.5"/>
+        <text x="265" y="32" font-size="13" text-anchor="middle" font-weight="700">Siège releveur</text>
+        <ellipse cx="265" cy="70" rx="80" ry="20" fill="#fff" stroke="#2f6fdf" stroke-width="1.6"/><text x="265" y="75" font-size="13" text-anchor="middle">Se lever</text>
+        <ellipse cx="265" cy="120" rx="80" ry="20" fill="#fff" stroke="#2f6fdf" stroke-width="1.6"/><text x="265" y="125" font-size="13" text-anchor="middle">S'asseoir</text>
+        <ellipse cx="265" cy="170" rx="80" ry="20" fill="#fff" stroke="#2f6fdf" stroke-width="1.6"/><text x="265" y="175" font-size="13" text-anchor="middle">Recharger la batterie</text>
+        <ellipse cx="265" cy="214" rx="80" ry="18" fill="#fff" stroke="#2f6fdf" stroke-width="1.6"/><text x="265" y="219" font-size="13" text-anchor="middle">Régler la vitesse</text>
+        <g stroke="#1c2033" stroke-width="1.6" fill="none"><circle cx="60" cy="78" r="9"/><path d="M60,87 V115 M44,97 H76 M60,115 L48,135 M60,115 L72,135"/></g>
+        <text x="60" y="152" font-size="12.5" text-anchor="middle">Utilisateur</text>
+        <g stroke="#1c2033" stroke-width="1.6" fill="none"><circle cx="460" cy="120" r="9"/><path d="M460,129 V157 M444,139 H476 M460,157 L448,177 M460,157 L472,177"/></g>
+        <text x="460" y="194" font-size="12.5" text-anchor="middle">Aidant</text>
+        <g stroke="#1c2033" stroke-width="1.2"><line x1="78" y1="98" x2="186" y2="72"/><line x1="78" y1="104" x2="186" y2="120"/><line x1="442" y1="140" x2="345" y2="168"/></g>
+      </svg>
+      <figcaption>Figure 1 – Diagramme de cas d'utilisation (incomplet).</figcaption>
+    </figure>
+  </div>
+  <h3>Extrait du diagramme d'exigences</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th><th>Texte</th></tr>
+    <tr><td>1</td><td>Aider au lever</td><td>Le siège doit amener l'utilisateur de la position assise à la position debout.</td></tr>
+    <tr><td>1.1</td><td>Durée du lever</td><td>La durée d'un lever complet doit être inférieure ou égale à 15 s.</td></tr>
+    <tr><td>1.2</td><td>Charge admissible</td><td>Le siège doit soulever un utilisateur de masse inférieure ou égale à 130 kg.</td></tr>
+    <tr><td>2</td><td>Sécurité</td><td>Le mouvement doit s'arrêter dès que l'utilisateur relâche le bouton.</td></tr>
+    <tr><td>3</td><td>Autonomie</td><td>La batterie doit permettre au moins 40 cycles (lever puis asseoir) entre deux recharges.</td></tr>
+  </table>
+  <h3>Données techniques</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur</td><td>fréquence de rotation 3 000 tr/min ; intensité absorbée : 4,0 A au lever, 2,0 A à la descente</td></tr>
+    <tr><td>Réducteur</td><td>rapport de réduction 1/10</td></tr>
+    <tr><td>Vis-écrou</td><td>pas p = 4 mm (l'écrou avance de 4 mm par tour de vis) ; course utile du vérin 250 mm</td></tr>
+    <tr><td>Batterie</td><td>24 V ; capacité 2,5 Ah</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Analyse du besoin et des exigences</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Acteurs et cas d'utilisation <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>a) Citer les acteurs du diagramme de la figure 1 et, pour chacun, les cas d'utilisation auxquels il participe.</p>
+  <p>b) Le cas « Régler la vitesse » n'est relié à aucun acteur. Proposer l'acteur qui manque et indiquer comment le représenter sur le diagramme.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>a) <strong>Utilisateur</strong> : « Se lever » et « S'asseoir ». <strong>Aidant</strong> : « Recharger la batterie ».<br>
+  <span class="b">1</span>b) Il manque un acteur <strong>Technicien</strong> (ou installateur) : on ajoute un bonhomme à l'extérieur du cadre du système, relié par un trait au cas « Régler la vitesse ».</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Nature des exigences <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Pour les exigences 1, 1.1 et 1.2, dire s'il s'agit d'une exigence <strong>fonctionnelle</strong> (ce que fait le système) ou d'une exigence de <strong>performance</strong> (un niveau chiffré à atteindre). Quelle relation SysML relie l'exigence 1.1 à l'exigence 1 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>1 : fonctionnelle (« aider au lever », aucun chiffre) ; 1.1 : performance (≤ 15 s) ; 1.2 : performance (≤ 130 kg).<br>
+  <span class="b">0,5</span>1.1 précise l'exigence 1 : c'est une relation de <strong>contenance</strong> (exigence fille de l'exigence 1, symbole ⊕ côté parent) ; on accepte « raffinement » si c'est justifié.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Rendre une exigence vérifiable <span class="niv">· proposer</span><span class="pts">2 pts</span></h3>
+  <p>L'exigence 2 ne contient aucun critère chiffré. Proposer une exigence fille 2.1 qui la rende vérifiable par un essai, avec un critère et un niveau.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Exemple : « 2.1 Distance d'arrêt : après relâchement du bouton, l'assise doit s'immobiliser en moins de 0,2 s » (ou : déplacement résiduel ≤ 5 mm).<br>
+  <span class="b">1</span>Il faut une grandeur mesurable (durée ou distance) <strong>et</strong> une valeur limite : on peut alors la vérifier par un essai chronométré ou une mesure de position.</p></div>
+</section>
+
+<h2>Partie B – Structure et vérification des performances</h2>
+
+<div class="doc">
+  <p><strong>Extrait du diagramme de blocs internes.</strong> Batterie → carte de commande (avec hacheur) → moteur → réducteur → vis-écrou → assise. La télécommande et les capteurs FCB et FCH sont reliés à la carte de commande.</p>
+</div>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Chaîne de puissance <span class="niv">· identifier</span><span class="pts">3 pts</span></h3>
+  <p>Recopier et compléter le tableau en associant à chaque fonction de la chaîne de puissance le composant qui la réalise et la nature de l'énergie en sortie.</p>
+  <table><tr><th>Fonction</th><th>Composant</th><th>Énergie en sortie</th></tr><tr><td>Alimenter</td><td></td><td></td></tr><tr><td>Distribuer</td><td></td><td></td></tr><tr><td>Convertir</td><td></td><td></td></tr><tr><td>Transmettre</td><td></td><td></td></tr></table>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Alimenter : <strong>batterie</strong> → énergie électrique (tension continue 24 V).<br>
+  <span class="b">0,75</span>Distribuer : <strong>hacheur</strong> de la carte de commande → énergie électrique modulée.<br>
+  <span class="b">0,75</span>Convertir : <strong>moteur</strong> → énergie mécanique de rotation.<br>
+  <span class="b">0,75</span>Transmettre : <strong>réducteur puis vis-écrou</strong> → énergie mécanique de rotation (plus lente) puis de <strong>translation</strong> de l'écrou.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Durée du lever <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la fréquence de rotation de la vis, puis la vitesse d'avance de l'écrou en mm/s. En déduire la durée d'un lever complet. L'exigence 1.1 est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le réducteur multiplie la vitesse par son rapport : <span class="fx">N<sub>vis</sub> = r · N<sub>m</sub> = 3 000 × 1/10 = 300 tr/min</span>, soit <span class="fx">300 / 60 = 5 tr/s</span>.<br>
+  <span class="b">1</span>L'écrou avance d'un pas par tour : <span class="fx">v = N<sub>vis</sub> × p = 5 × 4 = 20 mm/s</span>.<br>
+  <span class="b">0,5</span>Mouvement uniforme : <span class="fx">t = course / v = 250 / 20 = 12,5 s</span>.<br>
+  <span class="b">0,5</span>12,5 s ≤ 15 s : exigence 1.1 <strong>respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Autonomie <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>La descente dure aussi 12,5 s. Calculer la charge électrique (en A·s puis en A·h) consommée par un cycle lever puis asseoir. En déduire le nombre de cycles possibles avec une batterie pleine. On ne souhaite utiliser que 80 % de la capacité pour préserver la batterie : l'exigence 3 est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Charge <span class="fx">Q = I · t</span> pour chaque phase : <span class="fx">Q = I<sub>lever</sub> · t + I<sub>desc</sub> · t = 4,0 × 12,5 + 2,0 × 12,5 = 75 A·s</span>, soit <span class="fx">75 / 3 600 ≈ 0,0208 A·h</span>.<br>
+  <span class="b">1</span><span class="fx">n = C / Q = 2,5 / 0,0208 ≈ 120 cycles</span> avec la capacité totale.<br>
+  <span class="b">1</span>Avec 80 % : <span class="fx">n = 0,8 · C / Q = 0,8 × 2,5 / 0,0208 ≈ 96 cycles</span> ≥ 40 : exigence <strong>respectée</strong>, avec une bonne marge.</p></div>
+</section>
+
+<h2>Partie C – Comportement</h2>
+
+<figure>
+  <svg viewBox="0 0 640 200" role="img" aria-label="Diagramme d'états du siège : Repos, Montée, Position haute, Descente">
+    <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+    <circle cx="30" cy="100" r="8" fill="#1c2033"/><line x1="38" y1="100" x2="70" y2="100" stroke="#1c2033" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="72" y="80" width="100" height="40" rx="12" fill="#fff" stroke="#2f6fdf" stroke-width="1.8"/><text x="122" y="105" font-size="13" text-anchor="middle">Repos</text>
+    <rect x="300" y="20" width="100" height="40" rx="12" fill="#fff" stroke="#2f6fdf" stroke-width="1.8"/><text x="350" y="45" font-size="13" text-anchor="middle">Montée</text>
+    <rect x="300" y="140" width="100" height="40" rx="12" fill="#fff" stroke="#2f6fdf" stroke-width="1.8"/><text x="350" y="165" font-size="13" text-anchor="middle">Descente</text>
+    <rect x="520" y="20" width="110" height="40" rx="12" fill="#fff" stroke="#2f6fdf" stroke-width="1.8"/><text x="575" y="45" font-size="13" text-anchor="middle">Position haute</text>
+    <g stroke="#1c2033" stroke-width="1.5" fill="none" marker-end="url(#fl)">
+      <path d="M150,80 L300,34"/><path d="M300,52 L165,92"/><path d="M400,40 L518,40"/><path d="M520,55 L402,150"/><path d="M300,168 L160,120"/>
+    </g>
+    <text x="215" y="34" font-size="11.5" text-anchor="middle">[lever = 1 et FCH = 0]</text>
+    <text x="250" y="88" font-size="11.5" text-anchor="middle">[lever = 0]</text>
+    <text x="460" y="32" font-size="11.5" text-anchor="middle">[FCH = 1]</text>
+    <text x="500" y="118" font-size="11.5" text-anchor="middle">[asseoir = 1]</text>
+    <text x="205" y="170" font-size="11.5" text-anchor="middle">[asseoir = 0 ou FCB = 1]</text>
+  </svg>
+  <figcaption>Figure 2 – Diagramme d'états de la commande du siège (incomplet).</figcaption>
+</figure>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Lecture du diagramme d'états <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>L'utilisateur appuie sur « lever », puis relâche le bouton à mi-course. Décrire l'évolution de l'état du système. L'exigence 2 est-elle prise en compte pour la montée ? pour la descente ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Repos → <strong>Montée</strong> (lever = 1 et FCH = 0), puis, au relâchement, retour à <strong>Repos</strong> (lever = 0) : l'assise s'arrête à mi-course.<br>
+  <span class="b">1</span>Oui pour la montée (transition [lever = 0]) et pour la descente (transition [asseoir = 0 ou FCB = 1]) : le mouvement s'arrête dès qu'on relâche le bouton.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Transition manquante <span class="niv">· proposer</span><span class="pts">3 pts</span></h3>
+  <p>L'utilisateur qui s'est arrêté à mi-course ne peut pas redescendre avec ce diagramme. Proposer la transition manquante (état de départ, état d'arrivée, condition), puis indiquer pourquoi la condition doit contenir FCB = 0.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Transition de <strong>Repos</strong> vers <strong>Descente</strong> avec la condition <strong>[asseoir = 1 et FCB = 0]</strong>.<br>
+  <span class="b">1</span>Sans FCB = 0, un appui sur « asseoir » en position basse ferait passer en Descente alors que l'assise est déjà en butée : le moteur forcerait (surintensité, risque de casse) et on repartirait aussitôt en Repos.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Lire un diagramme de cas d'utilisation</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Distinguer exigence fonctionnelle et exigence de performance</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Formuler une exigence mesurable</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Associer composants, fonctions et flux d'une chaîne de puissance</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Vérifier une exigence de performance par le calcul</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Vérifier une exigence d'autonomie à partir d'une capacité</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Interpréter un diagramme d'états</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Compléter un diagramme d'états</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> On accepte toute exigence 2.1 cohérente si elle comporte une grandeur mesurable et une valeur limite. En Q6, un résultat de 120 cycles sans prise en compte des 80 % perd 1 point. Une erreur de calcul reportée de Q5 en Q6 n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Tour de chute d'un parc d'attractions</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Dynamique du solide · Écarts de performances</div>
+  <h1>Tour de chute d'un parc d'attractions</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans cette attraction, une <strong>nacelle</strong> de 12 passagers est hissée par des câbles en haut d'une tour, puis lâchée. Après 40 m de chute, des <strong>freins magnétiques</strong> la ralentissent sur 20 m. Ces freins n'ont besoin d'aucune alimentation : des aimants fixés sur la nacelle passent devant des plaques métalliques.</p>
+  <figure>
+    <svg viewBox="0 0 560 260" role="img" aria-label="Tour de chute : 40 m de chute libre puis 20 m de freinage, forces sur la nacelle au freinage">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker></defs>
+      <rect x="120" y="14" width="16" height="230" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="116" y="150" width="24" height="66" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="142" y="26" width="60" height="26" rx="5" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <line x1="60" y1="244" x2="230" y2="244" stroke="#1c2033" stroke-width="3"/>
+      <g stroke="#5b6275"><line x1="240" y1="40" x2="240" y2="150"/><line x1="240" y1="150" x2="240" y2="216"/><line x1="208" y1="40" x2="248" y2="40"/><line x1="146" y1="150" x2="248" y2="150"/><line x1="146" y1="216" x2="248" y2="216"/></g>
+      <rect x="400" y="110" width="70" height="36" rx="5" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><line x1="420" y1="146" x2="420" y2="200" stroke="#c2410c" stroke-width="3" marker-end="url(#f)"/><line x1="450" y1="110" x2="450" y2="34" stroke="#1d7a3a" stroke-width="3" marker-end="url(#g)"/>
+      <g font-size="13"><text x="250" y="100">chute : 40 m</text><text x="250" y="188">freinage : 20 m</text><text x="172" y="44" text-anchor="middle" font-size="12">nacelle</text><text x="368" y="182" fill="#c2410c">poids</text><text x="466" y="62" fill="#1d7a3a">freins</text><text x="435" y="230" text-anchor="middle">nacelle pendant le freinage</text></g>
+    </svg>
+    <figcaption>Figure 1 – Phases du mouvement et forces au freinage.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Nacelle chargée</td><td>m = 2 400 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Câbles</td><td>4 câbles de 85 mm² de métal chacun ; longueur 50 m ; module apparent 100 000 MPa ; R<sub>r</sub> = 1 570 MPa ; coefficient de sécurité ≥ 12 (transport de personnes)</td></tr>
+    <tr><td>Montée</td><td>accélération de 0,50 m/s² au départ</td></tr>
+    <tr><td>Supports d'aimants</td><td>4 bras encastrés ; force à 120 mm de l'encastrement ; section rectangulaire b = 60 mm, h = 100 mm ; acier S355 (R<sub>e</sub> = 355 MPa) ; I/v = b·h² / 6</td></tr>
+    <tr><td>Exigence</td><td>sensation maximale de 3,5 g pour les passagers</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Chute libre <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>On néglige l'air et les frottements. Calculer la vitesse après 40 m de chute et la durée de cette chute.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Seul le poids agit : <span class="fx">m · g = m · a</span>, donc a = g, quelle que soit la masse. Sans la durée, on utilise la relation entre vitesse et distance : <span class="fx">v² = 2 · g · h</span>.</div>
+  <p><span class="b">1</span><span class="fx">v = √(2 × 9,81 × 40) ≈ 28,0 m/s</span>, soit <span class="fx">28,0 × 3,6 ≈ 101 km/h</span>.<br>
+  <span class="b">1</span><span class="fx">t = v / g = 28,0 / 9,81 ≈ 2,85 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Force de freinage <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>La décélération est supposée constante sur 20 m. Calculer sa valeur, puis la force totale exercée par les freins.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole la nacelle et on oriente l'axe <strong>vers le haut</strong>. L'accélération est vers le haut, puisque la nacelle descend en ralentissant : <span class="fx">F − m · g = m · a</span>. Le frein doit donc vaincre le poids ET ralentir.</div>
+  <p><span class="b">1</span><span class="fx">a = v² / (2 · d) = 28,0² / (2 × 20) = 19,6 m/s²</span>.<br>
+  <span class="b">0,5</span>PFD : <span class="fx">F = m · (g + a)</span>.<br>
+  <span class="b">1</span><span class="fx">F = 2 400 × (9,81 + 19,6) ≈ 70 580 N</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Oublier le poids donnerait 47 000 N, soit un tiers de moins : une erreur dangereuse. Faites toujours un petit schéma des forces.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Sensation des passagers <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la force exercée par le siège sur un passager de 70 kg, puis le rapport avec son poids. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole maintenant <strong>le passager</strong>. La sensation de poids est donnée par la force du siège, pas par le poids.</div>
+  <p><span class="b">0,75</span><span class="fx">N = 70 × (9,81 + 19,6) ≈ 2 059 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">2 059 / (70 × 9,81) ≈ 3,0</span> : 3 g, inférieur à 3,5 g. Exigence respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Puissance et énergie des freins <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie dissipée par les freins et la puissance au début du freinage. Pourquoi des freins à garnitures seraient-ils moins adaptés ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Énergie = travail de la force : F × distance. La puissance <span class="fx">P = F · v</span> est maximale quand la <strong>vitesse</strong> est maximale.</div>
+  <p><span class="b">0,5</span><span class="fx">E = 70 580 × 20 ≈ 1 412 000 J</span>, soit 1,41 MJ.<br>
+  <span class="b">0,5</span><span class="fx">P = 70 580 × 28,0 ≈ 1 976 000 W</span>, soit près de 2 MW.<br>
+  <span class="b">0,5</span>Des garnitures s'useraient et chaufferaient à chaque descente. Les freins magnétiques n'ont ni contact, ni usure, ni besoin d'énergie.</p></div>
+</section>
+
+<h2>Partie B – Résistance des matériaux</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Tension dans les câbles <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'effort total dans les câbles au départ de la montée, la contrainte dans chaque câble et le coefficient de sécurité. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'effort maximal se produit pendant l'<strong>accélération</strong> : <span class="fx">F = m · (g + a)</span>. Il se partage entre les 4 câbles. Pour les câbles, on compare à la résistance à la <strong>rupture</strong> R<sub>r</sub>, avec un grand coefficient de sécurité.</div>
+  <p><span class="b">1</span><span class="fx">F = 2 400 × (9,81 + 0,50) ≈ 24 740 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">σ = 24 740 / (4 × 85) ≈ 72,8 MPa</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = 1 570 / 72,8 ≈ 21,6</span>, supérieur à 12 : convient. Même avec un câble rompu, on aurait <span class="fx">21,6 × 3 / 4 = 16,2</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Allongement des câbles <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'allongement des câbles sous cet effort. Quelle conséquence pour l'arrêt précis au niveau d'embarquement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">σ = E · ΔL / L</span>, donc <span class="fx">ΔL = σ · L / E</span>. L et ΔL sont dans la même unité.</div>
+  <p><span class="b">1</span><span class="fx">ΔL = 72,8 × 50 000 / 100 000 = 36,4 mm</span>.<br>
+  <span class="b">0,5</span>La position dépend de la charge et de la longueur déroulée : il faut un capteur de position sur la tour, et pas seulement sur le treuil.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Bras porte-aimants <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Au freinage, la force de 70 580 N se partage entre les 4 bras. Calculer le moment de flexion à l'encastrement, la contrainte maximale et le coefficient de sécurité. Que devient la contrainte si le bras est monté à plat (b et h échangés) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Console : <span class="fx">Mf = F · L</span>. Le module I/v dépend du <strong>carré</strong> de la hauteur h, mesurée dans la direction de la force. L'orientation de la section est donc essentielle.</div>
+  <p><span class="b">0,5</span><span class="fx">F<sub>1</sub> = 70 580 / 4 = 17 645 N</span> ; <span class="fx">Mf = 17 645 × 120 ≈ 2 117 000 N·mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">I / v = 60 × 100² / 6 = 100 000 mm³</span> ; <span class="fx">σ = 2 117 000 / 100 000 ≈ 21,2 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 355 / 21,2 ≈ 16,7</span> : très large. Ce choix limite la fatigue, car l'effort se répète des centaines de fois par jour.<br>
+  <span class="b">0,75</span>À plat : <span class="fx">100 × 60² / 6 = 60 000 mm³</span>, donc <span class="fx">σ = 2 117 000 / 60 000 ≈ 35,3 MPa</span>, soit 67 % de plus.</p></div>
+</section>
+
+<h2>Partie C – Écarts entre modèle et mesure</h2>
+
+<p>Un capteur mesure la vitesse à l'entrée des freins lors de cinq essais avec des mannequins :</p>
+<table class="c"><tr><th>Essai</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>v (m/s)</th><td>27,1</td><td>27,3</td><td>27,2</td><td>27,0</td><td>27,4</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Exploiter les essais <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la moyenne, l'écart-type s, l'incertitude-type u et l'incertitude élargie U = 2u. Écrire le résultat.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Écarts à la moyenne → carrés → somme → division par n − 1 → racine : c'est s. Puis <span class="fx">u = s / √n</span>. On arrondit U vers le haut et le résultat au même rang.</div>
+  <p><span class="b">0,5</span><span class="fx">(27,1 + 27,3 + 27,2 + 27,0 + 27,4) / 5 = 27,2 m/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = √((0,1² + 0,1² + 0² + 0,2² + 0,2²) / 4) ≈ 0,158 m/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">u = 0,158 / √5 ≈ 0,0707 m/s</span> ; <span class="fx">U = 2 × 0,0707 ≈ 0,141 m/s</span> : v = 27,20 ± 0,15 m/s.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Écart avec le modèle <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'écart relatif du modèle (28,0 m/s) par rapport à la mesure et l'écart normalisé z. Quelle hypothèse du modèle est en cause ? Le modèle est-il du côté de la sécurité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On relie le <strong>signe</strong> de l'écart à une cause : la nacelle réelle va moins vite, donc une force oubliée la freine. Un modèle est « du côté de la sécurité » s'il annonce une situation plus sévère que la réalité.</div>
+  <p><span class="b">0,5</span><span class="fx">(28,0 − 27,2) / 27,2 ≈ 0,0294</span>, soit +2,9 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 0,8 / 0,0707 ≈ 11,3</span>, supérieur à 2 : écart significatif.<br>
+  <span class="b">0,5</span>On a négligé la résistance de l'air et les frottements des galets.<br>
+  <span class="b">0,5</span>Oui : les freins sont calculés pour une vitesse plus grande que la vitesse réelle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Recaler le modèle <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>À partir de la vitesse mesurée, calculer l'accélération moyenne réelle de la chute, puis la force de frottement moyenne à ajouter au modèle.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On part de la mesure et on remonte : v → a (avec <span class="fx">v² = 2 · a · h</span>) → force manquante (avec le PFD, axe vers le bas : <span class="fx">m · g − f = m · a</span>).</div>
+  <p><span class="b">1</span><span class="fx">a = 27,2² / (2 × 40) ≈ 9,25 m/s²</span>.<br>
+  <span class="b">1</span><span class="fx">f = 2 400 × (9,81 − 9,25) ≈ 1 344 N</span>, soit 6 % du poids : c'est une valeur réaliste.</p>
+  <div class="cons"><strong>Conseil.</strong> On doit ensuite vérifier le modèle recalé sur un <strong>autre</strong> essai, par exemple avec la nacelle vide. Sinon, on a seulement ajusté un nombre.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Étudier une chute libre</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFD en translation</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Interpréter une accélération</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une énergie dissipée</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Vérifier un câble en traction</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Appliquer la loi de Hooke</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Vérifier une console en flexion</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une incertitude de type A</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Calculer et interpréter un écart</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Recaler un modèle à partir d'une mesure</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 10, le résultat est sensible aux arrondis : accepter de 1 300 à 1 400 N.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

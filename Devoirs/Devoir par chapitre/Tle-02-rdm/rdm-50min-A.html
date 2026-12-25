@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Hauban de mât d'éolienne domestique : traction et allongement</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux</div>
+  <h1>Hauban de mât d'éolienne domestique : traction et allongement</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une petite <strong>éolienne domestique</strong> est fixée en haut d'un mât maintenu par quatre <strong>haubans</strong> en câble d'acier. Par vent fort, le hauban le plus sollicité est tendu à 6 kN. On vérifie sa résistance et son allongement, puis on étudie une variante en fibre synthétique.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Hauban acier</td><td>longueur L = 14 m ; section métallique utile S = 20 mm² ; module d'Young équivalent du câble E = 120 GPa ; résistance à la rupture du câble σ<sub>r</sub> = 1 770 MPa</td></tr>
+    <tr><td>Effort maximal</td><td>F = 6 kN par vent fort ; prétension au repos 1,5 kN</td></tr>
+    <tr><td>Coefficient de sécurité exigé</td><td>s ≥ 5</td></tr>
+    <tr><td>Fibre synthétique (variante)</td><td>E = 55 GPa ; σ<sub>r</sub> = 2 800 MPa ; masse volumique 970 kg/m³ (acier : 7 850 kg/m³)</td></tr>
+  </table>
+  <p>Relations : <span class="fx">σ = F / S</span> ; loi de Hooke <span class="fx">σ = E·ε</span> avec <span class="fx">ε = ΔL / L</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Sollicitation <span class="niv">· identifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Quelle est la sollicitation subie par le hauban ? Justifier en précisant le torseur de cohésion.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Le hauban est soumis à deux efforts opposés à ses extrémités, portés par son axe : <strong>traction</strong>. Torseur de cohésion : effort normal N = F &gt; 0, les autres composantes (effort tranchant, moments) sont nulles.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Contrainte <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la contrainte normale dans le hauban sous l'effort maximal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">σ = F / S = 6 000 / 20 = 300 MPa</span> (N/mm² = MPa).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Coefficient de sécurité <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le coefficient de sécurité. Le hauban est-il correctement dimensionné ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">s = σ<sub>r</sub> / σ = 1 770 / 300 = 5,9</span>.<br>
+  <span class="b">0,5</span>5,9 ≥ 5 : oui.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Allongement <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la déformation et l'allongement du hauban entre le repos (1,5 kN) et le vent fort (6 kN).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Variation de contrainte : <span class="fx">Δσ = ΔF / S = (6 000 − 1 500) / 20 = 225 MPa</span> ; loi de Hooke : <span class="fx">ε = Δσ / E = 225 / 120 000 ≈ 1,875 × 10<sup>−3</sup></span>.<br>
+  <span class="b">1,5</span><span class="fx">ΔL = ε · L = 1,875 × 10<sup>−3</sup> × 14 000 ≈ 26 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Effort maximal admissible <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'effort maximal admissible dans ce hauban avec le coefficient de sécurité de 5.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Il faut <span class="fx">σ ≤ σ<sub>r</sub> / s</span> : <span class="fx">F<sub>adm</sub> = σ<sub>r</sub> · S / s = 1 770 × 20 / 5 = 7 080 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Section en fibre <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour la variante en fibre synthétique, calculer la section minimale garantissant s = 5 sous 6 kN.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Il faut <span class="fx">F / S ≤ σ<sub>r</sub> / s</span> : <span class="fx">S ≥ s · F / σ<sub>r</sub> = 5 × 6 000 / 2 800 ≈ 10,7 mm²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Allongement de la fibre <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Avec cette section, calculer l'allongement du hauban en fibre entre 1,5 kN et 6 kN. Comparer à l'acier ; quel inconvénient cela présente-t-il pour le mât ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">Δσ = ΔF / S = 4 500 / 10,7 ≈ 421 MPa</span> ; <span class="fx">ΔL = (Δσ / E) · L = 421 / 55 000 × 14 000 ≈ 107 mm</span>.<br>
+  <span class="b">1</span><span class="fx">107 / 26 ≈ 4</span> fois plus que l'acier : le haut du mât se déplacerait beaucoup plus par vent fort (oscillations, vibrations de l'éolienne).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Masse et choix <span class="niv">· comparer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la masse d'un hauban de 14 m dans chaque solution (on prend la section utile). Conclure sur le choix du matériau.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">m = ρ · S · L</span> : acier <span class="fx">20 × 10<sup>−6</sup> × 14 × 7 850 ≈ 2,2 kg</span> ; fibre <span class="fx">10,7 × 10<sup>−6</sup> × 14 × 970 ≈ 0,15 kg</span>.<br>
+  <span class="b">1</span>La fibre est <span class="fx">2,2 / 0,15 ≈ 15</span> fois plus légère et ne rouille pas, mais elle est beaucoup plus souple : pour limiter le déplacement du mât, on garde l'acier (ou on augmente nettement la section de fibre).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier une sollicitation simple</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une contrainte normale</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Vérifier une condition de résistance</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Appliquer la loi de Hooke</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Déterminer une charge admissible</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Dimensionner une section</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Comparer des allongements</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Comparer deux solutions matériaux</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

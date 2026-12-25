@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Transstockeur d'un entrepôt automatisé</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Machines électriques et convertisseurs · Asservissements</div>
+  <h1>Transstockeur d'un entrepôt automatisé</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un entrepôt, un <strong>transstockeur</strong> roule sur un rail entre deux rayonnages et range les palettes sans conducteur. Un moteur asynchrone, alimenté par un variateur, entraîne une seule roue. Un télémètre laser mesure la position et permet de s'arrêter précisément devant la bonne case.</p>
+  <figure>
+    <svg viewBox="0 0 620 210" role="img" aria-label="Transstockeur sur son rail : mât, palette, roue motrice, roue porteuse et télémètre laser">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <line x1="30" y1="180" x2="590" y2="180" stroke="#1c2033" stroke-width="3"/><rect x="190" y="138" width="230" height="20" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="240" y="20" width="18" height="118" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/>
+      <rect x="262" y="70" width="80" height="44" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><rect x="258" y="114" width="90" height="7" fill="#1c2033"/>
+      <circle cx="225" cy="164" r="16" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="3"/><circle cx="385" cy="164" r="16" fill="#fff" stroke="#1c2033" stroke-width="3"/>
+      <line x1="60" y1="148" x2="188" y2="148" stroke="#c2410c" stroke-dasharray="5 4"/><rect x="44" y="134" width="16" height="46" fill="#5b6275"/><line x1="440" y1="110" x2="510" y2="110" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/>
+      <g font-size="13"><text x="302" y="97" text-anchor="middle">palette</text><text x="225" y="202" text-anchor="middle" fill="#1d7a3a">roue motrice</text><text x="385" y="202" text-anchor="middle">roue porteuse</text><text x="124" y="138" text-anchor="middle" fill="#c2410c">laser : x</text><text x="470" y="100" fill="#c2410c">v</text><text x="200" y="60">mât</text></g>
+    </svg>
+    <figcaption>Figure 1 – Transstockeur sur son rail.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Masse totale avec palette</td><td>m = 1 800 kg, dont 60 % portés par la roue motrice ; g = 9,81 m/s²</td></tr>
+    <tr><td>Mouvement</td><td>v = 3,0 m/s ; a = 0,60 m/s² ; course de 45 m</td></tr>
+    <tr><td>Roulement et adhérence</td><td>coefficient de roulement 0,015 ; μ = 0,25 (acier sur acier)</td></tr>
+    <tr><td>Transmission</td><td>roue Ø 300 mm ; réduction N = 7 ; rendement 0,92 ; inertie du moteur J<sub>m</sub> = 0,015 kg·m²</td></tr>
+    <tr><td>Moteur asynchrone</td><td>5,5 kW ; 400 V ; 50 Hz ; 1 450 tr/min ; η = 0,87 ; cos φ = 0,84</td></tr>
+    <tr><td>Exigences</td><td>course de 45 m en moins de 22 s ; position à ± 5 mm ; stabilisation finale en moins de 1,0 s</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique du chariot</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Durée d'un déplacement <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Le profil de vitesse est trapézoïdal et symétrique. Calculer la durée totale pour 45 m. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On découpe le mouvement en <strong>trois phases</strong>. L'accélération et le freinage ont la même durée et la même distance. Le palier parcourt ce qui reste.</div>
+  <p><span class="b">0,5</span><span class="fx">t<sub>a</sub> = v / a = 3,0 / 0,60 = 5,0 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">d<sub>a</sub> = ½ · a · t<sub>a</sub>² = 0,5 × 0,60 × 5,0² = 7,5 m</span>.<br>
+  <span class="b">0,5</span>Palier : <span class="fx">(45 − 2 × 7,5) / 3,0 = 10 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 10 + 2 × 5,0 = 20 s</span>, inférieur à 22 s : exigence respectée.</p>
+  <div class="cons"><strong>Conseil.</strong> Vérification rapide : pour un trapèze symétrique, <span class="fx">T = d / v + v / a = 45 / 3,0 + 3,0 / 0,60 = 20 s</span>.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Force motrice <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Isoler le transstockeur et calculer la force motrice F nécessaire pendant l'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 1. On isole. 2. On liste les actions : poids, réactions du rail, résistance au roulement, force motrice. 3. On projette le PFD <strong>sur l'axe du mouvement</strong> : le poids et les réactions verticales disparaissent.</div>
+  <p><span class="b">0,5</span><span class="fx">F<sub>r</sub> = 0,015 × 1 800 × 9,81 ≈ 265 N</span>.<br>
+  <span class="b">0,5</span>PFD : <span class="fx">F − F<sub>r</sub> = m · a</span>.<br>
+  <span class="b">0,5</span><span class="fx">F = 1 800 × 0,60 + 265 = 1 345 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Adhérence de la roue motrice <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>La roue motrice patine-t-elle ? Quelle accélération maximale l'adhérence permettrait-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pas de glissement si <span class="fx">F ≤ μ · N</span>, avec N la charge de la <strong>seule roue motrice</strong>. Pour l'accélération limite, on remplace F par sa valeur maximale dans le PFD.</div>
+  <p><span class="b">0,5</span><span class="fx">N = 0,60 × 1 800 × 9,81 ≈ 10 595 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">μ · N = 0,25 × 10 595 ≈ 2 649 N</span>, supérieur à 1 345 N : la roue ne patine pas.<br>
+  <span class="b">0,75</span><span class="fx">a<sub>max</sub> = (2 649 − 265) / 1 800 ≈ 1,32 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couple moteur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la vitesse angulaire du moteur à 3,0 m/s, son accélération angulaire, puis le couple moteur pendant l'accélération, inertie du rotor comprise.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le moteur doit fournir deux couples : celui qui pousse le chariot, <strong>ramené à son arbre</strong> (divisé par N et par η), et celui qui met son propre rotor en rotation, <span class="fx">J<sub>m</sub> · α</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">ω<sub>m</sub> = N · v / R = 7 × 3,0 / 0,150 = 140 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">α = 140 / 5,0 = 28 rad/s²</span>.<br>
+  <span class="b">0,75</span>Charge : <span class="fx">F · R / (N · η) = 1 345 × 0,150 / (7 × 0,92) ≈ 31,3 N·m</span>.<br>
+  <span class="b">0,25</span>Rotor : <span class="fx">0,015 × 28 = 0,42 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">C<sub>m</sub> = 31,3 + 0,42 ≈ 31,7 N·m</span>.</p></div>
+</section>
+
+<h2>Partie B – Moteur et variateur</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Validation du moteur <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le couple nominal du moteur et son glissement nominal. Comparer au besoin (31,7 N·m à 140 rad/s, soit 4,44 kW). Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On vérifie <strong>deux critères</strong> : la puissance et le couple. La puissance de la plaque est la puissance mécanique sur l'arbre.</div>
+  <p><span class="b">0,5</span><span class="fx">ω<sub>n</sub> = 2 × π × 1 450 / 60 ≈ 151,8 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">C<sub>n</sub> = 5 500 / 151,8 ≈ 36,2 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">g = (1 500 − 1 450) / 1 500 ≈ 0,0333</span>, soit 3,3 %.<br>
+  <span class="b">0,5</span>36,2 > 31,7 N·m et 5,5 > 4,44 kW : le moteur convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Courant nominal <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance absorbée et le courant de ligne au point nominal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> D'abord le rendement (on divise, car on remonte vers la source), puis <span class="fx">P<sub>a</sub> = √3 · U · I · cos φ</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">P<sub>a</sub> = 5 500 / 0,87 ≈ 6 322 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = 6 322 / (√3 × 400 × 0,84) ≈ 10,9 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Consigne du variateur <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>À 3,0 m/s, le moteur tourne à 140 rad/s avec un glissement de 3 %. Calculer sa vitesse en tr/min, la vitesse de synchronisme, puis la fréquence et la tension à appliquer (U/f constant).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On remonte du rotor vers le champ : <span class="fx">n<sub>s</sub> = n / (1 − g)</span>. Puis <span class="fx">f = p · n<sub>s</sub> / 60</span>. Le moteur de 1 450 tr/min a <strong>2 paires</strong> de pôles.</div>
+  <p><span class="b">0,5</span><span class="fx">n = 60 × 140 / (2 × π) ≈ 1 337 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">n<sub>s</sub> = 1 337 / (1 − 0,03) ≈ 1 378 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">f = 2 × 1 378 / 60 ≈ 45,9 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 400 × 45,9 / 50 ≈ 367 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Énergie de freinage <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie cinétique du chariot à 3,0 m/s. Où va cette énergie au freinage si le variateur a un redresseur à diodes ? Proposer une solution.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Au freinage, le moteur devient <strong>générateur</strong> : le courant revient vers le bus continu. On regarde ensuite si le convertisseur côté réseau laisse passer l'énergie dans ce sens.</div>
+  <p><span class="b">0,5</span><span class="fx">E<sub>c</sub> = ½ · m · v² = 0,5 × 1 800 × 3,0² = 8 100 J</span>.<br>
+  <span class="b">0,5</span>Un redresseur à diodes n'est pas réversible : la tension du bus continu monte, il faut dissiper l'énergie dans une résistance de freinage.<br>
+  <span class="b">0,5</span>Solution : redresseur commandé réversible (retour au réseau) ou supercondensateurs sur le bus.</p></div>
+</section>
+
+<h2>Partie C – Asservissement de position</h2>
+
+<p>La consigne de vitesse est calculée par v<sub>c</sub> = K<sub>p</sub> · (x<sub>c</sub> − x). Le variateur est très rapide : la vitesse réelle est égale à la consigne. La chaîne directe vaut donc K<sub>p</sub> / p et le retour est unitaire. Premier réglage : K<sub>p</sub> = 2,0 s<sup>−1</sup>.</p>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Boucle fermée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir la fonction de transfert en boucle fermée X(p) / X<sub>c</sub>(p). Donner son gain et sa constante de temps.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">FTBF = A / (1 + A)</span> avec A = K<sub>p</sub> / p. On multiplie haut et bas par p, puis on divise par K<sub>p</sub> pour lire la forme 1 / (1 + τ p).</div>
+  <p><span class="b">0,75</span>FTBF = K<sub>p</sub> / (p + K<sub>p</sub>) = 1 / (1 + p / K<sub>p</sub>).<br>
+  <span class="b">0,75</span>Gain 1 : erreur statique nulle. <span class="fx">τ = 1 / K<sub>p</sub> = 1 / 2,0 = 0,50 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Stabilisation finale <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Il reste 100 mm à parcourir quand la boucle finit seule le positionnement : l'écart suit ε(t) = 100 · e<sup>−t/τ</sup>. Calculer la durée pour passer sous 5 mm. Quel K<sub>p</sub> faut-il pour y arriver en 1,0 s ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole l'exponentielle : <span class="fx">e<sup>t/τ</sup> = 100 / 5 = 20</span>, puis on applique ln. Comme τ = 1 / K<sub>p</sub>, la durée est <strong>inversement proportionnelle</strong> au gain.</div>
+  <p><span class="b">0,75</span><span class="fx">t = τ · ln(20) = 0,50 × ln(20) ≈ 1,50 s</span>, supérieur à 1,0 s : non conforme.<br>
+  <span class="b">0,75</span><span class="fx">K<sub>p</sub> = ln(20) / 1,0 ≈ 3,0 s<sup>−1</sup></span>.<br>
+  <span class="b">0,5</span>L'augmentation est limitée par le balancement du mât : un gain trop fort le ferait vibrer.</p>
+  <div class="cons"><strong>Conseil.</strong> ln(20) ≈ 3 : c'est l'origine de la formule t<sub>5%</sub> = 3τ. À τ, il reste 37 % de l'écart ; à 3τ, il en reste 5 %.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Retard pendant le palier <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec K<sub>p</sub> = 3,0 s<sup>−1</sup>, calculer le retard du chariot sur sa consigne pendant le palier à 3,0 m/s. Est-ce gênant ? Comment le supprimer ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Dans une boucle de position, la vitesse n'existe <strong>que s'il y a un écart</strong> : <span class="fx">v = K<sub>p</sub> · ε</span>. On en déduit ε.</div>
+  <p><span class="b">0,5</span><span class="fx">ε = v / K<sub>p</sub> = 3,0 / 3,0 = 1,0 m</span>.<br>
+  <span class="b">0,5</span>Ce retard disparaît à l'arrêt, puisque la consigne ne bouge plus : la précision finale n'est pas touchée.<br>
+  <span class="b">0,5</span>On peut l'annuler par une <strong>anticipation</strong> : on ajoute directement la vitesse prévue à la consigne de vitesse.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Étudier un profil trapézoïdal</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFD en translation</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer la loi de Coulomb</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Appliquer le PFD en rotation</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter une plaque signalétique</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Calculer une puissance en triphasé</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Commander un moteur asynchrone à U/f constant</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Analyser une réversibilité</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer une fonction de transfert en boucle fermée</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Exploiter la réponse d'un premier ordre</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Analyser une erreur de traînage</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 4, accepter un couple calculé sans l'inertie du rotor si l'élève justifie qu'elle est négligeable (perte de 0,25 point).</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

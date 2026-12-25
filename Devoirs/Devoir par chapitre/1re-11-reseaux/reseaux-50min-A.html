@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Réseau domotique d'une maison : adressage IP et masque</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>Réseau domotique d'une maison : adressage IP et masque</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une famille équipe sa maison d'objets connectés : une <strong>box internet</strong> (routeur), un <strong>serveur domotique</strong>, un thermostat, des prises pilotées et des caméras. Tous les équipements sont reliés au même réseau local (Ethernet et Wi-Fi). La box attribue automatiquement les adresses (DHCP) sauf au serveur domotique, configuré à la main.</p>
+  <h3>Configuration relevée</h3>
+  <table>
+    <tr><th>Équipement</th><th>Adresse IP</th><th>Masque</th><th>Adresse MAC</th></tr>
+    <tr><td>Box (passerelle)</td><td>192.168.1.254</td><td>255.255.255.0</td><td>A4:3E:51:0C:22:F1</td></tr>
+    <tr><td>Serveur domotique</td><td>192.168.1.10</td><td>255.255.255.0</td><td>B8:27:EB:4D:91:07</td></tr>
+    <tr><td>Thermostat</td><td>192.168.1.37</td><td>255.255.255.0</td><td>…</td></tr>
+    <tr><td>Caméra du jardin</td><td>192.168.2.41</td><td>255.255.255.0</td><td>…</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Adresses IP et MAC <span class="niv">· restituer</span><span class="pts">2 pts</span></h3>
+  <p>Quelle est la différence entre une adresse IP et une adresse MAC ? Sur combien de bits chacune est-elle codée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>L'adresse MAC identifie la carte réseau (attribuée par le fabricant, fixe) ; l'adresse IP identifie l'équipement dans un réseau (attribuée selon le réseau, peut changer).<br>
+  <span class="b">1</span>IPv4 : 32 bits (4 octets) ; MAC : 48 bits (6 octets).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Écriture binaire <span class="niv">· convertir</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire l'adresse du serveur domotique et le masque en binaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">192.168.1.10</span> → <span class="fx">11000000.10101000.00000001.00001010</span>.<br>
+  <span class="b">1</span><span class="fx">255.255.255.0</span> → <span class="fx">11111111.11111111.11111111.00000000</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Adresse du réseau <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>En effectuant un ET logique bit à bit entre l'adresse IP et le masque, déterminer l'adresse du réseau du serveur. Écrire le masque en notation CIDR (/n).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">192.168.1.10 ET 255.255.255.0 = 192.168.1.0</span>.<br>
+  <span class="b">1</span>24 bits à 1 : <span class="fx">/24</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Nombre d'adresses <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Combien d'équipements peut-on adresser dans ce réseau ? Quelles sont l'adresse du réseau et l'adresse de diffusion (broadcast), non attribuables ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Bits machine : <span class="fx">32 − 24 = 8</span> ; nombre d'équipements : <span class="fx">N = 2<sup>32 − n</sup> − 2 = 2<sup>8</sup> − 2 = 256 − 2 = 254</span> (on retire l'adresse du réseau et celle de diffusion).<br>
+  <span class="b">1</span>Réseau : <span class="fx">192.168.1.0</span> ; diffusion : <span class="fx">192.168.1.255</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Problème de la caméra <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le serveur domotique ne parvient pas à afficher l'image de la caméra du jardin. À l'aide du masque, expliquer pourquoi. Proposer une adresse correcte.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Réseau de la caméra : <span class="fx">192.168.2.0</span>, différent de <span class="fx">192.168.1.0</span> : elle n'est pas dans le même réseau local que le serveur ; ils ne peuvent pas communiquer directement (et la box n'a pas de route vers ce réseau).<br>
+  <span class="b">1</span>Adresse correcte : par exemple <span class="fx">192.168.1.41</span> (libre, différente de .0, .255, .254, .10 et .37).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rôle de la passerelle <span class="niv">· expliquer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le thermostat envoie ses mesures à un serveur sur internet. Pourquoi a-t-il besoin de connaître l'adresse de la passerelle ? Que fait la box ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le serveur internet n'appartient pas au réseau local : le thermostat envoie ses paquets à la passerelle.<br>
+  <span class="b">1,5</span>La box est un <strong>routeur</strong> : elle relie le réseau local à internet, transmet les paquets vers l'extérieur et remplace l'adresse privée du thermostat par son adresse publique (traduction d'adresses), puis renvoie les réponses au bon équipement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Adresse fixe du serveur <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Pourquoi configure-t-on l'adresse du serveur domotique à la main plutôt que de laisser la box l'attribuer ? Quelle précaution faut-il prendre ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Les autres équipements (et l'application du smartphone) doivent toujours trouver le serveur à la même adresse ; avec le DHCP, elle pourrait changer après un redémarrage.<br>
+  <span class="b">1</span>Il faut choisir une adresse en dehors de la plage distribuée par le DHCP de la box, pour éviter qu'elle soit attribuée à un autre équipement (conflit d'adresses).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Adresse MAC en hexadécimal <span class="niv">· convertir</span><span class="pts">3 pts</span></h3>
+  <p>Les 3 premiers octets d'une adresse MAC identifient le fabricant. Écrire en décimal et en binaire le dernier octet de l'adresse MAC de la box. Combien d'adresses MAC différentes un fabricant peut-il attribuer avec ses 3 octets ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">F1</span> → <span class="fx">15 × 16 + 1 = 241</span> → <span class="fx">1111 0001</span>.<br>
+  <span class="b">1,5</span>Il reste <span class="fx">6 − 3 = 3</span> octets, soit <span class="fx">3 × 8 = 24</span> bits : <span class="fx">N = 2<sup>24</sup> = 16 777 216</span> adresses.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Distinguer adresse IP et adresse MAC</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Convertir une adresse IP en binaire</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Déterminer une adresse de réseau à l'aide du masque</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Dénombrer les adresses disponibles d'un réseau</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Analyser un défaut de configuration</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Expliquer le rôle d'un routeur</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Justifier un choix de configuration</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Exploiter une adresse MAC</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions doivent être exactes. En Q5, toute adresse libre du réseau 192.168.1.0/24 est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

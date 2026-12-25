@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Refuge de montagne autonome en énergie</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes · Modélisation multiphysique · Programmation embarquée</div>
+  <h1>Refuge de montagne autonome en énergie</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>refuge de montagne</strong> n'est pas relié au réseau électrique. Des panneaux solaires chargent une batterie de 48 V ; un onduleur alimente les appareils en 230 V. Un microcontrôleur surveille la batterie et coupe les appareils les moins utiles quand l'énergie manque : c'est le <strong>délestage</strong>.</p>
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-label="Installation : panneaux, régulateur, batterie 48 V, onduleur, appareils, et microcontrôleur de surveillance">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="10" y="20" width="96" height="46" rx="6"/><rect x="146" y="20" width="96" height="46" rx="6"/><rect x="282" y="20" width="96" height="46" rx="6"/><rect x="418" y="20" width="90" height="46" rx="6"/><rect x="546" y="20" width="88" height="46" rx="6"/></g><rect x="282" y="112" width="140" height="42" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g font-size="13" text-anchor="middle"><text x="58" y="48">Panneaux</text><text x="194" y="48">Régulateur</text><text x="330" y="40">Batterie</text><text x="330" y="57" font-size="11">48 V</text><text x="463" y="48">Onduleur</text><text x="590" y="48">Appareils</text><text x="352" y="138">Microcontrôleur</text></g>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="106" y1="43" x2="144" y2="43" marker-end="url(#f)"/><line x1="242" y1="43" x2="280" y2="43" marker-end="url(#f)"/><line x1="378" y1="43" x2="416" y2="43" marker-end="url(#f)"/><line x1="508" y1="43" x2="544" y2="43" marker-end="url(#f)"/><line x1="330" y1="66" x2="330" y2="110" marker-end="url(#f)"/><path d="M422,133 H590 V68" stroke-dasharray="5 4" marker-end="url(#f)"/></g>
+      <g font-size="11.5" fill="#5b6275"><text x="338" y="92">tension</text><text x="470" y="126">ordres aux relais</text></g>
+    </svg>
+    <figcaption>Figure 1 – Installation du refuge.</figcaption>
+  </figure>
+  <h3>Appareils et utilisation quotidienne</h3>
+  <table>
+    <tr><th>Appareil</th><th>Puissance</th><th>Durée par jour</th></tr>
+    <tr><td>Éclairage</td><td>8 lampes de 6 W</td><td>5 h</td></tr>
+    <tr><td>Pompe à eau</td><td>120 W</td><td>1 h</td></tr>
+    <tr><td>Réfrigérateur</td><td>60 W</td><td>8 h</td></tr>
+    <tr><td>Recharge des téléphones</td><td>10 prises de 15 W</td><td>1 h</td></tr>
+    <tr><td>Radio et modem</td><td>5 W</td><td>24 h</td></tr>
+  </table>
+  <h3>Autres données</h3>
+  <table>
+    <tr><td>Onduleur</td><td>rendement 0,92</td></tr>
+    <tr><td>Batterie</td><td>48 V ; 80 % de décharge au maximum ; 3 jours sans soleil exigés</td></tr>
+    <tr><td>Soleil au mois le plus défavorable</td><td>équivalent à 3,5 h par jour à 1 000 W/m² ; rendement du système (régulateur, câbles, température) 0,80</td></tr>
+    <tr><td>Panneaux disponibles</td><td>300 W</td></tr>
+    <tr><td>Câble panneaux – batterie</td><td>10 m, soit 20 m aller-retour ; section 4 mm² ; ρ = 0,017 Ω·mm²/m</td></tr>
+    <tr><td>Régulateur</td><td>pertes 4 % ; R<sub>th</sub> = 1,2 °C/W ; air à 35 °C ; 80 °C au maximum</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dimensionnement énergétique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Besoin quotidien <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'énergie quotidienne de chaque appareil, le total, puis l'énergie à prélever sur la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Énergie (Wh) = puissance (W) × durée (h), appareil par appareil. L'onduleur a des pertes : on <strong>divise</strong> le total par son rendement.</div>
+  <p><span class="b">1</span>Éclairage <span class="fx">8 × 6 × 5 = 240 Wh</span> ; pompe 120 Wh ; réfrigérateur <span class="fx">60 × 8 = 480 Wh</span> ; téléphones 150 Wh ; radio <span class="fx">5 × 24 = 120 Wh</span>.<br>
+  <span class="b">0,5</span><span class="fx">240 + 120 + 480 + 150 + 120 = 1 110 Wh</span>.<br>
+  <span class="b">0,5</span><span class="fx">1 110 / 0,92 ≈ 1 207 Wh</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> La radio (5 W) consomme autant que la pompe (120 W) : un petit appareil allumé en permanence pèse lourd dans un bilan.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Capacité de la batterie <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'énergie que la batterie doit stocker, puis sa capacité en A·h. Choisir entre 50, 100 et 200 A·h.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Trois jours d'autonomie, et seulement 80 % de la batterie utilisable : on multiplie par 3 et on <strong>divise</strong> par 0,80. Puis <span class="fx">Q = E / U</span>.</div>
+  <p><span class="b">1</span><span class="fx">E = 1 207 × 3 / 0,80 ≈ 4 526 Wh</span>.<br>
+  <span class="b">0,5</span><span class="fx">Q = 4 526 / 48 ≈ 94,3 A·h</span>.<br>
+  <span class="b">0,5</span>On choisit 100 A·h, soit <span class="fx">100 × 48 = 4 800 Wh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Nombre de panneaux <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance de panneaux nécessaire au mois le plus défavorable, puis le nombre de panneaux.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un panneau de puissance P fournit P × 3,5 h par jour, dont 80 % arrivent à la batterie. On isole P, puis on arrondit <strong>au panneau supérieur</strong>.</div>
+  <p><span class="b">1</span><span class="fx">P = 1 207 / (3,5 × 0,80) ≈ 431 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">431 / 300 ≈ 1,44</span> : il faut 2 panneaux, soit 600 W. L'excédent recharge la batterie après une période sans soleil.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Pertes et échauffement <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>À pleine puissance (600 W sous 48 V), calculer la résistance du câble, les pertes par effet Joule et leur part en %. Calculer aussi la température du régulateur. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">R = ρ · L / S</span> avec la longueur <strong>aller et retour</strong>. Puis <span class="fx">P<sub>J</sub> = R · I²</span>. Pour la température : <span class="fx">T = T<sub>air</sub> + R<sub>th</sub> · pertes</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">R = 0,017 × 20 / 4 = 0,085 Ω</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = 600 / 48 = 12,5 A</span> ; <span class="fx">P<sub>J</sub> = 0,085 × 12,5² ≈ 13,3 W</span>, soit <span class="fx">13,3 / 600 ≈ 0,0222</span> : 2,2 %, acceptable.<br>
+  <span class="b">0,75</span>Pertes du régulateur : <span class="fx">600 × 0,04 = 24 W</span> ; <span class="fx">T = 35 + 1,2 × 24 = 63,8 °C</span>.<br>
+  <span class="b">0,5</span>63,8 °C &lt; 80 °C : le régulateur ne surchauffe pas.</p></div>
+</section>
+
+<h2>Partie B – Modèle de simulation</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Équation de la batterie <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>On note E(t) l'énergie stockée, P<sub>s</sub> la puissance des panneaux et P<sub>c</sub> la puissance consommée. Écrire l'équation qui relie dE/dt à P<sub>s</sub> et P<sub>c</sub>. Quel bloc Simulink permet d'obtenir E ? Quelles limites faut-il lui ajouter ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un stockage se modélise toujours de la même façon : <strong>variation du stock = ce qui entre − ce qui sort</strong>. Une dérivée se résout avec un intégrateur.</div>
+  <p><span class="b">0,5</span>dE/dt = P<sub>s</sub> − P<sub>c</sub>.<br>
+  <span class="b">0,5</span>Un intégrateur (1/s), avec l'énergie initiale comme condition initiale.<br>
+  <span class="b">0,5</span>Une saturation : E reste entre 0 et 4 800 Wh, sinon le modèle « stockerait » une énergie impossible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Simulation pas à pas <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>À 8 h, E = 2 400 Wh. La consommation est de 50 W. Les panneaux fournissent 100 W de 8 h à 9 h, 250 W de 9 h à 10 h et 400 W de 10 h à 11 h. Calculer E à 9 h, 10 h et 11 h, puis l'état de charge à 11 h (capacité 4 800 Wh).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Avec un pas de 1 h : <span class="fx">E<sub>nouveau</sub> = E + (P<sub>s</sub> − P<sub>c</sub>) × 1 h</span>. En gardant des W et des h, on obtient directement des Wh.</div>
+  <p><span class="b">0,5</span>9 h : <span class="fx">2 400 + (100 − 50) × 1 = 2 450 Wh</span>.<br>
+  <span class="b">0,5</span>10 h : <span class="fx">2 450 + (250 − 50) × 1 = 2 650 Wh</span>.<br>
+  <span class="b">0,5</span>11 h : <span class="fx">2 650 + (400 − 50) × 1 = 3 000 Wh</span>.<br>
+  <span class="b">0,5</span><span class="fx">3 000 / 4 800 = 0,625</span>, soit 62,5 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Script MATLAB <span class="niv">· programmer</span><span class="pts">1,5 pts</span></h3>
+  <p>Compléter les trois lignes du script qui automatise ce calcul.</p>
+<pre>Ps = [100 250 400];   % W, une valeur par heure
+Pc = 50;  dt = 1;     % W et h
+E = zeros(1, 4);
+E(1) = ............;              % (1)
+for k = 1:3
+    E(k+1) = ....................;    % (2)
+    E(k+1) = min(E(k+1), .......);    % (3)
+end</pre>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On traduit la formule de la question précédente. En MATLAB, les indices commencent à <strong>1</strong> : E(1) est la valeur à 8 h, E(k+1) celle de l'heure suivante.</div>
+  <pre>E(1) = 2400;                          % (1)
+    E(k+1) = E(k) + (Ps(k) - Pc)*dt;  % (2)
+    E(k+1) = min(E(k+1), 4800);       % (3)</pre>
+  <p><span class="b">0,5</span>(1) Condition initiale.<br>
+  <span class="b">0,5</span>(2) Bilan sur un pas de temps.<br>
+  <span class="b">0,5</span>(3) Limite haute : la batterie ne peut pas dépasser sa capacité.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Écart avec la réalité <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Un soir, le modèle annonce 78 % de charge et on mesure 71 %. Calculer l'écart relatif du modèle et proposer deux causes.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La mesure sert de référence. Le modèle est trop optimiste : on cherche des <strong>pertes oubliées</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">(78 − 71) / 71 ≈ 0,0986</span>, soit +9,9 %.<br>
+  <span class="b">0,5</span>Rendement de charge de la batterie non pris en compte, froid qui réduit la capacité, neige ou poussière sur les panneaux, appareils en veille oubliés.</p></div>
+</section>
+
+<h2>Partie C – Programme de délestage</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Tableau des relais <span class="niv">· programmer</span><span class="pts">2 pts</span></h3>
+  <p>L'octet <code>relais</code> commande les appareils : bit 0 radio, bit 1 éclairage, bit 2 réfrigérateur, bit 3 pompe, bit 4 téléphones. Donner sa valeur en hexadécimal quand tout est allumé. Écrire les instructions qui coupent les téléphones et qui allument la pompe, sans toucher aux autres.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Mettre un bit à <strong>1</strong> : OU avec un masque. Mettre un bit à <strong>0</strong> : ET avec le masque inversé. Un ET ou un OU ne change jamais les bits que le masque ne vise pas.</div>
+  <p><span class="b">0,5</span>0001 1111 = 0x1F.<br>
+  <span class="b">0,75</span>Couper les téléphones : <code>relais = relais &amp; ~(1 &lt;&lt; 4)</code> ; on obtient 0x0F.<br>
+  <span class="b">0,75</span>Allumer la pompe : <code>relais = relais | (1 &lt;&lt; 3)</code>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Machine à états <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le programme a trois états. NORMAL : tout est alimenté. ECO : téléphones et pompe coupés. SURVIE : seule la radio reste. On passe de NORMAL à ECO sous 40 % de charge, de ECO à SURVIE sous 25 %. On remonte de SURVIE à ECO au-dessus de 35 %, de ECO à NORMAL au-dessus de 50 %. Écrire la fonction <code>suivant(etat, soc)</code> qui renvoie le nouvel état. Pourquoi les seuils de montée et de descente sont-ils différents ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On traite les états <strong>un par un</strong>. Pour chacun, on ne teste que les transitions qui en partent. Si aucune n'est vraie, on renvoie l'état actuel.</div>
+  <pre>def suivant(etat, soc):
+    if etat == "NORMAL":
+        if soc &lt; 40:
+            return "ECO"
+    elif etat == "ECO":
+        if soc &lt; 25:
+            return "SURVIE"
+        if soc > 50:
+            return "NORMAL"
+    elif etat == "SURVIE":
+        if soc > 35:
+            return "ECO"
+    return etat</pre>
+  <p><span class="b">0,5</span>Transition depuis NORMAL. <span class="b">0,75</span>Deux transitions depuis ECO. <span class="b">0,5</span>Transition depuis SURVIE et état conservé par défaut.<br>
+  <span class="b">0,75</span>Hystérésis : quand on coupe des appareils, la tension de la batterie remonte un peu. Avec un seul seuil, le système rallumerait puis couperait sans arrêt.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Mesure stable <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le démarrage du réfrigérateur fait chuter la tension pendant 0,5 s. On mesure la tension toutes les 0,1 s et on calcule une moyenne glissante sur 64 valeurs, rangées dans un tampon circulaire. Calculer la durée de la fenêtre et le retard. Pourquoi 64 plutôt que 60 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Fenêtre = N × T<sub>e</sub> ; retard = (N − 1) / 2 × T<sub>e</sub>. Pour la dernière question, pensez à la façon dont un processeur <strong>divise</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">64 × 0,1 = 6,4 s</span> : la chute de 0,5 s ne pèse que <span class="fx">0,5 / 6,4 ≈ 0,078</span>, soit 8 % de la moyenne.<br>
+  <span class="b">0,5</span><span class="fx">(64 − 1) / 2 × 0,1 = 3,15 s</span> : négligeable devant l'évolution d'une batterie.<br>
+  <span class="b">0,5</span>64 = 2<sup>6</sup> : la division se fait par un simple décalage de 6 bits (<code>somme >> 6</code>), très rapide.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir un bilan de consommation</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Dimensionner un stockage d'énergie</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Dimensionner une source d'énergie</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer des pertes et un échauffement</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Établir un modèle</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Appliquer la méthode d'Euler</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Compléter un script de simulation</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Interpréter un écart de modèle</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Utiliser des masques binaires</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Programmer une machine à états</td><td>2,5</td></tr>
+    <tr><td>Q11</td><td>Dimensionner une moyenne glissante</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Store banne motorisé : point de fonctionnement du moteur à courant continu</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Moteur à courant continu</div>
+  <h1>Store banne motorisé : point de fonctionnement du moteur à courant continu</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>store banne</strong> de terrasse, alimenté par un panneau solaire et une batterie 24 V, est déroulé et enroulé par un <strong>moteur à courant continu</strong> logé dans le tube d'enroulement. Le sens de rotation est inversé par un <strong>pont en H</strong>. On cherche le point de fonctionnement du moteur et la durée de déploiement.</p>
+  <h3>Caractéristiques du moteur (documentation constructeur)</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Tension nominale</td><td>24 V</td></tr>
+    <tr><td>Résistance de l'induit</td><td>R = 1,2 Ω</td></tr>
+    <tr><td>Constante de couple / de f.é.m.</td><td>k = 0,055 N·m/A</td></tr>
+    <tr><td>Pertes mécaniques</td><td>négligées</td></tr>
+  </table>
+  <p>Modèle : <span class="fx">U = E + R·I</span> ; <span class="fx">E = k·Ω</span> ; <span class="fx">C = k·I</span>.</p>
+  <h3>Store</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Réducteur intégré</td><td>rapport 1/100 ; rendement 0,70</td></tr>
+    <tr><td>Tube d'enroulement</td><td>diamètre 78 mm ; avancée de la toile : 3,0 m</td></tr>
+    <tr><td>Couple résistant sur le tube</td><td>sensiblement constant : C<sub>r</sub> = 12 N·m (bras articulés à ressorts)</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Caractéristique couple-vitesse <span class="niv">· modéliser</span><span class="pts">3 pts</span></h3>
+  <p>À partir des trois relations du modèle, montrer que <span class="fx">C = (k·U − k²·Ω) / R</span>. Quelle est l'allure de cette caractéristique C(Ω) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>De <span class="fx">U = E + R · I</span> et <span class="fx">E = k · Ω</span>, on tire <span class="fx">I = (U − E) / R = (U − k · Ω) / R</span>, donc <span class="fx">C = k · I = (k · U − k² · Ω) / R</span>.<br>
+  <span class="b">1</span>C'est une <strong>droite décroissante</strong> : couple maximal au démarrage, couple nul à la vitesse à vide.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Points remarquables <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Sous 24 V, calculer le couple de démarrage C<sub>d</sub> (Ω = 0) et la vitesse à vide Ω<sub>0</sub> (C = 0), en rad/s et en tr/min.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Pour Ω = 0 : <span class="fx">C<sub>d</sub> = k · U / R = 0,055 × 24 / 1,2 = 1,10 N·m</span> (courant de démarrage <span class="fx">I<sub>d</sub> = U / R = 24 / 1,2 = 20 A</span>).<br>
+  <span class="b">1,5</span>Pour C = 0 : <span class="fx">k · U = k² · Ω<sub>0</sub></span>, donc <span class="fx">Ω<sub>0</sub> = U / k = 24 / 0,055 ≈ 436 rad/s</span>, soit <span class="fx">N<sub>0</sub> = 436 × 60 / (2π) ≈ 4 170 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Couple résistant ramené <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple résistant ramené sur l'arbre du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Le réducteur divise le couple par 100, mais avec un rendement de 0,70 le moteur doit fournir plus : <span class="fx">C<sub>rm</sub> = C<sub>r</sub> · r / η = 12 × (1/100) / 0,70 ≈ 0,171 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Point de fonctionnement <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Au point de fonctionnement, le couple moteur est égal au couple résistant. Calculer le courant, puis la vitesse du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">C = k · I</span>, on tire <span class="fx">I = C<sub>rm</sub> / k = 0,171 / 0,055 ≈ 3,12 A</span>.<br>
+  <span class="b">2</span><span class="fx">E = U − R · I = 24 − 1,2 × 3,12 ≈ 20,3 V</span> ; <span class="fx">Ω = E / k = 20,3 / 0,055 ≈ 369 rad/s</span>, soit <span class="fx">N = 369 × 60 / (2π) ≈ 3 520 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Durée de déploiement <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la vitesse de déroulement de la toile, puis la durée de déploiement complet.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Tube : <span class="fx">ω = Ω / 100 = 369 / 100 = 3,69 rad/s</span> ; rayon 0,039 m : <span class="fx">v = ω · R = 3,69 × 0,039 ≈ 0,144 m/s</span>.<br>
+  <span class="b">1</span><span class="fx">t = L / v = 3,0 / 0,144 ≈ 21 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Énergie consommée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance absorbée par le moteur et l'énergie consommée par un déploiement, en Wh.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">P = U · I = 24 × 3,12 ≈ 74,9 W</span>.<br>
+  <span class="b">1</span><span class="fx">W = P · t = 74,9 × 21 / 3 600 ≈ 0,44 Wh</span> (t converti en heures).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Inversion du sens <span class="niv">· expliquer</span><span class="pts">2 pts</span></h3>
+  <p>Expliquer comment un pont en H (quatre interrupteurs commandés) permet d'inverser le sens de rotation du moteur. Quelle combinaison doit être absolument interdite ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>En fermant deux interrupteurs en diagonale (K1 et K4), le courant traverse le moteur dans un sens ; en fermant l'autre diagonale (K2 et K3), il le traverse dans l'autre sens : la tension aux bornes du moteur change de signe, et donc le sens de rotation.<br>
+  <span class="b">0,5</span>Interdit : fermer deux interrupteurs d'un même bras (K1 et K3 par exemple) : court-circuit de la batterie.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Vent fort <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Par vent fort, le couple résistant sur le tube double lors de l'enroulement. Calculer le nouveau courant et la nouvelle vitesse du moteur. Commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Couple ramené doublé : <span class="fx">I' = 2 · C<sub>rm</sub> / k = 0,342 / 0,055 ≈ 6,24 A</span> ; <span class="fx">E' = U − R · I' = 24 − 1,2 × 6,24 ≈ 16,5 V</span> ; <span class="fx">Ω' = E' / k = 16,5 / 0,055 ≈ 300 rad/s</span> (≈ 2 870 tr/min).<br>
+  <span class="b">0,5</span>Le courant double, la vitesse baisse de <span class="fx">(369 − 300) / 369 ≈ 19 %</span> : le moteur ralentit et chauffe davantage (<span class="fx">P<sub>J</sub> = R · I²</span> multipliées par 4). Un anémomètre doit commander l'enroulement avant que le vent soit trop fort.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir la caractéristique mécanique d'un moteur</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Calculer couple de démarrage et vitesse à vide</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Ramener un couple à travers un réducteur</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Déterminer un point de fonctionnement</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Relier vitesse de rotation et vitesse linéaire</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une énergie électrique</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Expliquer le fonctionnement d'un pont en H</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Analyser l'influence de la charge sur un moteur</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

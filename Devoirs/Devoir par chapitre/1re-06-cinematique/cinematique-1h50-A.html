@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ascenseur de chantier : profil de vitesse, treuil et précision d'arrêt</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique</div>
+  <h1>Ascenseur de chantier : profil de vitesse, treuil et précision d'arrêt</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Sur un chantier de construction d'immeuble, un <strong>ascenseur de chantier</strong> monte les ouvriers et le matériel le long d'un mât vertical. La cabine est entraînée par un <strong>pignon</strong> qui engrène sur une <strong>crémaillère</strong> fixée au mât ; le pignon est entraîné par un moteur asynchrone à travers un réducteur. Un variateur de fréquence impose à la cabine un profil de vitesse en <strong>trapèze</strong>.</p>
+  <h3>Exigences extraites du cahier des charges</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th></tr>
+    <tr><td>Ex1</td><td>Monter du rez-de-chaussée au dernier étage (hauteur H = 48 m) en moins de 60 s.</td></tr>
+    <tr><td>Ex2</td><td>Accélération et décélération inférieures ou égales à 0,8 m/s² en valeur absolue (confort et sécurité des passagers debout).</td></tr>
+    <tr><td>Ex3</td><td>Précision d'arrêt au palier : ±10 mm.</td></tr>
+  </table>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Vitesse maximale de la cabine</td><td>V = 1,0 m/s</td></tr>
+    <tr><td>Accélération et décélération choisies</td><td>a = 0,5 m/s² (en valeur absolue)</td></tr>
+    <tr><td>Pignon</td><td>module m = 8 mm ; Z = 16 dents ; diamètre primitif d = m·Z</td></tr>
+    <tr><td>Réducteur</td><td>rapport r = 1/12</td></tr>
+    <tr><td>Codeur sur l'arbre moteur</td><td>1 024 points par tour</td></tr>
+  </table>
+  <p>Notation : z(t) est la position de la cabine (axe vertical ascendant), <span class="fx">ż</span> sa vitesse et <span class="fx">z̈</span> son accélération.</p>
+</section>
+
+<h2>Partie A – Profil de vitesse de la montée</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Durée d'accélération <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la durée t<sub>a</sub> de la phase d'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération constante depuis l'arrêt : <span class="fx">t<sub>a</sub> = V / a = 1,0 / 0,5 = 2,0 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Distance d'accélération <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la distance z<sub>a</sub> parcourue pendant l'accélération. Que vaut la distance de freinage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">z<sub>a</sub> = ½ · a · t<sub>a</sub>² = ½ × 0,5 × 2² = 1,0 m</span>. La décélération est identique : 1,0 m également.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Phase à vitesse constante <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la distance et la durée de la phase à vitesse constante.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">z<sub>c</sub> = H − 2 · z<sub>a</sub> = 48 − 1,0 − 1,0 = 46 m</span>.<br>
+  <span class="b">0,75</span>Mouvement uniforme : <span class="fx">t<sub>c</sub> = z<sub>c</sub> / V = 46 / 1,0 = 46 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Vérification de Ex1 et Ex2 <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée totale de la montée. Les exigences Ex1 et Ex2 sont-elles respectées ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">T = 2 · t<sub>a</sub> + t<sub>c</sub> = 2 + 46 + 2 = 50 s</span> &lt; 60 s : Ex1 respectée.<br>
+  <span class="b">0,5</span>0,5 m/s² ≤ 0,8 m/s² : Ex2 respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Graphes <span class="niv">· représenter</span><span class="pts">2 pts</span></h3>
+  <p>Tracer l'allure des graphes z̈(t), ż(t) et z(t) pour la montée complète, en indiquant les valeurs remarquables. Préciser la forme de z(t) pour chaque phase.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>z̈(t) : 0,5 m/s² de 0 à 2 s ; 0 de 2 à 48 s ; −0,5 m/s² de 48 à 50 s.<br>
+  <span class="b">0,5</span>ż(t) : trapèze de 0 à 1 m/s, palier, retour à 0.<br>
+  <span class="b">1</span>z(t) : arc de parabole (concavité vers le haut) de 0 à 1 m, droite de pente 1 m/s de 1 à 47 m, arc de parabole (concavité vers le bas) de 47 à 48 m.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Équations horaires <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire ż(t) et z(t) pour la phase de décélération, en prenant comme origine des temps le début de cette phase (t' = 0, z = 47 m, ż = 1,0 m/s). Vérifier la position d'arrêt.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération −a constante : <span class="fx">ż(t') = V − a · t' = 1,0 − 0,5 t'</span> ; en intégrant avec z(0) = 47 m : <span class="fx">z(t') = 47 + V · t' − ½ · a · t'² = 47 + 1,0 t' − 0,25 t'²</span>.<br>
+  <span class="b">0,5</span>Arrêt pour <span class="fx">ż = 0</span>, soit <span class="fx">t' = V / a = 2 s</span> : <span class="fx">z = 47 + 2 − 0,25 × 2² = 48 m</span>. ✓</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Gain en accélérant plus fort <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>On propose de passer l'accélération et la décélération à 0,8 m/s² (valeur maximale de Ex2). Calculer le nouveau temps de montée. Le gain vous semble-t-il intéressant ? Quel paramètre faudrait-il modifier pour gagner nettement plus de temps ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">t<sub>a</sub>' = V / a' = 1,0 / 0,8 = 1,25 s</span> ; <span class="fx">z<sub>a</sub>' = ½ · a' · t<sub>a</sub>'² = ½ × 0,8 × 1,25² = 0,625 m</span> ; <span class="fx">z<sub>c</sub>' = 48 − 2 × 0,625 = 46,75 m</span> → <span class="fx">T' = 1,25 + 46,75 + 1,25 = 49,25 s</span>.<br>
+  <span class="b">0,5</span>Le gain (<span class="fx">50 − 49,25 = 0,75 s</span>) est négligeable : le trajet est long, presque tout à vitesse constante. Il faudrait augmenter la <strong>vitesse maximale</strong> V.</p></div>
+</section>
+
+<h2>Partie B – Transmission pignon-crémaillère</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Diamètre du pignon <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le diamètre primitif du pignon.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">d = m · Z = 8 × 16 = 128 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Vitesse du pignon <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le pignon roule sans glisser sur la crémaillère. Calculer sa vitesse angulaire et sa fréquence de rotation à la vitesse maximale de la cabine.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Roulement sans glissement : <span class="fx">ω<sub>p</sub> = V / (d/2) = 1,0 / 0,064 ≈ 15,6 rad/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">N<sub>p</sub> = ω<sub>p</sub> · 60 / (2π) = 15,6 × 60 / (2π) ≈ 149 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Vitesse du moteur <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la fréquence de rotation du moteur. Un moteur asynchrone à 4 pôles (vitesse nominale 1 450 tr/min) peut-il convenir ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Rapport 1/12 : <span class="fx">N<sub>m</sub> = 12 · N<sub>p</sub> = 12 × 149 ≈ 1 790 tr/min</span>. Le moteur à 1 450 tr/min ne suffit pas à 50 Hz ; il faut le faire tourner à environ <span class="fx">50 × 1 790 / 1 450 ≈ 62 Hz</span> avec le variateur (ou choisir un autre rapport, 1/10 donnant <span class="fx">10 × 149 = 1 490 tr/min</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Accélération angulaire du moteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'accélération angulaire du pignon, puis celle du moteur, pendant la phase d'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">ω̇<sub>p</sub> = a / (d/2) = 0,5 / 0,064 ≈ 7,81 rad/s²</span>.<br>
+  <span class="b">0,75</span><span class="fx">ω̇<sub>m</sub> = 12 · ω̇<sub>p</sub> = 12 × 7,81 ≈ 93,8 rad/s²</span>.</p></div>
+</section>
+
+<h2>Partie C – Précision d'arrêt</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Résolution du codeur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le déplacement de la cabine correspondant à un tour du moteur, puis la résolution (déplacement pour un point du codeur).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Un tour moteur = 1/12 de tour de pignon : <span class="fx">Δz<sub>tour</sub> = π · d / 12 = π × 128 / 12 ≈ 33,5 mm</span>.<br>
+  <span class="b">0,75</span>Résolution : <span class="fx">r = Δz<sub>tour</sub> / 1 024 = 33,5 / 1 024 ≈ 0,033 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Résolution et exigence <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>La résolution du codeur permet-elle de respecter Ex3 ? Pourquoi, en pratique, la précision d'arrêt réelle est-elle moins bonne ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>0,033 mm ≪ 10 mm : la mesure est largement assez fine. En pratique, l'arrêt dépend aussi des jeux de l'engrenage et du réducteur, de la déformation du mât et des câbles, de la charge transportée et du réglage de l'asservissement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Retard de détection <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Dans une version simplifiée sans codeur, un capteur de fin de course au palier déclenche le freinage. Le capteur et l'automate ont un temps de réaction de 15 ms. De combien la cabine se déplace-t-elle pendant ce retard à 1,0 m/s ? Si l'on veut que l'écart reste dans ±10 mm, cette solution convient-elle ? Proposer une amélioration.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Pendant le retard, mouvement uniforme : <span class="fx">Δz = V · Δt = 1,0 × 0,015 = 15 mm</span> &gt; 10 mm : non conforme (et ce retard peut varier).<br>
+  <span class="b">0,5</span>Amélioration : ralentir à petite vitesse (par exemple 0,1 m/s, soit <span class="fx">0,1 × 0,015 = 1,5 mm</span> de retard) avant le palier grâce à un premier capteur, puis s'arrêter sur un second capteur ; ou utiliser le codeur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Faire la synthèse : les trois exigences sont-elles respectées ? Quel point de la conception reste à adapter ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Ex1 (50 s &lt; 60 s) et Ex2 (0,5 ≤ 0,8 m/s²) sont respectées ; Ex3 l'est avec le codeur (résolution 0,033 mm), pas avec un simple capteur de fin de course à pleine vitesse. Reste à adapter la vitesse du moteur (1 790 tr/min : variateur au-delà de 50 Hz ou réducteur de rapport différent).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un mouvement uniformément accéléré</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Exploiter un mouvement uniformément accéléré</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Exploiter un mouvement uniforme</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Vérifier des exigences</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Tracer les graphes du mouvement</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Établir des équations horaires</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Analyser l'influence d'un paramètre</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Exploiter les caractéristiques d'un engrenage</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Relier vitesse linéaire et vitesse angulaire</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Exploiter un rapport de réduction</td><td>1</td></tr>
+    <tr><td>Q11</td><td>Relier accélération linéaire et accélération angulaire</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Calculer la résolution d'un capteur</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Comparer une résolution à une exigence</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Analyser l'effet d'un retard</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un cahier des charges</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les graphes de Q5 sont évalués sur la forme et les valeurs remarquables. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

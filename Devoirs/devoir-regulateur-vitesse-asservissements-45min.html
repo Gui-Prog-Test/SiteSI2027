@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Régulateur de vitesse d'une voiture : du correcteur P au correcteur PI</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Asservissements</div>
+  <h1>Régulateur de vitesse d'une voiture : du correcteur P au correcteur PI</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Sur autoroute, le <strong>régulateur de vitesse</strong> maintient la voiture à la vitesse choisie par le conducteur. Le calculateur mesure la vitesse réelle et agit sur la commande du moteur, de 0 à 100 %. On compare deux correcteurs.</p>
+  <figure>
+    <svg viewBox="0 0 620 170" role="img" aria-label="Schéma-bloc : consigne, comparateur, correcteur, voiture, vitesse, et retour par le capteur">
+      <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g stroke="#1c2033" stroke-width="2" fill="none"><line x1="20" y1="54" x2="105" y2="54" marker-end="url(#g)"/><line x1="139" y1="54" x2="207" y2="54" marker-end="url(#g)"/><line x1="320" y1="54" x2="387" y2="54" marker-end="url(#g)"/><line x1="500" y1="54" x2="600" y2="54" marker-end="url(#g)"/><path d="M550,54 V136 H372" marker-end="url(#g)"/><path d="M250,136 H123 V74" marker-end="url(#g)"/></g>
+      <circle cx="123" cy="54" r="16" fill="#fff" stroke="#1c2033" stroke-width="2"/>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="210" y="30" width="110" height="48" rx="6"/><rect x="390" y="30" width="110" height="48" rx="6"/></g><rect x="252" y="114" width="118" height="42" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g font-size="14" text-anchor="middle"><text x="265" y="59">Bloc 1</text><text x="445" y="59">Bloc 2</text><text x="311" y="140">Bloc 3</text><text x="56" y="44">v<tspan font-size="11" dy="4">c</tspan></text><text x="174" y="44">ε</text><text x="354" y="44">u (%)</text><text x="575" y="44">v</text><text x="100" y="42">+</text><text x="138" y="84">−</text></g>
+    </svg>
+    <figcaption>Figure 1 – Schéma-bloc du régulateur, à compléter.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Voiture</td><td>masse m = 1 400 kg ; résistance à l'avancement linéarisée : 40·v (en N, avec v en m/s) ; g = 9,81 m/s²</td></tr>
+    <tr><td>Moteur</td><td>force aux roues : 60·u (en N, avec u en %)</td></tr>
+    <tr><td>Capteur</td><td>gain 1 : la mesure est égale à la vitesse en m/s</td></tr>
+    <tr><td>Cahier des charges</td><td>erreur statique nulle ; dépassement ≤ 15 % ; temps de réponse à 5 % ≤ 15 s</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Schéma-bloc <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Nommer les blocs 1, 2 et 3 et la grandeur ε. Citer une perturbation. Que se passerait-il dans une côte si la boucle était ouverte ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On suit la boucle : consigne → comparateur → correcteur → système → sortie, puis retour par le capteur.</div>
+  <p><span class="b">1,5</span>Bloc 1 : correcteur. Bloc 2 : moteur et voiture. Bloc 3 : capteur de vitesse. ε est l'écart entre la consigne et la mesure.<br>
+  <span class="b">0,5</span>Perturbations : une côte, le vent de face, une remorque.<br>
+  <span class="b">1</span>En boucle ouverte, la commande u resterait la même : la voiture ralentirait dans la côte sans que rien ne corrige.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Modèle de la voiture <span class="niv">· modéliser</span><span class="pts">3,5 pts</span></h3>
+  <p>Sur le plat, le PFD donne : 1 400·dv/dt = 60·u − 40·v. En déduire la fonction de transfert H(p) = V(p)/U(p) sous la forme K/(1 + τ·p). Donner K et τ avec leurs unités, puis le temps de réponse à 5 % sans régulateur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> dv/dt devient p·V(p). On regroupe les termes en V, puis on <strong>divise par 40</strong> pour faire apparaître « 1 + … » au dénominateur.</div>
+  <p><span class="b">1</span><span class="fx">1 400·p·V + 40·V = 60·U</span>, donc <span class="fx">H(p) = 60 / (40 + 1 400·p)</span>.<br>
+  <span class="b">0,75</span><span class="fx">K = 60 / 40 = 1,5</span>, en (m/s) par % de commande.<br>
+  <span class="b">0,75</span><span class="fx">τ = 1 400 / 40 = 35 s</span>.<br>
+  <span class="b">1</span><span class="fx">t<sub>5%</sub> = 3·τ = 3 × 35 = 105 s</span> : la voiture seule réagit très lentement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Correcteur proportionnel <span class="niv">· calculer</span><span class="pts">4 pts</span></h3>
+  <p>On choisit u = K<sub>p</sub>·ε avec K<sub>p</sub> = 6. Calculer la fonction de transfert en boucle fermée. En déduire le nouveau temps de réponse, puis la vitesse finale et l'erreur statique pour une consigne de 25 m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">FTBF = K<sub>p</sub>·H / (1 + K<sub>p</sub>·H)</span>. On multiplie en haut et en bas par (1 + 35p) pour simplifier, puis on ramène le dénominateur à « 1 + … ».</div>
+  <p><span class="b">1,5</span><span class="fx">K<sub>p</sub>·K = 6 × 1,5 = 9</span>, donc <span class="fx">FTBF = 9 / (1 + 9 + 35·p) = 0,90 / (1 + 3,5·p)</span>.<br>
+  <span class="b">0,75</span><span class="fx">t<sub>5%</sub> = 3 × 3,5 = 10,5 s</span>, soit 10 fois plus rapide.<br>
+  <span class="b">1</span>Valeur finale (p = 0) : <span class="fx">v = 0,90 × 25 = 22,5 m/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">ε<sub>s</sub> = 25 − 22,5 = 2,5 m/s</span>, soit 10 % ou 9 km/h : inacceptable pour un régulateur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Limite de la commande <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le régulateur est enclenché à l'arrêt avec une consigne de 25 m/s. Calculer la commande u demandée au premier instant. Est-ce possible ? Quelle est la conséquence sur le temps de réponse calculé ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Au départ v = 0, donc l'écart est égal à la consigne. Une commande réelle est toujours <strong>limitée</strong> : ici à 100 %.</div>
+  <p><span class="b">1</span><span class="fx">u = K<sub>p</sub>·ε = 6 × 25 = 150 %</span>.<br>
+  <span class="b">0,5</span>Impossible : la commande sature à 100 %.<br>
+  <span class="b">1</span>Le modèle linéaire n'est plus valable et la montée en vitesse est plus lente que prévu. C'est une raison pour n'autoriser le régulateur qu'à partir d'une certaine vitesse.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Essai du correcteur PI <span class="niv">· conclure</span><span class="pts">4 pts</span></h3>
+  <p>On remplace le correcteur par un PI. Sur route plate, la consigne passe de 90 à 100 km/h (figure 2). Relever l'erreur statique, le dépassement (en % de la variation de 10 km/h) et le temps de réponse à 5 %. Le cahier des charges est-il respecté ?</p>
+  <figure>
+    <svg viewBox="0 0 620 250" role="img" aria-label="Vitesse en fonction du temps : départ à 90 km/h, maximum de 101,2 km/h à 9 s, entrée définitive dans la bande 99,5 à 100,5 à 14 s, valeur finale 100 km/h">
+      <path d="M170,30V210M270,30V210M370,30V210M470,30V210M570,30V210M70,182H590M70,154H590M70,126H590M70,98H590M70,42H590" stroke="#d9dce6" fill="none"/>
+      <rect x="70" y="63.0" width="520" height="14" fill="#1d7a3a" opacity=".16"/><line x1="70" y1="70" x2="590" y2="70" stroke="#1d7a3a" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M70,24 V210 H596" stroke="#1c2033" stroke-width="2" fill="none"/>
+      <path d="M70,210 L90,179.2 L110,149.8 L130,123.2 L150,99.4 L170,81.2 L190,67.2 L210,58.8 L230,54.6 L250,53.2 L270,53.9 L290,55.72 L310,58.24 L330,60.76 L350,63.0 L370,64.96 L390,66.64 L410,68.04 L430,69.02 L470,70 L570,70" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+      <g stroke="#5b6275" stroke-dasharray="4 4"><line x1="250" y1="53.2" x2="250" y2="210"/><line x1="350" y1="63.0" x2="350" y2="210"/></g>
+      <g font-size="13" text-anchor="end"><text x="62" y="214">90</text><text x="62" y="186">92</text><text x="62" y="158">94</text><text x="62" y="130">96</text><text x="62" y="102">98</text><text x="62" y="74">100</text><text x="62" y="46">102</text></g>
+      <g font-size="13" text-anchor="middle"><text x="70" y="228">0</text><text x="170" y="228">5</text><text x="270" y="228">10</text><text x="370" y="228">15</text><text x="470" y="228">20</text><text x="570" y="228">25</text><text x="250" y="46" fill="#c2410c">max : 101,2</text></g>
+      <g font-size="13"><text x="60" y="16">v (km/h)</text><text x="575" y="246">t (s)</text><text x="400" y="98" fill="#1d7a3a">bande ± 5 % : 99,5 à 100,5</text></g>
+    </svg>
+    <figcaption>Figure 2 – Réponse mesurée avec le correcteur PI.</figcaption>
+  </figure>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La vitesse part de 90 et non de 0 : le dépassement et la bande à ± 5 % se calculent sur la <strong>variation</strong> de 10 km/h, soit ± 0,5 km/h.</div>
+  <p><span class="b">1</span>Valeur finale 100 km/h : <span class="fx">ε<sub>s</sub> = 100 − 100 = 0</span>.<br>
+  <span class="b">1,25</span><span class="fx">D = (max − valeur finale) / variation = (101,2 − 100) / (100 − 90) = 0,12</span>, soit 12 %.<br>
+  <span class="b">1</span>La courbe entre définitivement dans la bande de 99,5 à 100,5 km/h à 14 s : t<sub>5%</sub> = 14 s.<br>
+  <span class="b">0,75</span>Erreur nulle, 12 % ≤ 15 % et 14 s ≤ 15 s : les trois exigences sont respectées.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> La voiture monte une côte <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>La route monte de 4 % : la force résistante augmente de m·g·0,04. Calculer cette force. Avec le correcteur proportionnel (K<sub>p</sub> = 6), de combien la vitesse baisse-t-elle ? Avec le PI, que devient la vitesse et de combien augmente la commande u ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En régime permanent, les forces s'équilibrent. Si la vitesse baisse de Δv, le correcteur P ajoute 60 × 6·Δv et la résistance diminue de 40·Δv : ensemble, ils compensent la côte.</div>
+  <p><span class="b">0,75</span><span class="fx">F = m·g·0,04 = 1 400 × 9,81 × 0,04 ≈ 549 N</span>.<br>
+  <span class="b">1,25</span><span class="fx">Δv = F / (40 + 60·K<sub>p</sub>) = 549 / (40 + 60 × 6) ≈ 1,37 m/s</span>, soit <span class="fx">1,37 × 3,6 ≈ 4,9 km/h</span> de perdus.<br>
+  <span class="b">1</span>Avec le PI, la vitesse revient à la consigne : l'action intégrale augmente u tant qu'il reste un écart. <span class="fx">Δu = F / 60 = 549 / 60 ≈ 9,2 %</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les éléments d'une boucle fermée</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Établir une fonction de transfert du premier ordre</td><td>3,5</td></tr>
+    <tr><td>Q3</td><td>Étudier une boucle fermée du premier ordre</td><td>4</td></tr>
+    <tr><td>Q4</td><td>Prendre en compte une saturation</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter une réponse temporelle</td><td>4</td></tr>
+    <tr><td>Q6</td><td>Étudier le rejet d'une perturbation</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. En Q5, on accepte un temps de réponse lu entre 13,5 et 14,5 s.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

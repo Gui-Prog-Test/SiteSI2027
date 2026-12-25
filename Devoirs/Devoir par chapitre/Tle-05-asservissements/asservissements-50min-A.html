@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Four de céramique : asservissement de température et lecture de réponse</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Asservissements</div>
+  <h1>Four de céramique : asservissement de température et lecture de réponse</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un atelier de poterie utilise un <strong>four électrique</strong> pour cuire les pièces en céramique. La température doit suivre précisément un palier de consigne, sinon les pièces se fissurent. Un <strong>thermocouple</strong> mesure la température ; un régulateur compare la mesure à la consigne et commande, par un gradateur, la puissance des résistances chauffantes.</p>
+  <h3>Exigences</h3>
+  <table>
+    <tr><th>Critère</th><th>Exigence</th></tr>
+    <tr><td>Précision</td><td>écart statique ≤ 5 °C</td></tr>
+    <tr><td>Rapidité</td><td>temps de réponse à 5 % ≤ 40 min pour un échelon de consigne de 100 °C</td></tr>
+    <tr><td>Stabilité</td><td>dépassement ≤ 10 °C (soit 10 % de l'échelon)</td></tr>
+  </table>
+  <figure>
+    <svg viewBox="0 0 560 300" role="img" aria-label="Réponse de la température du four à un échelon de consigne de 100 °C, de 900 à 1000 °C, avec un léger dépassement">
+      <g font-size="11" fill="#5b6275">
+        <line x1="60" y1="260" x2="540" y2="260" stroke="#1c2033"/><line x1="60" y1="260" x2="60" y2="20" stroke="#1c2033"/>
+        <text x="540" y="278" text-anchor="end">t (min)</text><text x="64" y="16">θ (°C)</text>
+        <g stroke="#e3e6ef">
+          <line x1="140" y1="20" x2="140" y2="260"/><line x1="220" y1="20" x2="220" y2="260"/><line x1="300" y1="20" x2="300" y2="260"/><line x1="380" y1="20" x2="380" y2="260"/><line x1="460" y1="20" x2="460" y2="260"/><line x1="540" y1="20" x2="540" y2="260"/>
+          <line x1="60" y1="220" x2="540" y2="220"/><line x1="60" y1="180" x2="540" y2="180"/><line x1="60" y1="140" x2="540" y2="140"/><line x1="60" y1="100" x2="540" y2="100"/><line x1="60" y1="60" x2="540" y2="60"/>
+        </g>
+        <text x="140" y="274" text-anchor="middle">10</text><text x="220" y="274" text-anchor="middle">20</text><text x="300" y="274" text-anchor="middle">30</text><text x="380" y="274" text-anchor="middle">40</text><text x="460" y="274" text-anchor="middle">50</text><text x="56" y="264" text-anchor="end">900</text><text x="56" y="224" text-anchor="end">920</text><text x="56" y="184" text-anchor="end">940</text><text x="56" y="144" text-anchor="end">960</text><text x="56" y="104" text-anchor="end">980</text><text x="56" y="64" text-anchor="end">1000</text><text x="56" y="24" text-anchor="end">1020</text>
+      </g>
+      <polyline points="60,260 60,60 540,60" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <path d="M60,260 C100,255 140,170 180,110 C210,72 240,46 268,44 C300,42 330,62 360,68 C390,72 420,70 460,68 C500,67 520,68 540,68" fill="none" stroke="#2f6fdf" stroke-width="2.5"/>
+      <text x="470" y="54" font-size="12" fill="#c2410c">consigne</text><text x="470" y="88" font-size="12" fill="#2f6fdf">mesure</text>
+    </svg>
+    <figcaption>Figure 1 – Réponse de la température à un échelon de consigne de 900 °C à 1 000 °C appliqué à t = 0 (correcteur proportionnel).</figcaption>
+  </figure>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Boucle fermée <span class="niv">· expliquer</span><span class="pts">2,5 pts</span></h3>
+  <p>Pourquoi parle-t-on de système <strong>bouclé</strong> ? Quel avantage présente-t-il par rapport à une commande en boucle ouverte (puissance de chauffe fixée à l'avance) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La température mesurée est renvoyée et comparée à la consigne ; la commande dépend de l'écart.<br>
+  <span class="b">1,5</span>En boucle fermée, le système corrige automatiquement les perturbations (porte ouverte, charge plus ou moins grande de pièces, vieillissement des résistances) ; en boucle ouverte, la température dériverait sans que rien ne réagisse.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Schéma-bloc <span class="niv">· représenter</span><span class="pts">2,5 pts</span></h3>
+  <p>Représenter le schéma-bloc de l'asservissement en nommant les blocs (régulateur, gradateur + résistances, four, thermocouple), les grandeurs (consigne, écart, commande, puissance, température, mesure) et le comparateur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Consigne θ<sub>c</sub> → comparateur (+/−) → écart ε → régulateur (correcteur) → commande → gradateur + résistances → puissance P → four → température θ ; retour : θ → thermocouple → mesure θ<sub>m</sub> vers l'entrée − du comparateur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Écart statique <span class="niv">· mesurer</span><span class="pts">2,5 pts</span></h3>
+  <p>Relever sur la figure 1 la valeur finale de la température. Calculer l'écart statique. L'exigence de précision est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Valeur finale lue : θ<sub>∞</sub> ≈ 996 °C ; écart statique <span class="fx">ε<sub>s</sub> = θ<sub>c</sub> − θ<sub>∞</sub> = 1 000 − 996 = 4 °C</span>.<br>
+  <span class="b">1</span>4 ≤ 5 °C : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Dépassement <span class="niv">· mesurer</span><span class="pts">2,5 pts</span></h3>
+  <p>Relever la valeur maximale de la température et calculer le dépassement par rapport à la valeur finale, en °C et en pourcentage de la variation. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Maximum ≈ 1 008 °C (vers 28 min) ; dépassement <span class="fx">D = θ<sub>max</sub> − θ<sub>∞</sub> = 1 008 − 996 = 12 °C</span>, soit en relatif <span class="fx">D / Δθ = 12 / (996 − 900) = 12 / 96 ≈ 12,5 %</span>.<br>
+  <span class="b">1</span>12 °C &gt; 10 °C : <strong>non respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Temps de réponse <span class="niv">· mesurer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer les limites de la bande à ±5 % autour de la valeur finale. Déterminer graphiquement le temps de réponse à 5 %. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>5 % de la variation Δθ = 96 °C : <span class="fx">0,05 × 96 = ±4,8 °C</span> → bande <span class="fx">[θ<sub>∞</sub> − 4,8 ; θ<sub>∞</sub> + 4,8] = [991,2 ; 1 000,8] °C</span>.<br>
+  <span class="b">1</span>La courbe entre dans la bande vers 19 min, en sort par le haut pendant le dépassement et y rentre définitivement vers 34 min : <span class="fx">t<sub>5%</sub> ≈ 34 min</span>.<br>
+  <span class="b">0,5</span>34 ≤ 40 min : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Effet d'un gain plus grand <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>On augmente le gain du correcteur proportionnel. Indiquer, pour chaque critère (précision, rapidité, stabilité), l'évolution attendue.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Précision : l'écart statique <strong>diminue</strong>. Rapidité : la montée est plus rapide. Stabilité : le dépassement <strong>augmente</strong> et des oscillations peuvent apparaître (le temps de réponse à 5 % peut même s'allonger). C'est le dilemme précision-stabilité.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Correcteur intégral <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>On remplace le correcteur proportionnel par un correcteur proportionnel-intégral (PI). Quel est l'effet de l'action intégrale sur l'écart statique ? Pourquoi ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>L'action intégrale cumule l'écart dans le temps : tant qu'il reste un écart, la commande continue d'augmenter. À l'équilibre, l'écart statique est donc <strong>nul</strong> pour un échelon de consigne. Elle peut en revanche augmenter le dépassement si elle est trop forte.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Bilan <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Faire le bilan des trois critères pour le réglage actuel et proposer un nouveau réglage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Précision (4 °C) et rapidité (34 min) respectées, stabilité non (dépassement de 12 °C). Proposer un correcteur PI avec un gain proportionnel un peu plus faible : moins de dépassement, l'action intégrale assurant la précision (écart statique nul).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Expliquer l'intérêt de la boucle fermée</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Compléter un schéma-bloc</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Lire une courbe de réponse</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Lire un dépassement</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Déterminer un temps de réponse à 5 %</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Analyser l'influence du gain d'un correcteur</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Justifier le choix d'un correcteur</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Conclure sur un cahier des charges</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les lectures graphiques sont acceptées à ±2 °C et ±3 min près, si le raisonnement est correct.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

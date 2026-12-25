@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Suspension arrière pilotée de VTT : liaisons, rapport de levier et amortisseur</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Liaisons et schéma cinématique</div>
+  <h1>Suspension arrière pilotée de VTT : liaisons, rapport de levier et amortisseur</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>VTT tout-suspendu</strong> possède une suspension arrière à <strong>bras oscillant</strong>. Le bras porte l'axe de la roue arrière et tourne par rapport au cadre autour d'un pivot principal. Un <strong>amortisseur</strong> (ressort pneumatique + amortissement hydraulique) relie le cadre au bras. Sur ce modèle haut de gamme, la suspension est <strong>pilotée</strong> : un accéléromètre placé sur la fourche détecte les chocs de la roue avant, et un calculateur commande une <strong>électrovanne</strong> qui ouvre ou ferme l'amortisseur arrière avant que la roue arrière n'atteigne l'obstacle.</p>
+  <p>Constituants étudiés :</p>
+  <ul>
+    <li><strong>cadre 0</strong> ;</li>
+    <li><strong>bras oscillant 1</strong>, articulé sur le cadre autour de l'axe (O, z) par deux roulements ; l'axe de la roue est en R ;</li>
+    <li><strong>corps d'amortisseur 2</strong>, fixé au cadre en E par un œil muni d'une rotule ;</li>
+    <li><strong>tige d'amortisseur 3</strong>, qui coulisse et peut tourner dans le corps 2 (contact cylindrique), et qui est fixée au bras 1 en F par un œil muni d'une rotule.</li>
+  </ul>
+  <h3>Données (bras dans la position d'équilibre, vue de côté)</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Distance OR (pivot → axe de roue)</td><td>450 mm</td></tr>
+    <tr><td>Bras de levier de l'amortisseur</td><td>la distance de O à la droite (EF) vaut 150 mm (on admet qu'elle varie peu)</td></tr>
+    <tr><td>Course utile de l'amortisseur</td><td>50 mm</td></tr>
+    <tr><td>Charge verticale sur la roue arrière (cycliste assis)</td><td>600 N, perpendiculaire à OR dans la position étudiée</td></tr>
+    <tr><td>Enfoncement statique conseillé (« sag »)</td><td>25 % de la course de l'amortisseur</td></tr>
+    <tr><td>Pilotage</td><td>empattement (distance entre les axes des roues) 1,15 m ; temps de réaction total capteur + calculateur + électrovanne : 12 ms</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Modélisation</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Classes d'équivalence <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Donner les classes d'équivalence du système (roue exclue).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>{0} cadre, {1} bras oscillant, {2} corps d'amortisseur, {3} tige d'amortisseur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Nature des liaisons <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Identifier les liaisons 0/1, 0/2, 2/3 et 1/3 (nom, centre ou axe), en justifiant par les mouvements possibles.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>0/1 : rotation autour de (O, z) seulement → <strong>pivot</strong> d'axe (O, z).<br>
+  <span class="b">0,5</span>0/2 : œil à rotule, trois rotations → <strong>rotule</strong> de centre E.<br>
+  <span class="b">0,5</span>2/3 : translation le long de (EF) et rotation autour de (EF) → <strong>pivot glissant</strong> d'axe (EF).<br>
+  <span class="b">0,5</span>1/3 : <strong>rotule</strong> de centre F.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Graphe des liaisons <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer le graphe des liaisons et identifier la boucle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>0 —pivot (O, z)— 1 —rotule F— 3 —pivot glissant (EF)— 2 —rotule E— 0.<br>
+  <span class="b">0,5</span>Une boucle fermée : 0–1–3–2–0.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Schéma cinématique <span class="niv">· représenter</span><span class="pts">2 pts</span></h3>
+  <p>Réaliser le schéma cinématique plan (vue de côté) du système, en plaçant O, R, E et F de façon réaliste.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Cadre hachuré ; pivot en O ; bras OR en trait avec le point R (axe de roue).<br>
+  <span class="b">1</span>Amortisseur EF : symboles de rotule (cercle avec demi-cercle) en E et F, et pivot glissant (rectangle traversé par la tige) entre 2 et 3.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Pourquoi des rotules ? <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Pourquoi monte-t-on l'amortisseur avec des rotules à ses deux extrémités plutôt qu'avec des pivots ? Quel mouvement « inutile » cette solution autorise-t-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les rotules acceptent les défauts d'alignement (fabrication, déformation du cadre en virage) : l'amortisseur ne reçoit que des efforts le long de son axe, sans flexion qui le ferait gripper ou fuir.<br>
+  <span class="b">0,5</span>Elles autorisent la rotation de l'amortisseur (2 et 3 ensemble) autour de son axe EF : c'est une mobilité interne sans conséquence.</p></div>
+</section>
+
+<h2>Partie B – Cinématique et rapport de levier</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Trajectoire de l'axe de roue <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Quel est le mouvement du bras 1 par rapport au cadre 0 ? Quelle est la trajectoire du point R ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Rotation autour de (O, z). R décrit un <strong>arc de cercle</strong> de centre O et de rayon OR = 450 mm.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Rapport de levier <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour une petite rotation Δθ du bras, le déplacement de la roue vaut environ OR·Δθ et la compression de l'amortisseur environ d·Δθ, où d = 150 mm est la distance de O à (EF). Calculer le rapport de levier (déplacement de la roue / compression de l'amortisseur).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">k = OR·Δθ / (d·Δθ) = OR / d = 450 / 150 = 3</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Débattement <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>En déduire le débattement de la roue arrière.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">Débattement = k × course = 3 × 50 = 150 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Effort dans l'amortisseur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On isole le bras 1 (poids négligé) en équilibre. En écrivant l'équation des moments en O, calculer l'effort transmis par l'amortisseur quand la roue supporte 600 N.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Actions : roue en R (600 N, bras de levier 450 mm), amortisseur en F (effort F le long de (EF), bras de levier 150 mm), pivot en O (moment nul en O).<br>
+  <span class="b">1</span>Moments en O : <span class="fx">F × d = R<sub>roue</sub> × OR</span> → <span class="fx">F = R<sub>roue</sub> × OR / d = 600 × 0,450 / 0,150 = 1 800 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Raideur du ressort <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On souhaite un enfoncement statique de 25 % de la course de l'amortisseur avec la charge précédente. Calculer cet enfoncement, puis la raideur k<sub>a</sub> nécessaire du ressort de l'amortisseur (on assimile le ressort pneumatique à un ressort linéaire).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">Δx = 0,25 × course = 0,25 × 50 = 12,5 mm</span>.<br>
+  <span class="b">1</span>Ressort linéaire <span class="fx">F = k<sub>a</sub> · Δx</span> : <span class="fx">k<sub>a</sub> = F / Δx = 1 800 / 12,5 = 144 N/mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Enfoncement de la roue <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>De combien la roue s'enfonce-t-elle quand le cycliste s'assoit ? Quelle raideur « ressentie » à la roue cela représente-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">Δy<sub>roue</sub> = k × Δx = 3 × 12,5 = 37,5 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">k<sub>roue</sub> = R<sub>roue</sub> / Δy<sub>roue</sub> = 600 / 37,5 = 16 N/mm</span>, soit aussi <span class="fx">k<sub>a</sub> / k² = 144 / 3² = 16 N/mm</span> : le rapport de levier divise la raideur par k².</p></div>
+</section>
+
+<h2>Partie C – Suspension pilotée</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Chaîne d'information <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Décrire la chaîne d'information de la suspension pilotée (acquérir, traiter, communiquer) et préciser l'actionneur commandé.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Acquérir : accéléromètre de la fourche (et capteur de vitesse). Traiter : calculateur (détection d'un choc, décision). Communiquer : ordre électrique vers l'<strong>électrovanne</strong> de l'amortisseur arrière, qui ouvre ou ferme le passage d'huile (amortissement souple ou ferme).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Temps disponible <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>À 30 km/h, calculer la durée qui sépare le passage de la roue avant et celui de la roue arrière sur une même bosse. Le temps de réaction du système est-il suffisant ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 30 / 3,6 ≈ 8,33 m/s</span> ; la roue arrière parcourt l'empattement : <span class="fx">t = e / v = 1,15 / 8,33 ≈ 0,138 s = 138 ms</span>.<br>
+  <span class="b">0,5</span>12 ms ≪ 138 ms : le système a largement le temps de réagir (même à 60 km/h, <span class="fx">1,15 / 16,7 ≈ 69 ms</span> restent disponibles).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Mobilité <span class="niv">· analyser</span><span class="pts">0,5 pt</span></h3>
+  <p>Combien le mécanisme comporte-t-il de mobilités ? Distinguer la mobilité utile et la mobilité interne.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Deux mobilités : une <strong>utile</strong> (rotation du bras, qui commande la compression de l'amortisseur) et une <strong>interne</strong> (rotation de l'amortisseur 2+3 autour de son axe EF).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Un cycliste plus lourd (charge de 750 N sur la roue arrière) utilise le même vélo. Quel réglage doit-il modifier pour garder 25 % d'enfoncement ? Calculer la nouvelle raideur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Il faut augmenter la raideur (la pression du ressort pneumatique) proportionnellement à la charge (même Δx = F / k<sub>a</sub>) : <span class="fx">k<sub>a</sub>' = k<sub>a</sub> × 750 / 600 = 144 × 750 / 600 = 180 N/mm</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Définir des classes d'équivalence</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Identifier les liaisons normalisées</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Tracer un graphe des liaisons</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Réaliser un schéma cinématique</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Justifier un choix de liaisons</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Déterminer une trajectoire</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Établir un rapport de transmission géométrique</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Exploiter un rapport de levier</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Appliquer le PFS à un levier</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Dimensionner un ressort</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Exploiter un rapport de levier</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Décrire une chaîne d'information</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Vérifier une contrainte temporelle</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Dénombrer les mobilités d'un mécanisme</td><td>0,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un dimensionnement</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les schémas sont évalués sur la cohérence des symboles. En Q9, on accepte un raisonnement par le « rapport de levier » (F = 3 × 600 N). Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Machine d'essai de traction</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Traitement et transmission de l'information · Asservissements</div>
+  <h1>Machine d'essai de traction</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Avant d'utiliser un acier, un fabricant vérifie ses qualités avec un <strong>essai de traction</strong> : on tire sur une éprouvette jusqu'à la rupture en mesurant la force et l'allongement. Une traverse mobile, entraînée par deux vis à billes, tire à vitesse constante grâce à un asservissement.</p>
+  <figure>
+    <svg viewBox="0 0 640 240" role="img" aria-label="Machine de traction avec traverse mobile, capteur de force et éprouvette, et courbe force-allongement">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="40" y="200" width="200" height="22" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="58" y="20" width="12" height="180" fill="#e3e6ef" stroke="#1c2033"/><rect x="210" y="20" width="12" height="180" fill="#e3e6ef" stroke="#1c2033"/><rect x="46" y="52" width="188" height="20" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="122" y="72" width="36" height="22" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <path d="M130,94 h20 v16 l-5,8 v44 l5,8 v30 h-20 v-30 l5,-8 v-44 l-5,-8Z" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><line x1="252" y1="62" x2="252" y2="22" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/>
+      <g font-size="12"><text x="78" y="46">traverse mobile</text><text x="164" y="88" fill="#1d7a3a">force</text><text x="156" y="144">éprouv.</text><text x="266" y="50" fill="#c2410c">v</text></g>
+      <path d="M350,30 V200 H620" fill="none" stroke="#1c2033" stroke-width="2"/><path d="M350,200 L366,92 L392,90 Q450,44 510,42 Q560,44 590,76" fill="none" stroke="#2f6fdf" stroke-width="3"/><g stroke="#5b6275" stroke-dasharray="4 4"><line x1="350" y1="92" x2="380" y2="92"/><line x1="350" y1="42" x2="510" y2="42"/></g><path d="M584,70 l12,12 M596,70 l-12,12" stroke="#c2410c" stroke-width="2.4"/>
+      <g font-size="12"><text x="346" y="96" text-anchor="end">28,3</text><text x="346" y="46" text-anchor="end">41,0</text><text x="356" y="24">F (kN)</text><text x="560" y="218">allongement</text><text x="574" y="100" fill="#c2410c">rupture</text></g>
+    </svg>
+    <figcaption>Figure 1 – Machine d'essai et courbe obtenue (échelle horizontale non respectée).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Éprouvette</td><td>diamètre 10 mm ; longueur de mesure L<sub>0</sub> = 50 mm ; après rupture : 61,5 mm</td></tr>
+    <tr><td>Mesures en zone élastique</td><td>F = 20,0 kN pour un allongement de 0,0606 mm</td></tr>
+    <tr><td>Bâti</td><td>2 colonnes Ø 60 mm ; longueur 1 200 mm ; E = 210 000 MPa ; force maximale 50 kN</td></tr>
+    <tr><td>Capteur de force à jauges</td><td>50 kN ; sensibilité 2,0 mV/V ; alimentation 10 V ; amplification 150 ; CAN 16 bits, V<sub>réf</sub> = 3,3 V</td></tr>
+    <tr><td>Filtre et échantillonnage</td><td>R = 10 kΩ ; C = 1,0 µF ; 100 mesures par seconde</td></tr>
+    <tr><td>Liaison avec l'ordinateur</td><td>115 200 bauds, 10 bits par octet ; 8 octets par mesure</td></tr>
+    <tr><td>Exigences</td><td>résolution de force ≤ 10 N ; écart de position ≤ 0,010 mm pendant l'essai à 5,0 mm/min</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Exploitation de l'essai</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Module de Young <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la section de l'éprouvette, la contrainte et la déformation relative pour F = 20,0 kN, puis le module de Young. De quel type de matériau s'agit-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La pente de la courbe (F, ΔL) dépend de la taille de l'éprouvette. On passe donc à la contrainte <span class="fx">σ = F / S</span> et à la déformation <span class="fx">ε = ΔL / L<sub>0</sub></span>, qui ne dépendent que du <strong>matériau</strong>. Puis E = σ / ε.</div>
+  <p><span class="b">0,5</span><span class="fx">S = π × 10² / 4 ≈ 78,5 mm²</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ = 20 000 / 78,54 ≈ 254,6 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">ε = 0,0606 / 50 ≈ 0,00121</span>.<br>
+  <span class="b">0,5</span><span class="fx">E = 254,6 / 0,001212 ≈ 210 000 MPa</span> : c'est un acier.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Limites de l'acier <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>À partir de la courbe, calculer la limite élastique R<sub>e</sub>, la résistance à la rupture R<sub>m</sub>, puis l'allongement à la rupture A %. L'acier est-il ductile (A > 5 %) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> R<sub>e</sub> : fin de la partie droite. R<sub>m</sub> : <strong>sommet</strong> de la courbe, et non le point de rupture. On divise toujours par la section initiale.</div>
+  <p><span class="b">0,75</span><span class="fx">R<sub>e</sub> = 28 300 / 78,54 ≈ 360 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">R<sub>m</sub> = 41 000 / 78,54 ≈ 522 MPa</span>.<br>
+  <span class="b">0,75</span><span class="fx">A = (61,5 − 50) / 50 = 0,23</span>, soit 23 % : ductile. La pièce se déforme beaucoup avant de casser, ce qui prévient l'utilisateur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Utiliser le résultat <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On fabrique un tirant dans cet acier (R<sub>e</sub> = 360 MPa). Il supporte 60 kN avec un coefficient de sécurité de 3. Calculer le diamètre minimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Condition : <span class="fx">F / S ≤ R<sub>e</sub> / s</span>. On isole S, puis <span class="fx">d = √(4 · S / π)</span>. On arrondit au diamètre <strong>supérieur</strong>.</div>
+  <p><span class="b">0,5</span>Contrainte admissible : <span class="fx">360 / 3 = 120 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">S = 60 000 / 120 = 500 mm²</span>.<br>
+  <span class="b">0,5</span><span class="fx">d = √(4 × 500 / π) ≈ 25,2 mm</span> : on choisit 26 mm ou plus.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Rigidité de la machine <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la contrainte et le raccourcissement des colonnes sous 50 kN. Pourquoi l'allongement de l'éprouvette est-il mesuré par un extensomètre fixé dessus, et non par le déplacement de la traverse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'éprouvette est tirée, donc par réaction les colonnes sont <strong>comprimées</strong>. Chacune porte la moitié de l'effort. <span class="fx">ΔL = F · L / (E · S)</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">S = π × 60² / 4 ≈ 2 827 mm²</span> ; <span class="fx">σ = 25 000 / 2 827 ≈ 8,84 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">ΔL = 8,84 × 1 200 / 210 000 ≈ 0,0505 mm</span>.<br>
+  <span class="b">0,75</span>C'est du même ordre que l'allongement élastique de l'éprouvette (0,06 mm à 20 kN). Le déplacement de la traverse additionne les deux : le module E calculé serait très faux.</p></div>
+</section>
+
+<h2>Partie B – Chaîne de mesure</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Signal du capteur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la tension du capteur à 50 kN, la tension amplifiée, le quantum, puis la résolution en newtons. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> « 2 mV/V » signifie : à pleine charge, le capteur délivre 2 mV <strong>par volt d'alimentation</strong>. La résolution se trouve par une règle de trois : 50 000 N correspondent à la tension amplifiée.</div>
+  <p><span class="b">0,5</span><span class="fx">2,0 × 10 = 20 mV</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,020 × 150 = 3,0 V</span>, sous les 3,3 V du CAN.<br>
+  <span class="b">0,5</span><span class="fx">q = 3,3 / 65 536 ≈ 0,0000504 V</span>.<br>
+  <span class="b">1</span><span class="fx">50 000 × 0,0000504 / 3,0 = 0,84 N</span>, inférieur à 10 N : exigence respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Filtre <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de coupure. Le filtre convient-il à 100 mesures par seconde ? Atténue-t-il les parasites à 50 Hz du réseau ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compare f<sub>c</sub> à f<sub>e</sub> / 2, puis à la fréquence du parasite. Un essai de traction dure plusieurs minutes : le signal utile est très lent.</div>
+  <p><span class="b">0,75</span><span class="fx">f<sub>c</sub> = 1 / (2 × π × 10 000 × 1,0 × 10<sup>−6</sup>) ≈ 15,9 Hz</span>.<br>
+  <span class="b">0,25</span>Inférieure à <span class="fx">100 / 2 = 50 Hz</span> : convient.<br>
+  <span class="b">0,5</span>50 Hz est au-dessus de f<sub>c</sub> : le parasite est atténué, à environ <span class="fx">15,9 / 50 ≈ 0,32</span> de sa valeur. Une moyenne sur 2 mesures (20 ms, une période) terminerait le travail.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Débit de la liaison <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le débit nécessaire et le taux d'occupation de la liaison. Calculer la taille du fichier d'un essai de 4 min.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Sur la ligne : 10 bits par octet. Dans le fichier : seulement les 8 bits utiles, donc on compte directement <strong>en octets</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">100 × 8 × 10 = 8 000 bit/s</span>, soit <span class="fx">8 000 / 115 200 ≈ 0,0694</span> : 7 %.<br>
+  <span class="b">0,75</span><span class="fx">100 × 8 × 4 × 60 = 192 000 octets</span>, soit 192 ko.</p></div>
+</section>
+
+<h2>Partie C – Asservissement de la traverse</h2>
+
+<p>La consigne est une position qui augmente à 5,0 mm/min. La vitesse de la traverse vaut K<sub>p</sub> · ε : la chaîne directe est K<sub>p</sub> / p et le retour est unitaire.</p>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Performances de la boucle <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Donner la fonction de transfert en boucle fermée. Calculer sa constante de temps et son temps de réponse à 5 % pour K<sub>p</sub> = 20 s<sup>−1</sup>. Quelle est l'erreur pour une consigne fixe ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">FTBF = A / (1 + A)</span> avec A = K<sub>p</sub> / p : on obtient toujours 1 / (1 + p / K<sub>p</sub>). C'est un résultat à savoir <strong>redémontrer</strong> en deux lignes.</div>
+  <p><span class="b">0,75</span>FTBF = 1 / (1 + p / K<sub>p</sub>).<br>
+  <span class="b">0,75</span><span class="fx">τ = 1 / 20 = 0,050 s</span> ; <span class="fx">t<sub>5%</sub> = 3 × 0,050 = 0,15 s</span>.<br>
+  <span class="b">0,5</span>Gain 1 : erreur statique nulle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Retard pendant l'essai <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le retard de la traverse pendant l'essai et conclure. Ce retard fausse-t-il la mesure ? À quelle vitesse d'essai la limite de 0,010 mm serait-elle atteinte ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">ε = v / K<sub>p</sub></span>, avec v en <strong>mm/s</strong> puisque K<sub>p</sub> est en s<sup>−1</sup>. La conversion depuis les mm/min est indispensable.</div>
+  <p><span class="b">0,75</span><span class="fx">v = 5,0 / 60 ≈ 0,0833 mm/s</span> ; <span class="fx">ε = 0,0833 / 20 ≈ 0,00417 mm</span> : conforme.<br>
+  <span class="b">0,5</span>Non : le retard est constant, donc la vitesse est exacte. De plus, l'allongement est mesuré par l'extensomètre.<br>
+  <span class="b">0,75</span><span class="fx">v = 0,010 × 20 = 0,20 mm/s</span>, soit <span class="fx">0,20 × 60 = 12 mm/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Asservissement en force <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>On peut aussi asservir la force : la vitesse vaut K<sub>f</sub> · (F<sub>c</sub> − F). En zone élastique, la force augmente de 43 kN par millimètre de déplacement. Calculer la constante de temps de cette boucle pour K<sub>f</sub> = 0,10 (mm/s)/kN. En zone plastique, cette raideur tombe à 0,5 kN/mm : que devient la constante de temps ? Pourquoi ce mode est-il dangereux près du maximum de la courbe ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Chaîne directe : vitesse K<sub>f</sub> · ε, intégrée en déplacement (1/p), multipliée par la raideur k. Le gain K<sub>f</sub> · k joue donc le rôle de K<sub>p</sub> : <span class="fx">τ = 1 / (K<sub>f</sub> · k)</span>. Le système <strong>change</strong> pendant l'essai.</div>
+  <p><span class="b">1</span><span class="fx">τ = 1 / (0,10 × 43) ≈ 0,233 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">τ = 1 / (0,10 × 0,5) = 20 s</span> : la boucle devient 86 fois plus lente.<br>
+  <span class="b">1,25</span>Au maximum, la force ne peut plus augmenter. Si la consigne dépasse 41 kN, l'écart ne s'annule jamais : la traverse accélère et casse brutalement l'éprouvette. On passe donc en asservissement de <strong>déplacement</strong> dès la fin de la zone élastique.</p>
+  <div class="cons"><strong>Conseil.</strong> Un réglage n'est valable que pour un système donné. Quand le système change, comme ici, on change le réglage ou la grandeur asservie.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter la loi de Hooke</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Déterminer des caractéristiques mécaniques</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Dimensionner une pièce en traction</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une déformation et son influence</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter un pont de jauges et un CAN</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Vérifier un filtre anti-repliement</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Vérifier un débit</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une boucle fermée</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Calculer une erreur de traînage</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Analyser l'influence d'un système variable</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 3, accepter tout diamètre normalisé supérieur ou égal à 25,2 mm.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

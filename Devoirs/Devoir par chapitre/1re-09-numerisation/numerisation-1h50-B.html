@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Respirateur de réanimation : acquisition de la pression et transmission des alarmes</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Numérisation de l'information</div>
+  <h1>Respirateur de réanimation : acquisition de la pression et transmission des alarmes</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>respirateur de réanimation</strong> insuffle de l'air dans les poumons du patient selon des cycles réguliers. La <strong>pression dans les voies aériennes</strong> est surveillée en permanence : une pression trop élevée peut léser les poumons, une pression trop faible signale une fuite ou un débranchement. Le capteur de pression est analogique ; le microcontrôleur numérise sa tension, calcule la pression et déclenche les alarmes.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Capteur de pression</td><td>étendue de mesure 0 à 100 cmH<sub>2</sub>O ; tension de sortie 0,5 V à 4,5 V (linéaire)</td></tr>
+    <tr><td>CAN du microcontrôleur</td><td>12 bits ; V<sub>ref</sub> = 5,0 V</td></tr>
+    <tr><td>Cycle respiratoire</td><td>20 cycles par minute ; la pression varie de 5 à 30 cmH<sub>2</sub>O ; le front de montée de l'insufflation dure environ 50 ms</td></tr>
+    <tr><td>Exigences</td><td>résolution de mesure ≤ 0,1 cmH<sub>2</sub>O ; au moins 20 mesures pendant le front de montée ; alarme de haute pression à 40 cmH<sub>2</sub>O</td></tr>
+    <tr><td>Mémoire d'historique</td><td>72 h d'enregistrement ; chaque mesure stockée sur 2 octets</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Chaîne d'acquisition</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Caractéristique du capteur <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir la relation entre la tension u (V) du capteur et la pression p (cmH<sub>2</sub>O). Calculer sa sensibilité en mV par cmH<sub>2</sub>O.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Droite <span class="fx">u = u<sub>0</sub> + s · p</span> avec <span class="fx">u<sub>0</sub> = 0,5 V</span> et <span class="fx">s = (4,5 − 0,5) / 100 = 0,04 V/cmH<sub>2</sub>O</span> : <span class="fx">u = 0,5 + 4,0 × p / 100 = 0,5 + 0,04 p</span>.<br>
+  <span class="b">0,5</span>Sensibilité : <span class="fx">s = 0,04 V = 40 mV/cmH<sub>2</sub>O</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Pourquoi un décalage de 0,5 V ? <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Le capteur délivre 0,5 V (et non 0 V) pour une pression nulle. Quel avantage cela présente-t-il pour la sécurité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Une tension de 0 V (ou proche de 5 V) ne correspond à aucune pression normale : elle signale un <strong>défaut</strong> (fil coupé, court-circuit, capteur hors tension). Le logiciel peut ainsi distinguer une panne d'une pression nulle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Quantum du CAN <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le quantum du CAN, puis la résolution de la mesure de pression. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">q = V<sub>ref</sub> / 2<sup>n</sup> = 5,0 / 4 096 ≈ 1,22 mV</span>.<br>
+  <span class="b">0,75</span>Résolution : <span class="fx">Δp = q / s = 1,22 / 40 ≈ 0,031 cmH<sub>2</sub>O</span> ≤ 0,1 : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Plage de valeurs utilisées <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer les valeurs numériques N correspondant à 0,5 V et à 4,5 V. Quelle proportion des valeurs du CAN est réellement utilisée ? Combien de bits « effectifs » cela représente-t-il approximativement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">N = u / q</span> : <span class="fx">N(0,5) = 0,5 / 0,001 221 ≈ 409</span> ; <span class="fx">N(4,5) = 4,5 / 0,001 221 ≈ 3 686</span>.<br>
+  <span class="b">0,75</span><span class="fx">3 686 − 409 = 3 277</span> valeurs utiles sur 4 096, soit <span class="fx">3 277 / 4 096 = 80 %</span> ; <span class="fx">2<sup>11</sup> = 2 048 &lt; 3 277 &lt; 4 096</span> : un peu plus de 11 bits effectifs.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Calcul de la pression <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le CAN renvoie N = 1 147. Calculer la tension puis la pression. Écrire N en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">u = N × q = 1 147 × 5,0 / 4 096 ≈ 1,400 V</span>.<br>
+  <span class="b">0,5</span>En inversant la caractéristique : <span class="fx">p = (u − 0,5) / 0,04 = (1,400 − 0,5) / 0,04 ≈ 22,5 cmH<sub>2</sub>O</span>.<br>
+  <span class="b">0,5</span>Divisions successives par 16 : <span class="fx">1 147 = 4 × 256 + 7 × 16 + 11</span> → <span class="fx">0x47B</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Seuil d'alarme <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Pour gagner du temps de calcul, le programme compare directement N à un seuil. Calculer la valeur N<sub>seuil</sub> correspondant à 40 cmH<sub>2</sub>O.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">u = 0,5 + 0,04 × p<sub>seuil</sub> = 0,5 + 0,04 × 40 = 2,1 V</span> ; <span class="fx">N<sub>seuil</sub> = u / q = 2,1 / 0,001 221 ≈ 1 720</span>.</p></div>
+</section>
+
+<h2>Partie B – Échantillonnage</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Période d'échantillonnage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Déterminer la période d'échantillonnage maximale permettant d'avoir au moins 20 mesures pendant le front de montée. En déduire la fréquence d'échantillonnage minimale.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>20 mesures dans 50 ms : <span class="fx">T<sub>e</sub> ≤ Δt / 20 = 50 / 20 = 2,5 ms</span>.<br>
+  <span class="b">0,75</span><span class="fx">f<sub>e</sub> = 1 / T<sub>e</sub> ≥ 1 / 0,002 5 = 400 Hz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Comparaison au cycle <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la période du cycle respiratoire. Pourquoi faut-il échantillonner bien plus vite que la fréquence de ce cycle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">T = 60 / n<sub>cycles</sub> = 60 / 20 = 3 s</span> (<span class="fx">f = 1 / T ≈ 0,33 Hz</span>). Le signal n'est pas sinusoïdal : il contient des variations rapides (front de 50 ms) dont les fréquences sont bien plus élevées que 0,33 Hz. Pour les observer (pic de pression, toux du patient), il faut de nombreuses mesures par cycle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Mesures par cycle <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>On choisit f<sub>e</sub> = 500 Hz. Calculer le nombre de mesures par cycle respiratoire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">n = f<sub>e</sub> × T = 500 × 3 = 1 500</span> mesures par cycle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Filtrage numérique <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour réduire le bruit, le programme calcule la moyenne des 5 dernières mesures. Quel est l'intérêt de ce calcul ? Quel retard introduit-il approximativement (en ms) ? Est-ce gênant pour l'alarme ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>La moyenne atténue les petites variations aléatoires (bruit électrique, vibrations) sans modifier la valeur moyenne.<br>
+  <span class="b">0,75</span>Elle porte sur <span class="fx">5 × T<sub>e</sub> = 5 × 2 ms = 10 ms</span> : retard d'environ 4 à 5 ms (milieu de la fenêtre), négligeable devant le temps de réaction d'une alarme médicale (quelques centaines de ms).</p></div>
+</section>
+
+<h2>Partie C – Historique et transmission</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Taille de l'historique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On enregistre toutes les mesures à 500 Hz pendant 72 h. Calculer la taille de l'historique en Mo (1 Mo = 10<sup>6</sup> octets).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">Taille = f<sub>e</sub> × durée × 2 octets = 500 × 3 600 × 72 × 2 = 259 200 000 octets ≈ 259 Mo</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Réduction de l'historique <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>La mémoire disponible n'est que de 32 Mo. Proposer une solution et la justifier par un calcul.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Enregistrer la moyenne toutes les 20 ms (50 Hz, 10 fois moins de mesures) : <span class="fx">259 / 10 ≈ 26 Mo</span> ≤ 32 Mo, tout en gardant <span class="fx">50 × 3 = 150</span> points par cycle, suffisants pour l'historique. Autre solution : n'enregistrer par cycle que des valeurs caractéristiques (pression maximale, minimale, fréquence) avec l'enregistrement complet seulement autour des alarmes.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Trame d'alarme <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En cas d'alarme, le respirateur envoie à la centrale de surveillance une trame de 8 octets : 1 octet d'identifiant de chambre, 1 octet de type d'alarme, 2 octets de pression (en dixièmes de cmH<sub>2</sub>O), 4 octets d'horodatage. Écrire en hexadécimal les 2 octets de pression pour p = 42,3 cmH<sub>2</sub>O.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Valeur transmise en dixièmes : <span class="fx">42,3 × 10 = 423</span>.<br>
+  <span class="b">0,75</span>Octet fort = quotient par 256, octet faible = reste : <span class="fx">423 = 1 × 256 + 167</span> → octets <span class="fx">0x01</span> et <span class="fx">0xA7</span> (167 = 10 × 16 + 7).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Durée de transmission <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>La liaison série vers la centrale fonctionne à 9 600 bit/s, avec 10 bits transmis par octet (bits de début et de fin). Calculer la durée de transmission de la trame.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t = n<sub>octets</sub> × 10 / D = 8 × 10 / 9 600 ≈ 8,3 ms</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Faire la synthèse : la chaîne d'information répond-elle aux exigences de résolution, d'échantillonnage et d'alarme ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Résolution 0,031 cmH<sub>2</sub>O ≤ 0,1 ; <span class="fx">50 ms / 2 ms = 25</span> mesures sur le front de 50 ms à 500 Hz ; seuil d'alarme numérique N = 1 720 testé toutes les 2 ms avec un filtrage de 10 ms ; alarme transmise en 8,3 ms. Seule la mémoire d'historique impose de réduire les données enregistrées.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir la caractéristique d'un capteur linéaire</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Justifier une caractéristique de capteur</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Calculer le quantum d'un CAN</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Analyser l'utilisation de la plage d'un CAN</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Reconstituer une grandeur physique à partir d'une valeur numérique</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Traduire une consigne en valeur numérique</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Déterminer une fréquence d'échantillonnage</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Analyser le choix d'une fréquence d'échantillonnage</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Calculer un nombre d'échantillons</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Analyser un traitement numérique simple</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer un volume de données</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Proposer une réduction de volume de données</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Coder une information dans une trame</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Calculer une durée de transmission</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur une chaîne d'information</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions hexadécimales doivent être exactes. On accepte N à ±1 près selon les arrondis. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

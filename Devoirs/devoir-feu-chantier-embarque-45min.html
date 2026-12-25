@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Feu tricolore de chantier : programme, temps réel et autonomie</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Systèmes embarqués</div>
+  <h1>Feu tricolore de chantier : programme, temps réel et autonomie</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Pendant des travaux, les voitures circulent sur une seule voie. Un <strong>feu tricolore mobile</strong> est posé à chaque bout du chantier. Les deux feux communiquent par radio pour ne jamais être verts en même temps. Chaque feu fonctionne sur batterie, avec un microcontrôleur 8 bits programmé en C (Arduino).</p>
+  <figure>
+    <svg viewBox="0 0 620 190" role="img" aria-label="Machine à états : VERT pendant 30 s, ORANGE pendant 5 s, ROUGE pendant 45 s, puis retour à VERT">
+      <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <rect x="14" y="20" width="50" height="118" rx="10" fill="#1c2033"/><circle cx="39" cy="42" r="13" fill="#d92d20"/><circle cx="39" cy="79" r="13" fill="#f59e0b"/><circle cx="39" cy="116" r="13" fill="#22a04a"/><line x1="39" y1="138" x2="39" y2="172" stroke="#5b6275" stroke-width="6"/>
+      <g font-size="12"><text x="72" y="46">bit 0</text><text x="72" y="83">bit 1</text><text x="72" y="120">bit 2</text></g>
+      <g stroke-width="2.5" fill="#fff"><rect x="150" y="50" width="110" height="50" rx="22" stroke="#1d7a3a"/><rect x="324" y="50" width="110" height="50" rx="22" stroke="#d99a00"/><rect x="498" y="50" width="110" height="50" rx="22" stroke="#b42318"/></g>
+      <g stroke="#1c2033" stroke-width="2" fill="none"><line x1="260" y1="75" x2="321" y2="75" marker-end="url(#g)"/><line x1="434" y1="75" x2="495" y2="75" marker-end="url(#g)"/><path d="M553,100 V148 H205 V104" marker-end="url(#g)"/><line x1="205" y1="16" x2="205" y2="47" marker-end="url(#g)"/></g>
+      <g font-size="14" text-anchor="middle"><text x="205" y="80">VERT</text><text x="379" y="80">ORANGE</text><text x="553" y="80">ROUGE</text><text x="291" y="64">30 s</text><text x="465" y="64">5 s</text><text x="379" y="142">45 s</text><text x="246" y="28" font-size="12">départ</text></g>
+    </svg>
+    <figcaption>Figure 1 – Branchement des lampes sur PORTB et machine à états d'un feu.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Lampes</td><td>rouge : bit 0 de PORTB ; orange : bit 1 ; vert : bit 2. Un bit à 1 allume la lampe. Le bit 4 commande la radio.</td></tr>
+    <tr><td>Types</td><td><code>int</code> : 16 bits signés ; <code>unsigned int</code> : 16 bits ; <code>unsigned long</code> : 32 bits. <code>millis()</code> renvoie le temps en ms.</td></tr>
+    <tr><td>Tâches (durée / période)</td><td>radar de présence : 4 ms / 20 ms ; radio : 15 ms / 100 ms ; affichage du temps restant : 6 ms / 250 ms</td></tr>
+    <tr><td>Alimentation</td><td>batterie 12 V, 60 Ah ; une lampe allumée : 350 mA ; carte électronique : 45 mA</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Commander les lampes <span class="niv">· programmer</span><span class="pts">3,5 pts</span></h3>
+  <p>PORTB vaut 0b00010100. Quels éléments sont allumés ? Écrire les deux instructions qui éteignent la lampe verte et allument la lampe rouge <strong>sans toucher aux autres bits</strong>. Donner la nouvelle valeur de PORTB en binaire et en hexadécimal. Pourquoi ne pas écrire directement <code>PORTB = 1;</code> ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Mettre un bit à 1 : <strong>OU</strong> avec un masque. Mettre un bit à 0 : <strong>ET</strong> avec le masque inversé. On numérote les bits à partir de 0, en commençant à droite.</div>
+  <pre>PORTB &amp;= ~(1 &lt;&lt; 2);   // éteint le vert
+PORTB |= (1 &lt;&lt; 0);    // allume le rouge</pre>
+  <p><span class="b">0,75</span>Bits 2 et 4 à 1 : lampe verte allumée et radio active.<br>
+  <span class="b">1,5</span>Une instruction correcte : 0,75 point.<br>
+  <span class="b">0,75</span>0b00010001 = 0x11.<br>
+  <span class="b">0,5</span>Tous les autres bits passeraient à 0 : la radio serait coupée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Choisir le bon type <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Un élève range la durée du rouge, 45 000 ms, dans une variable <code>int</code>. Quelle valeur est réellement enregistrée ? Un <code>unsigned int</code> conviendrait-il pour cette durée ? Au bout de combien de jours <code>millis()</code>, sur 32 bits non signés, revient-il à zéro ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un entier signé de 16 bits s'arrête à 32 767. Au-delà, il « fait le tour » : on <strong>retranche 65 536</strong>.</div>
+  <p><span class="b">1</span><span class="fx">45 000 − 65 536 = −20 536</span> : une durée négative, qui n'a pas de sens. Le feu ne resterait pas 45 s au rouge.<br>
+  <span class="b">0,75</span>Oui, il va jusqu'à <span class="fx">2<sup>16</sup> − 1 = 65 535</span>. Mais les dates renvoyées par <code>millis()</code> demandent un <code>unsigned long</code>.<br>
+  <span class="b">1,25</span><span class="fx">2<sup>32</sup> / 1 000 / 86 400 ≈ 49,7 jours</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Machine à états <span class="niv">· programmer</span><span class="pts">4,5 pts</span></h3>
+  <p>La fonction <code>gererFeu()</code> est appelée en permanence par <code>loop()</code>. Écrire le code des états ORANGE et ROUGE. La fonction <code>allumer(n)</code> n'allume que la lampe du bit n. Pourquoi ne pas utiliser <code>delay(30000)</code> ?</p>
+  <pre>enum Etat { VERT, ORANGE, ROUGE };
+Etat etat = VERT;
+unsigned long debut = 0;      // date d'entrée dans l'état
+
+void gererFeu() {
+  unsigned long duree = millis() - debut;
+  switch (etat) {
+    case VERT:
+      allumer(2);
+      if (duree &gt;= 30000) { etat = ORANGE; debut = millis(); }
+      break;
+    // états ORANGE et ROUGE à écrire
+  }
+}</pre>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Chaque état a trois parties : l'<strong>action</strong> (la lampe), la <strong>condition</strong> de sortie (la durée) et le <strong>changement d'état</strong>, avec la remise à jour de la date. Ne pas oublier <code>break</code>.</div>
+  <pre>    case ORANGE:
+      allumer(1);
+      if (duree &gt;= 5000) { etat = ROUGE; debut = millis(); }
+      break;
+    case ROUGE:
+      allumer(0);
+      if (duree &gt;= 45000) { etat = VERT; debut = millis(); }
+      break;</pre>
+  <p><span class="b">1</span>Actions : bonnes lampes.<br>
+  <span class="b">1</span>Conditions : bonnes durées en ms.<br>
+  <span class="b">1,5</span>Bons états suivants et variable <code>debut</code> remise à jour.<br>
+  <span class="b">1</span><code>delay</code> bloque tout le programme : pendant 30 s, plus de radar, plus de radio, aucune réaction à un problème.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Respecter les délais <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le taux de charge du microcontrôleur. Conclure. La tâche radio ne peut pas être interrompue : le radar risque-t-il quand même de manquer une échéance ? Et si la radio durait 25 ms ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">U = Σ C/T</span>. Un taux inférieur à 1 est <strong>nécessaire</strong>, mais il ne suffit pas : on regarde aussi le pire cas, quand le radar doit attendre la fin d'une longue tâche.</div>
+  <p><span class="b">1</span><span class="fx">U = 4 / 20 + 15 / 100 + 6 / 250 = 0,374</span>.<br>
+  <span class="b">0,5</span>37 % : le microcontrôleur a assez de temps au total.<br>
+  <span class="b">0,75</span>Radio puis radar : <span class="fx">15 + 4 = 19 ms</span>, inférieur à 20 ms. L'échéance est respectée de justesse, si le radar passe avant l'affichage.<br>
+  <span class="b">0,75</span><span class="fx">25 + 4 = 29 ms</span> : échéance manquée, alors que le taux de charge ne serait que de 47 %.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Autonomie du feu <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Une lampe est toujours allumée. Calculer le courant total, puis l'autonomie en jours. Le chantier dure 7 jours : est-ce suffisant ? On alimente ensuite les lampes en MLI, avec un rapport cyclique de 0,50. Calculer la nouvelle autonomie.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Autonomie (h) = capacité (mAh) / courant moyen (mA). La MLI ne réduit que le courant <strong>des lampes</strong>, pas celui de la carte.</div>
+  <p><span class="b">0,5</span><span class="fx">I = 350 + 45 = 395 mA</span>.<br>
+  <span class="b">1</span><span class="fx">t = Q / I = 60 000 / 395 ≈ 152 h</span> ; <span class="fx">152 / 24 ≈ 6,33 jours</span> : insuffisant.<br>
+  <span class="b">0,75</span><span class="fx">I = 0,50 × 350 + 45 = 220 mA</span>.<br>
+  <span class="b">0,75</span><span class="fx">60 000 / 220 / 24 ≈ 11,4 jours</span> : suffisant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Fonctionnement sûr <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Que se passerait-il si le programme se bloquait sur le vert ? Expliquer le rôle du chien de garde. Que doit faire un feu s'il ne reçoit plus de message radio de l'autre feu pendant 2 s ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On cherche d'abord la situation la plus <strong>dangereuse</strong>, puis on prévoit un état sûr où aller en cas de doute.</div>
+  <p><span class="b">0,75</span>L'autre feu passerait au vert à son tour : des voitures arriveraient face à face sur la même voie.<br>
+  <span class="b">1,25</span>Le programme doit « nourrir » régulièrement le chien de garde. S'il est bloqué, il ne le fait plus et le chien de garde redémarre le microcontrôleur tout seul.<br>
+  <span class="b">1</span>Passer en mode dégradé : orange clignotant (ou rouge) et alerte. Il ne doit surtout pas passer au vert, car il ne sait plus ce que fait l'autre feu.</p>
+  <div class="cons"><strong>Conseil.</strong> Au redémarrage, le programme devrait partir de ROUGE et non de VERT. C'est un défaut de la figure 1 : on peut accorder un bonus à l'élève qui le remarque.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Manipuler des bits avec des masques</td><td>3,5</td></tr>
+    <tr><td>Q2</td><td>Éviter un débordement</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Programmer une machine à états non bloquante</td><td>4,5</td></tr>
+    <tr><td>Q4</td><td>Calculer un taux de charge</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer une autonomie</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Prévoir un mode dégradé</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Les petites fautes de syntaxe en C ne sont pas pénalisées si l'algorithme est juste.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

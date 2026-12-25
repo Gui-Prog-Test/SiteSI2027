@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Barrière de parking : ouvrir la lisse en 2 secondes</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique</div>
+  <h1>Barrière de parking : ouvrir la lisse en 2 secondes</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>À l'entrée d'un parking, une <strong>barrière levante</strong> s'ouvre quand le ticket est validé. La lisse, horizontale au repos, tourne de 90° autour d'un axe horizontal placé à une de ses extrémités, jusqu'à la position verticale. Un motoréducteur l'entraîne. L'ouverture dure 2 s : accélération angulaire constante pendant 1 s, puis décélération constante de même valeur pendant 1 s.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Lisse</td><td>tube homogène, longueur L = 4 m, masse m = 6 kg</td></tr>
+    <tr><td>Moment d'inertie de la lisse autour de l'axe</td><td><span class="fx">J = m L² / 3</span></td></tr>
+    <tr><td>Motoréducteur</td><td>rapport de réduction 1/100 ; rendement 1</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; frottements négligés ; inertie du moteur négligée</td></tr>
+  </table>
+  <p>Le poids de la lisse s'applique en son milieu. Quand la lisse est horizontale, le poids crée autour de l'axe un couple <span class="fx">C<sub>p</sub> = m g L / 2</span> qui tend à la faire redescendre. PFD en rotation : <span class="fx">ΣC = J·θ̈</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Profil d'ouverture <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>L'angle parcouru est l'aire sous la courbe ω(t). Calculer la vitesse angulaire maximale de la lisse, puis son accélération angulaire pendant la première seconde.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le profil ω(t) est un triangle de base T = 2 s et de hauteur ω<sub>max</sub>. Son aire vaut l'angle parcouru θ = π/2 :<br>
+  <span class="fx">θ = ½ · T · ω<sub>max</sub></span>, donc <span class="fx">ω<sub>max</sub> = 2 · θ / T = 2 × (π/2) / 2 = π/2 ≈ 1,57 rad/s</span>.<br>
+  <span class="b">1,5</span>Accélération angulaire constante pendant t<sub>1</sub> = 1 s : <span class="fx">θ̈ = ω<sub>max</sub> / t<sub>1</sub> = 1,57 / 1 ≈ 1,57 rad/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Extrémité de la lisse <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Quelle est la trajectoire de l'extrémité de la lisse ? Calculer sa vitesse maximale et son accélération tangentielle pendant la première seconde.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Un quart de cercle de centre l'axe et de rayon L = 4 m.<br>
+  <span class="b">1</span><span class="fx">v<sub>max</sub> = L · ω<sub>max</sub> = 4 × 1,57 ≈ 6,28 m/s</span> (environ 23 km/h).<br>
+  <span class="b">1</span><span class="fx">a<sub>t</sub> = L · θ̈ = 4 × 1,57 ≈ 6,28 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Moment d'inertie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer J. Que vaudrait le moment d'inertie si toute la masse était concentrée à l'extrémité de la lisse ? Expliquer la différence.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">J = m · L² / 3 = 6 × 4² / 3 = 32 kg·m²</span>.<br>
+  <span class="b">1</span>Masse concentrée à la distance L : <span class="fx">J' = m · L² = 6 × 4² = 96 kg·m²</span>.<br>
+  <span class="b">0,5</span>Dans la vraie lisse, une grande partie de la masse est proche de l'axe, ce qui réduit l'inertie (trois fois moins).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Couple du poids <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple dû au poids quand la lisse est horizontale. Que vaut-il quand elle est verticale ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le poids s'applique au milieu, à L/2 de l'axe : <span class="fx">C<sub>p</sub> = m · g · L / 2 = 6 × 9,81 × 2 ≈ 118 N·m</span>.<br>
+  <span class="b">1</span>Verticale : le poids passe par l'axe, son bras de levier est nul : <span class="fx">C<sub>p</sub> = 0</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Couple au départ <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Au tout début de l'ouverture, la lisse est horizontale. Écrire le PFD en rotation et calculer le couple C<sub>m</sub> que le motoréducteur doit exercer sur la lisse.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sur l'axe de rotation, le couple moteur fait monter la lisse et le couple du poids la fait redescendre. PFD en rotation : <span class="fx">C<sub>m</sub> − C<sub>p</sub> = J · θ̈</span>.<br>
+  <span class="b">1,5</span><span class="fx">C<sub>m</sub> = C<sub>p</sub> + J · θ̈ = 118 + 32 × 1,57 ≈ 118 + 50 ≈ 168 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Ressort d'équilibrage <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Un ressort placé dans le coffre exerce sur la lisse un couple qui compense exactement celui du poids, dans toutes les positions. Que devient C<sub>m</sub> au départ ? Donner deux intérêts de ce ressort.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le couple du ressort annule C<sub>p</sub> ; il ne reste que le terme d'inertie : <span class="fx">C<sub>m</sub> = J · θ̈ = 32 × 1,57 ≈ 50 N·m</span>, trois fois moins.<br>
+  <span class="b">1</span>Moteur plus petit et moins d'énergie consommée ; la lisse reste en place sans effort du moteur, et on peut la lever à la main en cas de panne.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Choix du moteur <span class="niv">· dimensionner</span><span class="pts">3,5 pts</span></h3>
+  <p>Avec le ressort, calculer la fréquence de rotation maximale du moteur, son couple pendant l'accélération, et la puissance maximale qu'il fournit (à la fin de l'accélération).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le moteur tourne 100 fois plus vite que la lisse : <span class="fx">ω<sub>mot</sub> = 100 · ω<sub>max</sub> = 100 × 1,57 = 157 rad/s</span>, soit <span class="fx">N = 157 × 60 / (2π) = 1 500 tr/min</span>.<br>
+  <span class="b">1</span>Rendement 1 : le couple est divisé par 100 : <span class="fx">C<sub>moteur</sub> = C<sub>m</sub> / 100 = 50 / 100 = 0,50 N·m</span>.<br>
+  <span class="b">1,5</span><span class="fx">P<sub>max</sub> = C<sub>m</sub> · ω<sub>max</sub> = 50 × 1,57 ≈ 79 W</span> (ou <span class="fx">C<sub>moteur</sub> · ω<sub>mot</sub> = 0,50 × 157</span>).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un profil de vitesse triangulaire</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Calculer vitesse et accélération d'un point en rotation</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Calculer un moment d'inertie</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Calculer le moment d'une force</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Appliquer le PFD en rotation</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Analyser une solution technique</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Dimensionner un moteur à partir d'un besoin</td><td>3,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. En Q5, on admet que la lisse est encore pratiquement horizontale au tout début du mouvement.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

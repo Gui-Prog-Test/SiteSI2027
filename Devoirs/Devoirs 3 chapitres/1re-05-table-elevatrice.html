@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Table élévatrice à vis d'un poste de montage</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Liaisons et schéma cinématique · Statique du solide · Transmetteurs de puissance</div>
+  <h1>Table élévatrice à vis d'un poste de montage</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>table élévatrice</strong> met les pièces à la bonne hauteur pour des opérateurs debout ou en fauteuil roulant. L'opérateur tourne une <strong>manivelle</strong> ; un <strong>engrenage conique</strong> entraîne une vis verticale ; l'écrou, fixé au plateau, monte. Le plateau est guidé par une colonne fixe.</p>
+  <figure>
+    <svg viewBox="0 0 600 300" role="img" aria-label="Table élévatrice : bâti avec colonne, plateau guidé en A et B distants de 0,35 m, vis verticale, engrenage conique et manivelle">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="60" y="275" width="420" height="14" fill="#e3e6ef" stroke="#1c2033"/>
+      <rect x="150" y="30" width="26" height="245" fill="#e3e6ef" stroke="#1c2033"/>
+      <path d="M140,70 L186,70 L186,92 L430,92 L430,108 L186,108 L186,200 L140,200Z" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <rect x="150" y="82" width="26" height="108" fill="#e3e6ef" stroke="#1c2033" stroke-dasharray="4 3"/>
+      <rect x="205" y="40" width="10" height="205" fill="#fff" stroke="#1d7a3a" stroke-width="2"/><rect x="194" y="112" width="32" height="26" fill="#bcd2f7" stroke="#2f6fdf"/>
+      <path d="M196,245 L224,245 L232,256 L188,256Z" fill="#fdeee6" stroke="#c2410c"/><path d="M236,250 L250,238 L250,274 L236,262Z" fill="#fdeee6" stroke="#c2410c"/>
+      <line x1="250" y1="256" x2="330" y2="256" stroke="#1c2033" stroke-width="4"/><line x1="330" y1="256" x2="330" y2="215" stroke="#1c2033" stroke-width="4"/><line x1="330" y1="215" x2="355" y2="215" stroke="#1c2033" stroke-width="6"/>
+      <circle cx="370" cy="78" r="4" fill="#1c2033"/><line x1="370" y1="82" x2="370" y2="150" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/>
+      <g font-size="13"><text x="120" y="78" font-weight="700">A</text><text x="120" y="200" font-weight="700">B</text><text x="378" y="74" font-weight="700">G</text><text x="378" y="148" fill="#c2410c" font-weight="700">P</text><text x="232" y="130">écrou</text><text x="222" y="58">vis (3)</text><text x="395" y="126">plateau (2)</text><text x="70" y="50">bâti (1)</text><text x="362" y="220">manivelle (4)</text></g>
+      <g stroke="#5b6275"><line x1="210" y1="20" x2="370" y2="20"/><line x1="210" y1="14" x2="210" y2="36"/><line x1="370" y1="14" x2="370" y2="70"/><line x1="100" y1="74" x2="100" y2="196"/></g><g font-size="12" fill="#5b6275"><text x="262" y="14">0,25 m</text><text x="50" y="140">0,35 m</text></g>
+    </svg>
+    <figcaption>Figure 1 – Principe de la table (échelle non respectée). Le plateau (2) comprend l'écrou.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Masse soulevée (plateau + charge)</td><td>100 kg ; G à 0,25 m de l'axe de la vis ; g = 9,81 m/s²</td></tr>
+    <tr><td>Guidage</td><td>contacts en A (haut) et B (bas), distants de 0,35 m ; coefficient de frottement f = 0,12</td></tr>
+    <tr><td>Vis</td><td>pas p = 5 mm, un filet ; rendement vis-écrou 0,30</td></tr>
+    <tr><td>Engrenage conique</td><td>roue de manivelle Z<sub>4</sub> = 30 dents, pignon de vis Z<sub>3</sub> = 15 dents ; rendement 0,95</td></tr>
+    <tr><td>Manivelle</td><td>rayon 0,15 m</td></tr>
+    <tr><td>Exigences</td><td>course 400 mm en 60 tours de manivelle au maximum ; effort sur la manivelle ≤ 50 N</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Liaisons et schéma cinématique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Classes d'équivalence <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Expliquer pourquoi l'écrou et le plateau appartiennent à la même classe d'équivalence. Combien de classes compte le mécanisme ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une classe d'équivalence regroupe les pièces qui <strong>ne bougent jamais l'une par rapport à l'autre</strong> pendant le fonctionnement étudié.</div>
+  <p><span class="b">0,5</span>L'écrou est fixé au plateau : ils ont toujours le même mouvement.<br>
+  <span class="b">0,5</span>Quatre classes : bâti (1), plateau (2), vis (3), manivelle (4).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Nommer les liaisons <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Compléter un tableau avec, pour chaque liaison, son nom, son axe ou sa direction et ses degrés de liberté : 3/1, 4/1, 2/1 et 2/3.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pour chaque couple de pièces, on teste les <strong>six mouvements</strong> (3 translations, 3 rotations). On compte ceux qui restent possibles, puis on retrouve le nom dans le tableau des liaisons.</div>
+  <table><tr><th>Liaison</th><th>Nom</th><th>Axe</th><th>Degrés de liberté</th></tr>
+  <tr><td>3/1</td><td>pivot</td><td>vertical (axe de la vis)</td><td>1 rotation</td></tr>
+  <tr><td>4/1</td><td>pivot</td><td>horizontal (axe de la manivelle)</td><td>1 rotation</td></tr>
+  <tr><td>2/1</td><td>glissière</td><td>verticale</td><td>1 translation</td></tr>
+  <tr><td>2/3</td><td>hélicoïdale</td><td>vertical</td><td>1 rotation et 1 translation liées, soit 1 degré</td></tr></table>
+  <p><span class="b">0,5</span>3/1. <span class="b">0,5</span>4/1. <span class="b">0,5</span>2/1. <span class="b">0,5</span>2/3.</p>
+  <div class="cons"><strong>Conseil.</strong> L'hélicoïdale ne compte que pour <strong>un</strong> degré de liberté : translation et rotation sont liées par le pas.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Rôle de la glissière <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Que se passerait-il si la colonne était un simple cylindre (liaison pivot glissant entre 2 et 1) ? Proposer une solution technique qui donne une vraie glissière.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On cherche le degré de liberté <strong>en trop</strong> et on se demande quel mouvement parasite il autorise.</div>
+  <p><span class="b">0,75</span>Le pivot glissant laisse une rotation autour de l'axe vertical : le plateau pourrait tourner avec la vis au lieu de monter.<br>
+  <span class="b">0,75</span>Solutions : colonne de section carrée, clavette, rail à billes, ou deux colonnes parallèles.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Graphe des liaisons <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer le graphe des liaisons du mécanisme, contact de l'engrenage compris. Repérer la chaîne fermée qui transforme la rotation de la vis en translation.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un <strong>cercle par classe</strong>, un <strong>trait par liaison</strong> avec son nom. Une chaîne fermée est une boucle : on part d'une classe et on y revient sans repasser par le même trait.</div>
+  <p><span class="b">1</span>Traits : 1–3 pivot, 1–4 pivot, 1–2 glissière, 2–3 hélicoïdale, 3–4 engrenage (contact entre dents).<br>
+  <span class="b">0,5</span>Chaîne fermée 1–3–2–1 : pivot, hélicoïdale, glissière. La vis tourne, l'écrou est empêché de tourner, donc il monte.</p></div>
+</section>
+
+<h2>Partie B – Statique du plateau</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Effort de la vis sans frottement <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>On isole le plateau chargé, en équilibre. On néglige d'abord les frottements : la colonne n'exerce que des forces horizontales N<sub>A</sub> et N<sub>B</sub>. Calculer le poids, puis l'effort vertical F<sub>v</sub> de la vis.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole, on fait le bilan (poids en G, F<sub>v</sub> sur l'axe de la vis, N<sub>A</sub>, N<sub>B</sub>), puis on projette <strong>sur l'axe où il n'y a qu'une inconnue</strong> : la verticale.</div>
+  <p><span class="b">0,5</span><span class="fx">P = m · g = 100 × 9,81 = 981 N</span>.<br>
+  <span class="b">0,5</span>Sur y : <span class="fx">F<sub>v</sub> − P = 0</span>, donc <span class="fx">F<sub>v</sub> = 981 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Efforts dans le guidage <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Montrer que N<sub>A</sub> et N<sub>B</sub> ont la même norme et sont de sens contraires. Calculer cette norme.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La charge est <strong>décalée</strong> par rapport à la vis : elle forme avec F<sub>v</sub> un couple qui fait basculer le plateau. Le guidage doit créer le couple opposé. On écrit les moments en un point de l'axe de la vis, où F<sub>v</sub> a un moment nul.</div>
+  <p><span class="b">0,75</span>Sur x : <span class="fx">N<sub>A</sub> + N<sub>B</sub> = 0</span> en valeurs algébriques : même norme N, sens contraires.<br>
+  <span class="b">0,75</span>Couple de basculement : <span class="fx">P · d = 981 × 0,25 ≈ 245 N·m</span>.<br>
+  <span class="b">0,5</span>Couple du guidage : <span class="fx">N · h</span>, donc <span class="fx">N = P · d / h</span>.<br>
+  <span class="b">0,5</span><span class="fx">N = 981 × 0,25 / 0,35 ≈ 701 N</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Plus les contacts A et B sont éloignés, plus N est faible. C'est pourquoi on choisit un guidage long.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Effort de la vis avec frottement <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le plateau monte lentement. Calculer les forces de frottement en A et en B, puis le nouvel effort F<sub>v</sub>. On prendra N = 701 N.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Quand il y a <strong>glissement</strong>, la force de frottement vaut exactement <span class="fx">T = f · N</span> et s'oppose au mouvement : ici, elle est dirigée vers le bas aux deux contacts.</div>
+  <p><span class="b">0,75</span><span class="fx">T = f · N = 0,12 × 701 ≈ 84,1 N</span> à chaque contact.<br>
+  <span class="b">0,5</span>Sur y : <span class="fx">F<sub>v</sub> = P + 2 · T</span>.<br>
+  <span class="b">0,75</span><span class="fx">F<sub>v</sub> = 981 + 2 × 84,1 ≈ 1 149 N</span>, soit 17 % de plus.</p>
+  <div class="cons"><strong>Conseil.</strong> L'inégalité T ≤ f · N sert quand il n'y a pas de glissement. L'égalité ne vaut qu'au glissement (ou à sa limite).</div></div>
+</section>
+
+<h2>Partie C – Transmission et effort de l'opérateur</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Déplacement par tour de manivelle <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le nombre de tours de vis par tour de manivelle, puis la montée du plateau par tour de manivelle.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Engrenage : <span class="fx">r = Z<sub>menant</sub> / Z<sub>mené</sub></span>. Ici la manivelle <strong>mène</strong> et la vis est menée. Puis la vis avance d'<strong>un pas par tour</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">r = Z<sub>4</sub> / Z<sub>3</sub> = 30 / 15 = 2</span> : la vis fait 2 tours par tour de manivelle (multiplicateur).<br>
+  <span class="b">0,75</span><span class="fx">Δx = p · n = 5 × 2 = 10 mm</span> par tour de manivelle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Nombre de tours pour la course <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Combien de tours de manivelle faut-il pour monter de 400 mm ? Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Course totale divisée par la montée d'un tour, dans la même unité.</div>
+  <p><span class="b">0,5</span><span class="fx">n = 400 / 10 = 40 tours</span>.<br>
+  <span class="b">0,5</span>40 tours ≤ 60 tours : l'exigence est satisfaite.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Couple sur la vis <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>En écrivant le bilan de puissance de la vis pour un tour, montrer que C<sub>v</sub> = F<sub>v</sub> · p / (2π · η), puis calculer C<sub>v</sub>. On prendra F<sub>v</sub> = 1 149 N.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Sur <strong>un tour</strong>, l'énergie fournie par le couple est C · 2π et l'énergie utile est F · p. Le rendement relie les deux : utile = η × fournie. Pas de formule à apprendre : on la retrouve en deux lignes.</div>
+  <p><span class="b">1</span><span class="fx">F<sub>v</sub> · p = η · C<sub>v</sub> · 2π</span>, donc <span class="fx">C<sub>v</sub> = F<sub>v</sub> · p / (2π · η)</span>.<br>
+  <span class="b">1</span><span class="fx">C<sub>v</sub> = 1 149 × 0,005 / (2 × π × 0,30) ≈ 3,05 N·m</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Le pas doit être <strong>en mètres</strong> : 5 mm = 0,005 m. Avec 5, on obtient 3 050 N·m, ce qui est absurde pour une manivelle.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Effort sur la manivelle <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le couple à exercer sur la manivelle, puis l'effort de l'opérateur. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'engrenage est un <strong>multiplicateur de vitesse</strong> : il augmente donc le couple à fournir. <span class="fx">C<sub>4</sub> · η = C<sub>v</sub> · r</span>, puis <span class="fx">F = C / rayon</span>.</div>
+  <p><span class="b">1</span><span class="fx">C<sub>4</sub> = C<sub>v</sub> · r / η = 3,05 × 2 / 0,95 ≈ 6,42 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">F<sub>op</sub> = C<sub>4</sub> / R = 6,42 / 0,15 ≈ 42,8 N</span>.<br>
+  <span class="b">0,5</span>42,8 N ≤ 50 N : l'exigence est satisfaite, de peu. Un manque de graissage la mettrait en défaut.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Sécurité <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>L'opérateur lâche la manivelle, table chargée. Le plateau redescend-il ? Justifier avec le rendement de la vis. Citer un avantage et un inconvénient d'une vis à billes (rendement 0,90) à la place.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Règle pratique : un système vis-écrou dont le rendement direct est <strong>inférieur à 0,5</strong> est irréversible. Le frottement qui gêne la montée empêche aussi la descente.</div>
+  <p><span class="b">1</span>Le rendement vaut 0,30 &lt; 0,5 : la vis est irréversible, le plateau reste en place sans frein.<br>
+  <span class="b">0,5</span>Avantage de la vis à billes : effort divisé par 3 (0,90 / 0,30).<br>
+  <span class="b">0,5</span>Inconvénient : elle est réversible, il faut ajouter un frein ; elle est aussi plus chère.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les classes d'équivalence</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Identifier des liaisons normalisées</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Justifier une liaison</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Construire un graphe des liaisons</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Appliquer la résultante statique</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Appliquer le théorème du moment statique</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Appliquer la loi de Coulomb</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Exploiter un engrenage et une vis</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Valider une exigence</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Calculer un couple avec un rendement</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Calculer un effort et conclure</td><td>2</td></tr>
+    <tr><td>Q12</td><td>Analyser l'irréversibilité d'une transmission</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le graphe des liaisons est accepté sous toute forme lisible.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Imprimante 3D : axe vertical à vis et moteur pas à pas</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique</div>
+  <h1>Imprimante 3D : axe vertical à vis et moteur pas à pas</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans une <strong>imprimante 3D</strong>, le plateau sur lequel la pièce est fabriquée monte et descend selon l'axe vertical Z. Il est guidé par deux tiges lisses et déplacé par un système <strong>vis-écrou</strong> : la vis, entraînée directement par un <strong>moteur pas à pas</strong>, tourne ; l'écrou, fixé au plateau, ne peut pas tourner et se déplace le long de la vis. Après chaque couche imprimée, le plateau descend de l'épaisseur d'une couche.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Avance du plateau pour un tour de vis</td><td>p = 8 mm</td></tr>
+    <tr><td>Moteur pas à pas</td><td>200 pas par tour</td></tr>
+    <tr><td>Commande en micro-pas</td><td>chaque pas est divisé en 16 micro-pas</td></tr>
+    <tr><td>Vitesse de déplacement du plateau</td><td>V = 10 mm/s</td></tr>
+    <tr><td>Accélération et décélération du plateau</td><td>a = 50 mm/s² (en valeur absolue)</td></tr>
+    <tr><td>Course pour le retour à l'origine</td><td>250 mm</td></tr>
+    <tr><td>Fréquence maximale de la carte de commande</td><td>16 000 micro-pas par seconde</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nature des mouvements <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Quel est le mouvement de la vis par rapport au bâti ? Celui du plateau ? Quel est le rôle du système vis-écrou ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Vis : <strong>rotation</strong> autour d'un axe fixe. Plateau (lié à l'écrou) : <strong>translation rectiligne</strong> verticale.<br>
+  <span class="b">1</span>Le système vis-écrou transforme la rotation du moteur en translation du plateau.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Rotation de la vis <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Le plateau se déplace à V = 10 mm/s. Calculer la fréquence de rotation de la vis en tr/s et en tr/min, puis sa vitesse angulaire en rad/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le plateau avance de p à chaque tour : <span class="fx">V = p · N</span>, donc <span class="fx">N = V / p = 10 / 8 = 1,25 tr/s</span>, soit <span class="fx">1,25 × 60 = 75 tr/min</span>.<br>
+  <span class="b">1,5</span><span class="fx">ω = 2π · N = 2π × 1,25 ≈ 7,85 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Résolution de l'axe <span class="niv">· analyser</span><span class="pts">4 pts</span></h3>
+  <p>Calculer le déplacement du plateau pour un pas du moteur. Peut-on imprimer des couches de 0,2 mm, puis de 0,1 mm, en commandant le moteur pas par pas ? Que permettent les micro-pas ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Un pas : <span class="fx">δ = p / 200 = 8 / 200 = 0,04 mm</span>.<br>
+  <span class="b">1</span>Couche de 0,2 mm : <span class="fx">n = e / δ = 0,2 / 0,04 = 5 pas</span> : nombre entier, c'est possible.<br>
+  <span class="b">1</span>Couche de 0,1 mm : <span class="fx">n = e / δ = 0,1 / 0,04 = 2,5 pas</span> : impossible en pas entiers.<br>
+  <span class="b">1</span>Un micro-pas : <span class="fx">δ<sub>µ</sub> = p / (200 × 16) = 8 / 3 200 = 0,0025 mm</span> ; <span class="fx">n = e / δ<sub>µ</sub> = 0,1 / 0,0025 = 40 micro-pas</span> : les micro-pas rendent la couche de 0,1 mm possible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Fréquence de commande <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Combien de micro-pas la carte doit-elle envoyer par seconde pour que le plateau se déplace à 10 mm/s ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Il y a 200 × 16 = 3 200 micro-pas par tour : <span class="fx">f = N · 3 200 = 1,25 × 3 200 = 4 000 micro-pas/s</span> (ou <span class="fx">V / δ<sub>µ</sub> = 10 / 0,0025</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Retour à l'origine <span class="niv">· calculer</span><span class="pts">4 pts</span></h3>
+  <p>Avant chaque impression, le plateau parcourt 250 mm pour revenir à l'origine. Il accélère jusqu'à V, se déplace à vitesse constante, puis décélère. Calculer la durée et la distance de l'accélération, puis la durée totale du déplacement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération depuis l'arrêt : <span class="fx">t<sub>1</sub> = V / a = 10 / 50 = 0,2 s</span>.<br>
+  <span class="b">1</span><span class="fx">d<sub>1</sub> = ½ · a · t<sub>1</sub>² = ½ × 50 × 0,2² = 1 mm</span> ; la décélération prend aussi 0,2 s et 1 mm.<br>
+  <span class="b">1</span>Palier : <span class="fx">d<sub>2</sub> = L − 2 · d<sub>1</sub> = 250 − 2 = 248 mm</span> ; <span class="fx">t<sub>2</sub> = d<sub>2</sub> / V = 248 / 10 = 24,8 s</span>.<br>
+  <span class="b">1</span><span class="fx">T = 2 · t<sub>1</sub> + t<sub>2</sub> = 0,2 + 24,8 + 0,2 = 25,2 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Retour plus rapide <span class="niv">· dimensionner</span><span class="pts">3 pts</span></h3>
+  <p>Le fabricant veut un retour à l'origine en 15 s au plus. En négligeant les phases d'accélération, calculer la vitesse V nécessaire. La carte de commande le permet-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">V = L / T = 250 / 15 ≈ 16,7 mm/s</span> (l'accélération ne dure alors que <span class="fx">V / a = 16,7 / 50 ≈ 0,33 s</span>, ce qui justifie l'approximation).<br>
+  <span class="b">1</span><span class="fx">N = V / p = 16,7 / 8 ≈ 2,08 tr/s</span> ; <span class="fx">f = N · 3 200 = 2,08 × 3 200 ≈ 6 670 micro-pas/s</span>.<br>
+  <span class="b">1</span>6 670 &lt; 16 000 micro-pas/s : la carte le permet.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Graphe de position <span class="niv">· représenter</span><span class="pts">2 pts</span></h3>
+  <p>Tracer l'allure de la position du plateau z(t) pendant le retour à l'origine de Q5. Que représente la pente de cette courbe ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Une portion de parabole de 0 à 0,2 s (z = ½ a t²), une droite de 0,2 s à 25 s (vitesse constante), puis une portion de parabole jusqu'à 25,2 s, où la courbe devient horizontale à 250 mm.<br>
+  <span class="b">1</span>La pente de z(t) est la <strong>vitesse</strong> du plateau.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Caractériser le mouvement d'un solide</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Relier vitesse de translation et vitesse de rotation</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Calculer la résolution d'un déplacement</td><td>4</td></tr>
+    <tr><td>Q4</td><td>Calculer une fréquence de commande</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Exploiter un profil de vitesse en trapèze</td><td>4</td></tr>
+    <tr><td>Q6</td><td>Déterminer une grandeur pour respecter une exigence</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Tracer un graphe de position</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois. En Q6, accepter un calcul tenant compte des phases d'accélération (V ≈ 16,7 mm/s également).</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

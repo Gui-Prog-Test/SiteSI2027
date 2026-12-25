@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Navette autonome supervisée à distance : latence, débit et protocoles</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Réseaux et communication</div>
+  <h1>Navette autonome supervisée à distance : latence, débit et protocoles</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>navette autonome</strong> transporte des passagers sur un site hospitalier. Elle circule seule, mais un <strong>opérateur de supervision</strong> à distance surveille ses caméras et peut l'arrêter ou l'aider à contourner un obstacle. La navette communique par le réseau mobile <strong>4G</strong> avec le centre de supervision ; à l'intérieur de la navette, les capteurs et les calculateurs sont reliés par un réseau Ethernet embarqué.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Navette</td><td>vitesse maximale 18 km/h ; décélération de freinage d'urgence 2,5 m/s²</td></tr>
+    <tr><td>Caméras</td><td>4 caméras ; image 1 280 × 720, 24 bits/pixel ; 10 images/s ; compression vidéo 1/150</td></tr>
+    <tr><td>Liaison 4G</td><td>débit montant (navette → centre) garanti : 6 Mbit/s ; latence (aller simple) mesurée entre 40 et 120 ms</td></tr>
+    <tr><td>Données de télémétrie</td><td>position, vitesse, état : 200 octets, 10 fois par seconde</td></tr>
+    <tr><td>Exigence</td><td>la navette doit s'arrêter sur moins de 8 m après un ordre d'arrêt d'urgence de l'opérateur, donné quand il voit le danger à l'image</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Débit nécessaire</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Débit d'une caméra <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le débit d'une caméra avant compression, puis après compression (en Mbit/s).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">D = L × H × n<sub>bits</sub> × f = 1 280 × 720 × 24 × 10 = 221 184 000 bit/s ≈ 221,2 Mbit/s</span>.<br>
+  <span class="b">0,75</span>Compressé : <span class="fx">D<sub>c</sub> = D / 150 = 221,2 / 150 ≈ 1,47 Mbit/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Débit total <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le débit de télémétrie, puis le débit montant total. La liaison 4G suffit-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Télémétrie : <span class="fx">D<sub>t</sub> = n<sub>octets</sub> × 8 × f = 200 × 8 × 10 = 16 000 bit/s = 16 kbit/s</span>.<br>
+  <span class="b">0,5</span>Total : <span class="fx">D<sub>tot</sub> = 4 · D<sub>c</sub> + D<sub>t</sub> = 4 × 1,47 + 0,016 ≈ 5,9 Mbit/s</span>.<br>
+  <span class="b">0,5</span>5,9 ≤ 6 Mbit/s : juste suffisant, sans marge.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Réduction du débit <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Proposer deux moyens de réduire le débit vidéo pour garder une marge de 30 %, en chiffrant l'un d'eux.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Débit visé : <span class="fx">0,7 × 6 = 4,2 Mbit/s</span>.<br>
+  <span class="b">0,75</span>Transmettre en pleine qualité seulement la caméra avant et réduire les 3 autres à 5 images/s (le débit est proportionnel à f, donc divisé par 2 : <span class="fx">1,47 / 2 ≈ 0,735 Mbit/s</span>) : <span class="fx">D = 1,47 + 3 × 0,735 + 0,016 ≈ 3,7 Mbit/s</span> ≤ 4,2 Mbit/s ✓. Autres moyens : réduire la résolution, augmenter la compression.</p></div>
+</section>
+
+<h2>Partie B – Latence et arrêt d'urgence</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Définition <span class="niv">· restituer</span><span class="pts">1 pt</span></h3>
+  <p>Définir la latence d'un réseau. Distinguer la latence du débit.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La latence est le temps mis par une donnée pour aller de l'émetteur au récepteur. Le débit est la quantité de données transmise par seconde. Un réseau peut avoir un débit élevé et une forte latence.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Chaîne de retard <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Lister les retards entre l'apparition du danger et le début du freinage, sachant que : la vidéo est compressée en 60 ms, l'opérateur réagit en 0,8 s, et la navette traite l'ordre en 20 ms.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Compression (60 ms) + latence montante de la vidéo (40 à 120 ms) + réaction de l'opérateur (800 ms) + latence descendante de l'ordre (40 à 120 ms) + traitement dans la navette (20 ms).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Temps de réaction total <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le temps total entre l'apparition du danger et le début du freinage, dans le meilleur et dans le pire cas.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t<sub>r</sub> = t<sub>comp</sub> + t<sub>lat↑</sub> + t<sub>op</sub> + t<sub>lat↓</sub> + t<sub>trait</sub></span>. Meilleur : <span class="fx">60 + 40 + 800 + 40 + 20 = 960 ms</span> ; pire : <span class="fx">60 + 120 + 800 + 120 + 20 = 1 120 ms</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Distance d'arrêt <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>À 18 km/h, calculer la distance parcourue pendant le temps de réaction (pire cas), puis la distance de freinage, puis la distance d'arrêt. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">v = 18 / 3,6 = 5 m/s</span> ; réaction (vitesse constante) : <span class="fx">d<sub>r</sub> = v × t<sub>r</sub> = 5 × 1,12 = 5,6 m</span>.<br>
+  <span class="b">0,5</span>Freinage (décélération constante) : <span class="fx">d<sub>f</sub> = v² / (2a) = 5² / (2 × 2,5) = 25 / 5 = 5 m</span>.<br>
+  <span class="b">0,5</span>Arrêt : <span class="fx">d = d<sub>r</sub> + d<sub>f</sub> = 5,6 + 5 = 10,6 m</span> &gt; 8 m : <strong>non respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Vitesse maximale admissible <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle vitesse maximale permet de respecter l'exigence (pire cas) ? On résoudra <span class="fx">1,12·v + v²/5 = 8</span>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">0,2 v² + 1,12 v − 8 = 0</span>, de la forme <span class="fx">a v² + b v + c = 0</span> ; racine positive <span class="fx">v = (−b + √(b² − 4ac)) / (2a) = (−1,12 + √(1,12² + 4 × 0,2 × 8)) / (2 × 0,2) = (−1,12 + √(1,254 + 6,4)) / 0,4 ≈ (−1,12 + 2,767) / 0,4 ≈ 4,12 m/s</span>.<br>
+  <span class="b">0,5</span>Soit <span class="fx">4,12 × 3,6 ≈ 14,8 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Rôle de la navette <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>En réalité, la navette ne dépend pas de l'opérateur pour éviter un piéton. Expliquer pourquoi la sécurité immédiate doit être assurée par les capteurs embarqués et non par la supervision à distance.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La latence du réseau mobile est variable et la liaison peut être coupée (zone mal couverte, saturation). Les lidars et calculateurs embarqués réagissent en quelques dizaines de ms sans réseau. La supervision sert aux situations inhabituelles, pas au freinage d'urgence.</p></div>
+</section>
+
+<h2>Partie C – Protocoles</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> TCP ou UDP <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>TCP garantit la livraison des données (accusés de réception, retransmissions) ; UDP envoie sans vérification. Quel protocole choisir pour la vidéo ? pour un ordre d'arrêt ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Vidéo : <strong>UDP</strong> ; une image perdue n'a pas d'intérêt à être retransmise en retard, mieux vaut la suivante (latence minimale).<br>
+  <span class="b">0,75</span>Ordre d'arrêt : <strong>TCP</strong> (ou un protocole avec accusé de réception) : l'ordre doit absolument arriver, et l'opérateur doit savoir qu'il a été reçu.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Perte de paquets <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>La liaison perd en moyenne 0,5 % des paquets. Sur les 10 messages de télémétrie par seconde, combien sont perdus en une heure ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">n<sub>perdus</sub> = f × t × p = 10 × 3 600 × 0,005 = 180</span> messages perdus par heure (sur 36 000 envoyés).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Surveillance de la liaison <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Proposer un mécanisme qui permet à la navette de détecter une perte de liaison avec le centre, et le comportement qu'elle doit adopter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le centre envoie un message de « présence » (battement de cœur) toutes les 100 ms. Si la navette n'en reçoit aucun pendant, par exemple, 1 s, elle considère la liaison perdue : elle ralentit puis s'arrête en sécurité au prochain emplacement prévu, et allume un signal d'information aux passagers.</p></div>
+</section>
+
+<h2>Partie D – Réseau embarqué</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Débit du lidar <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le lidar de la navette mesure 300 000 points par seconde ; chaque point est codé sur 12 octets. Calculer son débit et vérifier qu'un lien Ethernet à 100 Mbit/s suffit.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">D = n<sub>points/s</sub> × n<sub>octets</sub> × 8 = 300 000 × 12 × 8 = 28 800 000 bit/s = 28,8 Mbit/s</span>.<br>
+  <span class="b">0,5</span>28,8 ≤ 100 Mbit/s : suffisant (taux d'occupation <span class="fx">28,8 / 100 ≈ 29 %</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Pourquoi un réseau embarqué filaire <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Pourquoi les capteurs de la navette sont-ils reliés par câble plutôt qu'en Wi-Fi ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le câble garantit le débit et une latence faible et constante, et il est insensible aux perturbations radio : indispensable pour des capteurs de sécurité.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur les limites de la supervision à distance de cette navette et proposer une modification réaliste.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le débit 4G est juste suffisant et la latence ne permet pas un arrêt d'urgence à distance en moins de 8 m à 18 km/h. On limite le flux vidéo (caméra avant prioritaire), on confie l'arrêt d'urgence aux capteurs embarqués, ou on réduit la vitesse à moins de 14,8 km/h dans les zones fréquentées.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer un débit vidéo</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Établir un bilan de débit</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Proposer une adaptation d'un flux de données</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Définir la latence</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Analyser un temps de réponse global</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer un temps de réponse</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Vérifier une exigence</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Déterminer une limite de fonctionnement</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Analyser une architecture de sécurité</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Comparer deux protocoles de transport</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Exploiter un taux de perte</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Concevoir un mécanisme de surveillance</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Calculer un débit de capteur</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Justifier un choix de support de transmission</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur une architecture de communication</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Kart électrique de loisir : modèle Simulink de l'accélération et validation</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modélisation multiphysique</div>
+  <h1>Kart électrique de loisir : modèle Simulink de l'accélération et validation</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un circuit de loisir remplace ses karts thermiques par des <strong>karts électriques</strong>. Le constructeur annonce une accélération de 0 à 50 km/h en moins de 5 s. Avant d'acheter, l'exploitant demande à un bureau d'études de construire un <strong>modèle numérique</strong> pour vérifier cette performance et estimer l'énergie consommée sur un tour.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Kart + pilote</td><td>M = 190 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Résistances</td><td>roulement : coefficient 0,015 ; air : <span class="fx">F<sub>a</sub> = ½·ρ·S·C<sub>x</sub>·v²</span> avec ρ = 1,2 kg/m³, S·C<sub>x</sub> = 0,60 m²</td></tr>
+    <tr><td>Moteur (commande « pied au plancher »)</td><td>couple maximal 30 N·m jusqu'à 3 000 tr/min, puis puissance constante 9,4 kW au-delà</td></tr>
+    <tr><td>Transmission par chaîne</td><td>rapport 1/4 ; rendement 0,95 ; rayon des roues arrière 0,14 m</td></tr>
+  </table>
+  <h3>Modèle Simulink (description)</h3>
+  <p>Bloc « Moteur » (table couple-vitesse) → Gain « transmission » → Sum (− F<sub>r</sub> − F<sub>a</sub>) → Gain 1/M → Integrator (vitesse v) → Integrator (position x). La vitesse v est rebouclée vers le calcul de F<sub>a</sub> et vers le bloc « Moteur » (à travers un gain qui convertit v en vitesse de rotation du moteur).</p>
+  <h3>Résultats de simulation et mesures</h3>
+  <table>
+    <tr><th>t (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><td>v simulée (km/h)</td><td>0</td><td>12,7</td><td>25,3</td><td>36,4</td><td>44,3</td><td>50,4</td><td>55,4</td></tr>
+    <tr><td>v mesurée (km/h)</td><td>0</td><td>11,0</td><td>21,8</td><td>31,6</td><td>39,0</td><td>44,9</td><td>49,7</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Construction du modèle</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Gain de transmission <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir l'expression de la force de propulsion F<sub>p</sub> au sol en fonction du couple moteur C<sub>m</sub>, puis la relation entre la vitesse du kart v (m/s) et la vitesse du moteur N (tr/min). Calculer les deux gains.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Couple à la roue <span class="fx">C<sub>roue</sub> = C<sub>m</sub> × 4 × η</span> et <span class="fx">F<sub>p</sub> = C<sub>roue</sub> / R</span> : <span class="fx">F<sub>p</sub> = C<sub>m</sub> × 4 × 0,95 / 0,14 ≈ 27,1 × C<sub>m</sub></span>.<br>
+  <span class="b">0,75</span><span class="fx">ω<sub>roue</sub> = v / R = v / 0,14</span> ; <span class="fx">N = 4 × ω<sub>roue</sub> × 60 / (2π) = 4 × 60 / (2π × 0,14) × v ≈ 272,8 × v</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse de changement de régime <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>À quelle vitesse du kart le moteur atteint-il 3 000 tr/min ? Vérifier que la puissance à cet instant est cohérente avec 9,4 kW.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">v = N / 272,8 = 3 000 / 272,8 ≈ 11,0 m/s</span>, soit <span class="fx">11,0 × 3,6 ≈ 39,6 km/h</span>.<br>
+  <span class="b">0,75</span><span class="fx">P = C<sub>m</sub> · ω = C<sub>m</sub> · N · 2π / 60 = 30 × 3 000 × 2π / 60 ≈ 9 425 W</span> ≈ 9,4 kW ✓.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Accélération au départ <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'accélération au démarrage (v = 0) et la vitesse après 1 s si l'accélération restait constante. Comparer à la simulation.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F<sub>p</sub> = 27,1 × C<sub>m</sub> = 27,1 × 30 ≈ 814 N</span> ; <span class="fx">F<sub>r</sub> = C<sub>rr</sub> · M · g = 0,015 × 190 × 9,81 ≈ 28 N</span> (F<sub>a</sub> = 0 à v = 0) ; PFD : <span class="fx">a = (F<sub>p</sub> − F<sub>r</sub>) / M = (814 − 28) / 190 ≈ 4,14 m/s²</span>.<br>
+  <span class="b">0,5</span><span class="fx">v(1 s) = a · t ≈ 4,14 m/s</span>, soit <span class="fx">4,14 × 3,6 ≈ 14,9 km/h</span> ; la simulation donne 12,7 km/h : elle prend en compte un phénomène supplémentaire (question suivante).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Paramètre oublié <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La simulation intègre en fait une inertie des roues et du moteur ramenée sous forme de masse équivalente. Quelle masse équivalente M<sub>éq</sub> explique la valeur simulée de 12,7 km/h à 1 s ? Pourquoi faut-il en tenir compte ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">a = v / t ≈ (12,7 / 3,6) / 1 ≈ 3,53 m/s²</span> ; du PFD <span class="fx">M<sub>éq</sub> · a = F<sub>p</sub> − F<sub>r</sub></span> : <span class="fx">M<sub>éq</sub> = (F<sub>p</sub> − F<sub>r</sub>) / a = 786 / 3,53 ≈ 223 kg</span>.<br>
+  <span class="b">0,5</span>Les pièces tournantes (rotor du moteur, roues, couronne) doivent aussi être accélérées : elles « pèsent » environ <span class="fx">223 − 190 = 33 kg</span> de plus en accélération.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Pas de calcul <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Pourquoi faut-il choisir un pas de calcul (ou une tolérance du solveur) suffisamment petit ? Proposer un ordre de grandeur pour cette simulation de 6 s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Un pas trop grand donne des résultats imprécis (erreur de la méthode d'intégration) et ne voit pas le changement de régime du moteur à 3 000 tr/min. Un pas de l'ordre de 1 à 10 ms convient (<span class="fx">6 / 0,01 = 600</span> à <span class="fx">6 / 0,001 = 6 000</span> points).</p></div>
+</section>
+
+<h2>Partie B – Validation par la mesure</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Performance annoncée <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>D'après la simulation, puis d'après la mesure, le kart atteint-il 50 km/h en moins de 5 s ? Estimer par interpolation le temps mesuré pour atteindre 50 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Simulation : 50,4 km/h à 5 s : oui, de justesse.<br>
+  <span class="b">0,75</span>Mesure : 44,9 km/h à 5 s : non. Interpolation linéaire entre 5 et 6 s : <span class="fx">t = t<sub>1</sub> + (v − v<sub>1</sub>) / (v<sub>2</sub> − v<sub>1</sub>) × (t<sub>2</sub> − t<sub>1</sub>) = 5 + (50 − 44,9) / (49,7 − 44,9) × 1 ≈ 6,1 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Écarts relatifs <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'écart relatif entre simulation et mesure à 2 s et à 5 s (par rapport à la mesure). L'écart est-il constant ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ε = (v<sub>sim</sub> − v<sub>mes</sub>) / v<sub>mes</sub></span>. À 2 s : <span class="fx">(25,3 − 21,8) / 21,8 ≈ 16 %</span> ; à 5 s : <span class="fx">(50,4 − 44,9) / 44,9 ≈ 12 %</span>.<br>
+  <span class="b">0,5</span>L'écart est important dès le départ et diminue légèrement : il vient surtout de la phase à couple constant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Accélération mesurée au départ <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'accélération moyenne mesurée pendant la première seconde. En déduire le couple moteur réel au démarrage (avec M<sub>éq</sub> = 223 kg).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">a = Δv / Δt = (11,0 / 3,6) / 1 ≈ 3,06 m/s²</span>.<br>
+  <span class="b">0,75</span><span class="fx">F<sub>p</sub> = M<sub>éq</sub> · a + F<sub>r</sub> = 223 × 3,06 + 28 ≈ 710 N</span> → <span class="fx">C<sub>m</sub> = F<sub>p</sub> / 27,1 = 710 / 27,1 ≈ 26,2 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Causes de l'écart <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le couple réel est inférieur de 13 % au couple maximal annoncé. Proposer deux explications.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le contrôleur limite le courant de la batterie (protection, mode « loisir » bridé) ; la tension de la batterie baisse sous forte charge ; le rendement réel de la chaîne est inférieur à 0,95 (tension de chaîne, pneus) ; le pilote réel est plus lourd que prévu.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Recalage <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quel paramètre du modèle faut-il modifier pour le recaler ? Quelle nouvelle valeur ? Comment vérifier que le modèle recalé est fiable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Remplacer le couple maximal par 26,2 N·m (et la puissance maximale par <span class="fx">P = C · ω = 26,2 × 314 ≈ 8,2 kW</span>, avec ω = 3 000 × 2π / 60 ≈ 314 rad/s). On relance la simulation et on compare sur toute la courbe (pas seulement au départ) ; puis on valide avec une autre mesure (autre pilote, autre état de charge de la batterie).</p></div>
+</section>
+
+<h2>Partie C – Énergie sur un tour</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Énergie cinétique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le tour de piste comporte 8 virages ; à chacun, le kart freine de 50 à 25 km/h puis réaccélère. Calculer la variation d'énergie cinétique (avec M<sub>éq</sub>) par virage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">v<sub>1</sub> = 50 / 3,6 ≈ 13,9 m/s</span>, <span class="fx">v<sub>2</sub> = 25 / 3,6 ≈ 6,94 m/s</span> ; <span class="fx">ΔE<sub>c</sub> = ½ · M<sub>éq</sub> · (v<sub>1</sub>² − v<sub>2</sub>²) = ½ × 223 × (13,9² − 6,94²) ≈ ½ × 223 × 145 ≈ 16,1 kJ</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Énergie d'un tour <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le tour mesure 600 m ; on prend un effort résistant moyen de 90 N. Calculer l'énergie mécanique à fournir sur un tour sans récupération, puis l'énergie prise à la batterie (rendement global batterie → roues : 0,80).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">W = 8 · ΔE<sub>c</sub> + F<sub>moy</sub> · d = 8 × 16,1 + 90 × 0,600 ≈ 129 + 54 = 183 kJ</span> (F en N, d en km donne des kJ).<br>
+  <span class="b">0,75</span><span class="fx">W<sub>bat</sub> = W / η = 183 / 0,80 ≈ 229 kJ</span>, soit <span class="fx">229 / 3 600 ≈ 0,064 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Récupération <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Le freinage récupératif renvoie 50 % de l'énergie cinétique perdue au freinage à la batterie. Calculer l'énergie économisée par tour et le nombre de tours possibles avec une batterie de 2,5 kWh utilisables.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Économie : <span class="fx">8 × ΔE<sub>c</sub> × 0,5 = 8 × 16,1 × 0,5 ≈ 64 kJ</span> → <span class="fx">229 − 64 = 165 kJ ≈ 0,046 kWh</span> par tour ; <span class="fx">n = E<sub>bat</sub> / W' = 2,5 / 0,046 ≈ 54</span> tours.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure pour l'exploitant : la performance annoncée est-elle tenue ? Quel est l'intérêt du modèle numérique recalé ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Non : le kart réel atteint 50 km/h en 6,1 s environ, pas en moins de 5 s (bridage ou couple réel plus faible). Le modèle recalé permet de tester sans essais coûteux d'autres réglages (déblocage du couple, rapport de transmission) et d'estimer l'autonomie (≈ 54 tours par charge).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir les relations d'un transmetteur</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Exploiter une caractéristique de moteur</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Identifier une hypothèse d'un modèle</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Justifier un paramètre de simulation</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Vérifier une performance avec un modèle et une mesure</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Calculer des écarts relatifs</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Exploiter des mesures</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Rechercher les causes d'un écart</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Recaler un modèle</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer une énergie cinétique</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Établir un bilan énergétique</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Évaluer une récupération d'énergie</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Conclure sur une performance et la validité d'un modèle</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

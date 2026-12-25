@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Axe d'une fraiseuse numérique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Machines électriques et convertisseurs · Asservissements</div>
+  <h1>Axe d'une fraiseuse numérique</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Le fablab d'un lycée construit une <strong>fraiseuse numérique</strong> pour usiner l'aluminium. Un outil tournant enlève de la matière pendant qu'un moteur déplace le chariot avec une vis à billes. Pour obtenir des pièces précises, rien ne doit fléchir et le moteur doit suivre exactement le trajet demandé.</p>
+  <figure>
+    <svg viewBox="0 0 620 220" role="img" aria-label="Portique avec poutre, chariot, broche, fraise, pièce et vis à billes entraînée par un moteur">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <line x1="40" y1="200" x2="580" y2="200" stroke="#1c2033" stroke-width="3"/><g fill="#e3e6ef" stroke="#1c2033" stroke-width="2"><rect x="100" y="50" width="22" height="150"/><rect x="438" y="50" width="22" height="150"/></g><rect x="122" y="54" width="316" height="22" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><line x1="122" y1="90" x2="460" y2="90" stroke="#5b6275" stroke-width="5" stroke-dasharray="5 3"/><rect x="460" y="76" width="54" height="28" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <rect x="236" y="44" width="80" height="80" rx="4" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><rect x="270" y="124" width="12" height="38" fill="#1c2033"/><rect x="200" y="162" width="190" height="24" fill="#e3e6ef" stroke="#1c2033"/>
+      <line x1="334" y1="150" x2="288" y2="150" stroke="#c2410c" stroke-width="3" marker-end="url(#f)"/>
+      <g font-size="13"><text x="276" y="38" text-anchor="middle">chariot et broche</text><text x="340" y="154" fill="#c2410c">effort de coupe</text><text x="487" y="95" text-anchor="middle" fill="#1d7a3a">moteur</text><text x="344" y="70" fill="#2f6fdf" font-size="12">poutre</text><text x="344" y="108" font-size="12">vis à billes</text><text x="224" y="146" text-anchor="middle">fraise</text><text x="295" y="179" text-anchor="middle" font-size="12">pièce</text></g>
+    </svg>
+    <figcaption>Figure 1 – Portique de la fraiseuse.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Fraise (console)</td><td>diamètre 10 mm ; longueur libre 40 mm ; carbure E = 600 000 MPa ; effort de coupe latéral 200 N ; contrainte admissible 600 MPa</td></tr>
+    <tr><td>Poutre du portique</td><td>portée 800 mm sur deux appuis ; aluminium E = 70 000 MPa ; I = 850 000 mm⁴ ; effort au milieu 300 N ; flèche admise 0,05 mm</td></tr>
+    <tr><td>Vis à billes</td><td>pas 5 mm ; rendement 0,90 ; effort total sur le chariot 350 N ; vitesse maximale 10 m/min</td></tr>
+    <tr><td>Moteur à courant continu</td><td>K = 0,10 N·m/A (= V·s/rad) ; R = 1,0 Ω ; L = 2,0 mH ; R<sub>th</sub> = 3,0 K/W ; air à 30 °C</td></tr>
+    <tr><td>Hacheur</td><td>48 V ; 20 kHz</td></tr>
+    <tr><td>Boucle de position</td><td>retour unitaire ; FTBO(p) = K<sub>p</sub> / (p·(1 + T·p)) ; T = 5,0 ms ; K<sub>p</sub> = 40 s<sup>−1</sup></td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Rigidité de la machine</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> La fraise <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la contrainte maximale dans la fraise et la flèche à son extrémité. Pourquoi conseille-t-on de monter la fraise la plus courte possible ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Cylindre plein : <span class="fx">I = π·D⁴/64</span> et <span class="fx">I/v = π·D³/32</span>. Console : <span class="fx">Mf = F·L</span> et <span class="fx">f = F·L³/(3·E·I)</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">I = π × 10⁴ / 64 ≈ 491 mm⁴</span> ; <span class="fx">I/v = π × 10³ / 32 ≈ 98,2 mm³</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ = 200 × 40 / 98,2 ≈ 81,5 MPa</span>, très inférieur à 600 MPa.<br>
+  <span class="b">0,75</span><span class="fx">f = 200 × 40³ / (3 × 600 000 × 491) ≈ 0,0145 mm</span>.<br>
+  <span class="b">0,5</span>La flèche varie avec le <strong>cube</strong> de la longueur : 2 fois plus longue, elle fléchit 8 fois plus.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> La poutre du portique <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la flèche de la poutre quand le chariot est au milieu. Conclure. Pourquoi étudie-t-on cette position du chariot ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Poutre sur deux appuis, force au milieu : <span class="fx">f = F·L³ / (48·E·I)</span>. Ne confondez pas avec la console (3·E·I) : le <strong>coefficient dépend des appuis</strong>.</div>
+  <p><span class="b">1</span><span class="fx">f = 300 × 800³ / (48 × 70 000 × 850 000) ≈ 0,0538 mm</span>.<br>
+  <span class="b">0,5</span>0,0538 > 0,05 mm : ne convient pas, de peu.<br>
+  <span class="b">1</span>C'est au milieu que la flèche est la plus grande. Si la poutre convient dans ce cas, elle convient partout.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Corriger la poutre <span class="niv">· choisir</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le moment quadratique minimal. On dispose de profilés avec I = 900 000, 1 200 000 et 2 000 000 mm⁴ : choisir.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La flèche est inversement proportionnelle à I : une simple <strong>règle de trois</strong> suffit, sans refaire tout le calcul.</div>
+  <p><span class="b">0,75</span><span class="fx">850 000 × 0,0538 / 0,05 ≈ 914 600 mm⁴</span>.<br>
+  <span class="b">0,75</span>On prend 1 200 000 mm⁴, le premier au-dessus : <span class="fx">0,0538 × 850 000 / 1 200 000 ≈ 0,0381 mm</span>.</p></div>
+</section>
+
+<h2>Partie B – Motorisation de l'axe</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Point de fonctionnement <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>À 10 m/min avec 350 N, calculer la vitesse de rotation, le couple, le courant et la tension du moteur. En déduire le rapport cyclique.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La vis fait le lien : un tour = 5 mm. <span class="fx">N = v / pas</span> et <span class="fx">C = F·pas / (2π·η)</span>. Puis <span class="fx">I = C/K</span>, <span class="fx">E = K·ω</span>, <span class="fx">U = E + R·I</span>, <span class="fx">α = U/48</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">N = 10 000 / 5 = 2 000 tr/min</span> ; <span class="fx">ω = 2 × π × 2 000 / 60 ≈ 209 rad/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">C = 350 × 0,005 / (2 × π × 0,90) ≈ 0,309 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">I = 0,309 / 0,10 = 3,09 A</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = 0,10 × 209 + 1,0 × 3,09 ≈ 24,0 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">α = 24,0 / 48 = 0,50</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> La moitié de la tension reste disponible : elle sert aux accélérations, indispensables dans les angles des pièces.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Ondulation et échauffement <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>L'ondulation du courant vaut ΔI = α·(1 − α)·V / (L·f). La calculer et la comparer au courant moyen. Calculer les pertes Joule, puis la température du moteur. Conclure (limite : 100 °C).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une ondulation de courant est une ondulation de <strong>couple</strong> : elle marquerait la pièce. Pertes : <span class="fx">R·I²</span>. Température : <span class="fx">T = T<sub>air</sub> + R<sub>th</sub>·pertes</span>.</div>
+  <p><span class="b">1</span><span class="fx">ΔI = 0,50 × (1 − 0,50) × 48 / (0,002 × 20 000) = 0,30 A</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,30 / 3,09 ≈ 0,097</span> : moins de 10 %, acceptable.<br>
+  <span class="b">0,75</span><span class="fx">1,0 × 3,09² ≈ 9,55 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">T = 30 + 3,0 × 9,55 ≈ 58,7 °C</span>, bien sous 100 °C : le moteur convient.</p></div>
+</section>
+
+<h2>Partie C – Asservissement de position</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Écart de traînage <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>La consigne avance à vitesse constante. Calculer l'écart entre la position demandée et la position réelle à 10 m/min, puis à 1,0 m/min (finition). Quelle conséquence sur une pièce avec un angle droit ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un seul intégrateur dans la boucle ouverte : pour une consigne en rampe, l'écart est <strong>constant et non nul</strong>, <span class="fx">ε = v / K<sub>p</sub></span>.</div>
+  <p><span class="b">0,75</span><span class="fx">10 / 60 ≈ 0,167 m/s</span> ; <span class="fx">0,167 / 40 ≈ 0,00418 m</span>, soit 4,2 mm.<br>
+  <span class="b">0,75</span><span class="fx">1,0 / 60 / 40 ≈ 0,000417 m</span>, soit 0,42 mm.<br>
+  <span class="b">1</span>Le second axe démarre avant que le premier soit arrivé : l'angle est <strong>arrondi</strong>. L'arrondi est plus grand quand on usine vite.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Anticipation <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>On ajoute la vitesse demandée directement à la commande : 95 % de l'écart disparaît. Calculer l'écart restant à 1,0 m/min. Pourquoi l'anticipation ne rend-elle pas le système instable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'anticipation agit <strong>hors de la boucle</strong> : elle utilise la consigne, connue à l'avance, et non la mesure.</div>
+  <p><span class="b">1</span><span class="fx">0,417 × (1 − 0,95) ≈ 0,0209 mm</span>, soit 21 µm : une bonne précision pour un fablab.<br>
+  <span class="b">1</span>Elle ne change pas la boucle ouverte, donc ni les marges de stabilité ni le dépassement. La boucle corrige seulement le petit écart qui reste.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Amortissement et gain maximal <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Établir la fonction de transfert en boucle fermée. Montrer que ξ = 1 / (2·√(K<sub>p</sub>·T)). Calculer ξ avec K<sub>p</sub> = 40. Y a-t-il un dépassement ? Quel gain donnerait ξ = 0,7, et pourquoi ne pas le choisir ici ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">FTBF = 1 / (1 + p/K<sub>p</sub> + (T/K<sub>p</sub>)·p²)</span>. On identifie avec <span class="fx">1 + (2ξ/ω<sub>0</sub>)·p + p²/ω<sub>0</sub>²</span> : ω<sub>0</sub> = √(K<sub>p</sub>/T), puis ξ = ω<sub>0</sub> / (2·K<sub>p</sub>).</div>
+  <p><span class="b">1</span>Dénominateur et identification : ξ = √(K<sub>p</sub>/T) / (2·K<sub>p</sub>) = 1 / (2·√(K<sub>p</sub>·T)).<br>
+  <span class="b">0,75</span><span class="fx">ξ = 1 / (2 × √(40 × 0,005)) ≈ 1,12</span>, supérieur à 1 : pas de dépassement.<br>
+  <span class="b">0,5</span><span class="fx">K<sub>p</sub> = 1 / (4 × 0,70² × 0,005) ≈ 102 s<sup>−1</sup></span>.<br>
+  <span class="b">0,75</span>La réponse serait plus rapide, mais avec 5 % de dépassement : l'outil <strong>entrerait trop loin dans la pièce</strong>, et on ne peut pas remettre la matière enlevée.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Étudier une console cylindrique</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Vérifier un critère de rigidité</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Dimensionner une section</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer couple, courant et tension d'un moteur</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Étudier la qualité du courant et la température</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Calculer une erreur de poursuite</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Améliorer une poursuite par anticipation</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Régler un système du second ordre</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

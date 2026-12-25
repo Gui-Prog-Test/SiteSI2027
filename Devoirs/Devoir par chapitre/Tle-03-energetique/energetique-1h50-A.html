@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Bus électrique urbain : bilan énergétique d'une ligne et dimensionnement de la batterie</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes</div>
+  <h1>Bus électrique urbain : bilan énergétique d'une ligne et dimensionnement de la batterie</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une agglomération remplace ses bus diesel par des <strong>bus électriques</strong> de 12 m. Les bus sont rechargés la nuit au dépôt et doivent assurer une journée complète de service. On établit le bilan énergétique d'un trajet entre deux arrêts, puis d'une journée, pour dimensionner la batterie.</p>
+  <h3>Données du bus</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Masse en charge moyenne</td><td>M = 16 t ; g = 9,81 m/s²</td></tr>
+    <tr><td>Résistance au roulement</td><td>coefficient 0,008</td></tr>
+    <tr><td>Aérodynamique</td><td>ρ = 1,2 kg/m³ ; S·C<sub>x</sub> = 5,0 m² ; <span class="fx">F<sub>a</sub> = ½·ρ·S·C<sub>x</sub>·v²</span></td></tr>
+    <tr><td>Chaîne de traction (batterie → roues)</td><td>onduleur 0,96 ; moteur 0,93 ; réducteur et pont 0,95</td></tr>
+    <tr><td>Freinage récupératif</td><td>60 % de l'énergie cinétique arrive aux roues comme couple de freinage électrique ; même rendement de chaîne dans l'autre sens</td></tr>
+    <tr><td>Auxiliaires</td><td>chauffage ou climatisation, éclairage, portes : 12 kW en moyenne sur la journée</td></tr>
+  </table>
+  <h3>Cycle type entre deux arrêts (sur le plat)</h3>
+  <table>
+    <tr><th>Phase</th><th>Description</th></tr>
+    <tr><td>1</td><td>accélération de 0 à 36 km/h en 12 s</td></tr>
+    <tr><td>2</td><td>vitesse constante 36 km/h pendant 25 s</td></tr>
+    <tr><td>3</td><td>freinage de 36 km/h à 0 en 8 s</td></tr>
+    <tr><td>4</td><td>arrêt (montée et descente des passagers) 20 s</td></tr>
+  </table>
+  <h3>Journée de service</h3>
+  <p>16 h de service ; 1 arrêt tous les 400 m ; ligne de 12 km parcourue 14 fois ; une côte de 40 m de dénivelé à monter et à descendre à chaque aller-retour (7 allers-retours).</p>
+</section>
+
+<h2>Partie A – Puissances sur le cycle</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Distance d'un cycle <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la distance parcourue pendant chacune des phases 1, 2 et 3, puis la distance totale du cycle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 36 / 3,6 = 10 m/s</span>. Vitesse variant linéairement, la distance est l'aire sous v(t). Phase 1 : <span class="fx">d<sub>1</sub> = ½ · v · t<sub>1</sub> = ½ × 10 × 12 = 60 m</span> ; phase 2 : <span class="fx">d<sub>2</sub> = v · t<sub>2</sub> = 10 × 25 = 250 m</span> ; phase 3 : <span class="fx">d<sub>3</sub> = ½ · v · t<sub>3</sub> = ½ × 10 × 8 = 40 m</span> ; total : <span class="fx">d = 60 + 250 + 40 = 350 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Efforts résistants <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'effort de roulement et l'effort aérodynamique à 36 km/h. Lequel domine en ville ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F<sub>r</sub> = f · M · g = 0,008 × 16 000 × 9,81 ≈ 1 256 N</span> ; <span class="fx">F<sub>a</sub> = ½ · ρ · S·C<sub>x</sub> · v² = ½ × 1,2 × 5,0 × 10² = 300 N</span>.<br>
+  <span class="b">0,5</span>Le roulement domine (<span class="fx">1 256 / (1 256 + 300) ≈ 81 %</span>) : en ville, la vitesse est faible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance en croisière <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance aux roues en phase 2 et la puissance prélevée sur la batterie (traction seule).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P<sub>roues</sub> = (F<sub>r</sub> + F<sub>a</sub>) · v = (1 256 + 300) × 10 ≈ 15,6 kW</span>.<br>
+  <span class="b">0,75</span><span class="fx">η = η<sub>ond</sub> · η<sub>mot</sub> · η<sub>réd</sub> = 0,96 × 0,93 × 0,95 ≈ 0,848</span> ; <span class="fx">P<sub>bat</sub> = P<sub>roues</sub> / η = 15,6 / 0,848 ≈ 18,4 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Puissance maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'accélération en phase 1 puis la puissance aux roues à la fin de cette phase (on prend la résistance aérodynamique à 36 km/h). Comparer à la puissance en croisière.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">a = Δv / Δt = 10 / 12 ≈ 0,833 m/s²</span>.<br>
+  <span class="b">1</span>PFD : <span class="fx">F − F<sub>r</sub> − F<sub>a</sub> = M · a</span>, donc <span class="fx">F = M · a + F<sub>r</sub> + F<sub>a</sub> = 16 000 × 0,833 + 1 256 + 300 ≈ 14 890 N</span> ; <span class="fx">P = F · v = 14 890 × 10 ≈ 148,9 kW</span> : <span class="fx">148,9 / 15,6 ≈ 9,5</span> fois la puissance de croisière ; c'est elle qui dimensionne le moteur.</p></div>
+</section>
+
+<h2>Partie B – Énergie d'un cycle</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Énergie d'accélération <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie aux roues pendant la phase 1 : énergie cinétique acquise + travail des résistances (on prend la moitié de F<sub>a</sub> à 36 km/h comme valeur moyenne).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">E<sub>c</sub> = ½ · M · v² = ½ × 16 000 × 10² = 800 kJ</span>.<br>
+  <span class="b">0,75</span>Résistances : <span class="fx">W<sub>res</sub> = (F<sub>r</sub> + F<sub>a</sub>/2) · d<sub>1</sub> = (1 256 + 150) × 60 ≈ 84,4 kJ</span> ; total <span class="fx">W<sub>1</sub> = 800 + 84,4 ≈ 884 kJ</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Énergie de croisière <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'énergie aux roues pendant la phase 2.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">W<sub>2</sub> = (F<sub>r</sub> + F<sub>a</sub>) · d<sub>2</sub> = 1 556 × 250 = 389 kJ</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Récupération au freinage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie renvoyée à la batterie pendant le freinage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>60 % de l'énergie cinétique, puis la chaîne en sens inverse : <span class="fx">W<sub>r</sub> = E<sub>c</sub> · 0,60 · η = 800 × 0,60 × 0,848 ≈ 407 kJ</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Bilan du cycle <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie nette de traction prélevée sur la batterie pour un cycle, puis la consommation de traction en kWh/km sur le plat.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">W<sub>net</sub> = (W<sub>1</sub> + W<sub>2</sub>) / η − W<sub>r</sub> = (884 + 389) / 0,848 − 407 ≈ 1 501 − 407 ≈ 1 094 kJ</span>, soit <span class="fx">1 094 / 3 600 ≈ 0,304 kWh</span>.<br>
+  <span class="b">0,75</span><span class="fx">c = W<sub>net</sub> / d = 0,304 / 0,35 ≈ 0,87 kWh/km</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Gain de la récupération <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Quel pourcentage d'énergie de traction le freinage récupératif fait-il économiser ? Pourquoi est-il particulièrement intéressant pour un bus urbain ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">W<sub>r</sub> / W<sub>trac</sub> = 407 / 1 501 ≈ 27 %</span>. Un bus urbain s'arrête tous les 400 m : l'énergie cinétique, perdue à chaque arrêt sur un bus diesel, représente l'essentiel de son énergie de traction.</p></div>
+</section>
+
+<h2>Partie C – Bilan de la journée</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Énergie de traction sur le plat <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la distance parcourue dans la journée et l'énergie de traction correspondante (en kWh) en appliquant la consommation du cycle type.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">D = 14 × 12 = 168 km</span> ; <span class="fx">W = c · D = 0,87 × 168 ≈ 146 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Effet du relief <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie potentielle gagnée en montant la côte. À chaque descente, on récupère 60 % de cette énergie dans la batterie (rendement de chaîne compris : multiplier par 0,848). Calculer le surcoût énergétique du relief sur la journée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">E<sub>p</sub> = M · g · h = 16 000 × 9,81 × 40 ≈ 6,28 MJ</span>, soit <span class="fx">6,28 / 3,6 ≈ 1,74 kWh</span>.<br>
+  <span class="b">1</span>Par aller-retour : <span class="fx">ΔW = E<sub>p</sub> / η − E<sub>p</sub> · 0,60 · η = 1,74 / 0,848 − 1,74 × 0,60 × 0,848 ≈ 2,05 − 0,89 ≈ 1,16 kWh</span> ; journée : <span class="fx">7 × 1,16 ≈ 8,1 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Auxiliaires <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'énergie consommée par les auxiliaires dans la journée, puis l'énergie totale prélevée sur la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">W<sub>aux</sub> = P<sub>aux</sub> · t = 12 × 16 = 192 kWh</span> ; total <span class="fx">W<sub>tot</sub> = 146 + 8,1 + 192 ≈ 346 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Part des auxiliaires <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle part de l'énergie totale représentent les auxiliaires ? Proposer deux solutions pour la réduire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">W<sub>aux</sub> / W<sub>tot</sub> = 192 / 346 ≈ 55 %</span> : plus que la traction !<br>
+  <span class="b">0,75</span>Pompe à chaleur à la place de résistances chauffantes, isolation du bus, préchauffage au dépôt pendant la charge, portes à fermeture rapide, éclairage LED.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Dimensionnement de la batterie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>La batterie ne doit pas descendre sous 20 % de charge, et elle perd 15 % de capacité en fin de vie. Calculer la capacité nominale nécessaire. Le constructeur propose 350, 450 et 550 kWh : lequel choisir ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>On n'utilise que 80 % d'une capacité réduite à 85 % : <span class="fx">W<sub>nom</sub> = W<sub>tot</sub> / (0,80 × 0,85) = 346 / 0,68 ≈ 509 kWh</span>.<br>
+  <span class="b">0,5</span>On choisit <strong>550 kWh</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>La batterie de 550 kWh pèse environ 3,3 t. Conclure sur la faisabilité et sur l'intérêt d'une recharge rapide au terminus en milieu de journée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La journée est faisable avec 550 kWh, mais la batterie alourdit le bus (moins de passagers, plus de consommation). Une recharge de quelques minutes au terminus permettrait de diviser la capacité par 2 ou 3, donc la masse et le coût, au prix d'une infrastructure de charge.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un profil de vitesse</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer des efforts résistants</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une puissance prélevée</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une puissance maximale</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une énergie par un bilan</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une énergie</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Calculer une énergie récupérée</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Établir le bilan d'énergie d'un cycle</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Analyser l'intérêt d'une récupération d'énergie</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Extrapoler un bilan d'énergie</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer une énergie potentielle et un bilan</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Calculer une énergie à partir d'une puissance moyenne</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Analyser la répartition des consommations</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Dimensionner un stockage d'énergie</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un dimensionnement</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

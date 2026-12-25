@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Compteur de passages d'une piste cyclable : algorithmes sur des listes</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Programmation et algorithmique</div>
+  <h1>Compteur de passages d'une piste cyclable : algorithmes sur des listes</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une commune installe un <strong>compteur de vélos</strong> sur une piste cyclable : une boucle magnétique dans la chaussée détecte chaque passage. Toutes les heures, le nombre de passages est enregistré. Les données d'une journée sont récupérées sous forme d'une liste Python de 24 entiers (indice 0 = de 0 h à 1 h, indice 23 = de 23 h à minuit).</p>
+<pre>passages = [2, 0, 0, 1, 3, 12, 58, 214, 305, 120, 64, 71,
+            98, 85, 60, 77, 132, 268, 241, 110, 52, 30, 14, 6]</pre>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Accès aux éléments <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Que valent <code>len(passages)</code>, <code>passages[8]</code> et <code>passages[-1]</code> ? À quelle tranche horaire correspond <code>passages[8]</code> ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">24</span> ; <span class="fx">305</span> ; <span class="fx">6</span>.<br>
+  <span class="b">0,5</span>De 8 h à 9 h.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Total de la journée <span class="niv">· écrire</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire une fonction <code>total(liste)</code> qui renvoie la somme des éléments, à l'aide d'une boucle <code>for</code> (sans utiliser <code>sum</code>).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><code>def total(liste):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;s = 0</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;for x in liste:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s = s + x</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return s</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Calcul du total <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le total de la journée et la moyenne horaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Total : <span class="fx">S = Σ passages[i]</span> pour i de 0 à 23. Par tranches de six heures : <span class="fx">(2 + 0 + 0 + 1 + 3 + 12) + (58 + 214 + 305 + 120 + 64 + 71) + (98 + 85 + 60 + 77 + 132 + 268) + (241 + 110 + 52 + 30 + 14 + 6) = 18 + 832 + 720 + 453 = 2 023</span> passages.<br>
+  <span class="b">0,5</span>Moyenne : <span class="fx">m = S / 24 = 2 023 / 24 ≈ 84,3</span> passages par heure.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Heure de pointe <span class="niv">· écrire</span><span class="pts">3 pts</span></h3>
+  <p>Écrire une fonction <code>heure_pointe(liste)</code> qui renvoie l'<strong>indice</strong> de la valeur maximale. Quelle valeur renvoie-t-elle ici ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><code>def heure_pointe(liste):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;i_max = 0</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;for i in range(1, len(liste)):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if liste[i] &gt; liste[i_max]:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_max = i</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return i_max</code><br>
+  <span class="b">0,5</span>Elle renvoie <span class="fx">8</span> (305 passages entre 8 h et 9 h).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Trace d'exécution <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>On exécute le programme ci-dessous. Donner les valeurs successives de <code>n</code> et l'affichage final. Que calcule ce programme ?</p>
+<pre>n = 0
+for x in passages:
+    if x &gt;= 100:
+        n = n + 1
+print(n)</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>n prend les valeurs 1 (214), 2 (305), 3 (120), 4 (132), 5 (268), 6 (241), 7 (110). Affichage : <span class="fx">7</span>.<br>
+  <span class="b">1</span>Il compte le nombre d'heures où il y a eu au moins 100 passages.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Pointe du matin et du soir <span class="niv">· écrire</span><span class="pts">3 pts</span></h3>
+  <p>Écrire les instructions qui calculent le nombre de passages entre 7 h et 9 h (indices 7 et 8) et entre 17 h et 19 h (indices 17 et 18), en utilisant le découpage de liste (<code>liste[a:b]</code>) et la fonction <code>total</code>. Donner les résultats.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">matin = total(passages[7:9])</span> ; <span class="fx">soir = total(passages[17:19])</span> (l'indice b est exclu).<br>
+  <span class="b">1,5</span>Matin : <span class="fx">214 + 305 = 519</span> ; soir : <span class="fx">268 + 241 = 509</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Part des pointes <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Quelle part du trafic de la journée passe pendant ces 4 heures de pointe ? Interpréter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">part = (matin + soir) / S = (519 + 509) / 2 023 = 1 028 / 2 023 ≈ 0,51</span>, soit 51 %.<br>
+  <span class="b">0,5</span>La moitié des passages a lieu en 4 heures : c'est un trafic de trajets domicile-travail ou domicile-école.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Détection d'une panne <span class="niv">· écrire</span><span class="pts">3 pts</span></h3>
+  <p>Le capteur est considéré en panne si 3 heures <strong>consécutives</strong> entre 7 h et 20 h (indices 7 à 19) ont 0 passage. Écrire une fonction <code>panne(liste)</code> qui renvoie True dans ce cas.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">3</span><code>def panne(liste):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;zeros = 0</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;for i in range(7, 20):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if liste[i] == 0:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zeros = zeros + 1</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if zeros == 3:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return True</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zeros = 0</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return False</code><br>(Remise à zéro du compteur dès qu'une heure n'est pas nulle : 1 pt sur 3.)</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Manipuler une liste</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Écrire un algorithme d'accumulation</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Exécuter un algorithme</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Écrire un algorithme de recherche de maximum</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Suivre l'exécution d'une boucle</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Utiliser le découpage de liste</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Exploiter des résultats de programme</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Concevoir un algorithme de contrôle</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute solution Python correcte est acceptée (boucle while, noms différents). La syntaxe (deux-points, indentation) est exigée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

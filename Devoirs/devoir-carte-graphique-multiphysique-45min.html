@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Carte graphique d'ordinateur : modèle thermique du refroidissement</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modélisation multiphysique</div>
+  <h1>Carte graphique d'ordinateur : modèle thermique du refroidissement</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Pendant un jeu vidéo, la puce d'une <strong>carte graphique</strong> transforme toute la puissance qu'elle reçoit en chaleur. Un radiateur et des ventilateurs l'évacuent. Au-dessus de 83 °C, la carte ralentit pour se protéger. On utilise un modèle thermique pour prévoir la température.</p>
+  <figure>
+    <svg viewBox="0 0 620 190" role="img" aria-label="Schéma thermique : source de flux P, résistance entre puce et radiateur, capacité du radiateur, résistance entre radiateur et air">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <g stroke="#1c2033" stroke-width="2" fill="none"><path d="M70,120 V50 H180 M270,50 H410 M500,50 H560 V84 M340,50 V96 M340,108 V160 M70,122 V160 M560,120 V160 M50,160 H580"/><path d="M318,96 H362 M318,108 H362" stroke-width="3"/><circle cx="70" cy="102" r="20" fill="#fff"/><circle cx="560" cy="102" r="20" fill="#fff"/></g>
+      <line x1="70" y1="114" x2="70" y2="90" stroke="#c2410c" stroke-width="3" marker-end="url(#f)"/>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="180" y="38" width="90" height="24"/><rect x="410" y="38" width="90" height="24"/></g><g fill="#c2410c"><circle cx="125" cy="50" r="4"/><circle cx="340" cy="50" r="4"/></g>
+      <g font-size="13" text-anchor="middle"><text x="225" y="28">R1 = 0,05 K/W</text><text x="455" y="28">R2 = 0,20 K/W</text><text x="125" y="36" fill="#c2410c">puce</text><text x="340" y="36" fill="#c2410c">T (radiateur)</text><text x="26" y="107" fill="#c2410c">P</text><text x="400" y="107">C = 450 J/K</text><text x="560" y="107" font-size="12">T air</text><text x="300" y="180" font-size="12">référence thermique</text></g>
+    </svg>
+    <figcaption>Figure 1 – Modèle thermique de la carte, dessiné comme un schéma électrique.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Puce</td><td>puissance dissipée P = 180 W, constante pendant le jeu ; capacité thermique négligée</td></tr>
+    <tr><td>Résistances thermiques</td><td>R<sub>1</sub> = 0,05 K/W entre la puce et le radiateur ; R<sub>2</sub> = 0,20 K/W entre le radiateur et l'air</td></tr>
+    <tr><td>Radiateur</td><td>capacité thermique C = 450 J/K</td></tr>
+    <tr><td>Air dans le boîtier</td><td>T<sub>air</sub> = 30 °C, constante ; à t = 0, le radiateur est aussi à 30 °C</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Comprendre le modèle <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Pour chaque élément électrique, donner l'équivalent thermique : tension, courant, résistance, condensateur. Dans quel cas l'inertie thermique du radiateur est-elle utile ? Citer deux éléments obligatoires dans un modèle Simscape, en plus des composants.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une différence de température pousse la chaleur à travers une résistance, comme une tension pousse le courant : <span class="fx">ΔT = R<sub>th</sub>·P</span> ressemble à <span class="fx">U = R·I</span>.</div>
+  <p><span class="b">1,5</span>Tension → différence de température (K) ; courant → flux de chaleur (W) ; résistance → résistance thermique (K/W) ; condensateur → capacité thermique (J/K).<br>
+  <span class="b">0,5</span>Lors d'un effort court de la puce : le radiateur absorbe la chaleur en se réchauffant lentement.<br>
+  <span class="b">1</span>Un bloc <em>Solver Configuration</em> et une référence thermique.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Équation du modèle <span class="niv">· modéliser</span><span class="pts">3,5 pts</span></h3>
+  <p>Écrire le bilan de puissance du radiateur, avec T sa température. On pose θ = T − T<sub>air</sub>. Établir la fonction de transfert θ(p)/P(p), sous la forme K/(1 + τ·p).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Ce que le radiateur <strong>reçoit</strong> (P) moins ce qu'il <strong>cède</strong> à l'air sert à le réchauffer (C·dT/dt). R<sub>1</sub> n'apparaît pas : tout le flux de la puce la traverse.</div>
+  <p><span class="b">1,5</span><span class="fx">C·dT/dt = P − (T − T<sub>air</sub>) / R<sub>2</sub></span>.<br>
+  <span class="b">0,5</span>Avec θ : <span class="fx">C·dθ/dt = P − θ / R<sub>2</sub></span>, car T<sub>air</sub> est constante.<br>
+  <span class="b">1,5</span><span class="fx">C·p·θ + θ / R<sub>2</sub> = P</span>, donc <span class="fx">θ / P = R<sub>2</sub> / (1 + R<sub>2</sub>·C·p)</span> : K = R<sub>2</sub> et τ = R<sub>2</sub>·C.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Régime permanent et rapidité <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Calculer la température finale du radiateur, puis celle de la puce. Est-elle sous la limite ? Calculer la constante de temps et le temps de réponse à 5 %.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En régime permanent, la capacité ne joue plus. On part de l'air et on ajoute R·P à <strong>chaque</strong> résistance traversée.</div>
+  <p><span class="b">1</span><span class="fx">T = T<sub>air</sub> + R<sub>2</sub>·P = 30 + 0,20 × 180 = 66 °C</span>.<br>
+  <span class="b">1</span><span class="fx">T<sub>puce</sub> = T + R<sub>1</sub>·P = 66 + 0,05 × 180 = 75 °C</span>, inférieure à 83 °C : correct.<br>
+  <span class="b">0,75</span><span class="fx">τ = R<sub>2</sub>·C = 0,20 × 450 = 90 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">t<sub>5%</sub> = 3·τ = 3 × 90 = 270 s</span>, soit 4,5 min.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Montée en température <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Le radiateur suit T(t) = 30 + 36·(1 − e<sup>−t/τ</sup>). Calculer sa température après 60 s. Les ventilateurs passent à pleine vitesse quand il atteint 60 °C : au bout de combien de temps ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pour trouver un temps, on <strong>isole l'exponentielle</strong>, puis on prend le logarithme népérien : <span class="fx">e<sup>−t/τ</sup> = x</span> donne <span class="fx">t = −τ·ln(x)</span>.</div>
+  <p><span class="b">1,25</span><span class="fx">T(60) = 30 + 36 × (1 − exp(−60 / 90)) ≈ 47,5 °C</span>.<br>
+  <span class="b">1</span><span class="fx">60 = 30 + 36·(1 − e<sup>−t/τ</sup>)</span>, donc <span class="fx">e<sup>−t/τ</sup> = 1 − 30 / 36</span>, soit environ 0,167.<br>
+  <span class="b">1,25</span><span class="fx">t = −90 × ln(1 − 30 / 36) ≈ 161 s</span>, soit 2 min 41 s.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Script de simulation <span class="niv">· programmer</span><span class="pts">3 pts</span></h3>
+  <p>Ce script calcule T seconde par seconde. Compléter les lignes (1) et (2). Calculer à la main la première valeur obtenue, T(2). Quel bloc Simulink remplace cette boucle de calcul ?</p>
+  <pre>P = 180; R2 = 0.20; C = 450; Tair = 30;
+dt = 1; N = 600;
+T = zeros(1, N);
+T(1) = ............;                  % (1)
+for k = 1:N-1
+    dTdt = (P - (T(k) - Tair)/R2) / C;
+    T(k+1) = ......................;   % (2)
+end
+plot((0:N-1)*dt, T)</pre>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Nouvelle valeur = ancienne valeur + <strong>dérivée × pas de temps</strong>. C'est la méthode d'Euler.</div>
+  <pre>T(1) = Tair;                % (1)
+T(k+1) = T(k) + dTdt*dt;    % (2)</pre>
+  <p><span class="b">0,5</span>Ligne (1). <span class="b">1</span>Ligne (2).<br>
+  <span class="b">0,75</span>Au départ T = T<sub>air</sub>, donc <span class="fx">dT/dt = P / C = 180 / 450 = 0,40 K/s</span> et <span class="fx">T(2) = 30 + 0,40 × 1 = 30,4 °C</span>.<br>
+  <span class="b">0,75</span>Le bloc <em>Integrator</em>, avec 30 comme valeur initiale.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Comparer avec la mesure <span class="niv">· conclure</span><span class="pts">3,5 pts</span></h3>
+  <p>Sur une carte utilisée depuis deux ans, le radiateur se stabilise à 69,5 °C au lieu de 66 °C. Calculer l'écart relatif du modèle. Quelle valeur de R<sub>2</sub> explique cette mesure ? Donner une cause probable. La puce reste-t-elle sous la limite ? Comment valider le modèle recalé ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On part de la mesure et on inverse la formule : <span class="fx">R<sub>2</sub> = (T − T<sub>air</sub>) / P</span>. Un modèle recalé sur un essai se valide sur un <strong>autre</strong> essai.</div>
+  <p><span class="b">0,75</span><span class="fx">(66 − 69,5) / 69,5 ≈ −0,0504</span>, soit −5 %.<br>
+  <span class="b">1</span><span class="fx">R<sub>2</sub> = (T − T<sub>air</sub>) / P = (69,5 − 30) / 180 ≈ 0,219 K/W</span>.<br>
+  <span class="b">0,5</span>De la poussière entre les ailettes, ou un ventilateur usé : l'air circule moins bien.<br>
+  <span class="b">0,5</span><span class="fx">69,5 + 0,05 × 180 = 78,5 °C</span> : encore sous 83 °C, mais la marge diminue.<br>
+  <span class="b">0,75</span>On refait un essai avec une autre puissance, par exemple 120 W, et on compare la courbe mesurée à la courbe simulée.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter l'analogie électrique-thermique</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Établir une fonction de transfert</td><td>3,5</td></tr>
+    <tr><td>Q3</td><td>Exploiter un modèle du premier ordre</td><td>3,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter une réponse exponentielle</td><td>3,5</td></tr>
+    <tr><td>Q5</td><td>Simuler une équation différentielle en MATLAB</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Recaler un modèle</td><td>3,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. En Q5, toute écriture correcte de la méthode d'Euler est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

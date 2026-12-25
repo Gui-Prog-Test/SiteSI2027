@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Hoverboard d'aide à la mobilité : dynamique d'un véhicule électrique léger</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique</div>
+  <h1>Hoverboard d'aide à la mobilité : dynamique d'un véhicule électrique léger</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>fauteuil gyropode</strong> (véhicule auto-équilibré à deux roues) permet à des personnes à mobilité réduite de se déplacer assises. Deux moteurs-roues sans balais (moteurs intégrés dans les jantes) assurent la propulsion et le freinage. On étudie les performances d'accélération, de montée et de freinage.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Masse totale</td><td>M = 140 kg (véhicule 45 kg + utilisateur 95 kg)</td></tr>
+    <tr><td>Roues</td><td>2 roues de rayon r = 0,20 m ; moment d'inertie de chaque roue-moteur (partie tournante) J<sub>r</sub> = 0,35 kg·m²</td></tr>
+    <tr><td>Résistances</td><td>roulement : coefficient 0,012 ; air : F<sub>a</sub> = 0,30·v² (N, v en m/s)</td></tr>
+    <tr><td>Moteurs-roues (chacun)</td><td>couple maximal 40 N·m ; vitesse maximale 400 tr/min</td></tr>
+    <tr><td>Adhérence pneu / sol</td><td>coefficient μ = 0,7 (sol sec) ; 0,4 (sol mouillé)</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; roulement sans glissement</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Masse équivalente</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Énergie cinétique <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Exprimer l'énergie cinétique du véhicule en mouvement rectiligne à la vitesse v, en tenant compte de la translation de l'ensemble et de la rotation des deux roues.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Translation de l'ensemble + rotation des deux roues : <span class="fx">E<sub>c</sub> = ½ · M · v² + 2 × ½ · J<sub>r</sub> · ω²</span> avec <span class="fx">ω = v / r</span>, soit <span class="fx">E<sub>c</sub> = ½ · (M + 2 · J<sub>r</sub> / r²) · v²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Masse équivalente <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la masse équivalente M<sub>éq</sub> = M + 2J<sub>r</sub>/r². L'inertie des roues est-elle négligeable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">2 · J<sub>r</sub> / r² = 2 × 0,35 / 0,20² = 17,5 kg</span> ; <span class="fx">M<sub>éq</sub> = M + 2 · J<sub>r</sub> / r² = 140 + 17,5 = 157,5 kg</span>.<br>
+  <span class="b">0,5</span><span class="fx">17,5 / 140 = +12,5 %</span> : non négligeable (les moteurs sont dans les roues et tournent avec elles).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse maximale <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la vitesse maximale du véhicule permise par les moteurs (en km/h).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω = N · 2π / 60 = 400 × 2π / 60 ≈ 41,9 rad/s</span> ; <span class="fx">v = ω · r = 41,9 × 0,20 ≈ 8,38 m/s</span>, soit <span class="fx">8,38 × 3,6 ≈ 30 km/h</span> (bridée à 12 km/h par le logiciel).</p></div>
+</section>
+
+<h2>Partie B – Accélération sur sol plat</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Résistances au démarrage <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la résistance au roulement. Pourquoi peut-on négliger la résistance de l'air au démarrage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F<sub>r</sub> = f · M · g = 0,012 × 140 × 9,81 ≈ 16,5 N</span>. À faible vitesse, F<sub>a</sub> = 0,30·v² est très petit (<span class="fx">0,30 × 1,5² ≈ 0,7 N</span> à 1,5 m/s).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Effort moteur maximal <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'effort de propulsion maximal au sol que peuvent fournir les deux moteurs.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Chaque moteur exerce au sol C/r : <span class="fx">F<sub>m</sub> = 2 · C<sub>max</sub> / r = 2 × 40 / 0,20 = 400 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Accélération maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En appliquant le théorème de l'énergie cinétique (ou le PFD avec la masse équivalente), calculer l'accélération maximale sur sol plat.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>PFD avec la masse équivalente : <span class="fx">M<sub>éq</sub> · a = F<sub>m</sub> − F<sub>r</sub></span>, donc <span class="fx">a = (F<sub>m</sub> − F<sub>r</sub>) / M<sub>éq</sub> = (400 − 16,5) / 157,5 ≈ 2,43 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Limite d'adhérence <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Le poids est réparti également sur les deux roues. L'effort maximal transmissible au sol vaut μ·M·g. Calculer cette limite sur sol sec et mouillé. Les roues risquent-elles de patiner ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Sec : <span class="fx">F<sub>adh</sub> = μ · M · g = 0,7 × 140 × 9,81 ≈ 961 N</span> ; mouillé : <span class="fx">0,4 × 140 × 9,81 ≈ 549 N</span>.<br>
+  <span class="b">0,5</span>400 N &lt; 549 N : pas de patinage, même sur sol mouillé.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Confort <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour le confort d'un passager assis sans ceinture, on limite l'accélération à 1,0 m/s². Calculer le couple de chaque moteur et le temps pour atteindre 12 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F = M<sub>éq</sub> · a + F<sub>r</sub> = 157,5 × 1,0 + 16,5 = 174 N</span> → <span class="fx">C = F · r / 2 = 174 × 0,20 / 2 ≈ 17,4 N·m</span> par moteur.<br>
+  <span class="b">0,5</span><span class="fx">t = v / a = (12 / 3,6) / 1,0 ≈ 3,3 s</span>.</p></div>
+</section>
+
+<h2>Partie C – Montée d'une rampe</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Pente maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Déterminer la pente maximale (sin α) que le véhicule peut monter à vitesse constante, au couple maximal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Vitesse constante : <span class="fx">F<sub>m</sub> = M · g · (sin α + f · cos α)</span> ; <span class="fx">F<sub>m</sub> / (M · g) = 400 / 1 373 ≈ 0,291</span> ; avec cos α ≈ 0,96 : <span class="fx">sin α ≈ 0,291 − 0,012 × 0,96 ≈ 0,279</span>, soit α ≈ 16° (pente d'environ 29 %).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Rampe normalisée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Les rampes d'accès pour fauteuils ont une pente maximale de 5 % (sin α ≈ 0,05). Calculer l'effort de propulsion et la puissance nécessaire à 6 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 6 / 3,6 ≈ 1,67 m/s</span> ; <span class="fx">F = M · g · (sin α + f) + 0,30 · v² = 1 373 × (0,05 + 0,012) + 0,30 × 1,67² ≈ 85,1 + 0,8 ≈ 85,9 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">P = F · v = 85,9 × 1,67 ≈ 143 W</span>.</p></div>
+</section>
+
+<h2>Partie D – Freinage d'urgence</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Décélération maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Au freinage, les moteurs fonctionnent en génératrices avec leur couple maximal. Calculer la décélération sur sol plat à 12 km/h (on prend en compte le roulement, on néglige l'air).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>PFD (couple moteur et roulement opposés au mouvement) : <span class="fx">M<sub>éq</sub> · a = −F<sub>m</sub> − F<sub>r</sub></span>, donc <span class="fx">a = −(400 + 16,5) / 157,5 ≈ −2,64 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Distance d'arrêt <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la distance de freinage à 12 km/h, puis la distance d'arrêt si le temps de réaction de l'utilisateur et du système est de 0,8 s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 12 / 3,6 ≈ 3,33 m/s</span> ; <span class="fx">d<sub>f</sub> = v² / (2|a|) = 3,33² / (2 × 2,64) ≈ 2,1 m</span>.<br>
+  <span class="b">0,5</span>Réaction : <span class="fx">d<sub>r</sub> = v · t<sub>r</sub> = 3,33 × 0,8 ≈ 2,7 m</span> ; arrêt <span class="fx">d = d<sub>r</sub> + d<sub>f</sub> = 2,7 + 2,1 ≈ 4,8 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Basculement vers l'avant <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le passager (centre de gravité à 0,9 m au-dessus du sol) subit une décélération de 2,64 m/s². Pourquoi un gyropode ne peut-il pas freiner aussi brutalement qu'un véhicule à quatre roues ? Comment fait-il pour freiner ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Un gyropode n'a pas d'appui à l'avant : une forte décélération crée un moment qui ferait basculer l'ensemble vers l'avant. Pour freiner, il doit d'abord <strong>accélérer brièvement</strong> pour incliner le véhicule vers l'arrière, puis freiner en s'appuyant sur cette inclinaison : la décélération réelle est plus faible et la distance d'arrêt plus grande.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Énergie récupérée <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'énergie cinétique à 12 km/h. Si 60 % de cette énergie est renvoyée à la batterie lors d'un arrêt, quelle énergie est récupérée (en J et en Wh) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>c</sub> = ½ · M<sub>éq</sub> · v² = ½ × 157,5 × 3,33² ≈ 875 J</span> ; récupérée : <span class="fx">E<sub>réc</sub> = 0,60 · E<sub>c</sub> = 0,60 × 875 = 525 J</span>, soit <span class="fx">525 / 3 600 ≈ 0,15 Wh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur l'adaptation des moteurs aux besoins (accélération, montée, freinage).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les moteurs offrent une accélération confortable (17,4 N·m pour 1 m/s² sur 40 N·m disponibles), montent largement les rampes normalisées (143 W), et peuvent freiner fort ; la limite réelle de freinage vient de la stabilité du gyropode, gérée par l'asservissement d'équilibre.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exprimer l'énergie cinétique d'un système</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une masse équivalente</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Relier vitesse de rotation et vitesse linéaire</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Calculer un effort résistant</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Relier couple et effort à la roue</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Appliquer le PFD avec une masse équivalente</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Vérifier une condition d'adhérence</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Analyser une performance au regard de l'usage</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Déterminer une performance limite</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer une puissance en montée</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Appliquer le PFD en freinage</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Calculer une distance de freinage</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Analyser un phénomène dynamique</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Calculer une énergie récupérable</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur des performances</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

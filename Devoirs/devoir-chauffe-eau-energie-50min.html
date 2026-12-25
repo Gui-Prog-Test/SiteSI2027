@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Chauffe-eau électrique : chauffer, garder la chaleur, payer moins</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance et rendement</div>
+  <h1>Chauffe-eau électrique : chauffer, garder la chaleur, payer moins</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une maison est équipée d'un <strong>chauffe-eau électrique</strong> de 200 L. Une résistance chauffe l'eau pendant les <strong>heures creuses</strong> (8 h la nuit, de 22 h à 6 h). L'eau chaude est ensuite stockée dans le ballon, entouré d'une couche d'isolant, et utilisée dans la journée.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Eau</td><td>200 L, soit 200 kg ; chauffée de 15 °C à 60 °C ; c = 4 180 J/(kg·K)</td></tr>
+    <tr><td>Résistance</td><td>2 400 W sous 230 V</td></tr>
+    <tr><td>Isolation du ballon</td><td>résistance thermique R<sub>th</sub> = 0,5 K/W ; pièce à 20 °C</td></tr>
+    <tr><td>Électricité</td><td>0,20 € le kWh en heures creuses</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">Q = m · c · ΔT</span> ; <span class="fx">E = P · t</span> ; <span class="fx">P = U · I</span> ; <span class="fx">U = R · I</span> ; flux thermique <span class="fx">Φ = ΔT / R<sub>th</sub></span> ; 1 kWh = 3,6 × 10<sup>6</sup> J.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Énergie pour chauffer l'eau <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'énergie nécessaire pour chauffer les 200 L d'eau, en J puis en kWh.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Élévation de température : <span class="fx">ΔT = 60 − 15 = 45 K</span>. Énergie reçue par l'eau :<br>
+  <span class="fx">Q = m · c · ΔT = 200 × 4 180 × 45 ≈ 37,6 × 10<sup>6</sup> J</span>.<br>
+  <span class="b">1</span>En kWh : <span class="fx">Q = 37,6 × 10<sup>6</sup> / 3,6 × 10<sup>6</sup> ≈ 10,45 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durée de chauffe <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>En supposant que toute la puissance de la résistance chauffe l'eau, calculer la durée de chauffe. Tient-elle dans les heures creuses ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>De <span class="fx">E = P · t</span>, on tire <span class="fx">t = Q / P = 37,6 × 10<sup>6</sup> / 2 400 ≈ 15 700 s</span>, soit <span class="fx">15 700 / 3 600 ≈ 4,4 h</span>.<br>
+  <span class="b">1</span>4,4 h &lt; 8 h : oui, la chauffe tient dans les heures creuses.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> La résistance <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le courant absorbé par la résistance, puis sa valeur en ohms.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span>De <span class="fx">P = U · I</span>, on tire <span class="fx">I = P / U = 2 400 / 230 ≈ 10,4 A</span>.<br>
+  <span class="b">1,25</span>Loi d'Ohm : <span class="fx">R = U / I = 230 / 10,4 ≈ 22 Ω</span> (ou <span class="fx">R = U² / P = 230² / 2 400 ≈ 22 Ω</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Pertes à travers l'isolant <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>L'eau est à 60 °C et la pièce à 20 °C. Calculer le flux thermique perdu à travers l'isolant, puis l'énergie perdue en 24 h, en kWh.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span>Le flux thermique est l'écart de température divisé par la résistance thermique :<br>
+  <span class="fx">Φ = (θ<sub>eau</sub> − θ<sub>pièce</sub>) / R<sub>th</sub> = (60 − 20) / 0,5 = 80 W</span>.<br>
+  <span class="b">1,25</span><span class="fx">E<sub>perdue</sub> = Φ · t = 80 × 24 = 1 920 Wh ≈ 1,92 kWh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Refroidissement <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Si personne n'utilise d'eau pendant 24 h et que la résistance ne chauffe pas, de combien de degrés l'eau se refroidit-elle ? (On garde Φ = 80 W.)</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Énergie perdue en joules : <span class="fx">E = 1,92 × 3,6 × 10<sup>6</sup> ≈ 6,9 × 10<sup>6</sup> J</span>.<br>
+  <span class="b">2</span>De <span class="fx">Q = m · c · ΔT</span>, on tire <span class="fx">ΔT = E / (m · c) = 6,9 × 10<sup>6</sup> / (200 × 4 180) ≈ 8,3 °C</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rendement sur une journée <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Chaque jour, les 200 L sont utilisés et réchauffés, et l'isolant laisse fuir 1,92 kWh. Calculer l'énergie consommée par jour, puis le rendement du chauffe-eau.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span>L'énergie consommée sert à réchauffer l'eau et à compenser les pertes : <span class="fx">E<sub>cons</sub> = Q + E<sub>perdue</sub> = 10,45 + 1,92 ≈ 12,4 kWh</span>.<br>
+  <span class="b">1,25</span><span class="fx">η = Q / E<sub>cons</sub> = 10,45 / 12,4 ≈ 0,84</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Meilleure isolation <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Un modèle mieux isolé a R<sub>th</sub> = 0,8 K/W. Calculer l'économie d'énergie et d'argent sur une année.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">Φ' = ΔT / R'<sub>th</sub> = 40 / 0,8 = 50 W</span> : on économise <span class="fx">ΔΦ = 80 − 50 = 30 W</span> en permanence.<br>
+  <span class="b">1</span><span class="fx">ΔE = ΔΦ · t = 30 × 24 × 365 ≈ 263 000 Wh ≈ 263 kWh</span> ; <span class="fx">Économie = ΔE · prix = 263 × 0,20 ≈ 53 €</span> par an.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Chaîne d'énergie <span class="niv">· représenter</span><span class="pts">2 pts</span></h3>
+  <p>Indiquer les formes d'énergie du réseau à l'eau chaude du robinet. Pourquoi chauffe-t-on pendant les heures creuses ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Électrique (réseau) → résistance (effet Joule) → thermique (eau chaude stockée) ; pertes thermiques par l'isolant.<br>
+  <span class="b">1</span>L'électricité y est moins chère, et le ballon sert de stockage pour la journée.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une énergie thermique</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Relier énergie, puissance et durée</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une puissance électrique</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Calculer un flux thermique</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Exploiter une énergie thermique</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Calculer un rendement</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Analyser l'influence d'un paramètre</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Représenter une chaîne de puissance</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Radar pédagogique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Modulation et démodulation · Écarts de performances</div>
+  <h1>Radar pédagogique</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>À l'entrée d'un village, un <strong>radar pédagogique</strong> affiche la vitesse des voitures pour inciter les conducteurs à ralentir. Il envoie une onde radio : l'onde renvoyée par la voiture a une fréquence légèrement différente (effet Doppler), qui dépend de la vitesse.</p>
+  <figure>
+    <svg viewBox="0 0 620 210" role="img" aria-label="Vue de dessus : voiture sur la route, radar sur le bord, angle thêta entre le faisceau et la direction de la voiture">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="20" y="30" width="580" height="80" fill="#e3e6ef"/><line x1="20" y1="70" x2="600" y2="70" stroke="#fff" stroke-width="3" stroke-dasharray="22 14"/>
+      <rect x="70" y="76" width="84" height="28" rx="8" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><line x1="158" y1="90" x2="240" y2="90" stroke="#1d7a3a" stroke-width="3" marker-end="url(#f)"/>
+      <rect x="500" y="164" width="34" height="26" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><line x1="500" y1="176" x2="162" y2="94" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#g)"/><path d="M300,90 A140,140 0 0 1 296,126" fill="none" stroke="#5b6275" stroke-width="1.8"/><line x1="240" y1="90" x2="330" y2="90" stroke="#5b6275" stroke-dasharray="4 4"/>
+      <g font-size="13"><text x="112" y="95" text-anchor="middle">voiture</text><text x="196" y="60" fill="#1d7a3a">vitesse v</text><text x="310" y="106" fill="#5b6275">θ</text><text x="544" y="182" fill="#c2410c">radar</text><text x="270" y="170" fill="#c2410c">faisceau 24,125 GHz</text></g>
+    </svg>
+    <figcaption>Figure 1 – Le radar, sur le bord, vise la voiture avec un angle θ.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Voiture</td><td>1 200 kg ; temps de réaction 1,0 s ; décélération maximale 6,0 m/s² ; g = 9,81 m/s²</td></tr>
+    <tr><td>Adhérence sur route mouillée</td><td>μ = 0,50</td></tr>
+    <tr><td>Radar</td><td>f<sub>0</sub> = 24,125 GHz ; écart Doppler f<sub>d</sub> = 2·v·f<sub>0</sub>·cos θ / c ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+  </table>
+  <p>Les parties sont indépendantes. En partie B, on prend θ = 0.</p>
+</section>
+
+<h2>Partie A – Pourquoi ralentir ?</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Distance d'arrêt <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la distance d'arrêt sur route sèche à 50 km/h, puis à 60 km/h. Commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">d = v·t<sub>réaction</sub> + v² / (2·a)</span>, avec v en <strong>m/s</strong> : on divise les km/h par 3,6. Le premier terme est proportionnel à v, le second à v².</div>
+  <p><span class="b">0,5</span><span class="fx">50 / 3,6 ≈ 13,9 m/s</span> et <span class="fx">60 / 3,6 ≈ 16,7 m/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">13,89 × 1,0 + 13,89² / (2 × 6,0) ≈ 30,0 m</span>.<br>
+  <span class="b">0,75</span><span class="fx">16,67 × 1,0 + 16,67² / (2 × 6,0) ≈ 39,8 m</span>.<br>
+  <span class="b">0,5</span>20 % de vitesse en plus, mais <span class="fx">39,8 / 30,0 ≈ 1,33</span> : 33 % de distance en plus.</p>
+  <div class="cons"><strong>Conseil.</strong> Gardez 4 chiffres pour les vitesses intermédiaires : elles sont élevées au carré.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse au moment du choc <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Un enfant traverse à 30 m. La voiture à 50 km/h s'arrête juste à temps. À quelle vitesse celle qui roulait à 60 km/h passe-t-elle à cet endroit ? Donner le résultat en km/h et commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On enlève d'abord la distance de réaction : il reste la distance <strong>vraiment freinée</strong>. Puis <span class="fx">v² = v<sub>0</sub>² − 2·a·d</span>.</div>
+  <p><span class="b">0,75</span>Distance freinée : <span class="fx">30 − 16,67 × 1,0 = 13,33 m</span>.<br>
+  <span class="b">1</span><span class="fx">v = √(16,67² − 2 × 6,0 × 13,33) ≈ 10,9 m/s</span>.<br>
+  <span class="b">0,25</span><span class="fx">10,9 × 3,6 ≈ 39,2 km/h</span>.<br>
+  <span class="b">0,5</span>10 km/h de trop au départ, et c'est un choc à près de 40 km/h, qui peut être mortel pour un piéton.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Route mouillée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'effort maximal de freinage sur route mouillée, la décélération correspondante, puis la nouvelle distance d'arrêt à 50 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Les pneus transmettent au maximum <span class="fx">μ·m·g</span>. PFD : <span class="fx">μ·m·g = m·a</span>, donc <strong>a = μ·g</strong> : la masse disparaît. Une voiture lourde ne freine pas moins bien qu'une légère.</div>
+  <p><span class="b">0,75</span><span class="fx">0,50 × 1 200 × 9,81 = 5 886 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">5 886 / 1 200 ≈ 4,91 m/s²</span>, au lieu de 6,0.<br>
+  <span class="b">0,75</span><span class="fx">13,89 × 1,0 + 13,89² / (2 × 4,91) ≈ 33,5 m</span>.</p></div>
+</section>
+
+<h2>Partie B – Le signal radar</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Fréquence Doppler <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer f<sub>d</sub> à 50 km/h, puis la sensibilité en Hz par km/h. Quelle précision sur f<sub>d</sub> faut-il pour afficher la vitesse à 1 km/h près ? Quelle part de f<sub>0</sub> ce décalage représente-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'onde fait l'aller et le retour : d'où le <strong>facteur 2</strong>. La relation est proportionnelle, une simple division donne la sensibilité.</div>
+  <p><span class="b">1</span><span class="fx">f<sub>d</sub> = 2 × 13,89 × 24,125 × 10<sup>9</sup> / (3,0 × 10<sup>8</sup>) ≈ 2 234 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">2 234 / 50 ≈ 44,7 Hz</span> par km/h.<br>
+  <span class="b">0,25</span>Il faut mesurer f<sub>d</sub> à 45 Hz près environ.<br>
+  <span class="b">0,75</span><span class="fx">2 234 / (24,125 × 10<sup>9</sup>) ≈ 9,26 × 10<sup>−8</sup></span> : dix millionièmes de pour cent environ. On ne peut pas la mesurer directement sur l'onde reçue.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Le mélangeur <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le récepteur multiplie le signal reçu (f<sub>0</sub> + f<sub>d</sub>) par le signal émis (f<sub>0</sub>). Quelles sont les deux fréquences obtenues ? Comment garder seulement f<sub>d</sub> ? Comparer ce principe à la démodulation d'un signal AM.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Formule à connaître : cos a · cos b = ½·[cos(a − b) + cos(a + b)]. Un produit donne donc la <strong>différence</strong> et la <strong>somme</strong> des fréquences.</div>
+  <p><span class="b">1</span>Différence : f<sub>d</sub>, environ 2 kHz ; somme : 2·f<sub>0</sub> + f<sub>d</sub>, environ 48 GHz.<br>
+  <span class="b">0,75</span>Un filtre passe-bas : l'écart entre les deux est énorme, un simple filtre RC suffit.<br>
+  <span class="b">0,75</span>C'est la démodulation synchrone : on multiplie par la porteuse puis on filtre. Ici, la porteuse est le signal émis lui-même, donc sa fréquence est exactement la bonne.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Filtre passe-bande <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Après le mélangeur, un filtre garde les fréquences de 400 à 6 000 Hz. Quelles vitesses cela représente-t-il ? À quoi sert la limite basse ? La limite haute ? Le radar sait-il si la voiture s'approche ou s'éloigne ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On divise les fréquences par la sensibilité de 44,7 Hz par km/h.</div>
+  <p><span class="b">0,75</span><span class="fx">400 / 44,7 ≈ 8,95 km/h</span> et <span class="fx">6 000 / 44,7 ≈ 134 km/h</span>.<br>
+  <span class="b">0,75</span>En bas : ignorer les piétons, les branches et le bruit du secteur. En haut : éliminer les parasites et respecter Shannon avant la numérisation.<br>
+  <span class="b">0,5</span>Non : +f<sub>d</sub> et −f<sub>d</sub> donnent la même fréquence après le mélangeur. Il faut un second mélangeur décalé de 90°.</p></div>
+</section>
+
+<h2>Partie C – Contrôle du radar</h2>
+<p>Une voiture passe cinq fois à 50,0 km/h exactement (vitesse donnée par un GPS de référence).</p>
+<table class="c"><tr><th>Passage</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Vitesse affichée (km/h)</th><td>48,2</td><td>48,5</td><td>48,0</td><td>48,4</td><td>48,4</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Erreur du radar <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la moyenne, l'écart-type et l'incertitude-type. Calculer l'écart relatif par rapport au GPS et z. L'erreur est-elle surtout aléatoire ou systématique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Erreur <strong>aléatoire</strong> : les mesures sont dispersées, s est grand. Erreur <strong>systématique</strong> : elles sont groupées, mais loin de la vraie valeur. On compare donc s et l'écart.</div>
+  <p><span class="b">0,5</span><span class="fx">(48,2 + 48,5 + 48,0 + 48,4 + 48,4) / 5 = 48,3 km/h</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = √((0,1² + 0,2² + 0,3² + 0,1² + 0,1²) / 4) = 0,20 km/h</span> ; <span class="fx">u = 0,20 / √5 ≈ 0,0894 km/h</span>.<br>
+  <span class="b">0,5</span><span class="fx">(48,3 − 50,0) / 50,0 = −0,034</span>, soit −3,4 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 1,7 / 0,0894 ≈ 19,0</span>, très supérieur à 2.<br>
+  <span class="b">0,75</span>Systématique : le radar est fidèle (dispersion 0,2 km/h), mais il affiche toujours 1,7 km/h de moins. Faire plus de mesures n'y changerait rien.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Cause et correction <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Le radar n'est pas dans l'axe de la route. Calculer l'angle θ qui explique l'écart, puis le coefficient de correction. À 30,0 km/h, le radar affiche 29,1 km/h avant correction : corriger cette valeur et conclure avec u = 0,15 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le radar ne voit que la part de la vitesse <strong>dirigée vers lui</strong> : v·cos θ. On en déduit cos θ, puis θ, et on multiplie l'affichage par 1/cos θ.</div>
+  <p><span class="b">1</span><span class="fx">cos θ = 48,3 / 50,0 = 0,966</span>, donc θ ≈ 15°.<br>
+  <span class="b">0,5</span><span class="fx">1 / 0,966 ≈ 1,035</span>.<br>
+  <span class="b">0,5</span><span class="fx">29,1 × 1,035 ≈ 30,1 km/h</span>.<br>
+  <span class="b">1</span><span class="fx">z = (30,1 − 30,0) / 0,15 ≈ 0,667</span>, inférieur à 2 : la correction est validée à une autre vitesse. L'installateur mesure l'angle sur place et le saisit dans le radar.</p>
+  <div class="cons"><strong>Conseil.</strong> L'angle fait toujours lire une vitesse <strong>trop faible</strong>, jamais trop forte : l'erreur est à l'avantage du conducteur.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une distance d'arrêt</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Exploiter un mouvement uniformément freiné</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Appliquer la loi de Coulomb</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer un décalage de fréquence</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Expliquer un changement de fréquence</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Traduire une bande passante en vitesses</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Distinguer erreur systématique et erreur aléatoire</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Expliquer un écart puis valider la correction</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

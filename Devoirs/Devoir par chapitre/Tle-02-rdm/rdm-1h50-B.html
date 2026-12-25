@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Pédalier de vélo cargo : torsion de l'axe, flexion de la manivelle et choix du matériau</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux</div>
+  <h1>Pédalier de vélo cargo : torsion de l'axe, flexion de la manivelle et choix du matériau</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un fabricant de <strong>vélos cargo</strong> veut alléger le pédalier sans risque de rupture. Le cycliste appuie sur la pédale ; la <strong>manivelle</strong> transmet l'effort à l'<strong>axe de pédalier</strong>, qui transmet le couple au plateau. On vérifie la manivelle en flexion et l'axe en torsion, puis on compare deux matériaux.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Effort maximal sur une pédale</td><td>F = 1 500 N (cycliste debout qui démarre en côte, avec chocs), perpendiculaire à la manivelle</td></tr>
+    <tr><td>Manivelle</td><td>longueur utile L = 170 mm ; modélisée par une poutre encastrée dans l'axe, chargée en bout ; section rectangulaire pleine b × h = 14 mm × 30 mm (h dans le plan de flexion)</td></tr>
+    <tr><td>Axe de pédalier</td><td>tube creux : diamètre extérieur D = 24 mm ; diamètre intérieur d = 18 mm</td></tr>
+    <tr><td>Aluminium 7075</td><td>R<sub>e</sub> = 460 MPa ; masse volumique 2 800 kg/m³ ; limite d'endurance (fatigue) 160 MPa</td></tr>
+    <tr><td>Acier 35CrMo4</td><td>R<sub>e</sub> = 650 MPa ; masse volumique 7 850 kg/m³ ; limite d'endurance 350 MPa</td></tr>
+    <tr><td>Exigence</td><td>coefficient de sécurité ≥ 2 par rapport à la limite d'endurance (efforts répétés à chaque tour)</td></tr>
+  </table>
+  <p>Flexion : <span class="fx">σ<sub>max</sub> = M<sub>f</sub>·v / I</span> ; section rectangulaire <span class="fx">I = b·h³/12</span>, v = h/2.<br>
+  Torsion d'un tube : <span class="fx">τ<sub>max</sub> = M<sub>t</sub>·(D/2) / I<sub>0</sub></span> avec <span class="fx">I<sub>0</sub> = π·(D⁴ − d⁴)/32</span>.</p>
+</section>
+
+<h2>Partie A – Manivelle en flexion</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Modèle <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Quelle sollicitation subit la manivelle ? Où se trouve la section la plus sollicitée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Flexion simple (effort en bout perpendiculaire à l'axe de la manivelle). Section la plus sollicitée : à l'encastrement sur l'axe de pédalier.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Moment fléchissant maximal <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le moment fléchissant maximal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Effort en bout de console : <span class="fx">M<sub>f</sub> = F · L = 1 500 × 0,170 = 255 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Moment quadratique <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le moment quadratique de la section de la manivelle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">I = b · h³ / 12 = 14 × 30³ / 12 = 31 500 mm⁴</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Contrainte de flexion <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la contrainte maximale de flexion dans la manivelle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>v = h/2 = 15 mm : <span class="fx">σ = M<sub>f</sub> · v / I = 255 000 × 15 / 31 500 ≈ 121,4 MPa</span> (M en N·mm).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vérification en fatigue <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>La manivelle est en aluminium 7075. Calculer le coefficient de sécurité par rapport à R<sub>e</sub>, puis par rapport à la limite d'endurance. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">s<sub>e</sub> = R<sub>e</sub> / σ = 460 / 121,4 ≈ 3,8</span>.<br>
+  <span class="b">0,75</span><span class="fx">s<sub>fatigue</sub> = σ<sub>D</sub> / σ = 160 / 121,4 ≈ 1,32</span> &lt; 2 : la manivelle risque de casser par <strong>fatigue</strong> après de nombreux tours, bien qu'elle résiste à un effort unique.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Phénomène de fatigue <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer ce qu'est la rupture par fatigue et pourquoi elle concerne particulièrement un pédalier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sous des contraintes répétées, même inférieures à R<sub>e</sub>, une fissure microscopique s'amorce (souvent sur un défaut ou un angle vif), grandit à chaque cycle, puis la pièce casse brutalement. Un pédalier subit un cycle de flexion à chaque tour de pédale : des millions de cycles sur la vie du vélo.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Redimensionnement <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En gardant b = 14 mm, calculer la hauteur h minimale de la manivelle en aluminium pour obtenir un coefficient de 2 en fatigue.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">σ<sub>adm</sub> = σ<sub>D</sub> / s = 160 / 2 = 80 MPa</span>. Pour une section rectangulaire, <span class="fx">σ = M<sub>f</sub> · (h/2) / (b · h³/12) = 6 · M<sub>f</sub> / (b · h²)</span>, donc <span class="fx">h² ≥ 6 · M<sub>f</sub> / (b · σ<sub>adm</sub>) = 6 × 255 000 / (14 × 80) ≈ 1 366</span>.<br>
+  <span class="b">0,75</span><span class="fx">h ≥ √1 366 ≈ 37 mm</span>.</p></div>
+</section>
+
+<h2>Partie B – Axe de pédalier en torsion</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Couple de torsion <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Le couple transmis par l'axe au plateau est celui de la manivelle côté opposé au plateau. Calculer le moment de torsion maximal M<sub>t</sub> dans l'axe.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">M<sub>t</sub> = F · L = 1 500 × 0,170 = 255 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Moment quadratique polaire <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le moment quadratique polaire I<sub>0</sub> du tube.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">I<sub>0</sub> = π · (D⁴ − d⁴) / 32 = π × (24⁴ − 18⁴) / 32 = π × (331 776 − 104 976) / 32 ≈ 22 266 mm⁴</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Contrainte de cisaillement <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la contrainte de cisaillement maximale dans l'axe. Où est-elle maximale dans la section ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">τ = M<sub>t</sub> · (D/2) / I<sub>0</sub> = 255 000 × 12 / 22 266 ≈ 137 MPa</span>.<br>
+  <span class="b">0,5</span>Sur la surface extérieure du tube (la contrainte croît proportionnellement à la distance au centre).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Vérification de l'axe <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>L'axe est en acier 35CrMo4. On admet que la limite d'endurance en cisaillement vaut 0,58 fois la limite d'endurance en traction. Calculer le coefficient de sécurité en fatigue.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">τ<sub>D</sub> = 0,58 · σ<sub>D</sub> = 0,58 × 350 = 203 MPa</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = τ<sub>D</sub> / τ = 203 / 137 ≈ 1,48</span> &lt; 2 : insuffisant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Tube creux ou plein <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Comparer, pour le même diamètre extérieur, le tube creux et un axe plein de 24 mm : moment quadratique polaire, masse par mètre (acier). Commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Plein : <span class="fx">I<sub>0</sub>' = π · D⁴ / 32 = π × 24⁴ / 32 ≈ 32 572 mm⁴</span> (<span class="fx">32 572 / 22 266 ≈ +46 %</span>) ; masse par mètre <span class="fx">m = ρ · S</span> : plein <span class="fx">π × 12² × 10<sup>−6</sup> × 7 850 ≈ 3,55 kg/m</span> contre <span class="fx">π × (12² − 9²) × 10<sup>−6</sup> × 7 850 ≈ 1,55 kg/m</span> pour le tube.<br>
+  <span class="b">0,75</span>Le tube a <span class="fx">22 266 / 32 572 ≈ 68 %</span> de la rigidité en torsion pour <span class="fx">1,55 / 3,55 ≈ 44 %</span> de la masse : la matière au centre travaille peu. Pour gagner en résistance, il vaut mieux augmenter D que remplir le tube.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Nouveau diamètre <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>On garde une épaisseur de 3 mm et on augmente D. Vérifier que D = 28 mm (d = 22 mm) donne un coefficient de sécurité d'au moins 2.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">I<sub>0</sub> = π · (D⁴ − d⁴) / 32 = π × (28⁴ − 22⁴) / 32 = π × (614 656 − 234 256) / 32 ≈ 37 350 mm⁴</span>.<br>
+  <span class="b">0,75</span><span class="fx">τ = M<sub>t</sub> · (D/2) / I<sub>0</sub> = 255 000 × 14 / 37 350 ≈ 95,6 MPa</span> ; <span class="fx">s = τ<sub>D</sub> / τ = 203 / 95,6 ≈ 2,1</span> ≥ 2 : convient.</p></div>
+</section>
+
+<h2>Partie C – Choix du matériau de la manivelle</h2>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Comparaison des masses <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour une manivelle en acier 35CrMo4 (b = 14 mm), calculer la hauteur h minimale (s = 2 en fatigue). Calculer la masse d'une manivelle de 170 mm dans les deux matériaux (aluminium : h = 37 mm ; acier : h trouvé) en assimilant la manivelle à un parallélépipède.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Acier : <span class="fx">σ<sub>adm</sub> = σ<sub>D</sub> / 2 = 350 / 2 = 175 MPa</span> ; <span class="fx">h² ≥ 6 · M<sub>f</sub> / (b · σ<sub>adm</sub>) = 6 × 255 000 / (14 × 175) ≈ 624</span> → <span class="fx">h ≥ 25 mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">m = ρ · b · h · L</span> : alu <span class="fx">14 × 37 × 170 × 10<sup>−9</sup> × 2 800 ≈ 0,247 kg</span> ; acier <span class="fx">14 × 25 × 170 × 10<sup>−9</sup> × 7 850 ≈ 0,467 kg</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur le choix du matériau et des dimensions du pédalier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Manivelle en aluminium 7075 de 14 × 37 mm (presque deux fois plus légère que l'acier, malgré une section plus grande), avec des congés de raccordement pour limiter les concentrations de contraintes ; axe tubulaire en acier de 28 × 22 mm. Le dimensionnement est piloté par la <strong>fatigue</strong>, pas par la limite élastique.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier une sollicitation</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer un moment fléchissant</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Calculer un moment quadratique</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Calculer une contrainte de flexion</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Vérifier une condition de résistance en fatigue</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Expliquer un mode de défaillance</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Dimensionner une section</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Déterminer un moment de torsion</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Calculer un moment quadratique polaire</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer une contrainte de torsion</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Vérifier une condition de résistance en torsion</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Comparer deux sections</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Proposer une modification de dimensionnement</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Comparer deux matériaux</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un choix de conception</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

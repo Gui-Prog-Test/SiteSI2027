@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Planche à foil électrique : du besoin à la vérification des exigences</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse fonctionnelle et SysML</div>
+  <h1>Planche à foil électrique : du besoin à la vérification des exigences</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>planche à foil électrique</strong> permet de « voler » au-dessus de l'eau : un aileron immergé (le foil) soulève la planche dès qu'elle atteint une vitesse suffisante. La propulsion est assurée par une <strong>hélice</strong> entraînée par un moteur électrique sans balais, à travers un petit réducteur. Le pratiquant règle la vitesse avec une <strong>télécommande sans fil</strong> tenue à la main (gâchette). Un <strong>cordon de sécurité</strong> relie sa cheville à la planche : s'il tombe, le cordon s'arrache et le moteur doit s'arrêter. La batterie est logée dans la planche.</p>
+  <h3>Diagramme de cas d'utilisation (description)</h3>
+  <p>Acteurs : le <em>pratiquant</em>, le <em>loueur</em> (qui recharge et entretient les planches). Cas d'utilisation : « Naviguer en vol », « Régler la vitesse », « Recharger la batterie », « Consulter l'état de charge ».</p>
+  <h3>Extrait du diagramme d'exigences</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th><th>Texte</th></tr>
+    <tr><td>1</td><td>Propulser</td><td>La planche doit propulser le pratiquant à la vitesse de croisière de 22 km/h.</td></tr>
+    <tr><td>1.1</td><td>Autonomie</td><td>L'autonomie à la vitesse de croisière doit être d'au moins 1 h 15 min.</td></tr>
+    <tr><td>2</td><td>Être transportable</td><td>La masse de l'ensemble planche + foil + batterie doit être inférieure ou égale à 35 kg.</td></tr>
+    <tr><td>3</td><td>Assurer la sécurité</td><td>Le moteur doit s'arrêter en cas de chute du pratiquant ou de perte de la liaison avec la télécommande.</td></tr>
+  </table>
+  <h3>Diagramme de définition de blocs (description)</h3>
+  <p>Le bloc « eFoil » est composé de : 1 Planche, 1 Foil, 1 Batterie, 1 Contrôleur moteur (variateur), 1 Moteur, 1 Réducteur, 1 Hélice, 1 Récepteur radio, 1 Capteur de cordon. La Télécommande est un bloc <strong>extérieur</strong>, associé à l'eFoil par une simple association.</p>
+  <h3>Données techniques</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Batterie</td><td>lithium-ion 51,8 V ; 40 A·h ; énergie massique 150 W·h/kg ; seuls 90 % de l'énergie sont utilisables</td></tr>
+    <tr><td>Moteur</td><td>5 600 tr/min à la vitesse de croisière ; rendement 0,90</td></tr>
+    <tr><td>Réducteur</td><td>rapport 1/1,6 ; rendement supposé égal à 1</td></tr>
+    <tr><td>Hélice</td><td>pas géométrique 0,12 m (avance théorique par tour) ; rendement 0,60</td></tr>
+    <tr><td>Résistance à l'avancement en vol</td><td>F = 200 N à 22 km/h</td></tr>
+    <tr><td>Électronique (variateur, récepteur)</td><td>puissance absorbée 30 W</td></tr>
+    <tr><td>Masses</td><td>planche + foil + moteur + électronique (sans batterie) : 16 kg</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Besoin et exigences</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Cas d'utilisation <span class="niv">· représenter</span><span class="pts">1 pt</span></h3>
+  <p>Représenter le diagramme de cas d'utilisation décrit ci-dessus (cadre du système, acteurs, cas, associations).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Un cadre « eFoil » contenant les quatre ellipses. Le <strong>pratiquant</strong>, à gauche, est relié à « Naviguer en vol » et « Régler la vitesse ». Le <strong>loueur</strong>, à droite, est relié à « Recharger la batterie » et « Consulter l'état de charge ». (On accepte le pratiquant relié aussi à « Consulter l'état de charge ».)</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Types d'exigences <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Classer les exigences 1, 1.1, 2 et 3 en exigences fonctionnelles, de performance ou de contrainte. Justifier en une phrase pour l'exigence 2.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>1 : fonctionnelle (avec un niveau de performance : 22 km/h) ; 1.1 : performance ; 3 : fonctionnelle (de sécurité).<br>
+  <span class="b">0,5</span>2 : <strong>contrainte</strong> : elle n'exprime pas ce que fait le système mais une limite imposée à sa conception (masse ≤ 35 kg pour le transport).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Exigence de sécurité vérifiable <span class="niv">· proposer</span><span class="pts">1 pt</span></h3>
+  <p>Proposer deux exigences filles de l'exigence 3, chacune avec un critère chiffré vérifiable par un essai.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>3.1 : « Après arrachement du cordon, l'hélice doit être arrêtée en moins de 0,5 s. »<br>
+  <span class="b">0,5</span>3.2 : « Si aucun message de la télécommande n'est reçu pendant 1 s, le moteur doit s'arrêter. »</p></div>
+</section>
+
+<h2>Partie B – Architecture</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Blocs et relations <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer la différence entre la relation qui lie l'eFoil à la Batterie et celle qui lie l'eFoil à la Télécommande. Pourquoi ce choix est-il cohérent ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>eFoil – Batterie : <strong>composition</strong> (losange noir) : la batterie fait partie de l'eFoil. eFoil – Télécommande : <strong>association</strong> (trait simple) : la télécommande est un élément séparé qui communique avec l'eFoil.<br>
+  <span class="b">0,5</span>Cohérent : la télécommande est tenue à la main, physiquement indépendante de la planche, alors que la batterie y est intégrée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Diagramme de blocs internes <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer un diagramme de blocs internes simplifié reliant : télécommande, récepteur radio, capteur de cordon, contrôleur moteur, batterie, moteur, réducteur, hélice. Indiquer sur chaque lien la nature du flux (information, énergie électrique, énergie mécanique).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Information : télécommande → récepteur radio (onde radio) ; récepteur → contrôleur (consigne) ; capteur de cordon → contrôleur (état du cordon).<br>
+  <span class="b">0,5</span>Énergie électrique : batterie → contrôleur → moteur.<br>
+  <span class="b">0,5</span>Énergie mécanique : moteur → réducteur → hélice (rotation), puis hélice → eau (poussée).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Chaîne de puissance <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Associer chaque bloc de la propulsion à sa fonction : alimenter, distribuer, convertir, transmettre, agir.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Alimenter : batterie ; distribuer : contrôleur moteur ; convertir : moteur ; transmettre : réducteur ; agir : hélice (elle met l'eau en mouvement pour créer la poussée). (0,3 pt par association.)</p></div>
+</section>
+
+<h2>Partie C – Vérification des performances</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Vitesse de l'hélice <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation de l'hélice, puis la vitesse d'avance théorique correspondant à son pas. Comparer à la vitesse de croisière et calculer le « recul » de l'hélice <span class="fx">r = 1 − v<sub>réelle</sub> / v<sub>théorique</sub></span>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">N<sub>h</sub> = N<sub>m</sub> / 1,6 = 5 600 / 1,6 = 3 500 tr/min</span>, soit <span class="fx">3 500 / 60 ≈ 58,3 tr/s</span>.<br>
+  <span class="b">0,5</span>L'hélice avance d'un pas par tour : <span class="fx">v<sub>th</sub> = p · N<sub>h</sub> = 0,12 × 58,3 = 7,0 m/s</span>, et <span class="fx">v<sub>réelle</sub> = 22 / 3,6 ≈ 6,1 m/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">r = 1 − v<sub>réelle</sub> / v<sub>th</sub> = 1 − 6,1 / 7,0 ≈ 0,13</span>, soit environ 13 % : l'hélice « glisse » dans l'eau, ce qui est normal.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Puissance absorbée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance utile nécessaire pour vaincre la résistance à l'avancement à 22 km/h, puis la puissance absorbée par le moteur. En déduire la puissance totale prélevée sur la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Puissance d'une force : <span class="fx">P<sub>u</sub> = F × v = 200 × 6,11 ≈ 1 222 W</span>.<br>
+  <span class="b">0,5</span>En remontant la chaîne (réducteur de rendement 1) : <span class="fx">P<sub>moteur</sub> = P<sub>u</sub> / (η<sub>hélice</sub> × η<sub>moteur</sub>) = 1 222 / (0,60 × 0,90) ≈ 2 263 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>bat</sub> = P<sub>moteur</sub> + P<sub>élec</sub> = 2 263 + 30 ≈ 2 293 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Autonomie <span class="niv">· vérifier</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'énergie utilisable de la batterie, puis l'autonomie à la vitesse de croisière. L'exigence 1.1 est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">E = U · Q = 51,8 × 40 = 2 072 W·h</span>, dont utilisable <span class="fx">E<sub>u</sub> = 0,9 · E = 0,9 × 2 072 ≈ 1 865 W·h</span>.<br>
+  <span class="b">1</span><span class="fx">t = E<sub>u</sub> / P<sub>bat</sub> = 1 865 / 2 293 ≈ 0,81 h</span>, soit <span class="fx">0,81 × 60 ≈ 49 min</span>.<br>
+  <span class="b">0,5</span>49 min &lt; 1 h 15 min : exigence 1.1 <strong>non respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Conflit entre exigences <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie que devrait stocker la batterie pour respecter l'exigence 1.1, puis sa masse. L'exigence 2 serait-elle encore respectée ? Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Énergie utilisable nécessaire : <span class="fx">E<sub>u</sub> = P<sub>bat</sub> × t = 2 293 × 1,25 ≈ 2 866 W·h</span> ; énergie stockée : <span class="fx">E = E<sub>u</sub> / 0,9 = 2 866 / 0,9 ≈ 3 185 W·h</span>.<br>
+  <span class="b">0,5</span>Masse : <span class="fx">m = E / e<sub>m</sub> = 3 185 / 150 ≈ 21,2 kg</span> ; masse totale <span class="fx">16 + 21,2 = 37,2 kg</span> &gt; 35 kg.<br>
+  <span class="b">0,5</span>Les exigences 1.1 et 2 sont <strong>en conflit</strong> : augmenter l'autonomie alourdit la planche. Il faut un compromis (batterie à meilleure énergie massique, planche plus légère, ou exigence d'autonomie revue avec le client).</p></div>
+</section>
+
+<h2>Partie D – Comportement et sécurité</h2>
+
+<div class="doc">
+  <p><strong>Extrait du diagramme d'états du contrôleur moteur.</strong></p>
+  <table>
+    <tr><th>État de départ</th><th>Condition (garde)</th><th>État d'arrivée</th></tr>
+    <tr><td>Veille</td><td>[télécommande appairée et cordon branché]</td><td>Prêt</td></tr>
+    <tr><td>Prêt</td><td>[gâchette &gt; 0]</td><td>Propulsion</td></tr>
+    <tr><td>Propulsion</td><td>[gâchette = 0]</td><td>Prêt</td></tr>
+    <tr><td>Propulsion</td><td>[cordon arraché]</td><td>Sécurité</td></tr>
+    <tr><td>Sécurité</td><td>[cordon rebranché et gâchette = 0]</td><td>Prêt</td></tr>
+  </table>
+  <p>Dans l'état Propulsion, l'activité « do / régler la vitesse du moteur selon la gâchette » s'exécute. Dans l'état Sécurité, l'action « entry / couper le moteur » s'exécute.</p>
+  <p><strong>Extrait du diagramme de séquence.</strong> Dans un fragment <em>loop</em>, la télécommande envoie toutes les 50 ms un message « consigne(gâchette) » au récepteur, qui le transmet au contrôleur.</p>
+</div>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Diagramme d'états <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer le diagramme d'états correspondant au tableau (état initial compris), en faisant figurer les gardes et les actions entry et do.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Point noir (état initial) → Veille ; quatre états arrondis : Veille, Prêt, Propulsion, Sécurité.<br>
+  <span class="b">0,5</span>Cinq transitions fléchées avec leurs gardes entre crochets.<br>
+  <span class="b">0,5</span>« do / régler la vitesse… » écrit dans Propulsion ; « entry / couper le moteur » dans Sécurité.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Perte de liaison <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le tableau ne traite pas la perte de liaison radio. Proposer la transition à ajouter pour satisfaire l'exigence 3, en utilisant une garde basée sur le temps écoulé depuis le dernier message reçu.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Transition <strong>Propulsion → Sécurité</strong> avec la garde <strong>[aucun message reçu depuis 1 s]</strong> (ou « after(1 s) » sans message).<br>
+  <span class="b">0,5</span>Le retour en Prêt doit alors exiger le rétablissement de la liaison et une gâchette à 0, pour éviter un redémarrage brutal.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Messages périodiques <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer pourquoi la télécommande envoie la consigne toutes les 50 ms, même quand le pratiquant ne touche pas la gâchette. Avec une garde de 1 s, combien de messages consécutifs doivent être perdus avant l'arrêt ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Si la télécommande n'envoyait un message qu'au changement de consigne, le contrôleur ne pourrait pas distinguer « pas de changement » de « liaison perdue ». Les messages réguliers prouvent que la liaison fonctionne (rôle de « battement de cœur »).<br>
+  <span class="b">0,5</span><span class="fx">n = t<sub>garde</sub> / T = 1 s / 50 ms = 20 messages</span> consécutifs perdus.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Synthèse <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Rédiger une conclusion de quelques lignes : quelles exigences sont satisfaites, lesquelles ne le sont pas, et quelle piste d'amélioration proposer en priorité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La propulsion à 22 km/h est possible et la sécurité est assurée par le cordon (et par la garde de temps à ajouter). L'autonomie (49 min au lieu de 1 h 15) n'est pas atteinte, et l'agrandir dépasse la masse autorisée. Piste prioritaire : améliorer le rendement de l'hélice (0,60 est faible) ou choisir des cellules à meilleure énergie massique, avant de renégocier l'exigence d'autonomie.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Représenter un diagramme de cas d'utilisation</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Classer des exigences</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Formuler une exigence mesurable</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Lire un diagramme de définition de blocs</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Représenter les flux d'un diagramme de blocs internes</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Identifier les fonctions d'une chaîne de puissance</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une vitesse à travers un réducteur et une hélice</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Remonter une chaîne de rendements</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Vérifier une exigence d'autonomie</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Mettre en évidence un conflit entre exigences</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Représenter un diagramme d'états</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Compléter un diagramme d'états pour satisfaire une exigence</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Justifier une communication périodique</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Rédiger une conclusion argumentée</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les schémas (Q1, Q5, Q12) sont évalués sur le respect des conventions SysML et la cohérence des flux, pas sur la présentation. Une erreur de calcul en Q8 reportée en Q9 et Q10 n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

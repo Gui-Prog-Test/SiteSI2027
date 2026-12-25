@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI Première – Grue d'atelier : statique et CAN</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:84px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  pre { background:#1c2033; color:#e8ebff; border-radius:8px; padding:12px 14px; overflow-x:auto; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  .corr pre { margin:6px 0; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:60px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+    pre { background:#f2f2f2; color:#000; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Grue d'atelier hydraulique : statique et conversion analogique-numérique</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20 (partie A : 10 points, partie B : 10 points)</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une grue d'atelier sert à soulever des moteurs de voiture. La <strong>flèche</strong> OB est articulée en O sur le fût vertical ; elle est soulevée par un <strong>vérin hydraulique</strong> AC actionné par une pompe à main. La charge est suspendue au crochet en B.</p>
+  <p>Le fabricant veut ajouter un affichage de la charge soulevée et une alarme de surcharge. Pour cela, un <strong>capteur de pression</strong> mesure la pression de l'huile dans le vérin ; sa tension est convertie par le CAN d'un microcontrôleur.</p>
+  <figure>
+    <svg id="fig-grue" viewBox="0 0 760 330" role="img" aria-label="Grue d'atelier : fût, flèche OB articulée en O, vérin AC incliné à 60 degrés, charge suspendue en B"></svg>
+    <figcaption>Figure 1 – Grue d'atelier, flèche horizontale. Les longueurs ne sont pas à l'échelle.</figcaption>
+  </figure>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Géométrie (flèche horizontale)</td><td>OC = 0,40 m ; OB = 1,20 m ; le vérin AC fait un angle de 60° avec l'horizontale</td></tr>
+    <tr><td>Charge nominale</td><td>m = 500 kg, suspendue en B</td></tr>
+    <tr><td>Vérin</td><td>diamètre du piston D = 50 mm ; pression maximale admissible 100 bar (1 bar = 10<sup>5</sup> Pa)</td></tr>
+    <tr><td>Capteur de pression</td><td>étendue 0 à 160 bar ; tension de sortie U = 0,5 V à 0 bar et U = 4,5 V à 160 bar, variation linéaire</td></tr>
+    <tr><td>Adaptation</td><td>pont diviseur : R<sub>1</sub> = 10 kΩ entre la sortie du capteur et l'entrée du CAN, R<sub>2</sub> = 20 kΩ entre l'entrée du CAN et la masse</td></tr>
+    <tr><td>Microcontrôleur</td><td>CAN 12 bits, V<sub>ref</sub> = 3,3 V ; tension d'entrée maximale 3,3 V ; <span class="fx">N = partie entière de (U<sub>CAN</sub> / q)</span></td></tr>
+    <tr><td>Pesanteur</td><td>g = 9,81 N/kg</td></tr>
+  </table>
+  <p><strong>Hypothèses</strong> : problème plan ; liaisons pivots parfaites en O, A et C ; on néglige le poids de la flèche et du vérin (sauf en A9).</p>
+  <h2>Rappels</h2>
+  <ul>
+    <li>Moment d'une force par rapport à un point O : <span class="fx">M<sub>O</sub> = ± F × d</span>, d étant le bras de levier ; signe + dans le sens trigonométrique.</li>
+    <li>Un solide soumis à deux forces est en équilibre si ces forces sont opposées : même droite d'action, même intensité, sens contraires.</li>
+    <li>Pression : <span class="fx">p = F / S</span>, avec p en Pa, F en N, S en m².</li>
+  </ul>
+</section>
+
+<h2>Partie A – Statique de la flèche (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">A1</span> Poids de la charge <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Calculer le poids P de la charge nominale et donner ses caractéristiques.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P = m·g = 500 × 9,81 = 4 905 N</span> ; appliqué en B (par le crochet), vertical, vers le bas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A2</span> Liaisons et vérin <span class="niv">· restituer</span><span class="pts">1 pt</span></h3>
+  <p>Nommer les liaisons en O, A et C. On isole le vérin {tige + corps}, de poids négligé. Combien d'actions mécaniques subit-il ? En déduire la direction de l'action du vérin sur la flèche en C.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Liaisons <strong>pivots</strong> en O, A et C (d'axes perpendiculaires au plan de la figure).<br><span class="b">0,5</span>Le vérin ne subit que deux actions (en A et en C) : à l'équilibre, elles sont opposées et ont pour droite d'action la droite <strong>(AC)</strong>. L'action du vérin sur la flèche en C est donc portée par l'axe du vérin, inclinée de 60° sur l'horizontale.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A3</span> Bilan des actions sur la flèche <span class="niv">· modéliser</span><span class="pts">1 pt</span></h3>
+  <p>On isole la flèche. Faire le bilan des actions mécaniques extérieures dans un tableau (point d'application, direction, sens, intensité), en indiquant ce qui est connu et inconnu.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <table><tr><th>Action</th><th>Point</th><th>Direction</th><th>Sens</th><th>Intensité</th></tr>
+    <tr><td>Charge P</td><td>B</td><td>verticale</td><td>vers le bas</td><td>4 905 N</td></tr>
+    <tr><td>Vérin F<sub>v</sub></td><td>C</td><td>(AC), 60° sur l'horizontale</td><td>vers le haut (le vérin pousse)</td><td>inconnue</td></tr>
+    <tr><td>Fût R<sub>O</sub></td><td>O</td><td>inconnue</td><td>inconnu</td><td>inconnue</td></tr></table>
+    <p><span class="b">1</span>0,25 par ligne correcte, 0,25 pour la distinction connu / inconnu.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A4</span> Moment de la charge <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le moment du poids P par rapport au point O, avec son signe.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Bras de levier OB = 1,20 m : <span class="fx">M<sub>O</sub>(P) = −4 905 × 1,20 ≈ −5 886 N·m</span>.<br><span class="b">0,25</span>Signe négatif : P tend à faire tourner la flèche dans le sens horaire (vers le bas).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A5</span> Effort du vérin <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Montrer que le bras de levier de l'effort du vérin par rapport à O vaut <span class="fx">d = OC × sin 60°</span>. Écrire l'équation des moments en O du PFS et calculer l'intensité F<sub>v</sub> de l'effort du vérin.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>La droite (AC) passe par C ; la distance de O à cette droite est le côté opposé à l'angle de 60° dans le triangle rectangle d'hypoténuse OC : <span class="fx">d = 0,40 × sin 60° ≈ 0,346 m</span>.<br><span class="b">0,5</span>Moments en O (R<sub>O</sub> passe par O) : <span class="fx">F<sub>v</sub> × 0,346 − 4 905 × 1,20 = 0</span>.<br><span class="b">0,5</span><span class="fx">F<sub>v</sub> = 5 886 / 0,346 ≈ 16 990 N ≈ 17,0 kN</span>, soit environ 3,5 fois le poids de la charge.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A6</span> Action du fût sur la flèche <span class="niv">· analyser</span><span class="pts">1,5 pt</span></h3>
+  <p>Projeter l'équation des forces du PFS sur un axe horizontal x (vers B) et un axe vertical y (vers le haut). Calculer les composantes de R<sub>O</sub>, puis son intensité.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Composantes de F<sub>v</sub> : <span class="fx">F<sub>v</sub>·cos 60° ≈ 8 496 N</span> (vers B) ; <span class="fx">F<sub>v</sub>·sin 60° ≈ 14 715 N</span> (vers le haut).<br><span class="b">0,5</span>Sur x : R<sub>Ox</sub> + 8 496 = 0, donc <span class="fx">R<sub>Ox</sub> ≈ −8 496 N</span>. Sur y : R<sub>Oy</sub> + 14 715 − 4 905 = 0, donc <span class="fx">R<sub>Oy</sub> = −9 810 N</span>.<br><span class="b">0,5</span><span class="fx">R<sub>O</sub> = √(8 496² + 9 810²) ≈ 12 980 N ≈ 13,0 kN</span>, dirigée vers le bas et vers le fût.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A7</span> Pression dans le vérin <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la surface du piston, puis la pression de l'huile nécessaire pour soulever la charge nominale. Le vérin convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,25</span><span class="fx">S = π × D² / 4 = π × 0,050² / 4 ≈ 1,963 × 10<sup>−3</sup> m²</span>.<br><span class="b">0,5</span><span class="fx">p = F<sub>v</sub> / S = 16 990 / 1,963 × 10<sup>−3</sup> ≈ 8,65 × 10<sup>6</sup> Pa ≈ 86,5 bar</span>.<br><span class="b">0,25</span>86,5 bar &lt; 100 bar : le vérin convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A8</span> Flèche rallongée <span class="niv">· analyser</span><span class="pts">1,5 pt</span></h3>
+  <p>La flèche est télescopique : on peut porter OB à 1,50 m. Calculer la pression nécessaire pour 500 kg dans cette position. Calculer la masse maximale que l'on peut soulever avec OB = 1,50 m sans dépasser 100 bar.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>F<sub>v</sub> est proportionnel à OB : <span class="fx">F<sub>v</sub> = 4 905 × 1,50 / 0,346 ≈ 21 240 N</span>, soit <span class="fx">p ≈ 108 bar</span> &gt; 100 bar : interdit.<br><span class="b">0,5</span>Effort maximal du vérin : <span class="fx">F<sub>max</sub> = 100 × 10<sup>5</sup> × 1,963 × 10<sup>−3</sup> ≈ 19 630 N</span>.<br><span class="b">0,5</span><span class="fx">m<sub>max</sub> = F<sub>max</sub> × 0,346 / (1,50 × 9,81) ≈ 462 kg</span>. C'est pourquoi les grues portent une plaque indiquant la charge maximale pour chaque longueur de flèche.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A9</span> Poids propre de la flèche <span class="niv">· critiquer</span><span class="pts">1 pt</span></h3>
+  <p>La flèche a en réalité une masse de 40 kg, avec son centre de gravité à 0,60 m de O. Calculer l'effort supplémentaire demandé au vérin (OB = 1,20 m, 500 kg). L'hypothèse « poids de la flèche négligé » était-elle raisonnable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Moment supplémentaire : 40 × 9,81 × 0,60 ≈ 235 N·m ; <span class="fx">ΔF<sub>v</sub> = 235 / 0,346 ≈ 680 N</span>.<br><span class="b">0,5</span>F<sub>v</sub> passe de 16 990 N à environ 17 670 N (+4 %), soit environ 90 bar : la pression reste admissible. L'hypothèse est acceptable pour un premier calcul, mais il faut en tenir compte pour vérifier la limite de 100 bar avec la flèche rallongée.</p></div>
+</section>
+
+<h2>Partie B – Mesure de la charge et conversion analogique-numérique (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">B1</span> Chaîne d'information <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Placer dans l'ordre les éléments suivants de la chaîne d'information : microcontrôleur (calcul de la masse), capteur de pression, afficheur, pont diviseur, CAN.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Capteur de pression → pont diviseur (adaptation de la tension) → CAN → microcontrôleur (calcul de la masse) → afficheur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B2</span> Caractéristique du capteur <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Établir la relation entre U (en V) et p (en bar). Calculer la sensibilité du capteur et la tension U pour la charge nominale (p = 86,5 bar).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Pente : (4,5 − 0,5) / 160 = 0,025 V/bar, d'où <span class="fx">U = 0,5 + 0,025 × p</span> ; sensibilité <span class="fx">25 mV/bar</span>.<br><span class="b">0,5</span><span class="fx">U = 0,5 + 0,025 × 86,5 ≈ 2,66 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B3</span> Rôle du pont diviseur <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Pourquoi ne peut-on pas relier directement le capteur au CAN ? Exprimer U<sub>CAN</sub> en fonction de U (courant d'entrée du CAN négligé), puis calculer U<sub>CAN</sub> pour U = 4,5 V. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,25</span>Le capteur peut délivrer 4,5 V, au-delà de la tension maximale de 3,3 V admise par le CAN (risque de destruction ou de saturation).<br><span class="b">0,5</span><span class="fx">U<sub>CAN</sub> = U × R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>) = U × 20 / 30 = 2U / 3</span>.<br><span class="b">0,25</span>Pour U = 4,5 V : U<sub>CAN</sub> = 3,0 V ≤ 3,3 V : toute l'étendue du capteur est mesurable sans danger.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B4</span> Caractéristiques du CAN <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Déterminer le nombre de valeurs fournies par le CAN et son quantum q.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">2<sup>12</sup> = 4 096 valeurs</span> (0 à 4 095).<br><span class="b">0,5</span><span class="fx">q = 3,3 / 4 096 ≈ 0,806 mV</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B5</span> Valeur numérique pour la charge nominale <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer U<sub>CAN</sub>, puis la valeur N fournie par le CAN pour la charge nominale.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">U<sub>CAN</sub> = 2 × 2,6625 / 3 ≈ 1,775 V</span>.<br><span class="b">0,5</span><span class="fx">N = partie entière de (1,775 / 0,000 806) = 2 203</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B6</span> Résolution de la mesure <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la sensibilité de la chaîne en mV/bar à l'entrée du CAN, puis la résolution en pression. Sachant que 500 kg correspondent à 86,5 bar, exprimer cette résolution en kilogrammes. Est-elle suffisante pour un affichage au kilogramme près ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,25</span>Sensibilité à l'entrée du CAN : <span class="fx">25 × 2/3 ≈ 16,7 mV/bar</span>.<br><span class="b">0,25</span>Résolution : <span class="fx">0,806 / 16,7 ≈ 0,048 bar</span>.<br><span class="b">0,5</span>500 / 86,5 ≈ 5,78 kg par bar, d'où <span class="fx">0,048 × 5,78 ≈ 0,28 kg</span> : inférieure à 1 kg, un affichage au kilogramme près est possible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B7</span> Alarme de surcharge <span class="niv">· modéliser, programmer</span><span class="pts">1,5 pt</span></h3>
+  <p>Une alarme doit retentir et la pompe doit être bloquée dès que la pression atteint 100 bar. Calculer la valeur seuil N<sub>s</sub>, puis compléter le programme.</p>
+<pre>int N = analogRead(A0);
+if ( ........................ ) { sonnerAlarme(); bloquerPompe(); }</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>U = 0,5 + 0,025 × 100 = 3,0 V ; <span class="fx">U<sub>CAN</sub> = 2,0 V</span>.<br><span class="b">0,5</span><span class="fx">N<sub>s</sub> = partie entière de (2,0 / 0,000 806) = 2 482</span>.<br><span class="b">0,5</span>Condition : <code>N >= 2482</code>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B8</span> Binaire et hexadécimal <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Écrire la valeur seuil 2 482 en binaire sur 12 bits, puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>2 482 = 2 048 + 256 + 128 + 32 + 16 + 2 → <span class="fx">1001 1011 0010</span>.<br><span class="b">0,5</span><span class="fx">0x9B2</span> (vérification : 9 × 256 + 11 × 16 + 2 = 2 482).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B9</span> Calcul et affichage de la masse <span class="niv">· modéliser, programmer</span><span class="pts">2 pts</span></h3>
+  <p>a) À partir des résultats de la partie A (OB = 1,20 m), montrer que la masse soulevée vaut <span class="fx">m ≈ 5,78 × p</span> (m en kg, p en bar).<br>b) Compléter les lignes du programme qui calculent successivement U<sub>CAN</sub>, U, p et m.<br>c) Quelle masse est affichée pour N = 1 500 ?</p>
+<pre>int N = analogRead(A0);
+float Ucan = ................ ;   // tension à l'entrée du CAN (V)
+float U    = ................ ;   // tension du capteur (V)
+float p    = ................ ;   // pression (bar)
+float m    = ................ ;   // masse soulevée (kg)</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>a) PFS en moment : m·g·OB = p·S·OC·sin 60°, donc <span class="fx">m = p × 10<sup>5</sup> × 1,963 × 10<sup>−3</sup> × 0,346 / (1,20 × 9,81) ≈ 5,78 × p</span>.<br><span class="b">1</span>b)</p>
+<pre>float Ucan = N * 3.3 / 4096;
+float U    = Ucan * 1.5;          // inverse du pont diviseur (30/20)
+float p    = (U - 0.5) / 0.025;
+float m    = 5.78 * p;</pre>
+  <p><span class="b">0,5</span>c) U<sub>CAN</sub> = 1 500 × 3,3 / 4 096 ≈ 1,209 V ; U ≈ 1,813 V ; p = (1,813 − 0,5) / 0,025 ≈ 52,5 bar ; <span class="fx">m ≈ 5,78 × 52,5 ≈ 303 kg</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>A1</td><td>Caractériser une force (poids)</td><td>0,5</td></tr>
+    <tr><td>A2</td><td>Identifier des liaisons, appliquer le cas du solide soumis à deux forces</td><td>1</td></tr>
+    <tr><td>A3</td><td>Isoler un solide et faire le bilan des actions</td><td>1</td></tr>
+    <tr><td>A4</td><td>Calculer le moment d'une force</td><td>1</td></tr>
+    <tr><td>A5</td><td>Déterminer un bras de levier, appliquer le PFS en moment</td><td>1,5</td></tr>
+    <tr><td>A6</td><td>Projeter le PFS en résultante, calculer une intensité</td><td>1,5</td></tr>
+    <tr><td>A7</td><td>Relier effort et pression, vérifier un composant</td><td>1</td></tr>
+    <tr><td>A8</td><td>Déterminer une charge maximale admissible</td><td>1,5</td></tr>
+    <tr><td>A9</td><td>Critiquer une hypothèse de modélisation</td><td>1</td></tr>
+    <tr><td>B1</td><td>Organiser une chaîne d'information</td><td>0,5</td></tr>
+    <tr><td>B2</td><td>Établir la caractéristique d'un capteur linéaire</td><td>1</td></tr>
+    <tr><td>B3</td><td>Justifier et calculer un pont diviseur d'adaptation</td><td>1</td></tr>
+    <tr><td>B4</td><td>Déterminer le nombre de valeurs et le quantum d'un CAN</td><td>1</td></tr>
+    <tr><td>B5</td><td>Calculer une valeur numérique de conversion</td><td>1</td></tr>
+    <tr><td>B6</td><td>Calculer une résolution et l'exprimer dans la grandeur utile</td><td>1</td></tr>
+    <tr><td>B7</td><td>Calculer un seuil, écrire une condition</td><td>1,5</td></tr>
+    <tr><td>B8</td><td>Coder en binaire et en hexadécimal</td><td>1</td></tr>
+    <tr><td>B9</td><td>Enchaîner des modèles dans un programme</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Un résultat sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée n'est pénalisée qu'une fois. En A5 et A6, une résolution graphique correcte (dynamique des forces, trois forces concourantes) est acceptée. On accepte g = 10 N/kg si l'élève le précise.</p></div>
+</section>
+
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c, w) { ligne(svg, x1, y1, x2, y2, c, w || 1.8); const a = Math.atan2(y2 - y1, x2 - x1), L = 10; el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" }); }
+function cote(svg, x1, x2, y, t, c) { ligne(svg, x1, y, x2, y, c, 1); ligne(svg, x1, y - 5, x1, y + 5, c, 1); ligne(svg, x2, y - 5, x2, y + 5, c, 1); texte(svg, (x1 + x2) / 2, y - 6, t, { s: 12, c }); }
+function pivot(svg, x, y, n, dx, dy) { el(svg, "circle", { cx: x, cy: y, r: 6, fill: "#fff", stroke: "#1c2033", "stroke-width": 2.5 }); texte(svg, x + (dx || 0), y + (dy || -12), n, { s: 14, b: 1 }); }
+
+/* figure : grue */
+(function () {
+  const s = document.getElementById("fig-grue");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", M = "#5b6275", K = "#1c2033";
+  const ox = 150, oy = 110, sc = 300;            // 300 px par mètre
+  const cx = ox + 0.40 * sc, bx = ox + 1.20 * sc;
+  const Lv = 160, ax = cx - Lv * Math.cos(Math.PI / 3), ay = oy + Lv * Math.sin(Math.PI / 3);
+  // sol, piétement, fût
+  ligne(s, 20, 312, 740, 312, M, 3);
+  el(s, "rect", { x: 70, y: 286, width: 470, height: 12, rx: 3, fill: "#d9dce6", stroke: K, "stroke-width": 1.5 });
+  [90, 520].forEach(x => el(s, "circle", { cx: x, cy: 304, r: 8, fill: "#fff", stroke: K, "stroke-width": 2 }));
+  el(s, "rect", { x: ox - 12, y: oy, width: 24, height: 176, fill: "#eef0f6", stroke: K, "stroke-width": 2 });
+  // patte d'attache du vérin
+  ligne(s, ox + 12, ay, ax, ay, K, 5);
+  // vérin
+  const ux = Math.cos(Math.PI / 3), uy = -Math.sin(Math.PI / 3);
+  const mx = ax + ux * 90, my = ay + uy * 90;
+  ligne(s, ax, ay, mx, my, "#9aa4c4", 16);
+  ligne(s, mx, my, cx, oy, K, 6);
+  texte(s, ax + 46, ay - 50, "vérin", { s: 12, a: "start", c: B, b: 1 });
+  el(s, "rect", { x: ax + 8, y: ay - 24, width: 14, height: 10, fill: O });
+  texte(s, ax + 46, ay - 10, "capteur de pression", { s: 11, a: "start", c: O });
+  ligne(s, ax + 22, ay - 19, ax + 43, ay - 14, O, 1);
+  // flèche
+  el(s, "rect", { x: ox - 10, y: oy - 9, width: bx - ox + 30, height: 18, rx: 4, fill: "#fff", stroke: K, "stroke-width": 2 });
+  pivot(s, ox, oy, "O", -16, -12); pivot(s, cx, oy, "C", 0, -14); pivot(s, ax, ay, "A", -16, 16);
+  // charge
+  el(s, "circle", { cx: bx, cy: oy, r: 4, fill: K }); texte(s, bx + 10, oy - 14, "B", { s: 14, b: 1, a: "start" });
+  ligne(s, bx, oy, bx, oy + 70, K, 2);
+  el(s, "rect", { x: bx - 50, y: oy + 70, width: 100, height: 60, rx: 6, fill: "#fdeedd", stroke: O, "stroke-width": 2 });
+  texte(s, bx, oy + 104, "500 kg", { b: 1, s: 13 });
+  fleche(s, bx + 70, oy, bx + 70, oy + 80, B, 2.2); texte(s, bx + 78, oy + 70, "P", { s: 14, b: 1, c: B, a: "start" });
+  // angle 60°
+  ligne(s, cx, oy, cx - 70, oy, M, 1, "4 3");
+  el(s, "path", { d: `M ${cx - 45} ${oy} A 45 45 0 0 0 ${cx - 45 * ux} ${oy + 45 * Math.sin(Math.PI / 3)}`, fill: "none", stroke: G, "stroke-width": 1.5 });
+  texte(s, cx - 56, oy + 32, "60°", { s: 12, c: G, b: 1 });
+  // cotes
+  cote(s, ox, cx, 70, "OC = 0,40 m", G);
+  cote(s, ox, bx, 40, "OB = 1,20 m", G);
+})();
+
+/* chronomètre et corrigé */
+(function () {
+  const DUREE = 110 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const h = Math.floor(reste / 3600), m = Math.floor(reste % 3600 / 60), s = reste % 60; aff.textContent = `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 600); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => { const on = document.body.classList.toggle("voir-corr"); bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé"; });
+  maj();
+})();
+</script>
+</body>
+</html>

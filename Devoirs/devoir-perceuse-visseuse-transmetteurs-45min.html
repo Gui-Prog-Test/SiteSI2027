@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Perceuse-visseuse sans fil : le réducteur à engrenages</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Perceuse-visseuse sans fil : le réducteur à engrenages</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Le petit moteur électrique d'une <strong>perceuse-visseuse sans fil</strong> tourne très vite mais avec un faible couple. Pour visser, il faut au contraire tourner lentement avec un couple important. Un <strong>réducteur à deux étages d'engrenages</strong> (contacts extérieurs) est donc placé entre le moteur et le mandrin.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur</td><td>N<sub>e</sub> = 18 000 tr/min ; couple maximal C<sub>e</sub> = 0,8 N·m</td></tr>
+    <tr><td>Étage 1</td><td>pignon moteur Z<sub>1</sub> = 10 dents ; roue Z<sub>2</sub> = 50 dents ; module m<sub>1</sub> = 1 mm</td></tr>
+    <tr><td>Étage 2</td><td>pignon Z<sub>3</sub> = 10 dents (sur le même arbre que Z<sub>2</sub>) ; roue Z<sub>4</sub> = 45 dents (sur l'arbre du mandrin) ; module m<sub>2</sub> = 1,5 mm</td></tr>
+    <tr><td>Rendement</td><td>η = 0,95 par étage</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">r = ω<sub>s</sub> / ω<sub>e</sub></span> ; <span class="fx">d = m · Z</span> ; <span class="fx">a = m (Z<sub>1</sub> + Z<sub>2</sub>) / 2</span> ; <span class="fx">P = C · ω</span> ; <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rapports de transmission <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le rapport de transmission de chaque étage, puis le rapport global du réducteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">r<sub>1</sub> = Z<sub>1</sub> / Z<sub>2</sub> = 10 / 50 = 1/5 = 0,2</span>.<br>
+  <span class="b">1</span><span class="fx">r<sub>2</sub> = Z<sub>3</sub> / Z<sub>4</sub> = 10 / 45 ≈ 0,222</span>.<br>
+  <span class="b">1</span>Étages en série : <span class="fx">r = r<sub>1</sub> · r<sub>2</sub> = (1/5) × (10/45) = 2/45 ≈ 0,0444</span> (le mandrin tourne 22,5 fois moins vite que le moteur).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse et sens du mandrin <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation du mandrin. Tourne-t-il dans le même sens que le moteur ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">N<sub>s</sub> = r · N<sub>e</sub> = 18 000 × 2/45 = 800 tr/min</span>.<br>
+  <span class="b">1</span>Deux contacts extérieurs : le sens est inversé deux fois, le mandrin tourne dans le <strong>même sens</strong> que le moteur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Dimensions des roues <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer les diamètres primitifs des quatre roues, puis l'entraxe de chaque étage.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Étage 1 : <span class="fx">d<sub>1</sub> = m<sub>1</sub> · Z<sub>1</sub> = 1 × 10 = 10 mm</span> ; <span class="fx">d<sub>2</sub> = m<sub>1</sub> · Z<sub>2</sub> = 1 × 50 = 50 mm</span>.<br>
+  <span class="b">1</span>Étage 2 : <span class="fx">d<sub>3</sub> = m<sub>2</sub> · Z<sub>3</sub> = 1,5 × 10 = 15 mm</span> ; <span class="fx">d<sub>4</sub> = m<sub>2</sub> · Z<sub>4</sub> = 1,5 × 45 = 67,5 mm</span>.<br>
+  <span class="b">1</span><span class="fx">a<sub>1</sub> = m<sub>1</sub> · (Z<sub>1</sub> + Z<sub>2</sub>) / 2 = 1 × 60 / 2 = 30 mm</span> ; <span class="fx">a<sub>2</sub> = m<sub>2</sub> · (Z<sub>3</sub> + Z<sub>4</sub>) / 2 = 1,5 × 55 / 2 = 41,25 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Rendement global <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le rendement global du réducteur. Que deviennent les pertes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Étages en série : <span class="fx">η = η<sub>1</sub> · η<sub>2</sub> = 0,95 × 0,95 ≈ 0,90</span>.<br>
+  <span class="b">0,5</span>Environ 10 % de la puissance est perdue en chaleur (frottements des dentures et des paliers).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Couple au mandrin <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le couple maximal disponible au mandrin. Pourquoi est-il beaucoup plus grand que le couple du moteur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r = 0,9025 × 0,8 / 0,0444 ≈ 16,2 N·m</span>.<br>
+  <span class="b">1</span>Le réducteur divise la vitesse par 22,5 : il multiplie le couple d'autant, aux pertes près.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Puissances <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Le moteur fournit son couple maximal à 18 000 tr/min. Calculer la puissance d'entrée, la puissance de sortie et les pertes. Vérifier la puissance de sortie avec C<sub>s</sub> et ω<sub>s</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω<sub>e</sub> = N<sub>e</sub> · 2π / 60 = 18 000 × 2π / 60 ≈ 1 885 rad/s</span> ; <span class="fx">P<sub>e</sub> = C<sub>e</sub> · ω<sub>e</sub> = 0,8 × 1 885 ≈ 1 508 W</span>.<br>
+  <span class="b">1</span><span class="fx">P<sub>s</sub> = η · P<sub>e</sub> = 0,9025 × 1 508 ≈ 1 361 W</span> ; pertes : <span class="fx">P<sub>e</sub> − P<sub>s</sub> = 1 508 − 1 361 ≈ 147 W</span>.<br>
+  <span class="b">1</span><span class="fx">ω<sub>s</sub> = N<sub>s</sub> · 2π / 60 = 800 × 2π / 60 ≈ 83,8 rad/s</span> ; <span class="fx">P<sub>s</sub> = C<sub>s</sub> · ω<sub>s</sub> = 16,2 × 83,8 ≈ 1 360 W</span> : cohérent.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Vissage d'une vis de terrasse <span class="niv">· vérifier</span><span class="pts">3,5 pts</span></h3>
+  <p>Pour visser une vis de terrasse, il faut un couple de 12 N·m au mandrin. Calculer le couple que doit fournir le moteur. La perceuse peut-elle visser cette vis ? Avec un seul étage (le premier), le pourrait-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>De <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>, on tire <span class="fx">C<sub>e</sub> = C<sub>s</sub> · r / η = 12 × 0,0444 / 0,9025 ≈ 0,59 N·m</span>.<br>
+  <span class="b">1</span>0,59 N·m &lt; 0,8 N·m : oui.<br>
+  <span class="b">1</span>Un seul étage : <span class="fx">C<sub>s max</sub> = η<sub>1</sub> · C<sub>e</sub> / r<sub>1</sub> = 0,95 × 0,8 / 0,2 = 3,8 N·m</span> &lt; 12 N·m : non, d'où le second étage.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer le rapport d'un train d'engrenages</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Exploiter un rapport de transmission</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer les dimensions d'un engrenage</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Calculer le rendement d'une chaîne de transmetteurs</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Calculer un couple de sortie</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Calculer des puissances et des pertes</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Vérifier un besoin de couple</td><td>3,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter r = 0,044 et les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

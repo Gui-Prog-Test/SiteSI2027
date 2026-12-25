@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Vanne motorisée d'un canal d'irrigation</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Machines électriques et convertisseurs · Programmation embarquée</div>
+  <h1>Vanne motorisée d'un canal d'irrigation</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un canal distribue l'eau d'un barrage aux agriculteurs. Une <strong>vanne</strong> plate ferme le canal : un moteur la soulève par une vis pour laisser passer l'eau. Un automate règle l'ouverture à distance et protège le mécanisme si une branche bloque la vanne.</p>
+  <figure>
+    <svg viewBox="0 0 600 240" role="img" aria-label="Vanne plate retenant 1,5 m d'eau, vis de levage, réducteur et moteur, répartition triangulaire de la pression">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="40" y="100" width="260" height="110" fill="#d6ecf7"/><line x1="40" y1="100" x2="300" y2="100" stroke="#2f6fdf" stroke-width="2"/><line x1="30" y1="211" x2="560" y2="211" stroke="#1c2033" stroke-width="3"/><rect x="300" y="84" width="16" height="126" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <rect x="304" y="44" width="8" height="40" fill="#5b6275"/><rect x="270" y="14" width="76" height="30" rx="4" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><rect x="370" y="14" width="76" height="30" rx="4" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><line x1="346" y1="29" x2="370" y2="29" stroke="#1c2033" stroke-width="3"/>
+      <g stroke="#c2410c" stroke-width="2"><line x1="282" y1="125" x2="298" y2="125" marker-end="url(#f)"/><line x1="260" y1="152" x2="298" y2="152" marker-end="url(#f)"/><line x1="238" y1="179" x2="298" y2="179" marker-end="url(#f)"/><line x1="216" y1="205" x2="298" y2="205" marker-end="url(#f)"/><line x1="300" y1="100" x2="214" y2="207"/></g>
+      <line x1="340" y1="150" x2="340" y2="100" stroke="#1d7a3a" stroke-width="3"/><path d="M340,94 l-6,12 h12z" fill="#1d7a3a"/>
+      <g stroke="#5b6275"><line x1="70" y1="100" x2="70" y2="210"/></g>
+      <g font-size="13"><text x="78" y="160" fill="#5b6275">h = 1,5 m</text><text x="150" y="128" fill="#c2410c">pression</text><text x="308" y="34" text-anchor="middle" font-size="12">réducteur</text><text x="408" y="34" text-anchor="middle" font-size="12">moteur</text><text x="350" y="130" fill="#1d7a3a">levage</text><text x="350" y="190">vanne, largeur 2,0 m</text><text x="318" y="66" font-size="12">vis</text></g>
+    </svg>
+    <figcaption>Figure 1 – Vanne fermée. La pression de l'eau augmente avec la profondeur.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Poussée de l'eau</td><td>F<sub>eau</sub> = ½ · ρ · g · h² · largeur ; ρ = 1 000 kg/m³ ; g = 9,81 m/s²</td></tr>
+    <tr><td>Vanne</td><td>400 kg ; frottement dans les glissières : 0,30 × F<sub>eau</sub></td></tr>
+    <tr><td>Raidisseur inférieur (IPE 80)</td><td>portée L = 2,0 m sur deux appuis ; charge répartie q = 5,52 N/mm ; I = 801 000 mm⁴ ; I/v = 20 030 mm³ ; E = 210 000 MPa ; R<sub>e</sub> = 235 MPa</td></tr>
+    <tr><td>Formules</td><td>Mf = q·L² / 8 ; f = 5·q·L⁴ / (384·E·I)</td></tr>
+    <tr><td>Exigences</td><td>coefficient de sécurité ≥ 1,5 ; flèche ≤ L/250 ; ouverture à 250 mm/min</td></tr>
+    <tr><td>Vis de levage</td><td>pas 8 mm ; rendement 0,35 ; diamètre à fond de filet 31 mm ; axe de liaison Ø 16 mm en double cisaillement</td></tr>
+    <tr><td>Moteur et réducteur</td><td>1 400 tr/min ; 4 pôles ; 400 V ; η = 0,65 ; cos φ = 0,70 ; rendement du réducteur 0,80 ; puissances 0,12 – 0,18 – 0,25 kW</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Résistance de la vanne</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Poussée de l'eau et effort de levage <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la poussée de l'eau, puis l'effort de levage de la vanne à vitesse constante.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La poussée est <strong>horizontale</strong> : elle ne s'oppose pas directement au levage, mais elle plaque la vanne contre ses glissières et crée du frottement. L'effort de levage est donc : poids + frottement.</div>
+  <p><span class="b">0,75</span><span class="fx">F<sub>eau</sub> = 0,5 × 1 000 × 9,81 × 1,5² × 2,0 ≈ 22 073 N</span>.<br>
+  <span class="b">0,5</span>Frottement : <span class="fx">0,30 × 22 073 ≈ 6 622 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">F = 400 × 9,81 + 6 622 = 10 546 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Contrainte dans le raidisseur <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Le raidisseur du bas est le plus chargé : pourquoi ? Calculer son moment de flexion maximal, la contrainte et le coefficient de sécurité. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Charge répartie sur deux appuis : le moment est maximal <strong>au milieu</strong>, et vaut q·L²/8. On garde q en N/mm et L en mm pour obtenir des N·mm.</div>
+  <p><span class="b">0,25</span>La pression augmente avec la profondeur.<br>
+  <span class="b">0,75</span><span class="fx">Mf = 5,52 × 2 000² / 8 = 2 760 000 N·mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ = 2 760 000 / 20 030 ≈ 138 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 235 / 138 ≈ 1,70</span>, supérieur à 1,5 : convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Flèche du raidisseur <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la flèche et conclure. Quel problème poserait une vanne trop souple ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L est à la puissance 4 : <span class="fx">2 000⁴ = 1,6 × 10<sup>13</sup></span>. Vérifiez la saisie à la calculatrice.</div>
+  <p><span class="b">0,75</span><span class="fx">f = 5 × 5,52 × 2 000⁴ / (384 × 210 000 × 801 000) ≈ 6,84 mm</span>.<br>
+  <span class="b">0,25</span>Limite : <span class="fx">2 000 / 250 = 8 mm</span> : convient.<br>
+  <span class="b">0,5</span>Trop souple, elle fuirait au niveau des joints et se coincerait dans ses glissières.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Vis et axe de liaison <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la contrainte de traction dans la vis et la contrainte de cisaillement dans l'axe. Les deux pièces sont en acier de résistance R<sub>e</sub> = 235 MPa et R<sub>pe</sub> = 118 MPa : conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Vis : traction sur la section <strong>à fond de filet</strong>, la plus petite. Axe en double cisaillement : deux sections travaillent, <span class="fx">τ = F / (2 · S)</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">S = π × 31² / 4 ≈ 755 mm²</span> ; <span class="fx">σ = 10 546 / 755 ≈ 14,0 MPa</span>.<br>
+  <span class="b">0,75</span><span class="fx">S = π × 16² / 4 ≈ 201 mm²</span> ; <span class="fx">τ = 10 546 / (2 × 201) ≈ 26,2 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">118 / 26,2 ≈ 4,5</span> et <span class="fx">235 / 14,0 ≈ 16,8</span> : les deux pièces résistent largement.</p>
+  <div class="cons"><strong>Conseil.</strong> Pourquoi une vis si grosse ? En fermeture, elle pousse et travaille en compression : trop fine, elle se plierait (flambage).</div></div>
+</section>
+
+<h2>Partie B – Motorisation</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance du moteur <span class="niv">· choisir</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance utile de levage, puis la puissance du moteur. Choisir le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On remonte de la vanne au moteur, en divisant par le rendement de la vis puis par celui du réducteur.</div>
+  <p><span class="b">0,5</span><span class="fx">v = 0,250 / 60 ≈ 0,00417 m/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">P = 10 546 × 0,250 / 60 ≈ 43,9 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>m</sub> = 43,9 / (0,35 × 0,80) ≈ 157 W</span>.<br>
+  <span class="b">0,5</span>0,18 kW suffirait, mais avec peu de marge ; 0,25 kW permet de vaincre les dépôts et l'usure. Les deux réponses sont acceptées si elles sont justifiées.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rapport de réduction et couple <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la vitesse de rotation de la vis, le rapport de réduction, puis le couple sur la vis : C = F · pas / (2π · η).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un tour de vis fait avancer la vanne d'un <strong>pas</strong>. La formule du couple vient de la conservation de l'énergie sur un tour : <span class="fx">C · 2π · η = F · pas</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">250 / 8 = 31,25 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">1 400 / 31,25 = 44,8</span> : réducteur de rapport 1/45.<br>
+  <span class="b">1</span><span class="fx">C = 10 546 × 0,008 / (2 × π × 0,35) ≈ 38,4 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Moteur choisi <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le moteur de 0,25 kW est retenu. Calculer son glissement et son courant nominal. La vis a un rendement inférieur à 0,5 : quelle propriété utile en résulte en cas de coupure de courant ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 4 pôles : n<sub>s</sub> = 1 500 tr/min. Une vis dont le rendement est inférieur à 0,5 est <strong>irréversible</strong> : la charge ne peut pas la faire tourner.</div>
+  <p><span class="b">0,5</span><span class="fx">g = (1 500 − 1 400) / 1 500 ≈ 0,0667</span>, soit 6,7 %.<br>
+  <span class="b">0,75</span><span class="fx">I = 250 / (0,65 × √3 × 400 × 0,70) ≈ 0,793 A</span>.<br>
+  <span class="b">0,75</span>La vanne reste en place toute seule, sans frein : la sécurité est assurée par la mécanique.</p></div>
+</section>
+
+<h2>Partie C – Programme de l'automate</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Mesure de la position <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Un capteur donne 4 impulsions par tour de vis. Calculer la résolution, puis le nombre d'impulsions pour une ouverture de 600 mm. Que faut-il faire à la mise sous tension ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un tour = 8 mm = 4 impulsions. Un codeur <strong>incrémental</strong> compte des déplacements : il ne connaît pas la position de départ.</div>
+  <p><span class="b">0,5</span><span class="fx">8 / 4 = 2 mm</span> par impulsion.<br>
+  <span class="b">0,5</span><span class="fx">600 / 2 = 300</span> impulsions.<br>
+  <span class="b">0,5</span>Une prise d'origine : fermer jusqu'au capteur de fin de course, puis mettre le compteur à zéro. On peut aussi sauvegarder la position en mémoire permanente.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Déplacement vers une consigne <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Écrire la fonction <code>commande(cons, pos)</code> qui renvoie "OUVRIR", "FERMER" ou "ARRET", avec une tolérance de ± 3 impulsions. Pourquoi cette tolérance ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule l'écart signé, puis on teste <strong>les deux dépassements</strong> de la tolérance. Tout le reste est l'arrêt.</div>
+  <pre>def commande(cons, pos):
+    e = cons - pos
+    if e > 3:
+        return "OUVRIR"
+    if e &lt; -3:
+        return "FERMER"
+    return "ARRET"</pre>
+  <p><span class="b">0,5</span>Calcul de l'écart. <span class="b">1</span>Deux tests corrects et arrêt par défaut.<br>
+  <span class="b">1</span>Le moteur ne s'arrête pas instantanément et dépasse un peu la consigne. Sans tolérance, il ferait sans cesse des aller-retour (pompage), ce qui l'userait. La précision reste de <span class="fx">3 × 2 = 6 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Détection de blocage <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Si le courant dépasse 1,2 A pendant plus de 2 s, l'automate doit arrêter le moteur et signaler un défaut. La fonction est appelée toutes les 100 ms. Compléter le programme. Pourquoi attendre 2 s ?</p>
+<pre>compteur = 0
+
+def surveiller(courant):
+    global compteur
+    if courant > 1.2:
+        compteur = ....................
+    else:
+        compteur = ....................
+    return ............................</pre>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compte les dépassements <strong>consécutifs</strong>. Dès que le courant redevient normal, on remet à zéro. 2 s à raison d'un appel toutes les 0,1 s : 20 appels.</div>
+  <pre>    if courant > 1.2:
+        compteur = compteur + 1
+    else:
+        compteur = 0
+    return compteur > 20</pre>
+  <p><span class="b">0,5</span>Incrémentation. <span class="b">0,5</span>Remise à zéro.<br>
+  <span class="b">0,75</span><span class="fx">2 / 0,1 = 20</span> appels, test final correct.<br>
+  <span class="b">0,75</span>Au démarrage, un moteur asynchrone absorbe 5 à 7 fois son courant nominal pendant un court instant. Sans délai, l'automate signalerait un défaut à chaque départ.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Établir un bilan d'efforts</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Vérifier une poutre en flexion</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer une flèche</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Vérifier une traction et un cisaillement</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Choisir un moteur</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Exploiter un système vis-écrou</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Caractériser un moteur asynchrone</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Exploiter un compteur d'impulsions</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Programmer une commande avec zone morte</td><td>2,5</td></tr>
+    <tr><td>Q10</td><td>Programmer une protection</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Imprimante 3D : courroie crantée de l'axe horizontal</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Imprimante 3D : courroie crantée de l'axe horizontal</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans une <strong>imprimante 3D</strong>, la tête d'impression se déplace de gauche à droite (axe X). Elle est fixée sur une <strong>courroie crantée</strong> tendue entre une poulie motrice dentée, montée sur l'arbre d'un moteur pas à pas, et une poulie de renvoi. Quand la poulie motrice tourne, la courroie avance et entraîne la tête.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Courroie crantée</td><td>pas p = 2 mm (distance entre deux dents)</td></tr>
+    <tr><td>Poulie motrice</td><td>Z = 20 dents</td></tr>
+    <tr><td>Moteur pas à pas</td><td>200 pas par tour ; commande en micro-pas : chaque pas divisé en 16</td></tr>
+    <tr><td>Vitesse d'impression</td><td>v = 150 mm/s</td></tr>
+    <tr><td>Effort à transmettre à la tête</td><td>F = 5 N (frottements des guidages et accélérations)</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">v = R · ω</span> ; <span class="fx">P = F · v = C · ω</span>. À chaque tour, la poulie entraîne autant de dents de courroie qu'elle a de dents.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Transformation du mouvement <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Quel est le mouvement de la poulie motrice ? Celui de la tête d'impression ? Que fait le système poulie-courroie à ce mouvement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Poulie : rotation. Tête : translation rectiligne.<br>
+  <span class="b">1</span>Le système transforme la rotation du moteur en translation de la tête.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Déplacement par tour <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>De combien la tête avance-t-elle quand la poulie fait un tour ? En déduire le diamètre primitif de la poulie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>À chaque tour, la poulie entraîne Z dents de pas p : <span class="fx">L = Z · p = 20 × 2 = 40 mm</span> par tour.<br>
+  <span class="b">1,5</span>Cette longueur est le périmètre primitif : <span class="fx">π · d = L</span>, donc <span class="fx">d = L / π = 40 / π ≈ 12,7 mm</span> (R ≈ 6,37 mm).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse du moteur <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la fréquence de rotation du moteur à 150 mm/s, en tr/s, en tr/min, puis en rad/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N = v / L = 150 / 40 = 3,75 tr/s</span>.<br>
+  <span class="b">1</span><span class="fx">N<sub>tr/min</sub> = 60 · N = 60 × 3,75 = 225 tr/min</span>.<br>
+  <span class="b">1</span><span class="fx">ω = 2π · N = 2π × 3,75 ≈ 23,6 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Résolution <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le déplacement de la tête pour un pas du moteur, puis pour un micro-pas. Une précision de 0,05 mm est demandée : quel mode de commande faut-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Un pas : <span class="fx">δ = L / 200 = 40 / 200 = 0,2 mm</span>.<br>
+  <span class="b">1</span>Un micro-pas (200 × 16 = 3 200 micro-pas par tour) : <span class="fx">δ<sub>µ</sub> = L / 3 200 = 40 / 3 200 = 0,0125 mm</span>.<br>
+  <span class="b">1</span>0,2 mm &gt; 0,05 mm : il faut les micro-pas (0,0125 mm &lt; 0,05 mm).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Fréquence de commande <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Combien de micro-pas par seconde la carte doit-elle envoyer au moteur pour que la tête se déplace à 150 mm/s ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">f = v / δ<sub>µ</sub> = 150 / 0,0125 = 12 000 micro-pas/s</span> (ou <span class="fx">N × 3 200 = 3,75 × 3 200</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Couple et puissance <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le couple que le moteur doit fournir sur la poulie, puis la puissance mécanique nécessaire à 150 mm/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>L'effort s'exerce sur le rayon primitif de la poulie : <span class="fx">C = F · R = 5 × 0,00637 ≈ 0,032 N·m</span>.<br>
+  <span class="b">1,5</span><span class="fx">P = F · v = 5 × 0,150 = 0,75 W</span> (ou <span class="fx">C · ω = 0,032 × 23,6</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Poulie de 16 dents <span class="niv">· analyser</span><span class="pts">4 pts</span></h3>
+  <p>On remplace la poulie par une poulie de 16 dents. Calculer la nouvelle résolution en micro-pas, la nouvelle fréquence de rotation du moteur à 150 mm/s et le nouveau couple. Donner un avantage et un inconvénient de ce changement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">L' = Z' · p = 16 × 2 = 32 mm</span> par tour ; micro-pas : <span class="fx">δ'<sub>µ</sub> = L' / 3 200 = 32 / 3 200 = 0,01 mm</span>.<br>
+  <span class="b">1</span><span class="fx">N' = v / L' = 150 / 32 ≈ 4,69 tr/s</span> (281 tr/min).<br>
+  <span class="b">1</span><span class="fx">R' = L' / (2π) = 32 / (2π) ≈ 5,09 mm</span> ; <span class="fx">C' = F · R' = 5 × 0,00509 ≈ 0,025 N·m</span>.<br>
+  <span class="b">1</span>Avantage : meilleure précision et moins de couple demandé. Inconvénient : le moteur tourne plus vite, et un moteur pas à pas perd du couple à haute vitesse.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier la fonction d'un transmetteur</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter les caractéristiques d'une courroie crantée</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Relier vitesse linéaire et vitesse de rotation</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Calculer la résolution d'un déplacement</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer une fréquence de commande</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Relier effort, couple et puissance</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Analyser l'influence d'un paramètre</td><td>4</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis du rayon.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

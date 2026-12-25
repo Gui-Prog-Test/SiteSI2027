@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Fauteuil roulant électrique : puissance et autonomie</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance et rendement</div>
+  <h1>Fauteuil roulant électrique : puissance et autonomie</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>fauteuil roulant électrique</strong> est propulsé par deux moteurs à courant continu, un par roue arrière. Ils sont alimentés par une batterie à travers un <strong>variateur</strong> (hacheur) qui règle la vitesse. Le cahier des charges demande une autonomie d'au moins <strong>30 km</strong> sur terrain plat.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Batterie</td><td>24 V ; capacité 50 Ah ; on n'utilise que 80 % de sa charge pour la préserver</td></tr>
+    <tr><td>Fauteuil et utilisateur</td><td>masse 150 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Sur le plat</td><td>vitesse 6 km/h ; effort résistant (roulement et frottements) F<sub>r</sub> = 60 N</td></tr>
+    <tr><td>Rendements</td><td>variateur 0,95 ; moteurs et réducteurs 0,80</td></tr>
+  </table>
+  <p>Rappels : énergie d'une batterie <span class="fx">E = U · Q</span> (Q en Ah donne E en Wh) ; <span class="fx">P = F · v</span> ; <span class="fx">P = U · I</span> ; <span class="fx">E<sub>p</sub> = m · g · h</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Énergie de la batterie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'énergie stockée dans la batterie, en Wh, en kWh puis en J.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Énergie d'une batterie : <span class="fx">E = U · Q = 24 × 50 = 1 200 Wh = 1,2 kWh</span>.<br>
+  <span class="b">1</span>Avec 1 Wh = 3 600 J : <span class="fx">E = 1 200 × 3 600 = 4,32 × 10<sup>6</sup> J</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Puissance sur le plat <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance mécanique nécessaire pour rouler à 6 km/h sur le plat.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">v = v<sub>km/h</sub> / 3,6 = 6 / 3,6 ≈ 1,67 m/s</span>.<br>
+  <span class="b">1,5</span>À vitesse constante, la force motrice compense F<sub>r</sub> : <span class="fx">P<sub>méca</sub> = F<sub>r</sub> · v = 60 × 1,67 = 100 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance prise à la batterie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement global de la chaîne, puis la puissance fournie par la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Éléments en série : <span class="fx">η = η<sub>var</sub> · η<sub>mot</sub> = 0,95 × 0,80 = 0,76</span>.<br>
+  <span class="b">1,5</span><span class="fx">P<sub>bat</sub> = P<sub>méca</sub> / η = 100 / 0,76 ≈ 132 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Courant de la batterie <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le courant débité par la batterie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>De <span class="fx">P = U · I</span>, on tire <span class="fx">I = P<sub>bat</sub> / U = 132 / 24 ≈ 5,5 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Autonomie <span class="niv">· vérifier</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'énergie utilisable, la durée de fonctionnement sur le plat, puis la distance parcourue. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>util</sub> = 0,80 · E = 0,80 × 1 200 = 960 Wh</span>.<br>
+  <span class="b">1</span><span class="fx">t = E<sub>util</sub> / P<sub>bat</sub> = 960 / 132 ≈ 7,3 h</span>.<br>
+  <span class="b">1</span><span class="fx">d = v · t = 6 × 7,3 ≈ 44 km</span> &gt; 30 km : exigence respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> La rampe d'accès <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le fauteuil monte une rampe d'accès qui s'élève de 0,6 m. Calculer l'énergie potentielle gagnée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">E<sub>p</sub> = m · g · h = 150 × 9,81 × 0,6 ≈ 883 J</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Puissance dans la rampe <span class="niv">· calculer</span><span class="pts">3,5 pts</span></h3>
+  <p>Dans la rampe (pente de 6 %), le fauteuil roule à 3 km/h. L'effort à fournir vaut alors F = F<sub>r</sub> + m·g·0,06. Calculer F, la puissance mécanique, la puissance fournie par la batterie et le courant.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F = F<sub>r</sub> + m · g · 0,06 = 60 + 150 × 9,81 × 0,06 ≈ 148 N</span>.<br>
+  <span class="b">1</span><span class="fx">v = 3 / 3,6 ≈ 0,833 m/s</span> ; <span class="fx">P<sub>méca</sub> = F · v = 148 × 0,833 ≈ 124 W</span>.<br>
+  <span class="b">1</span><span class="fx">P<sub>bat</sub> = P<sub>méca</sub> / η = 124 / 0,76 ≈ 163 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">I = P<sub>bat</sub> / U = 163 / 24 ≈ 6,8 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Chaîne d'énergie <span class="niv">· représenter</span><span class="pts">2,5 pts</span></h3>
+  <p>Indiquer la forme de l'énergie à chaque étape, de la batterie aux roues. Où partent les pertes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Chimique (batterie) → électrique continue → variateur → électrique continue réglée → moteurs → mécanique de rotation → réducteurs et roues → mécanique de translation.<br>
+  <span class="b">1</span>Les pertes partent en chaleur : effet Joule dans le variateur et les bobinages, frottements dans les réducteurs.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer l'énergie d'une batterie</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une puissance en translation</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer un rendement global</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une puissance électrique</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Vérifier une exigence d'autonomie</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Calculer une énergie potentielle</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Calculer une puissance et un courant</td><td>3,5</td></tr>
+    <tr><td>Q8</td><td>Représenter une chaîne de puissance</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

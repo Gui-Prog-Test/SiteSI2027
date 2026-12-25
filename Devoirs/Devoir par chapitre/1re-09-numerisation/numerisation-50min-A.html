@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Station météo connectée : numérisation d'un capteur de température</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Numérisation de l'information</div>
+  <h1>Station météo connectée : numérisation d'un capteur de température</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>station météo connectée</strong> installée dans un collège mesure la température extérieure. Le capteur analogique délivre une tension proportionnelle à la température ; un <strong>microcontrôleur</strong> la convertit avec son <strong>convertisseur analogique-numérique (CAN)</strong>, puis stocke et transmet les mesures.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Capteur</td><td>u = 10 mV/°C × θ + 500 mV (θ en °C) ; plage −40 °C à +100 °C</td></tr>
+    <tr><td>CAN</td><td>10 bits ; tension de référence V<sub>ref</sub> = 3,3 V ; N = partie entière de (u / q)</td></tr>
+    <tr><td>Exigence</td><td>résolution de la mesure de température meilleure que 0,5 °C</td></tr>
+    <tr><td>Acquisition</td><td>une mesure toutes les 10 minutes ; chaque mesure est stockée sur 2 octets</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Plage de tension <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la tension délivrée par le capteur à −40 °C, à 0 °C et à +100 °C. Le CAN peut-il convertir toute la plage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>On applique <span class="fx">u = 0,010 · θ + 0,50</span> (u en V) : <span class="fx">u(−40) = 0,010 × (−40) + 0,50 = −0,40 + 0,50 = 0,10 V</span> ; <span class="fx">u(0) = 0,50 V</span> ; <span class="fx">u(100) = 0,010 × 100 + 0,50 = 1,00 + 0,50 = 1,50 V</span>.<br>
+  <span class="b">0,5</span>0,10 à 1,50 V est compris entre 0 et 3,3 V : oui (la tension reste positive grâce au décalage de 500 mV).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Quantum <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le nombre de valeurs possibles en sortie du CAN, puis son quantum q (en mV).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Un CAN de n bits donne <span class="fx">2<sup>n</sup> = 2<sup>10</sup> = 1 024</span> valeurs (0 à 1 023).<br>
+  <span class="b">1,5</span><span class="fx">q = V<sub>ref</sub> / 2<sup>n</sup> = 3,3 / 1 024 ≈ 3,22 mV</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Résolution en température <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>À quelle variation de température correspond un quantum ? L'exigence de résolution est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Résolution = quantum / sensibilité du capteur : <span class="fx">Δθ = q / s = 3,22 mV / 10 mV/°C ≈ 0,32 °C</span>.<br>
+  <span class="b">0,5</span>0,32 °C &lt; 0,5 °C : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Conversion d'une mesure <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Il fait 18 °C. Calculer la tension du capteur, la valeur N délivrée par le CAN, puis l'écrire en binaire sur 10 bits et en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">u = 0,010 × 18 + 0,50 = 0,18 + 0,50 = 0,68 V</span> ; <span class="fx">N = E(u / q) = E(0,68 / 0,003 223) = E(211,0) = 211</span>.<br>
+  <span class="b">1</span>Décomposition en puissances de 2 : <span class="fx">211 = 128 + 64 + 16 + 2 + 1</span> → <span class="fx">00 1101 0011</span>.<br>
+  <span class="b">1</span>Hexadécimal (groupes de 4 bits 0000 | 1101 | 0011) : <span class="fx">0x0D3</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Reconstitution de la température <span class="niv">· modéliser</span><span class="pts">2,5 pts</span></h3>
+  <p>Établir l'expression que doit calculer le programme pour obtenir θ (°C) à partir de N. Calculer la température affichée pour N = 211 et l'écart avec la température réelle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">u = N × q</span> et <span class="fx">θ = (u − 0,50) / 0,010</span> donc <span class="fx">θ = (N × 3,3 / 1 024 − 0,50) × 100</span>.<br>
+  <span class="b">1</span><span class="fx">u = 211 × 3,3 / 1 024 ≈ 0,680 0 V</span> ; <span class="fx">θ = (0,680 0 − 0,50) × 100 ≈ 18,0 °C</span> : écart inférieur à 0,05 °C, cohérent avec la résolution de 0,32 °C.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Amélioration de la résolution <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le microcontrôleur propose aussi une tension de référence interne de 1,6 V. Peut-on l'utiliser ? Calculer la nouvelle résolution en température. Quel inconvénient présente ce choix ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">q' = V<sub>ref</sub>' / 2<sup>n</sup> = 1,6 / 1 024 ≈ 1,56 mV</span> → résolution <span class="fx">Δθ' = q' / s = 1,56 / 10 ≈ 0,16 °C</span> (deux fois meilleure).<br>
+  <span class="b">1,5</span>La tension maximale est 1,50 V &lt; 1,6 V : c'est possible, mais avec très peu de marge ; un capteur légèrement décalé ou une température supérieure à <span class="fx">(1,6 − 0,50) / 0,010 = 110 °C</span> saturerait le CAN (N = 1 023).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Volume de données <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le nombre de mesures par an et la taille du fichier annuel en kio (1 kio = 1 024 octets).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>6 mesures par heure : <span class="fx">n = 6 × 24 × 365 = 52 560</span> mesures.<br>
+  <span class="b">1,5</span><span class="fx">Taille = n × 2 octets = 52 560 × 2 = 105 120 octets</span>, soit <span class="fx">105 120 / 1 024 ≈ 102,7 kio</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Choix de la période d'échantillonnage <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Pourquoi une mesure toutes les 10 minutes est-elle suffisante pour une température extérieure ? Donner un exemple de grandeur pour laquelle cette période serait beaucoup trop grande.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La température extérieure varie lentement (quelques degrés par heure) : en 10 minutes, elle change peu, on ne perd pas d'information utile.<br>
+  <span class="b">1</span>Contre-exemple : la vitesse des rafales de vent (variations en quelques secondes), un son (milliers de variations par seconde)…</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter la caractéristique d'un capteur</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer le quantum d'un CAN</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Relier quantum et résolution de mesure</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Effectuer une conversion analogique-numérique</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Établir une relation de calcul dans un programme</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Analyser l'influence des paramètres d'un CAN</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Calculer un volume de données</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Justifier le choix d'une période d'échantillonnage</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions binaires et hexadécimales doivent être exactes. En Q4, on accepte N = 210 ou 211 selon l'arrondi intermédiaire du quantum, si la conversion est cohérente.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

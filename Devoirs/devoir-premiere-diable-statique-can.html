@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI Première – Diable peseur : statique et CAN</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:84px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  table.c td, table.c th { text-align:center; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  pre { background:#1c2033; color:#e8ebff; border-radius:8px; padding:12px 14px; overflow-x:auto; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  .corr pre { margin:6px 0; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:60px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+    pre { background:#f2f2f2; color:#000; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Diable peseur : statique et conversion analogique-numérique</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20 (partie A : 10 points, partie B : 10 points)</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un livreur utilise un <strong>diable</strong> pour transporter des colis lourds. Pour facturer la livraison au poids, le fabricant propose un <strong>diable peseur</strong> : un <strong>capteur de force</strong> placé sous la pelle (le plateau sur lequel repose la charge) mesure le poids des colis, et un microcontrôleur affiche la masse sur un petit écran fixé à la poignée.</p>
+  <p>Pour déplacer la charge, le livreur incline le diable vers lui : l'ensemble repose alors sur les roues en A et le livreur tient la poignée en H.</p>
+  <figure>
+    <svg id="fig-diable" viewBox="0 0 760 350" role="img" aria-label="Diable incliné : roue en A, charge de centre de gravité G, poignée H, distances horizontales 0,25 m et 1,10 m"></svg>
+    <figcaption>Figure 1 – Diable incliné, en équilibre, vu de côté. Les distances indiquées sont mesurées horizontalement à partir du point de contact A.</figcaption>
+  </figure>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Charge</td><td>m = 120 kg ; centre de gravité G situé à a = 0,25 m (horizontalement) du point de contact A</td></tr>
+    <tr><td>Poignée</td><td>point H situé à b = 1,10 m (horizontalement) de A</td></tr>
+    <tr><td>Roues</td><td>deux roues identiques à pneumatiques gonflés à 2,5 bar (1 bar = 10<sup>5</sup> Pa)</td></tr>
+    <tr><td>Diable seul</td><td>masse 15 kg ; centre de gravité à 0,30 m (horizontalement) de A</td></tr>
+    <tr><td>Capteur de force</td><td>U = 0,25 V à vide (0 kg) et U = 2,75 V pour 250 kg, variation linéaire</td></tr>
+    <tr><td>Microcontrôleur</td><td>CAN 12 bits, V<sub>ref</sub> = 3,3 V ; <span class="fx">N = partie entière de (U / q)</span></td></tr>
+    <tr><td>Pesanteur</td><td>g = 9,81 N/kg</td></tr>
+  </table>
+  <h2>Extrait du cahier des charges</h2>
+  <table>
+    <tr><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>Ergonomie</td><td>effort vertical à la poignée ≤ 250 N</td></tr>
+    <tr><td>Pesée</td><td>étendue 0 à 250 kg ; affichage au dixième de kilogramme ; alarme de surcharge à partir de 200 kg</td></tr>
+  </table>
+  <p><strong>Hypothèses</strong> : problème plan ; le diable est à l'arrêt, en équilibre ; le contact roue-sol en A se fait sans frottement (action verticale) ; l'action de la main en H est verticale ; on néglige le poids du diable sauf en A8.</p>
+  <h2>Rappels</h2>
+  <ul>
+    <li>Moment d'une force par rapport à un point A : <span class="fx">M<sub>A</sub> = ± F × d</span>, d étant le bras de levier ; signe + dans le sens trigonométrique.</li>
+    <li>Principe fondamental de la statique (PFS) : somme des forces extérieures nulle et somme de leurs moments en un point nulle.</li>
+    <li>Pression : <span class="fx">p = F / S</span>.</li>
+  </ul>
+</section>
+
+<h2>Partie A – Statique du diable (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">A1</span> Poids de la charge <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Calculer le poids P de la charge et donner ses caractéristiques.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P = m·g = 120 × 9,81 ≈ 1 177 N</span> ; appliqué en G ; vertical ; vers le bas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A2</span> Bilan des actions <span class="niv">· modéliser</span><span class="pts">1 pt</span></h3>
+  <p>On isole l'ensemble {diable + charge}. Faire le bilan des actions mécaniques extérieures dans un tableau (point, direction, sens, intensité). Combien d'inconnues comporte le problème ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <table><tr><th>Action</th><th>Point</th><th>Direction</th><th>Sens</th><th>Intensité</th></tr>
+    <tr><td>Poids P</td><td>G</td><td>verticale</td><td>vers le bas</td><td>1 177 N</td></tr>
+    <tr><td>Main F<sub>H</sub></td><td>H</td><td>verticale</td><td>vers le haut</td><td>inconnue</td></tr>
+    <tr><td>Sol R<sub>A</sub></td><td>A</td><td>verticale</td><td>vers le haut</td><td>inconnue</td></tr></table>
+    <p><span class="b">1</span>0,25 par ligne, 0,25 pour : deux inconnues (les intensités de F<sub>H</sub> et R<sub>A</sub>), que l'on obtient avec deux équations du PFS.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A3</span> Moment du poids <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le moment du poids P par rapport au point A, avec son signe. Justifier le bras de levier utilisé.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>P est vertical : son bras de levier par rapport à A est la distance <strong>horizontale</strong> entre A et G, soit a = 0,25 m.<br><span class="b">0,5</span><span class="fx">M<sub>A</sub>(P) = −1 177 × 0,25 ≈ −294 N·m</span> (sens horaire : le poids tend à faire basculer le diable vers la poignée, vers le sol).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A4</span> Effort à la poignée <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Écrire l'équation des moments en A du PFS. En déduire l'effort F<sub>H</sub> que doit exercer le livreur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>R<sub>A</sub> passe par A, son moment est nul : <span class="fx">F<sub>H</sub> × 1,10 − 1 177 × 0,25 = 0</span>.<br><span class="b">0,5</span><span class="fx">F<sub>H</sub> = 294,3 / 1,10 ≈ 268 N</span>, soit le poids d'une masse de 27 kg environ : le diable « démultiplie » l'effort par 4,4.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A5</span> Action du sol sur les roues <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Écrire l'équation des forces du PFS en projection sur la verticale. Calculer R<sub>A</sub>, puis l'action exercée sur chaque roue. Vérifier le résultat en écrivant l'équation des moments au point H.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">R<sub>A</sub> + F<sub>H</sub> − P = 0</span>, donc <span class="fx">R<sub>A</sub> = 1 177 − 268 ≈ 910 N</span>.<br><span class="b">0,5</span>Par roue : <span class="fx">910 / 2 ≈ 455 N</span>.<br><span class="b">0,5</span>Moments en H : P est à 1,10 − 0,25 = 0,85 m de H, R<sub>A</sub> à 1,10 m : <span class="fx">R<sub>A</sub> × 1,10 = 1 177 × 0,85</span>, d'où R<sub>A</sub> ≈ 910 N. Les deux méthodes concordent.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A6</span> Influence de la position de la charge <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Selon l'inclinaison du diable et la façon dont les colis sont empilés, la distance a varie. Compléter le tableau et conclure : comment le livreur doit-il charger et incliner le diable ?</p>
+  <table class="c"><tr><th>a (m)</th><td>0,10</td><td>0,25</td><td>0,40</td></tr><tr><th>F<sub>H</sub> (N)</th><td>…</td><td>…</td><td>…</td></tr></table>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">F<sub>H</sub> = P·a / b</span> : 107 N ; 268 N ; 428 N.<br><span class="b">0,25</span>L'effort est proportionnel à a : il faut placer les colis lourds en bas, contre le dossier, et incliner le diable juste assez pour que G soit presque à la verticale de l'axe des roues (a petit). Si a = 0, l'effort est nul (équilibre instable).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A7</span> Respect du cahier des charges <span class="niv">· analyser, conclure</span><span class="pts">1,5 pt</span></h3>
+  <p>L'exigence d'ergonomie est-elle respectée pour la charge de 120 kg avec a = 0,25 m ? Calculer la masse maximale transportable dans ces conditions. Calculer la longueur b minimale de la poignée pour transporter 120 kg en respectant l'exigence.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>268 N &gt; 250 N : l'exigence n'est <strong>pas</strong> respectée.<br><span class="b">0,5</span><span class="fx">m<sub>max</sub> = 250 × 1,10 / (0,25 × 9,81) ≈ 112 kg</span>.<br><span class="b">0,5</span><span class="fx">b ≥ 294,3 / 250 ≈ 1,18 m</span> : une poignée télescopique allongée de 8 cm suffit (ou bien réduire a à 0,23 m).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A8</span> Prise en compte du poids du diable <span class="niv">· critiquer</span><span class="pts">1,5 pt</span></h3>
+  <p>On tient maintenant compte du poids du diable (15 kg, centre de gravité à 0,30 m de A). Calculer le nouvel effort F<sub>H</sub>. L'hypothèse « poids du diable négligé » était-elle acceptable ? Quel est l'effet sur la conclusion de A7 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Moment du poids du diable en A : <span class="fx">−15 × 9,81 × 0,30 ≈ −44,1 N·m</span>.<br><span class="b">0,5</span><span class="fx">F<sub>H</sub> = (294,3 + 44,1) / 1,10 ≈ 308 N</span>, soit 15 % de plus.<br><span class="b">0,5</span>L'écart n'est pas négligeable : il aggrave le non-respect de l'exigence. Avec le diable, la longueur minimale devient 338,4 / 250 ≈ 1,35 m, ou il faut réduire la charge. Le poids du diable doit être pris en compte dans le dimensionnement.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A9</span> Gonflage des pneus <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>En négligeant la rigidité du pneu, la surface de contact entre un pneu et le sol vérifie <span class="fx">S = F / p</span>, F étant l'effort du sol sur la roue (A5) et p la pression de gonflage. Calculer S en cm². Que se passe-t-il si le pneu est sous-gonflé à 1,0 bar ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">S = 455 / (2,5 × 10<sup>5</sup>) ≈ 1,82 × 10<sup>−3</sup> m² ≈ 18 cm²</span>.<br><span class="b">0,5</span>À 1,0 bar : S ≈ 45 cm², 2,5 fois plus grande : le pneu s'écrase, la résistance au roulement augmente et le diable devient plus difficile à pousser.</p></div>
+</section>
+
+<h2>Partie B – Pesée et conversion analogique-numérique (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">B1</span> Chaîne d'information <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Associer chaque élément à une fonction de la chaîne d'information : capteur de force, CAN et microcontrôleur, écran.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Capteur de force : <strong>acquérir</strong> ; CAN et microcontrôleur : <strong>traiter</strong> ; écran : <strong>communiquer</strong> (restituer l'information à l'utilisateur).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B2</span> Caractéristique du capteur <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Établir la relation entre U (en V) et la masse m (en kg). Calculer la sensibilité du capteur et la tension pour m = 120 kg.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Pente : (2,75 − 0,25) / 250 = 0,010 V/kg : <span class="fx">U = 0,25 + 0,010 × m</span> ; sensibilité <span class="fx">10 mV/kg</span>.<br><span class="b">0,5</span><span class="fx">U(120 kg) = 0,25 + 1,20 = 1,45 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B3</span> Caractéristiques du CAN <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Combien de valeurs le CAN fournit-il ? Calculer son quantum q. Le capteur peut-il être relié directement au CAN ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">2<sup>12</sup> = 4 096 valeurs</span> ; <span class="fx">q = 3,3 / 4 096 ≈ 0,806 mV</span>.<br><span class="b">0,5</span>La tension du capteur reste comprise entre 0,25 V et 2,75 V, inférieure à V<sub>ref</sub> = 3,3 V : la liaison directe est possible, sans pont diviseur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B4</span> Valeurs numériques <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer N pour 0 kg, 120 kg et 250 kg.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N(0) = partie entière de (0,25 / 0,000 806) = 310</span> ; <span class="fx">N(120) = partie entière de 1 799,8 = 1 799</span> ; <span class="fx">N(250) = partie entière de 3 413,3 = 3 413</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B5</span> Résolution de la pesée <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la plus petite variation de masse détectable. L'affichage au dixième de kilogramme exigé par le cahier des charges est-il justifié ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">Résolution = q / s = 0,806 / 10 ≈ 0,081 kg = 81 g</span>.<br><span class="b">0,5</span>81 g &lt; 100 g : la chaîne distingue des écarts inférieurs au dixième de kilogramme, l'affichage au dixième est justifié (un affichage au gramme ne le serait pas).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B6</span> Calcul de la masse par le programme <span class="niv">· modéliser, programmer</span><span class="pts">1,5 pt</span></h3>
+  <p>Exprimer m en fonction de N. Compléter les lignes du programme, puis calculer la masse affichée pour N = 2 000.</p>
+<pre>int N = analogRead(A0);
+float U = ................ ;   // tension du capteur (V)
+float m = ................ ;   // masse (kg)</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">U = N × 3,3 / 4 096</span> et <span class="fx">m = (U − 0,25) / 0,010</span>.<br><span class="b">0,5</span></p>
+<pre>float U = N * 3.3 / 4096;
+float m = (U - 0.25) / 0.010;</pre>
+  <p><span class="b">0,5</span>N = 2 000 : U ≈ 1,611 V ; <span class="fx">m ≈ (1,611 − 0,25) / 0,010 ≈ 136,1 kg</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B7</span> Binaire et hexadécimal <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Écrire la valeur 3 413 (pleine charge) en binaire sur 12 bits, puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>3 413 = 2 048 + 1 024 + 256 + 64 + 16 + 4 + 1 → <span class="fx">1101 0101 0101</span>.<br><span class="b">0,5</span><span class="fx">0xD55</span> (vérification : 13 × 256 + 5 × 16 + 5 = 3 413).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B8</span> Mesures bruitées <span class="niv">· analyser, programmer</span><span class="pts">1 pt</span></h3>
+  <p>Quand le livreur bouge, la valeur N fluctue de ±6 autour de sa valeur moyenne. Calculer la fluctuation de masse correspondante. Pour stabiliser l'affichage, on calcule la moyenne de 8 mesures : compléter la boucle.</p>
+<pre>long somme = 0;
+for (int i = 0; i < 8; i++) {
+  somme = ........................ ;
+}
+int Nmoy = ........................ ;</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">±6 × 0,081 ≈ ±0,48 kg</span> : l'affichage au dixième clignoterait sans filtrage.<br><span class="b">0,5</span><code>somme = somme + analogRead(A0);</code> puis <code>int Nmoy = somme / 8;</code></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B9</span> Surcharge et tare <span class="niv">· modéliser, critiquer</span><span class="pts">2 pts</span></h3>
+  <p>a) Calculer la valeur seuil N<sub>s</sub> qui déclenche l'alarme de surcharge (200 kg) et écrire la condition correspondante.<br>b) Après quelques mois, le capteur donne N = 320 à vide au lieu de 310 (dérive du zéro). Calculer l'erreur de masse affichée. Expliquer le principe de la touche « tare » et réécrire la ligne de calcul de m en utilisant une valeur N<sub>tare</sub> mémorisée à vide.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>a) U = 0,25 + 2,00 = 2,25 V ; <span class="fx">N<sub>s</sub> = partie entière de (2,25 / 0,000 806) = 2 792</span>.<br><span class="b">0,25</span>Condition : <code>if (N >= 2792) { alarme(); }</code><br><span class="b">0,5</span>b) Écart de 10 valeurs : <span class="fx">10 × 0,081 ≈ 0,8 kg</span> affichés en trop, quelle que soit la charge.<br><span class="b">0,75</span>Tare : plateau vide, on mémorise N<sub>tare</sub> ; la masse est ensuite calculée à partir de l'écart N − N<sub>tare</sub>, ce qui élimine la dérive du zéro (et permet aussi de soustraire le poids d'une palette) :<br><code>float m = (N - Ntare) * 3.3 / 4096 / 0.010;</code></p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>A1</td><td>Caractériser une force (poids)</td><td>0,5</td></tr>
+    <tr><td>A2</td><td>Isoler un ensemble, faire un bilan des actions</td><td>1</td></tr>
+    <tr><td>A3</td><td>Déterminer un bras de levier, calculer un moment</td><td>1</td></tr>
+    <tr><td>A4</td><td>Appliquer le PFS en moment</td><td>1</td></tr>
+    <tr><td>A5</td><td>Appliquer le PFS en résultante, vérifier un résultat</td><td>1,5</td></tr>
+    <tr><td>A6</td><td>Analyser l'influence d'un paramètre</td><td>1</td></tr>
+    <tr><td>A7</td><td>Vérifier une exigence, proposer un dimensionnement</td><td>1,5</td></tr>
+    <tr><td>A8</td><td>Critiquer une hypothèse de modélisation</td><td>1,5</td></tr>
+    <tr><td>A9</td><td>Relier effort, pression et surface</td><td>1</td></tr>
+    <tr><td>B1</td><td>Situer les constituants dans la chaîne d'information</td><td>0,5</td></tr>
+    <tr><td>B2</td><td>Établir la caractéristique d'un capteur linéaire</td><td>1</td></tr>
+    <tr><td>B3</td><td>Déterminer le quantum, vérifier la compatibilité des tensions</td><td>1</td></tr>
+    <tr><td>B4</td><td>Calculer des valeurs numériques de conversion</td><td>1</td></tr>
+    <tr><td>B5</td><td>Calculer une résolution, justifier un affichage</td><td>1</td></tr>
+    <tr><td>B6</td><td>Inverser un modèle, le traduire dans un programme</td><td>1,5</td></tr>
+    <tr><td>B7</td><td>Coder en binaire et en hexadécimal</td><td>1</td></tr>
+    <tr><td>B8</td><td>Filtrer des mesures par moyenne, écrire une boucle</td><td>1</td></tr>
+    <tr><td>B9</td><td>Calculer un seuil, corriger une dérive</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Un résultat sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée n'est pénalisée qu'une fois. On accepte g = 10 N/kg si l'élève le précise. En B4 et B9, on accepte l'arrondi au plus proche (1 800, 2 793). En A6, on accepte une conclusion qualitative correcte même si un calcul est faux.</p></div>
+</section>
+
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c, w) { ligne(svg, x1, y1, x2, y2, c, w || 1.8); const a = Math.atan2(y2 - y1, x2 - x1), L = 10; el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" }); }
+function cote(svg, x1, x2, y, t, c) { ligne(svg, x1, y, x2, y, c, 1); ligne(svg, x1, y - 5, x1, y + 5, c, 1); ligne(svg, x2, y - 5, x2, y + 5, c, 1); texte(svg, (x1 + x2) / 2, y - 6, t, { s: 12, c }); }
+
+/* figure : diable incliné */
+(function () {
+  const s = document.getElementById("fig-diable");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", M = "#5b6275", K = "#1c2033";
+  const sc = 250, ax = 200, ay = 280, wy = 252, wr = 28;
+  const an = 35 * Math.PI / 180, ux = Math.cos(an), uy = -Math.sin(an), nx = -Math.sin(an), ny = -Math.cos(an);
+  ligne(s, 20, ay, 740, ay, M, 3);
+  // cadre du diable : de l'axe vers la poignée
+  const hx = ax + 1.10 * sc, L = (hx - ax) / ux, hy = wy + uy * L;
+  ligne(s, ax, wy, hx, hy, K, 6);
+  // pelle (perpendiculaire au cadre, à l'avant)
+  ligne(s, ax + ux * 50, wy + uy * 50, ax + ux * 50 + nx * 94, wy + uy * 50 + ny * 94, K, 5);
+  // charge : rectangle tourné
+  const t = 107.6, cx = ax + ux * t + nx * 45, cy = wy + uy * t + ny * 45;
+  el(s, "rect", { x: cx - 55, y: cy - 40, width: 110, height: 80, rx: 4, fill: "#fdeedd", stroke: O, "stroke-width": 2, transform: `rotate(-35 ${cx} ${cy})` });
+  texte(s, cx - 10, cy - 12, "colis", { s: 12, c: O });
+  el(s, "circle", { cx, cy, r: 4, fill: K }); texte(s, cx + 10, cy + 4, "G", { s: 14, b: 1, a: "start" });
+  // roue
+  el(s, "circle", { cx: ax, cy: wy, r: wr, fill: "#fff", stroke: K, "stroke-width": 3 });
+  el(s, "circle", { cx: ax, cy: wy, r: 5, fill: K });
+  el(s, "circle", { cx: ax, cy: ay, r: 3.5, fill: K }); texte(s, ax - 8, ay + 18, "A", { s: 14, b: 1, a: "end" });
+  // poignée
+  el(s, "circle", { cx: hx, cy: hy, r: 6, fill: "#fff", stroke: K, "stroke-width": 2.5 });
+  texte(s, hx + 12, hy + 5, "H (poignée)", { s: 13, b: 1, a: "start" });
+  el(s, "rect", { x: ax + ux * (L - 70) + nx * 6 - 16, y: wy + uy * (L - 70) + ny * 6 - 10, width: 32, height: 20, rx: 3, fill: "#e6ebfa", stroke: B, "stroke-width": 1.5, transform: `rotate(-35 ${ax + ux * (L - 70) + nx * 6} ${wy + uy * (L - 70) + ny * 6})` });
+  // forces
+  fleche(s, cx, cy, cx, cy + 90, B, 2.2); texte(s, cx + 8, cy + 84, "P", { s: 14, b: 1, c: B, a: "start" });
+  fleche(s, hx, hy + 80, hx, hy + 8, G, 2.2); texte(s, hx + 8, hy + 62, "F", { s: 14, b: 1, c: G, a: "start" }); texte(s, hx + 17, hy + 66, "H", { s: 10, b: 1, c: G, a: "start" });
+  // repères verticaux et cotes
+  [ax, cx, hx].forEach(x => ligne(s, x, ay + 2, x, ay + 52, M, 1, "3 3"));
+  cote(s, ax, cx, 312, "a = 0,25 m", G);
+  cote(s, ax, hx, 340, "b = 1,10 m", G);
+})();
+
+/* chronomètre et corrigé */
+(function () {
+  const DUREE = 110 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const h = Math.floor(reste / 3600), m = Math.floor(reste % 3600 / 60), s = reste % 60; aff.textContent = `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 600); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => { const on = document.body.classList.toggle("voir-corr"); bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé"; });
+  maj();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Altimètre de fusée à eau : acquisition, détection d'apogée et enregistrement (MicroPython)</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Systèmes embarqués</div>
+  <h1>Altimètre de fusée à eau : acquisition, détection d'apogée et enregistrement (MicroPython)</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un club de lycée construit une <strong>fusée à eau</strong> qui embarque un petit <strong>altimètre</strong> : un capteur de pression barométrique relié à un microcontrôleur programmé en MicroPython. Il enregistre l'altitude pendant le vol et doit déclencher l'ouverture du parachute dès que la fusée a atteint son <strong>apogée</strong> (point le plus haut).</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Capteur de pression</td><td>valeur brute sur 24 bits ; résolution en altitude 0,25 m ; bruit de mesure ±0,5 m</td></tr>
+    <tr><td>Fréquence d'acquisition</td><td>50 Hz</td></tr>
+    <tr><td>Vol</td><td>durée maximale 12 s ; apogée attendu 60 m environ</td></tr>
+    <tr><td>Mémoire disponible</td><td>RAM libre : 40 ko ; mémoire flash pour le fichier de vol : 1 Mo</td></tr>
+    <tr><td>Enregistrement</td><td>chaque mesure : temps (ms, entier non signé 32 bits) et altitude en centimètres (entier signé 16 bits)</td></tr>
+  </table>
+  <h3>Extrait du programme</h3>
+<pre>import time, struct
+from machine import Pin
+
+servo = Pin(15, Pin.OUT)
+vol = bytearray(6 * 600)                  # 600 mesures de 6 octets
+n = 0
+fenetre = [0.0] * 5
+maxi = -1000.0
+etat = "SOL"
+t0 = time.ticks_ms()
+
+while n &lt; 600:
+    debut = time.ticks_ms()
+    h = lire_altitude()                   # altitude en m
+    fenetre = fenetre[1:] + [h]
+    h_f = sum(fenetre) / 5                # moyenne glissante
+    if etat == "SOL" and h_f &gt; 2.0:
+        etat = "MONTEE"
+    elif etat == "MONTEE":
+        if h_f &gt; maxi:
+            maxi = h_f
+        elif maxi - h_f &gt; 1.5:
+            servo.on()                    # ouverture du parachute
+            etat = "DESCENTE"
+    if etat != "SOL":
+        struct.pack_into("&lt;Ih", vol, 6 * n, time.ticks_diff(debut, t0), int(h * 100))
+        n += 1
+    time.sleep_ms(20 - time.ticks_diff(time.ticks_ms(), debut))</pre>
+</section>
+
+<h2>Partie A – Données et mémoire</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Taille d'une mesure <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Justifier qu'une mesure occupe 6 octets. Quelle altitude maximale peut-on enregistrer avec un entier signé 16 bits en centimètres ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Temps : <span class="fx">32 / 8 = 4</span> octets ; altitude : <span class="fx">16 / 8 = 2</span> octets ; total <span class="fx">4 + 2 = 6</span> octets.<br>
+  <span class="b">0,75</span><span class="fx">h<sub>max</sub> = 2<sup>15</sup> − 1 = 32 767 cm ≈ 327 m</span> : largement suffisant pour 60 m.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durée enregistrée <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée d'enregistrement possible avec 600 mesures, et la taille du tableau <code>vol</code>. Les capacités sont-elles suffisantes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">t = n / f = 600 / 50 = 12 s</span> : couvre juste la durée maximale du vol.<br>
+  <span class="b">0,75</span><span class="fx">taille = 6 × n = 6 × 600 = 3 600 octets</span>, soit <span class="fx">3 600 / 1 024 ≈ 3,5 ko</span> &lt; 40 ko de RAM : suffisant ; on pourrait doubler la durée par sécurité.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Comparaison avec du texte <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Une mesure écrite en texte, par exemple « 10460;5873\n », occupe environ 11 octets. Comparer avec le format binaire. Quel est l'inconvénient du binaire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">rapport = taille<sub>texte</sub> / taille<sub>binaire</sub> = 11 / 6 ≈ 1,8</span> : le texte prend presque deux fois plus de place (et sa conversion en texte prend du temps de calcul).<br>
+  <span class="b">0,5</span>Le binaire n'est pas lisible directement : il faut un programme qui connaît le format (<span class="fx">&lt;Ih</span> : petit-boutiste, entier 32 bits non signé puis 16 bits signé) pour relire le fichier.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Décodage <span class="niv">· décoder</span><span class="pts">1,5 pts</span></h3>
+  <p>Une mesure est enregistrée par les octets (en hexadécimal) : <code>DC 05 00 00 FC 17</code>. Retrouver le temps (ms) et l'altitude (m). On rappelle que l'ordre est petit-boutiste (octet de poids faible en premier).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Temps : 4 premiers octets lus à l'envers, <span class="fx">0x000005DC = 5 × 256 + 13 × 16 + 12 = 1 280 + 208 + 12 = 1 500 ms</span>.<br>
+  <span class="b">0,75</span>Altitude : 2 derniers octets à l'envers, <span class="fx">0x17FC = 1 × 4 096 + 7 × 256 + 15 × 16 + 12 = 6 140 cm</span>, soit <span class="fx">h = 6 140 / 100 = 61,40 m</span>.</p></div>
+</section>
+
+<h2>Partie B – Boucle périodique</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Période d'acquisition <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer comment la dernière ligne garantit une période de 20 ms. Que se passe-t-il si le traitement d'une itération dure plus de 20 ms ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>On attend la durée restante : 20 ms moins le temps déjà passé à mesurer et calculer ; chaque tour dure donc 20 ms.<br>
+  <span class="b">0,5</span>L'argument devient négatif : selon la version de MicroPython, l'attente est nulle ou une erreur se produit ; la période n'est plus respectée. Il faut tester <span class="fx">if reste &gt; 0</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Durée du traitement <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>La lecture du capteur dure 9 ms (temps de conversion) et le reste du traitement 1,5 ms. La période de 20 ms peut-elle être tenue ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t = t<sub>capteur</sub> + t<sub>traitement</sub> = 9 + 1,5 = 10,5 ms</span> &lt; 20 ms : oui, avec une marge de <span class="fx">20 − 10,5 = 9,5 ms</span>.</p></div>
+</section>
+
+<h2>Partie C – Filtrage et détection de l'apogée</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Moyenne glissante <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>La fenêtre contient [58,9 ; 59,6 ; 60,1 ; 59,3 ; 60,6] et la nouvelle mesure est 59,5 m. Donner le contenu de la fenêtre après mise à jour et calculer h_f.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Fenêtre : <span class="fx">[59,6 ; 60,1 ; 59,3 ; 60,6 ; 59,5]</span>.<br>
+  <span class="b">0,75</span><span class="fx">h_f = Σ h<sub>i</sub> / 5 = (59,6 + 60,1 + 59,3 + 60,6 + 59,5) / 5 = 299,1 / 5 ≈ 59,82 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Nécessité du filtrage <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Pourquoi ne pas détecter l'apogée sur les mesures brutes, en ouvrant le parachute dès qu'une mesure est inférieure à la précédente ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Avec un bruit de ±0,5 m, deux mesures successives peuvent diminuer alors que la fusée monte encore (à 60 m, elle ne gagne que quelques centimètres en 20 ms) : le parachute s'ouvrirait trop tôt, à pleine vitesse, et pourrait se déchirer.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Retard de détection <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le filtre retarde le signal d'environ 2 périodes. Après l'apogée, la fusée redescend en chute libre : <span class="fx">Δh = ½·g·t²</span>. Estimer le temps nécessaire pour que h_f soit 1,5 m sous le maximum, puis le retard total d'ouverture.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">Δh = ½·g·t²</span> : <span class="fx">t = √(2 · Δh / g) = √(2 × 1,5 / 9,81) ≈ 0,55 s</span>.<br>
+  <span class="b">0,5</span>Retard du filtre : <span class="fx">2 × 20 ms = 0,04 s</span> ; retard total <span class="fx">t<sub>tot</sub> ≈ 0,55 + 0,04 ≈ 0,6 s</span> ; la vitesse de chute est alors <span class="fx">v = g · t<sub>tot</sub> = 9,81 × 0,6 ≈ 5,9 m/s</span> (<span class="fx">5,9 × 3,6 ≈ 21 km/h</span>) : acceptable pour ouvrir le parachute.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Choix du seuil <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer l'influence du seuil de 1,5 m : que se passerait-il avec un seuil de 0,2 m ? Avec 10 m ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>0,2 m : inférieur au bruit restant après filtrage (≈ ±0,2 m), risque d'ouverture prématurée pendant la montée. 10 m : ouverture tardive (<span class="fx">t = √(2 × 10 / 9,81) ≈ 1,4 s</span>, <span class="fx">v = g · t = 9,81 × 1,43 ≈ 14 m/s</span>), parachute très sollicité et risque d'ouverture trop près du sol pour un petit apogée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Machine à états <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Représenter le graphe d'états du programme (SOL, MONTÉE, DESCENTE) avec les conditions de transition et l'action associée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>SOL → MONTÉE : h_f &gt; 2 m (début de l'enregistrement). MONTÉE → DESCENTE : maxi − h_f &gt; 1,5 m (action : ouverture du parachute). Dans MONTÉE, mise à jour du maximum.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Sécurité <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Si le capteur est en panne (altitude bloquée), le parachute ne s'ouvre jamais. Proposer une sécurité supplémentaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Une temporisation : ouvrir le parachute au plus tard 5 s après le passage en MONTÉE (durée de montée estimée par essais), même si l'apogée n'est pas détecté.</p></div>
+</section>
+
+<h2>Partie D – Après le vol</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Sauvegarde <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Les mesures sont conservées en RAM pendant le vol et écrites dans un fichier en flash seulement après l'atterrissage. Justifier ce choix. Quel est le risque ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>L'écriture en flash est lente et irrégulière (plusieurs ms) : elle perturberait la période de 20 ms pendant le vol. Risque : si la pile se débranche au choc de l'atterrissage, les données en RAM sont perdues.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur l'adaptation du programme à la mission de l'altimètre.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Période de 20 ms tenue, stockage compact suffisant pour 12 s, filtrage et seuil qui évitent une ouverture prématurée avec un retard d'environ 0,6 s. À améliorer : sécurité par temporisation, test de la durée d'attente, sauvegarde plus tôt (pendant la descente sous parachute).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Justifier une taille de donnée</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Vérifier un dimensionnement de mémoire</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Comparer deux formats de stockage</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Décoder une donnée binaire</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Analyser une tâche périodique</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Vérifier une contrainte temporelle</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Exécuter un algorithme de filtrage</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Justifier un filtrage numérique</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Évaluer le retard d'un traitement</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Analyser le réglage d'un seuil</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Représenter une machine à états</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Proposer une sécurité</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Justifier une stratégie de stockage</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Conclure sur un programme embarqué</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute écriture Python correcte est acceptée. Les conversions doivent être exactes ; les résultats numériques sont acceptés à 3 % près.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

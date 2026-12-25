@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Plateforme élévatrice pour fauteuil roulant : courroie crantée et vis à billes</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Plateforme élévatrice pour fauteuil roulant : courroie crantée et vis à billes</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Pour rendre accessible l'entrée d'une mairie, on installe une <strong>plateforme élévatrice</strong> qui monte une personne en fauteuil roulant d'une hauteur de 1,10 m. Un moteur asynchrone entraîne, par une <strong>courroie crantée</strong>, deux <strong>vis à billes</strong> verticales placées de part et d'autre de la plateforme ; les écrous, fixés à la plateforme, montent quand les vis tournent. Une seconde courroie crantée relie les deux vis pour qu'elles tournent exactement à la même vitesse.</p>
+  <h3>Exigences</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th></tr>
+    <tr><td>Ex1</td><td>Charge utile : 250 kg (personne + fauteuil).</td></tr>
+    <tr><td>Ex2</td><td>Vitesse de levage comprise entre 0,05 et 0,15 m/s (norme des plateformes élévatrices).</td></tr>
+    <tr><td>Ex3</td><td>En cas de coupure de courant, la plateforme ne doit pas descendre seule.</td></tr>
+  </table>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur</td><td>N<sub>m</sub> = 1 420 tr/min ; puissance utile 0,75 kW ; frein à manque de courant intégré</td></tr>
+    <tr><td>Courroie motrice</td><td>poulie moteur Z<sub>1</sub> = 20 dents ; poulie de vis Z<sub>2</sub> = 60 dents ; rendement 0,97</td></tr>
+    <tr><td>Courroie de synchronisation</td><td>poulies identiques sur les deux vis ; rendement 0,97</td></tr>
+    <tr><td>Vis à billes</td><td>pas p = 10 mm ; rendement 0,90 ; réversible</td></tr>
+    <tr><td>Plateforme</td><td>masse 150 kg ; g = 9,81 N/kg ; frottements des guidages négligés</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Cinématique de la transmission</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Chaîne de puissance <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Compléter la chaîne de puissance : alimenter, distribuer, convertir, transmettre. Citer les transmetteurs et la transformation de mouvement de chacun.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Réseau → variateur/contacteur → moteur asynchrone → courroie crantée (rotation → rotation, réduction) → vis à billes et écrous (rotation → translation) → plateforme.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Rapport de la courroie <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le rapport de transmission de la courroie motrice, puis la fréquence de rotation des vis.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">r = Z<sub>1</sub> / Z<sub>2</sub> = 20/60 = 1/3</span> ; <span class="fx">N<sub>vis</sub> = r · N<sub>m</sub> = 1 420 / 3 ≈ 473 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse de levage <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse de levage. L'exigence Ex2 est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>L'écrou avance d'un pas par tour : <span class="fx">v = p · N<sub>vis</sub> = 0,010 × 473 / 60 ≈ 0,079 m/s</span>.<br>
+  <span class="b">0,5</span>0,05 ≤ 0,079 ≤ 0,15 m/s : Ex2 respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Durée du levage <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la durée de levage sur 1,10 m et le nombre de tours de chaque vis.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t = h / v = 1,10 / 0,079 ≈ 14 s</span> ; <span class="fx">n = h / p = 1 100 / 10 = 110 tours</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Courroie crantée <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Pourquoi utilise-t-on une courroie <strong>crantée</strong> plutôt qu'une courroie plate ou trapézoïdale, notamment pour la synchronisation des deux vis ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La courroie crantée transmet le mouvement par obstacle (dents) : <strong>pas de glissement</strong>, le rapport est exact. Les deux vis tournent du même nombre de tours et la plateforme reste horizontale. Avec une courroie lisse, un glissement ferait monter un côté plus vite que l'autre et la plateforme se mettrait de travers.</p></div>
+</section>
+
+<h2>Partie B – Efforts et puissances</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Effort sur chaque vis <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le poids total à soulever (plateforme + charge utile), puis l'effort axial sur chaque vis, en supposant la charge également répartie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P = (m<sub>plat</sub> + m<sub>charge</sub>) · g = (150 + 250) × 9,81 ≈ 3 924 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">F<sub>vis</sub> = P / 2 = 3 924 / 2 ≈ 1 962 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Couple sur une vis <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Par un bilan de puissance sur le système vis-écrou (<span class="fx">F·v = η·C·ω</span>), établir l'expression du couple C nécessaire sur une vis en fonction de F, p et η, puis le calculer.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = p · ω / (2π)</span> donc <span class="fx">F · p · ω / (2π) = η · C · ω</span> et <span class="fx">C = F · p / (2π · η)</span>.<br>
+  <span class="b">1</span><span class="fx">C = F<sub>vis</sub> · p / (2π · η) = 1 962 × 0,010 / (2π × 0,90) ≈ 3,47 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Puissance utile au levage <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance utile nécessaire pour lever la charge à vitesse constante.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">P<sub>u</sub> = P · v = 3 924 × 0,079 ≈ 310 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Rendement global <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On considère que la puissance passe par la courroie motrice, puis (pour la moitié de la charge) par la courroie de synchronisation, puis par les vis. Pour simplifier, on prend un rendement global <span class="fx">η = 0,97 × 0,97 × 0,90</span>. Le calculer, puis déterminer la puissance que doit fournir le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">η = η<sub>c1</sub> · η<sub>c2</sub> · η<sub>vis</sub> = 0,97 × 0,97 × 0,90 ≈ 0,847</span>.<br>
+  <span class="b">0,75</span><span class="fx">P<sub>m</sub> = P<sub>u</sub> / η = 310 / 0,847 ≈ 366 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Couple moteur <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le couple que doit fournir le moteur. Le moteur choisi convient-il ? Calculer sa marge de puissance.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">C<sub>m</sub> = P<sub>m</sub> / ω<sub>m</sub> = P<sub>m</sub> / (N<sub>m</sub> · 2π / 60) = 366 / (1 420 × 2π / 60) ≈ 2,46 N·m</span>.<br>
+  <span class="b">0,75</span>366 W ≤ 750 W : il convient, avec une marge d'environ <span class="fx">(750 − 366) / 366 ≈ 105 %</span> (utile pour le démarrage, une surcharge, l'usure).</p></div>
+</section>
+
+<h2>Partie C – Sécurité en cas de coupure</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Réversibilité <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La vis à billes est réversible. Expliquer ce que cela signifie et ce qui se passerait en cas de coupure de courant s'il n'y avait pas de frein.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Réversible : un effort axial sur l'écrou peut faire tourner la vis. Sous le poids de la charge, les vis tourneraient et la plateforme <strong>descendrait seule</strong> (de plus en plus vite) : Ex3 ne serait pas respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Couple de freinage <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En descente (mode récepteur), la puissance va de la charge vers le moteur : <span class="fx">C<sub>vis</sub>·ω = η·F·v</span>. Calculer le couple exercé par la charge sur une vis, puis le couple ramené sur l'arbre du moteur (en tenant compte des courroies, rendement 0,97 × 0,97).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>De <span class="fx">C<sub>vis</sub> · ω = η · F · v</span> avec <span class="fx">v = p · ω / (2π)</span> : <span class="fx">C<sub>vis</sub> = η · F · p / (2π) = 0,90 × 1 962 × 0,010 / (2π) ≈ 2,81 N·m</span> par vis, soit <span class="fx">2 × 2,81 = 5,62 N·m</span> pour les deux.<br>
+  <span class="b">0,75</span>Ramené au moteur (rapport 1/3, la puissance traverse les courroies) : <span class="fx">C<sub>frein</sub> = C<sub>vis,tot</sub> · r · η<sub>c</sub>² = 5,62 × (1/3) × 0,97 × 0,97 ≈ 1,76 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Choix du frein <span class="niv">· choisir</span><span class="pts">1 pt</span></h3>
+  <p>Le fabricant propose des freins à manque de courant de 2, 4 et 8 N·m. Lequel choisir, sachant qu'on impose un coefficient de sécurité de 2 ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">C<sub>min</sub> = s · C<sub>frein</sub> = 2 × 1,76 = 3,52 N·m</span> → frein de <strong>4 N·m</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Solution alternative <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Une autre solution consiste à remplacer les vis à billes par des vis trapézoïdales (rendement 0,35, irréversibles). Calculer la nouvelle puissance moteur nécessaire et comparer les deux solutions.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">η' = 0,97 × 0,97 × 0,35 ≈ 0,329</span> ; <span class="fx">P<sub>m</sub>' = P<sub>u</sub> / η' = 310 / 0,329 ≈ 942 W</span> &gt; 750 W : il faudrait un moteur plus puissant.<br>
+  <span class="b">0,75</span>Vis trapézoïdale : sûre sans frein (irréversible), moins chère, mais consomme <span class="fx">942 / 366 ≈ 2,6</span> fois plus d'énergie et s'use plus vite. Vis à billes : efficace et durable, mais impose un frein.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur le respect des trois exigences par la solution retenue (vis à billes + frein).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Ex1 : 250 kg levés avec 366 W pour 750 W disponibles. Ex2 : 0,079 m/s dans l'intervalle. Ex3 : frein à manque de courant de 4 N·m (coefficient de sécurité <span class="fx">4 / 1,76 ≈ 2,3</span>). Les trois exigences sont respectées.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les transmetteurs d'une chaîne de puissance</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer le rapport d'une transmission par poulies-courroie</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Exploiter la relation d'un système vis-écrou</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une durée</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Justifier le choix d'un transmetteur</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Calculer un effort axial</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Relier effort axial et couple dans un système vis-écrou</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Calculer une puissance mécanique</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Calculer un rendement global</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Vérifier le choix d'un moteur</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Analyser la réversibilité d'un transmetteur</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Calculer un couple de maintien en mode récepteur</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Choisir un composant</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Comparer deux solutions technologiques</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur la validation d'une solution</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. En Q9, on accepte un rendement global différent s'il est justifié.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

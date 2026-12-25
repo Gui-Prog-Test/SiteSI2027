@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Parking connecté : capteurs de place, réseau LoRaWAN et MQTT</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Traitement et transmission de l'information</div>
+  <h1>Parking connecté : capteurs de place, réseau LoRaWAN et MQTT</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une ville équipe un parking en surface de 180 places de <strong>capteurs de présence</strong> collés au sol. Chaque capteur détecte un véhicule grâce à un magnétomètre et envoie un message radio <strong>LoRaWAN</strong> à chaque changement d'état (arrivée ou départ). Une passerelle relaie les messages vers un serveur, qui publie l'état des places en <strong>MQTT</strong> pour l'application des usagers et les panneaux d'affichage à l'entrée.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Message d'un capteur</td><td>10 octets de données utiles + 13 octets de protocole ; débit radio 5,5 kbit/s</td></tr>
+    <tr><td>Rotation des véhicules</td><td>en moyenne 8 véhicules par place et par jour</td></tr>
+    <tr><td>Message de vie</td><td>chaque capteur envoie en plus un message toutes les heures (état de la pile)</td></tr>
+    <tr><td>Réglementation radio (bande 868 MHz)</td><td>chaque capteur ne peut émettre plus de 1 % du temps</td></tr>
+    <tr><td>Topics MQTT</td><td><code>parking/centre/place/017</code> ; valeurs publiées : « libre » ou « occupee »</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Chaîne d'information <span class="niv">· identifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Décrire la chaîne d'information, du véhicule jusqu'au panneau d'affichage, en précisant pour chaque étape la fonction (acquérir, traiter, communiquer) et le support de transmission.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Acquérir : magnétomètre (perturbation du champ magnétique terrestre par la masse métallique). Traiter : microcontrôleur du capteur (seuil, décision libre/occupée). Communiquer : radio LoRaWAN → passerelle → internet (filaire ou 4G) → serveur → MQTT → application et panneaux.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durée d'un message <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la durée d'émission d'un message.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Nombre de bits : <span class="fx">n = (10 + 13) × 8 = 184 bits</span> ; <span class="fx">t = n / D = 184 / 5 500 ≈ 33,5 ms</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Messages par jour <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le nombre de messages envoyés par un capteur en une journée, puis par l'ensemble du parking.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Par capteur : 8 arrivées + 8 départs + 24 messages de vie : <span class="fx">n = 2 × 8 + 24 = 40</span> messages.<br>
+  <span class="b">1</span>Parking : <span class="fx">N = n × 180 = 40 × 180 = 7 200</span> messages par jour.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Respect du rapport cyclique radio <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le temps d'émission d'un capteur par jour et le pourcentage du temps. La réglementation est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">t<sub>jour</sub> = n × t = 40 × 33,5 ms ≈ 1,34 s</span> par jour ; <span class="fx">t<sub>jour</sub> / 86 400 s = 1,34 / 86 400 ≈ 0,0016 %</span>.<br>
+  <span class="b">1</span>Très inférieur à 1 % : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Collisions <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>À 8 h, 60 véhicules arrivent en 10 minutes. Calculer le taux d'occupation du canal radio pendant ces 10 minutes. Le risque de collision entre messages est-il important ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">t<sub>occ</sub> = 60 × 33,5 ms ≈ 2,0 s</span> sur <span class="fx">10 × 60 = 600 s</span>, soit <span class="fx">2,0 / 600 ≈ 0,34 %</span> du temps.<br>
+  <span class="b">1</span>Le risque de collision est faible mais non nul (deux voitures qui se garent en même temps) : le protocole prévoit des réémissions ou un message de confirmation.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> MQTT <span class="niv">· expliquer</span><span class="pts">2,5 pts</span></h3>
+  <p>Expliquer le principe publication/abonnement de MQTT et le rôle du « broker ». À quel topic l'application doit-elle s'abonner pour recevoir l'état de toutes les places du parking du centre, en utilisant le caractère joker « + » ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le serveur <strong>publie</strong> chaque état sur un topic auprès du broker ; les clients (application, panneaux) s'<strong>abonnent</strong> aux topics qui les intéressent ; le broker transmet chaque message publié à tous les abonnés. Publieurs et abonnés ne se connaissent pas.<br>
+  <span class="b">1</span><span class="fx">parking/centre/place/+</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Compteur de places libres <span class="niv">· écrire</span><span class="pts">2,5 pts</span></h3>
+  <p>Le panneau d'entrée affiche le nombre de places libres. Il reçoit chaque message (place, état). Écrire en Python la fonction appelée à la réception d'un message, qui met à jour un dictionnaire <code>etat</code> et la variable <code>libres</code>, en évitant de compter deux fois un message répété.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><code>def reception(place, valeur):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;global libres</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;if etat.get(place) != valeur:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if valeur == "libre": libres += 1</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else: libres -= 1</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;etat[place] = valeur</code><br>(Le test d'égalité évite de compter deux fois un message réémis.)</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Autonomie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>À l'émission, le capteur consomme 40 mA ; en veille, 8 µA (le magnétomètre mesure en permanence). Calculer la charge consommée par jour (en mAh) et l'autonomie avec une pile de 3 600 mAh.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Charge <span class="fx">Q = I × t</span> : émission <span class="fx">Q<sub>e</sub> = 40 mA × 1,34 s / 3 600 ≈ 0,015 mAh</span> ; veille <span class="fx">Q<sub>v</sub> = 0,008 mA × 24 h = 0,192 mAh</span> ; total <span class="fx">Q = 0,015 + 0,192 ≈ 0,207 mAh/jour</span>.<br>
+  <span class="b">1</span><span class="fx">t = C / Q = 3 600 / 0,207 ≈ 17 400 jours</span>, soit <span class="fx">17 400 / 365 ≈ 47 ans</span> : théorique ; en pratique, c'est l'autodécharge de la pile (≈ 10 ans) qui limite. La veille domine la consommation.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Décrire une chaîne d'information</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une durée de transmission</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Dénombrer des événements</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Vérifier une contrainte réglementaire</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Analyser un risque de collision de messages</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Expliquer le fonctionnement d'un protocole publication-abonnement</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Écrire un algorithme de traitement</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une autonomie</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Toute écriture Python correcte est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

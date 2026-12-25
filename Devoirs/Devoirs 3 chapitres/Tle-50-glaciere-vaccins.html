@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Glacière connectée pour vaccins</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modélisation multiphysique · Traitement et transmission de l'information · Écarts de performances</div>
+  <h1>Glacière connectée pour vaccins</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une association transporte des vaccins vers des villages isolés dans une <strong>glacière connectée</strong>. Les vaccins doivent rester entre 2 et 8 °C : au-delà, ils deviennent inutilisables. Un enregistreur mesure la température toutes les minutes et prévient en cas de problème.</p>
+  <figure>
+    <svg viewBox="0 0 620 210" role="img" aria-label="Glacière avec vaccins et blocs froids, flux de chaleur entrant, enregistreur de température">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <rect x="110" y="40" width="210" height="140" rx="8" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="132" y="62" width="166" height="96" fill="#d6ecf7" stroke="#2f6fdf" stroke-width="2"/><g fill="#2f6fdf"><rect x="138" y="68" width="16" height="84"/><rect x="276" y="68" width="16" height="84"/></g><g fill="#fff" stroke="#1d7a3a" stroke-width="2"><rect x="168" y="104" width="20" height="46"/><rect x="194" y="104" width="20" height="46"/><rect x="220" y="104" width="20" height="46"/><rect x="246" y="104" width="20" height="46"/></g><circle cx="216" cy="84" r="6" fill="#c2410c"/>
+      <g stroke="#c2410c" stroke-width="3"><line x1="40" y1="110" x2="106" y2="110" marker-end="url(#f)"/><line x1="215" y1="6" x2="215" y2="36" marker-end="url(#f)"/></g><path d="M222,84 H420" stroke="#1c2033" stroke-width="1.8" marker-end="url(#g)"/><rect x="421" y="56" width="130" height="58" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g font-size="13"><text x="40" y="98" fill="#c2410c">chaleur</text><text x="30" y="150">air : 35 °C</text><text x="486" y="82" text-anchor="middle">Enregistreur</text><text x="486" y="100" text-anchor="middle" font-size="12">CAN 12 bits, mémoire</text><text x="336" y="76" font-size="12">capteur (CTN)</text><text x="215" y="172" text-anchor="middle" font-size="12">isolant</text><text x="340" y="150" fill="#2f6fdf">intérieur : 5 °C</text></g>
+    </svg>
+    <figcaption>Figure 1 – Glacière en coupe, avec ses blocs froids (en bleu).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Glacière</td><td>R<sub>th</sub> = 1,6 K/W ; air extérieur à 35 °C ; intérieur à 5 °C ; capacité thermique du contenu C = 25 100 J/K</td></tr>
+    <tr><td>Blocs froids (spéciaux, fondent à 5 °C)</td><td>1,5 kg ; énergie de fusion 200 kJ/kg</td></tr>
+    <tr><td>Capteur CTN en pont diviseur</td><td>U = 3,3·R<sub>f</sub>/(R<sub>f</sub> + R<sub>CTN</sub>) ; R<sub>f</sub> = 10,0 kΩ ; R<sub>CTN</sub> = 25,9 kΩ à 5 °C et 22,3 kΩ à 8 °C</td></tr>
+    <tr><td>Enregistreur</td><td>CAN 12 bits, V<sub>ref</sub> = 3,3 V ; une mesure par minute ; 2 octets pour la température et 4 pour l'heure ; mémoire 512 ko ; liaison série à 115 200 bit/s, 10 bits par octet</td></tr>
+    <tr><td>Référence d'étalonnage</td><td>thermomètre garanti à ± 0,1 °C</td></tr>
+  </table>
+  <p>Les parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Modèle thermique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Durée des blocs froids <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le flux de chaleur qui entre dans la glacière. Pendant combien d'heures les blocs froids maintiennent-ils 5 °C ? Pourquoi la température reste-t-elle constante pendant ce temps ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Flux : <span class="fx">Φ = ΔT / R<sub>th</sub></span> (comme I = U/R). Tant que les blocs fondent, toute la chaleur sert à la <strong>fusion</strong> : durée = énergie de fusion / flux.</div>
+  <p><span class="b">0,75</span><span class="fx">Φ = (35 − 5) / 1,6 = 18,75 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">1,5 × 200 000 = 300 000 J</span>.<br>
+  <span class="b">0,75</span><span class="fx">300 000 / 18,75 = 16 000 s</span>, soit <span class="fx">16 000 / 3 600 ≈ 4,44 h</span>.<br>
+  <span class="b">0,5</span>Un corps pur qui change d'état garde la même température : la chaleur sert à le faire fondre, pas à le chauffer.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Après la fonte <span class="niv">· modéliser</span><span class="pts">3 pts</span></h3>
+  <p>Tous les blocs ont fondu. Écrire l'équation de la température intérieure. Calculer la constante de temps, puis le temps pour passer de 5 à 8 °C.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> C·dT/dt = (T<sub>ext</sub> − T)/R<sub>th</sub>. L'écart avec l'extérieur diminue comme une exponentielle : <span class="fx">35 − T = 30·e<sup>−t/τ</sup></span>. À 8 °C, cet écart vaut 27 : on isole t avec le logarithme.</div>
+  <p><span class="b">1</span>C·dT/dt = (35 − T) / R<sub>th</sub>.<br>
+  <span class="b">0,75</span><span class="fx">τ = 1,6 × 25 100 = 40 160 s</span>, soit 11,2 h.<br>
+  <span class="b">1,25</span><span class="fx">t = −40 160 × ln(27 / 30) ≈ 4 231 s</span>, soit <span class="fx">4 231 / 60 ≈ 70,5 min</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Contrôle rapide : 18,75 W sur 25 100 J/K donnent 0,00075 K/s, donc 3 K en 4 000 s environ. L'ordre de grandeur est bon.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Améliorer la glacière <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Citer les composants Simscape du modèle. On double l'épaisseur de l'isolant : que deviennent R<sub>th</sub>, la durée des blocs froids et le temps de réchauffement ? Quel est l'inconvénient ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La résistance d'une paroi est <strong>proportionnelle à son épaisseur</strong>. On regarde ensuite où R<sub>th</sub> apparaît dans les formules précédentes.</div>
+  <p><span class="b">0,75</span>Source de température (air), résistance thermique (conduction), masse thermique, capteur de température, référence.<br>
+  <span class="b">0,75</span>R<sub>th</sub> double, le flux est divisé par 2, donc les deux durées doublent : <span class="fx">2 × 4,44 = 8,88 h</span> et 141 min.<br>
+  <span class="b">0,5</span>La glacière devient plus encombrante, ou contient moins de vaccins.</p></div>
+</section>
+
+<h2>Partie B – Enregistreur</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Mesure de la température <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la tension U à 5 °C et à 8 °C. En déduire la sensibilité moyenne en V/°C, puis la résolution en température. Est-ce suffisant pour surveiller une limite à 8 °C ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On remplace R<sub>CTN</sub> par ses deux valeurs. Sensibilité = variation de tension / variation de température. Résolution = quantum / sensibilité.</div>
+  <p><span class="b">0,75</span>5 °C : <span class="fx">3,3 × 10,0 / (10,0 + 25,9) ≈ 0,919 V</span>.<br>
+  <span class="b">0,5</span>8 °C : <span class="fx">3,3 × 10,0 / (10,0 + 22,3) ≈ 1,022 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">(1,022 − 0,919) / 3 ≈ 0,0343 V/°C</span>.<br>
+  <span class="b">0,75</span><span class="fx">q = 3,3 / 2<sup>12</sup> ≈ 0,000806 V</span> ; <span class="fx">0,000806 / 0,0343 ≈ 0,0235 °C</span>.<br>
+  <span class="b">0,5</span>Oui : 0,02 °C est très fin devant la plage de 2 à 8 °C.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Mémoire et transfert <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Combien d'octets faut-il pour 30 jours d'enregistrement ? La mémoire suffit-elle, et pour combien de jours ? Combien de temps dure la lecture des 30 jours par la liaison série ? Proposer un moyen simple de réduire le volume.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Volume = nombre de mesures × octets par mesure. Sur une liaison série, chaque octet prend <strong>10 bits</strong> (start, 8 bits, stop).</div>
+  <p><span class="b">0,75</span><span class="fx">30 × 24 × 60 × 6 = 259 200 octets</span>, soit 259 ko.<br>
+  <span class="b">0,5</span>Oui : <span class="fx">512 / 259,2 × 30 ≈ 59,3 jours</span>.<br>
+  <span class="b">0,75</span><span class="fx">259 200 × 10 / 115 200 = 22,5 s</span>.<br>
+  <span class="b">0,5</span>Les mesures sont régulières : il suffit de noter l'heure de départ une seule fois. Il reste 2 octets par mesure, soit 3 fois moins.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Codage des températures <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>La température est codée sur 8 bits signés, avec un pas de 1/16 °C. Coder 5,25 °C, puis −2,5 °C (complément à 2), en binaire et en hexadécimal. Quelle température maximale peut-on coder ainsi ? Est-ce suffisant ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 1. On multiplie par 16 pour obtenir un entier. 2. S'il est négatif : on écrit la valeur positive, on <strong>inverse tous les bits</strong>, puis on ajoute 1. Sur 8 bits signés, on va de −128 à +127.</div>
+  <p><span class="b">0,75</span><span class="fx">5,25 × 16 = 84</span> : 0101 0100 = 0x54.<br>
+  <span class="b">1</span><span class="fx">−2,5 × 16 = −40</span> ; 40 = 0010 1000 ; inversé : 1101 0111 ; plus 1 : 1101 1000 = 0xD8.<br>
+  <span class="b">0,75</span><span class="fx">127 / 16 ≈ 7,94 °C</span> : insuffisant, on ne pourrait pas enregistrer un dépassement de 8 °C ! C'est pourquoi l'appareil utilise 2 octets.</p></div>
+</section>
+
+<h2>Partie C – Contrôle de la glacière</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Étalonnage du capteur <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Dans un bain à 5,00 °C, le capteur indique : 5,3 ; 5,2 ; 5,4 ; 5,3 ; 5,3 °C. Calculer la moyenne, l'incertitude de type A, celle de la référence, l'incertitude composée, puis z. Que faut-il faire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> L'écart est comparé à l'incertitude de la <strong>comparaison</strong> : elle contient celle du capteur (type A) et celle du thermomètre de référence (type B, a/√3).</div>
+  <p><span class="b">0,25</span><span class="fx">(5,3 + 5,2 + 5,4 + 5,3 + 5,3) / 5 = 5,3 °C</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = √((0² + 0,1² + 0,1² + 0² + 0²) / 4) ≈ 0,0707</span> ; <span class="fx">u<sub>A</sub> = 0,0707 / √5 ≈ 0,0316 °C</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,1 / √3 ≈ 0,0577 °C</span> ; <span class="fx">√(0,0316² + 0,0577²) ≈ 0,0658 °C</span>.<br>
+  <span class="b">0,5</span><span class="fx">z = 0,30 / 0,0658 ≈ 4,56</span>, supérieur à 2 : erreur systématique.<br>
+  <span class="b">0,5</span>On retire 0,30 °C à toutes les mesures dans le programme, puis on contrôle à une autre température.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Essai de réchauffement <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Blocs fondus, la glacière passe de 5 à 8 °C en 58 min au lieu de 70,5 min. Calculer l'écart relatif du modèle, puis la vraie valeur de R<sub>th</sub>. Citer une cause. L'association veut 60 min pour réagir après l'alerte : que proposer ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le temps est proportionnel à τ = R<sub>th</sub>·C, donc à R<sub>th</sub> : une <strong>règle de trois</strong> suffit.</div>
+  <p><span class="b">0,5</span><span class="fx">(70,5 − 58) / 58 ≈ 0,216</span>, soit +22 % : modèle trop optimiste.<br>
+  <span class="b">0,5</span><span class="fx">1,6 × 58 / 70,5 ≈ 1,32 K/W</span>.<br>
+  <span class="b">0,5</span>L'air passe par le joint du couvercle, ou l'isolant est tassé dans les coins.<br>
+  <span class="b">0,5</span>58 min &lt; 60 min : non conforme. On change le joint, ou on déclenche l'alerte dès 5,5 °C, c'est-à-dire dès que les blocs ont fini de fondre.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer un flux et une énergie de fusion</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Établir et résoudre un modèle thermique</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Exploiter un modèle Simscape</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Exploiter un capteur dans un pont diviseur</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer un volume de données</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Coder un nombre à virgule fixe signé</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Détecter une erreur systématique</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Recaler un modèle et conclure</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

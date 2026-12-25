@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Cardiofréquencemètre de course : tampon circulaire, interruption et filtrage (MicroPython)</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Systèmes embarqués</div>
+  <h1>Cardiofréquencemètre de course : tampon circulaire, interruption et filtrage (MicroPython)</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>ceinture cardiaque</strong> pour coureurs détecte chaque battement du cœur et transmet la fréquence cardiaque à une montre. À chaque battement, le circuit de détection envoie une impulsion sur une broche du microcontrôleur, programmé en MicroPython, qui déclenche une <strong>interruption</strong>. Les durées entre battements sont stockées dans un <strong>tampon circulaire</strong> pour calculer une moyenne.</p>
+  <h3>Extrait du programme</h3>
+<pre>from machine import Pin
+import time
+
+N = 8
+tampon = [800] * N        # intervalles entre battements (ms)
+indice = 0
+dernier = time.ticks_ms()
+
+def battement(pin):       # appelée par interruption
+    global indice, dernier
+    maintenant = time.ticks_ms()
+    ecart = time.ticks_diff(maintenant, dernier)
+    if ecart &gt; 250:                       # filtre anti-parasite
+        tampon[indice] = ecart
+        indice = (indice + 1) % N
+        dernier = maintenant
+
+Pin(4, Pin.IN).irq(trigger=Pin.IRQ_RISING, handler=battement)
+
+while True:
+    moyenne = sum(tampon) / N
+    frequence = 60000 / moyenne           # battements par minute
+    envoyer(round(frequence))
+    time.sleep(1)</pre>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Intérêt de l'interruption <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Pourquoi utiliser une interruption plutôt que tester l'état de la broche dans la boucle principale ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>La boucle principale dort 1 s à chaque tour : elle raterait des battements ou les daterait avec 1 s d'erreur. L'interruption est déclenchée immédiatement à chaque front montant, quelle que soit l'activité du programme : la datation est précise à la milliseconde.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Tampon circulaire <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Expliquer le rôle de l'instruction <code>indice = (indice + 1) % N</code>. Donner les valeurs successives de <code>indice</code> à partir de 0 pour 10 battements.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Elle fait avancer l'indice et le ramène à 0 après la dernière case : on écrase la mesure la plus ancienne, le tampon garde toujours les 8 dernières.<br>
+  <span class="b">1,5</span><span class="fx">1, 2, 3, 4, 5, 6, 7, 0, 1, 2</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Calcul de la fréquence <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le tampon contient : [400, 410, 395, 405, 400, 390, 410, 390]. Calculer la fréquence cardiaque affichée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Somme : <span class="fx">400 + 410 + 395 + 405 + 400 + 390 + 410 + 390 = 3 200 ms</span> ; moyenne : <span class="fx">T<sub>moy</sub> = somme / N = 3 200 / 8 = 400 ms</span>.<br>
+  <span class="b">1</span>Une minute = 60 000 ms : <span class="fx">f = 60 000 / T<sub>moy</sub> = 60 000 / 400 = 150</span> battements/min.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Filtre anti-parasite <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Quelle fréquence cardiaque maximale correspond au seuil de 250 ms ? Pourquoi ce filtre est-il nécessaire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">f<sub>max</sub> = 60 000 / T<sub>min</sub> = 60 000 / 250 = 240</span> battements/min, au-delà du maximum humain (≈ 200 à 220).<br>
+  <span class="b">1,5</span>Les secousses de la course ou un mauvais contact peuvent créer des impulsions parasites très rapprochées ; le filtre les ignore pour ne pas fausser la moyenne.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Valeurs initiales <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le tampon est initialisé à 800 ms. Quelle fréquence est affichée au démarrage ? Quel est l'inconvénient pendant les premières secondes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Toutes les cases valent 800 ms, donc <span class="fx">T<sub>moy</sub> = 800 ms</span> et <span class="fx">f = 60 000 / T<sub>moy</sub> = 60 000 / 800 = 75</span> battements/min.<br>
+  <span class="b">1,5</span>Tant que les 8 cases ne sont pas remplies par de vraies mesures, la moyenne mélange la valeur fictive et les mesures : l'affichage est faux pendant les 8 premiers battements. On peut n'afficher qu'après 8 battements.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Retard du filtrage <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le coureur passe brusquement de 120 à 160 battements/min. Combien de temps faut-il pour que le tampon ne contienne plus que des intervalles correspondant à 160 battements/min ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Nouvel intervalle : <span class="fx">T = 60 000 / f = 60 000 / 160 = 375 ms</span>. Il faut N = 8 nouveaux battements pour remplir le tampon : <span class="fx">t = N × T = 8 × 0,375 = 3 s</span>. L'affichage atteint 160 au bout de 3 s environ (plus jusqu'à 1 s d'attente de la boucle).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Variables partagées <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>La boucle principale lit <code>tampon</code> pendant que l'interruption peut y écrire. Quel problème cela peut-il poser ? Est-il grave ici ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Si une interruption arrive pendant le calcul de <span class="fx">sum(tampon)</span>, la somme peut mélanger une ancienne et une nouvelle valeur. Ici, l'erreur porte sur une seule case et sera corrigée à l'affichage suivant : ce n'est pas grave. Pour l'éviter, on peut désactiver les interruptions pendant la copie du tampon.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Consommation <span class="niv">· proposer</span><span class="pts">2,5 pts</span></h3>
+  <p>La ceinture fonctionne sur une pile bouton. Proposer une modification du programme pour réduire la consommation.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Remplacer <span class="fx">time.sleep(1)</span> par une veille légère (<span class="fx">machine.lightsleep(1000)</span>) qui garde l'interruption active ; n'envoyer la fréquence que si elle a changé ou toutes les 2 à 5 s ; couper la radio entre deux envois ; passer en veille profonde si aucun battement n'est détecté pendant 1 min (ceinture retirée).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Justifier l'usage d'une interruption</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Analyser une structure de données</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Exécuter un algorithme</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Justifier un seuil de filtrage</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Analyser l'initialisation d'un programme</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Évaluer le retard d'un filtre</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Analyser un risque lié aux interruptions</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Proposer une amélioration énergétique</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute écriture Python correcte est acceptée. Les résultats numériques doivent être exacts.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

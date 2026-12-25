@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Capteur de température, pont diviseur et CAN</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:70px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  table.c td, table.c th { text-align:center; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  .duo { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:flex-end; }
+  .duo figure { flex:1 1 300px; margin:0; }
+  .duo svg { width:100%; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  pre { background:#1c2033; color:#e8ebff; border-radius:8px; padding:12px 14px; overflow-x:auto; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:70px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+    pre { background:#f2f2f2; color:#000; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Serre connectée : capteur de température, pont diviseur et CAN</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une serre maraîchère connectée régule automatiquement l'ouverture de ses ouvrants et son chauffage. La température de l'air est mesurée par une <strong>thermistance</strong> montée dans un <strong>pont diviseur de tension</strong>. La tension obtenue est convertie par le <strong>convertisseur analogique-numérique</strong> (CAN) d'une carte à microcontrôleur, qui calcule la température et la transmet au système de supervision.</p>
+  <div class="duo">
+    <figure>
+      <svg id="fig-pont" viewBox="0 0 340 300" role="img" aria-label="Pont diviseur de tension : résistance R0 entre 5 V et l'entrée A0, thermistance entre A0 et la masse"></svg>
+      <figcaption>Figure 1 – Montage de mesure.</figcaption>
+    </figure>
+    <figure>
+      <svg id="fig-rt" viewBox="0 0 400 300" role="img" aria-label="Courbe de la résistance de la thermistance en fonction de la température"></svg>
+      <figcaption>Figure 2 – Résistance de la thermistance en fonction de la température.</figcaption>
+    </figure>
+  </div>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Thermistance</td><td>résistance R<sub>θ</sub> = 10 kΩ à 25 °C ; constante de dissipation thermique δ = 1,5 mW/°C (un échauffement de 1 °C pour 1,5 mW dissipés)</td></tr>
+    <tr><td>Résistance fixe</td><td>R<sub>0</sub> = 10 kΩ</td></tr>
+    <tr><td>Alimentation du pont</td><td>V<sub>cc</sub> = 5,0 V</td></tr>
+    <tr><td>CAN du microcontrôleur</td><td>10 bits, tension de référence V<sub>ref</sub> = V<sub>cc</sub> = 5,0 V ; la valeur numérique est <span class="fx">N = partie entière de (U / q)</span>, q étant le quantum ; courant d'entrée négligeable</td></tr>
+  </table>
+  <table class="c">
+    <tr><th>Température θ (°C)</th><td>0</td><td>10</td><td>20</td><td>25</td><td>30</td><td>40</td><td>50</td></tr>
+    <tr><th>Résistance R<sub>θ</sub> (kΩ)</th><td>32,65</td><td>19,90</td><td>12,49</td><td>10,00</td><td>8,06</td><td>5,33</td><td>3,60</td></tr>
+  </table>
+  <h2>Extrait du cahier des charges</h2>
+  <table>
+    <tr><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>Étendue de mesure</td><td>0 °C à 50 °C</td></tr>
+    <tr><td>Résolution de la mesure</td><td>≤ 0,2 °C sur toute l'étendue de mesure</td></tr>
+    <tr><td>Erreur due à l'échauffement du capteur</td><td>≤ 0,2 °C</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Du capteur à la tension mesurée</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nature du capteur <span class="niv">· restituer</span><span class="pts">1 pt</span></h3>
+  <p>À l'aide du tableau, indiquer s'il s'agit d'une thermistance CTN ou CTP, en justifiant. Préciser la grandeur d'entrée et la grandeur de sortie du capteur, ainsi que la fonction de la chaîne d'information qu'il réalise.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>La résistance <strong>diminue</strong> quand la température augmente : coefficient de température négatif, c'est une <strong>CTN</strong>.<br>
+    <span class="b">0,5</span>Entrée : la température θ ; sortie : une résistance R<sub>θ</sub> (capteur passif, d'où le pont diviseur pour obtenir une tension). Fonction <strong>acquérir</strong>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Pont diviseur de tension <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Établir l'expression de la tension U mesurée sur l'entrée A0 en fonction de V<sub>cc</sub>, R<sub>0</sub> et R<sub>θ</sub>. Préciser l'hypothèse utilisée.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>Hypothèse : le courant absorbé par l'entrée du CAN est négligeable, donc R<sub>0</sub> et R<sub>θ</sub> sont parcourues par le <strong>même courant</strong> <span class="fx">I = V<sub>cc</sub> / (R<sub>0</sub> + R<sub>θ</sub>)</span>.<br>
+    <span class="b">1</span>Loi d'Ohm aux bornes de la thermistance : <span class="fx">U = R<sub>θ</sub>·I = V<sub>cc</sub> · R<sub>θ</sub> / (R<sub>0</sub> + R<sub>θ</sub>)</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Tensions aux limites <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer la tension U pour θ = 0 °C, 25 °C et 50 °C. La tension augmente-t-elle ou diminue-t-elle quand la température augmente ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span><span class="fx">U(0 °C) = 5 × 32,65 / 42,65 ≈ 3,83 V</span> ; <span class="fx">U(25 °C) = 5 × 10 / 20 = 2,50 V</span> ; <span class="fx">U(50 °C) = 5 × 3,60 / 13,60 ≈ 1,32 V</span>.<br>
+    <span class="b">0,5</span>U <strong>diminue</strong> quand la température augmente (R<sub>θ</sub> diminue). Toutes les tensions restent entre 0 et V<sub>ref</sub> : elles sont mesurables par le CAN.</p>
+  </div>
+</section>
+
+<h2>Partie B – Conversion analogique-numérique</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Caractéristiques du CAN <span class="niv">· appliquer</span><span class="pts">2 pts</span></h3>
+  <p>Déterminer le nombre de valeurs numériques que peut fournir le CAN, puis son quantum q. Calculer la valeur N obtenue à 25 °C et l'écrire en binaire.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>CAN 10 bits : <span class="fx">2<sup>10</sup> = 1 024 valeurs</span>, de 0 à 1 023.<br>
+    <span class="b">0,5</span><span class="fx">q = V<sub>ref</sub> / 2<sup>10</sup> = 5 / 1 024 ≈ 4,88 mV</span>.<br>
+    <span class="b">0,5</span><span class="fx">N = 2,50 / 0,004 883 = 512</span>.<br>
+    <span class="b">0,5</span>512 = 2<sup>9</sup> → <span class="fx">10 0000 0000</span> sur 10 bits.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Plage de valeurs exploitée <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer les valeurs N obtenues à 0 °C et à 50 °C. Quelle proportion des valeurs possibles du CAN est utilisée sur l'étendue de mesure ? Commenter.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span><span class="fx">N(0 °C) = partie entière de (3,828 / 0,004 883) = 783</span> ; <span class="fx">N(50 °C) = partie entière de (1,324 / 0,004 883) = 271</span>.<br>
+    <span class="b">0,5</span>Nombre de valeurs utilisées : 783 − 271 = 512, soit <span class="fx">512 / 1 024 = 50 %</span>.<br>
+    <span class="b">0,5</span>La moitié seulement des valeurs du CAN sert : on perd en résolution. On pourrait l'améliorer avec un montage amplificateur ou une référence plus proche de la plage de tension utile.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Calcul de la résistance par le programme <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>Le microcontrôleur doit retrouver R<sub>θ</sub> à partir de N. En admettant que <span class="fx">U = V<sub>ref</sub> · N / 1 024</span>, montrer que <span class="fx">R<sub>θ</sub> = R<sub>0</sub> · N / (1 024 − N)</span>. Compléter la ligne 3 du programme ci-dessous, puis calculer R<sub>θ</sub> lorsque N = 600.</p>
+<pre>const float R0 = 10000.0;          // résistance fixe en ohms
+int N = analogRead(A0);            // valeur du CAN (0 à 1023)
+float R = ..................... ;  // résistance de la thermistance en ohms</pre>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>On égale les deux expressions de U : <span class="fx">V<sub>ref</sub>·N / 1 024 = V<sub>cc</sub>·R<sub>θ</sub> / (R<sub>0</sub> + R<sub>θ</sub>)</span>. Avec V<sub>ref</sub> = V<sub>cc</sub> : N·(R<sub>0</sub> + R<sub>θ</sub>) = 1 024·R<sub>θ</sub>, soit R<sub>θ</sub>·(1 024 − N) = N·R<sub>0</sub>, d'où <span class="fx">R<sub>θ</sub> = R<sub>0</sub>·N / (1 024 − N)</span>.<br>
+    <span class="b">0,5</span>Ligne 3 : <code>float R = R0 * N / (1024.0 - N);</code> (le 1024.0 force un calcul en nombres décimaux).<br>
+    <span class="b">0,75</span><span class="fx">R<sub>θ</sub> = 10 000 × 600 / 424 ≈ 14 150 Ω ≈ 14,2 kΩ</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Température mesurée <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>À l'aide du tableau, encadrer la température correspondant à N = 600, puis la déterminer par interpolation linéaire entre les deux points du tableau qui l'encadrent. Pourquoi ce résultat n'est-il qu'approché ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>12,49 kΩ &lt; 14,15 kΩ &lt; 19,90 kΩ : la température est comprise entre <strong>10 °C et 20 °C</strong>.<br>
+    <span class="b">1</span><span class="fx">θ ≈ 10 + 10 × (19,90 − 14,15) / (19,90 − 12,49) = 10 + 10 × 5,75 / 7,41 ≈ 17,8 °C</span>.<br>
+    <span class="b">0,5</span>La relation R<sub>θ</sub>(θ) n'est <strong>pas linéaire</strong> (figure 2, loi exponentielle) : remplacer la courbe par un segment entre 10 °C et 20 °C introduit une erreur (le modèle exact de la thermistance donne environ 17,4 °C). On améliore le calcul avec plus de points ou avec le modèle mathématique de la CTN.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Résolution en température <span class="niv">· analyser, conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>On assimile la courbe U(θ) à une droite entre deux points voisins du tableau. Calculer la sensibilité du montage (variation de U pour 1 °C) entre 20 °C et 30 °C, puis entre 40 °C et 50 °C. En déduire la plus petite variation de température détectable par le CAN dans chaque cas. L'exigence de résolution est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>U(20 °C) = 5 × 12,49 / 22,49 ≈ 2,777 V ; U(30 °C) = 5 × 8,06 / 18,06 ≈ 2,231 V ; U(40 °C) = 5 × 5,33 / 15,33 ≈ 1,738 V ; U(50 °C) ≈ 1,324 V.<br>
+    <span class="b">0,75</span>Sensibilités : <span class="fx">s<sub>25</sub> = (2,777 − 2,231) / 10 ≈ 54,6 mV/°C</span> ; <span class="fx">s<sub>45</sub> = (1,738 − 1,324) / 10 ≈ 41,4 mV/°C</span>.<br>
+    <span class="b">0,75</span>Résolution = q / s : <span class="fx">4,88 / 54,6 ≈ 0,09 °C</span> autour de 25 °C ; <span class="fx">4,88 / 41,4 ≈ 0,12 °C</span> autour de 45 °C.<br>
+    <span class="b">0,5</span>La sensibilité est la plus faible aux extrémités de l'étendue, mais la résolution reste inférieure à 0,2 °C : exigence <strong>respectée</strong>.</p>
+  </div>
+</section>
+
+<h2>Partie C – Améliorer la mesure</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Échauffement du capteur <span class="niv">· analyser, proposer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le courant qui traverse la thermistance la chauffe par effet Joule, ce qui fausse la mesure. Calculer le courant I et la puissance P<sub>θ</sub> dissipée par la thermistance à 25 °C. On admet que cette puissance est maximale lorsque R<sub>θ</sub> = R<sub>0</sub>. En déduire l'échauffement maximal du capteur et conclure vis-à-vis du cahier des charges. Proposer une solution, matérielle ou logicielle, pour réduire cette erreur.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span><span class="fx">I = V<sub>cc</sub> / (R<sub>0</sub> + R<sub>θ</sub>) = 5 / 20 000 = 0,25 mA</span> ; <span class="fx">P<sub>θ</sub> = R<sub>θ</sub>·I² = 10 000 × (0,25 × 10<sup>−3</sup>)² = 0,625 mW</span>.<br>
+    <span class="b">0,75</span>Échauffement maximal : <span class="fx">Δθ = P<sub>θ</sub> / δ = 0,625 / 1,5 ≈ 0,42 °C</span>.<br>
+    <span class="b">0,5</span>0,42 °C &gt; 0,2 °C : exigence <strong>non respectée</strong> en alimentation permanente.<br>
+    <span class="b">0,5</span>Solutions (une suffit) : alimenter le pont par une <strong>sortie numérique</strong> du microcontrôleur seulement pendant la mesure (par exemple 10 ms par seconde : puissance moyenne divisée par 100) ; choisir une thermistance et une résistance R<sub>0</sub> de plus forte valeur (100 kΩ : courant et puissance divisés par 10) ; réduire V<sub>cc</sub>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Mesure ratiométrique et changement de microcontrôleur <span class="niv">· justifier, comparer</span><span class="pts">3 pts</span></h3>
+  <p>a) L'alimentation USB de la carte peut varier entre 4,75 V et 5,25 V. Montrer que, puisque le CAN utilise V<sub>cc</sub> comme tension de référence, la valeur N ne dépend pas de V<sub>cc</sub>. Que se passerait-il si la référence du CAN était une tension fixe de 5,0 V indépendante de V<sub>cc</sub> ?</p>
+  <p>b) La carte est remplacée par une carte dont le CAN est sur <strong>12 bits</strong>, avec V<sub>cc</sub> = V<sub>ref</sub> = 3,3 V (même pont). Calculer le nouveau quantum et la nouvelle résolution en température autour de 25 °C. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>a) <span class="fx">N = 1 024·U / V<sub>ref</sub> = 1 024 · (V<sub>cc</sub>·R<sub>θ</sub> / (R<sub>0</sub> + R<sub>θ</sub>)) / V<sub>cc</sub> = 1 024·R<sub>θ</sub> / (R<sub>0</sub> + R<sub>θ</sub>)</span> : V<sub>cc</sub> se simplifie, N ne dépend que des résistances. C'est une mesure <strong>ratiométrique</strong>.<br>
+    <span class="b">0,5</span>Avec une référence fixe de 5,0 V, U varierait de ±5 % avec V<sub>cc</sub> : à 25 °C, U passerait de 2,375 V à 2,625 V, soit un écart de ±0,125 V ≈ ±2,3 °C (avec 54,6 mV/°C). La mesure serait faussée.<br>
+    <span class="b">0,5</span>b) <span class="fx">q = 3,3 / 2<sup>12</sup> = 3,3 / 4 096 ≈ 0,81 mV</span>.<br>
+    <span class="b">0,75</span>U est proportionnelle à V<sub>cc</sub> : la sensibilité devient <span class="fx">54,6 × 3,3 / 5 ≈ 36,0 mV/°C</span>, d'où une résolution <span class="fx">0,81 / 36,0 ≈ 0,022 °C</span>.<br>
+    <span class="b">0,5</span>La résolution est environ 4 fois meilleure (0,022 °C au lieu de 0,09 °C) malgré une tension plus faible, car le CAN a 4 fois plus de valeurs. Elle devient bien meilleure que la précision réelle du capteur (tolérance de la thermistance et de R<sub>0</sub>) : c'est alors le capteur qui limite la précision. La puissance dissipée baisse aussi (proportionnelle à V<sub>cc</sub>²).</p>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier un capteur et sa place dans la chaîne d'information</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Établir la relation d'un pont diviseur de tension</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer des tensions, vérifier la compatibilité avec le CAN</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Déterminer le quantum et une valeur numérique, coder en binaire</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Analyser l'utilisation de la plage du CAN</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Inverser un modèle, traduire une relation dans un programme</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Exploiter un tableau de mesures, interpoler, critiquer un résultat</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Calculer une sensibilité et une résolution, vérifier une exigence</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Évaluer une erreur de mesure, proposer une solution</td><td>2,5</td></tr>
+    <tr><td>Q10</td><td>Justifier un choix de structure, comparer deux solutions</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul">
+    <p><strong>Consignes de correction.</strong> Un résultat numérique sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois. En Q5, on accepte N arrondi au plus proche (784 et 271) ; en Q7, on accepte une lecture graphique sur la figure 2 comprise entre 17 °C et 18 °C si elle est justifiée.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- outils SVG ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (txt !== undefined) e.textContent = txt;
+  svg.appendChild(e);
+  return e;
+}
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c) {
+  ligne(svg, x1, y1, x2, y2, c, 1.6);
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 8;
+  el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" });
+}
+
+/* ---------- figure 1 : pont diviseur ---------- */
+(function () {
+  const s = document.getElementById("fig-pont");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", K = "#1c2033";
+  const x = 120;
+  texte(s, x, 22, "+Vcc = 5,0 V", { b: 1, s: 13, c: O });
+  ligne(s, x - 18, 30, x + 18, 30, K, 2.5); ligne(s, x, 30, x, 58, K);
+  el(s, "rect", { x: x - 13, y: 58, width: 26, height: 62, fill: "#fff", stroke: K, "stroke-width": 2 });
+  texte(s, x - 24, 94, "R₀", { a: "end", s: 14, b: 1 }); texte(s, x - 24, 110, "10 kΩ", { a: "end", s: 11 });
+  ligne(s, x, 120, x, 172, K);
+  el(s, "circle", { cx: x, cy: 150, r: 4, fill: K });
+  ligne(s, x, 150, 230, 150, K);
+  el(s, "rect", { x: 230, y: 128, width: 90, height: 44, rx: 6, fill: "#e6ebfa", stroke: B, "stroke-width": 2 });
+  texte(s, 275, 147, "Entrée A0", { s: 12, b: 1 }); texte(s, 275, 163, "du CAN", { s: 11 });
+  el(s, "rect", { x: x - 13, y: 172, width: 26, height: 62, fill: "#fff", stroke: K, "stroke-width": 2 });
+  ligne(s, x - 24, 226, x + 24, 180, K, 1.6); ligne(s, x + 24, 180, x + 34, 180, K, 1.6);
+  texte(s, x + 38, 184, "−θ", { a: "start", s: 12 });
+  texte(s, x - 24, 206, "R", { a: "end", s: 14, b: 1 }); texte(s, x - 24, 222, "CTN", { a: "end", s: 11 });
+  ligne(s, x, 234, x, 262, K);
+  ligne(s, x - 18, 262, x + 18, 262, K, 2.5); ligne(s, x - 11, 268, x + 11, 268, K, 2); ligne(s, x - 5, 274, x + 5, 274, K, 1.6);
+  texte(s, x - 26, 272, "masse", { a: "end", s: 11 });
+  fleche(s, 200, 260, 200, 158, G); texte(s, 208, 214, "U", { a: "start", s: 15, b: 1, c: G, i: 1 });
+  ligne(s, x, 262, 200, 262, K, 1, "3 3");
+})();
+
+/* ---------- figure 2 : R(θ) ---------- */
+(function () {
+  const s = document.getElementById("fig-rt");
+  const B = "#2f6fdf", M = "#5b6275";
+  const P = [[0, 32.65], [10, 19.90], [20, 12.49], [25, 10.00], [30, 8.06], [40, 5.33], [50, 3.60]];
+  const X0 = 50, Y0 = 260, W = 320, H = 230;
+  const X = t => X0 + t / 50 * W, Y = r => Y0 - r / 35 * H;
+  for (let t = 0; t <= 50; t += 10) { ligne(s, X(t), Y0, X(t), Y0 - H, "#e3e6ef", 1); texte(s, X(t), Y0 + 16, String(t), { s: 11, c: M }); }
+  for (let r = 0; r <= 35; r += 5) { ligne(s, X0, Y(r), X0 + W, Y(r), "#e3e6ef", 1); texte(s, X0 - 6, Y(r) + 4, String(r), { s: 11, c: M, a: "end" }); }
+  ligne(s, X0, Y0, X0 + W, Y0, "#1c2033", 1.5); ligne(s, X0, Y0, X0, Y0 - H, "#1c2033", 1.5);
+  texte(s, X0 + W, Y0 + 32, "θ (°C)", { s: 12, a: "end" }); texte(s, X0 + 4, 20, "R (kΩ)", { s: 12, a: "start" });
+  // courbe régulière passant par les points : interpolation de ln(R) en fonction de 1/T entre deux points
+  const lnR = t => { let i = 0; while (i < P.length - 2 && t > P[i + 1][0]) i++;
+    const [t1, r1] = P[i], [t2, r2] = P[i + 1], u = v => 1 / (v + 273.15);
+    return Math.log(r1) + (Math.log(r2) - Math.log(r1)) * (u(t) - u(t1)) / (u(t2) - u(t1)); };
+  let pts = "";
+  for (let t = 0; t <= 50.01; t += 0.5) pts += `${X(t)},${Y(Math.exp(lnR(t)))} `;
+  el(s, "polyline", { points: pts, fill: "none", stroke: B, "stroke-width": 2.5 });
+  P.forEach(([t, r]) => el(s, "circle", { cx: X(t), cy: Y(r), r: 3.5, fill: "#e07b2a" }));
+})();
+
+/* ---------- chronomètre et corrigé ---------- */
+(function () {
+  const DUREE = 50 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const m = Math.floor(reste / 60), s = reste % 60; aff.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 300); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => {
+    const on = document.body.classList.toggle("voir-corr");
+    bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé";
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

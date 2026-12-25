@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot anti-incendie téléopéré : architecture et vérification d'exigences</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse fonctionnelle et SysML</div>
+  <h1>Robot anti-incendie téléopéré : architecture et vérification d'exigences</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Les pompiers utilisent un <strong>robot chenillé téléopéré</strong> pour approcher un incendie sans s'exposer. Le robot porte une <strong>lance à eau</strong> orientable alimentée par un tuyau, et une <strong>caméra thermique</strong> qui renvoie l'image à l'opérateur. Chaque chenille est entraînée par son propre moteur électrique à travers un réducteur. L'opérateur pilote le robot avec une télécommande radio.</p>
+  <figure>
+    <svg viewBox="0 0 680 230" role="img" aria-label="Diagramme de définition de blocs du robot anti-incendie">
+      <defs><marker id="lo" viewBox="0 0 12 12" refX="1" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,6L6,1L11,6L6,11z" fill="#1c2033"/></marker></defs>
+      <rect x="260" y="10" width="160" height="44" fill="#fff" stroke="#1c2033" stroke-width="1.6"/><text x="340" y="27" font-size="11" text-anchor="middle">«block»</text><text x="340" y="44" font-size="13.5" text-anchor="middle" font-weight="700">Robot</text>
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="150" width="120" height="44" fill="#fff" stroke="#1c2033" stroke-width="1.6"/><text x="70" y="167" font-size="10.5">«block»</text><text x="70" y="184">Batterie</text>
+        <rect x="145" y="150" width="120" height="44" fill="#fff" stroke="#1c2033" stroke-width="1.6"/><text x="205" y="167" font-size="10.5">«block»</text><text x="205" y="184">Motorisation</text>
+        <rect x="280" y="150" width="120" height="44" fill="#fff" stroke="#1c2033" stroke-width="1.6"/><text x="340" y="167" font-size="10.5">«block»</text><text x="340" y="184">Lance orientable</text>
+        <rect x="415" y="150" width="120" height="44" fill="#fff" stroke="#1c2033" stroke-width="1.6"/><text x="475" y="167" font-size="10.5">«block»</text><text x="475" y="184">Caméra thermique</text>
+        <rect x="550" y="150" width="120" height="44" fill="#fff" stroke="#1c2033" stroke-width="1.6"/><text x="610" y="167" font-size="10.5">«block»</text><text x="610" y="184">Carte de commande</text>
+      </g>
+      <g stroke="#1c2033" stroke-width="1.4" fill="none">
+        <path d="M70,150 V100 H300 V56" marker-end="url(#lo)"/><path d="M205,150 V110 H320 V56" marker-end="url(#lo)"/><path d="M340,150 V56" marker-end="url(#lo)"/><path d="M475,150 V110 H360 V56" marker-end="url(#lo)"/><path d="M610,150 V100 H380 V56" marker-end="url(#lo)"/>
+      </g>
+      <g font-size="12" fill="#2f6fdf" font-weight="700"><text x="80" y="144">1</text><text x="215" y="144">2</text><text x="350" y="144">1</text><text x="485" y="144">1</text><text x="620" y="144">1</text></g>
+    </svg>
+    <figcaption>Figure 1 – Diagramme de définition de blocs (les losanges noirs sont côté « Robot »).</figcaption>
+  </figure>
+  <h3>Extrait du cahier des charges</h3>
+  <table>
+    <tr><th>Id</th><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>1</td><td>Se déplacer sur le lieu du sinistre</td><td>vitesse maximale ≥ 4 km/h</td></tr>
+    <tr><td>2</td><td>Fonctionner sans recharge</td><td>autonomie en déplacement continu ≥ 2 h</td></tr>
+    <tr><td>3</td><td>Être piloté à distance</td><td>portée radio ≥ 300 m</td></tr>
+  </table>
+  <h3>Données techniques</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur de chenille (×2)</td><td>fréquence de rotation nominale 3 000 tr/min ; puissance absorbée en déplacement 600 W</td></tr>
+    <tr><td>Réducteur</td><td>rapport de réduction 1/40</td></tr>
+    <tr><td>Roue motrice de chenille (barbotin)</td><td>diamètre 0,20 m (la chenille avance de π·D par tour)</td></tr>
+    <tr><td>Batterie</td><td>48 V ; 60 A·h</td></tr>
+    <tr><td>Électronique embarquée (carte, caméra, radio)</td><td>puissance absorbée 100 W</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Lire l'architecture</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Diagramme de définition de blocs <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Que signifie le losange noir placé côté « Robot » ? Que signifie le chiffre 2 écrit à côté du bloc « Motorisation » ? Combien le robot comporte-t-il de batteries ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le losange noir est une relation de <strong>composition</strong> : le bloc Motorisation (etc.) <strong>fait partie</strong> du Robot.<br>
+  <span class="b">0,5</span>Le 2 est une <strong>multiplicité</strong> : le robot contient deux motorisations (une par chenille).<br>
+  <span class="b">0,5</span>Une seule batterie (multiplicité 1).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Bloc manquant <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>La description du système mentionne un constituant indispensable au pilotage à distance qui n'apparaît pas sur la figure 1. Lequel ? Indiquer sa multiplicité et l'exigence qu'il permet de satisfaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Il manque le <strong>module radio</strong> (récepteur embarqué) qui reçoit les ordres de la télécommande et renvoie l'image.<br>
+  <span class="b">0,5</span>Multiplicité <strong>1</strong>, relié au Robot par une composition.<br>
+  <span class="b">0,5</span>Il satisfait l'exigence <strong>3</strong> (pilotage à distance, portée ≥ 300 m).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Flux entre blocs <span class="niv">· identifier</span><span class="pts">3 pts</span></h3>
+  <p>Dans le diagramme de blocs internes, on relie les blocs par des flux. Donner la nature de chacun des flux suivants (énergie électrique, énergie mécanique, information, matière) :<br>
+  a) batterie → motorisation ; b) carte de commande → motorisation ; c) caméra → carte de commande ; d) tuyau → lance ; e) motorisation → chenille ; f) télécommande → module radio.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>a) énergie électrique.<br><span class="b">0,5</span>b) information (consigne de vitesse).<br><span class="b">0,5</span>c) information (image thermique).<br><span class="b">0,5</span>d) matière (eau sous pression).<br><span class="b">0,5</span>e) énergie mécanique (rotation).<br><span class="b">0,5</span>f) information (ordres transmis par onde radio).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Séquence d'un ordre <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>L'opérateur appuie sur « avancer ». Écrire dans l'ordre les messages échangés, de l'opérateur jusqu'aux moteurs, sous la forme d'une liste « émetteur → récepteur : message » (au moins quatre messages). Préciser quel bloc réalise la fonction « traiter ».</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Opérateur → télécommande : appui sur « avancer » ; télécommande → module radio : trame radio « avancer » ; module radio → carte de commande : consigne reçue ; carte de commande → motorisations (variateurs) : consigne de vitesse identique pour les deux chenilles.<br>
+  <span class="b">0,5</span>La fonction « traiter » est réalisée par la <strong>carte de commande</strong> (microcontrôleur).</p></div>
+</section>
+
+<h2>Partie B – Vérifier les exigences</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vitesse maximale <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la fréquence de rotation du barbotin en tr/min, puis la vitesse d'avance du robot en m/s et en km/h. L'exigence 1 est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N<sub>b</sub> = r · N<sub>m</sub> = 3 000 / 40 = 75 tr/min</span>, soit <span class="fx">75 / 60 = 1,25 tr/s</span>.<br>
+  <span class="b">1</span>La chenille avance de π·D par tour : <span class="fx">v = π × D × N<sub>b</sub> = π × 0,20 × 1,25 ≈ 0,785 m/s</span>, soit <span class="fx">0,785 × 3,6 ≈ 2,83 km/h</span>.<br>
+  <span class="b">1</span>2,83 km/h &lt; 4 km/h : exigence 1 <strong>non respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Nouveau réducteur <span class="niv">· proposer</span><span class="pts">2,5 pts</span></h3>
+  <p>Déterminer le rapport de réduction qu'il faudrait pour atteindre exactement 4 km/h avec le même moteur et le même barbotin. Le constructeur propose des réducteurs 1/20, 1/25 et 1/30 : lequel choisir ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 4 / 3,6 ≈ 1,11 m/s</span> ; de <span class="fx">v = π · D · N<sub>b</sub></span> : <span class="fx">N<sub>b</sub> = v / (π × D) = 1,11 / (π × 0,20) = 1,11 / 0,628 ≈ 1,77 tr/s ≈ 106 tr/min</span>.<br>
+  <span class="b">0,5</span>Rapport <span class="fx">k = N<sub>b</sub> / N<sub>m</sub> = 106 / 3 000 ≈ 1/28,3</span>.<br>
+  <span class="b">1</span>Il faut une réduction plus faible que 1/28,3 : avec <strong>1/25</strong>, <span class="fx">N<sub>b</sub> = 3 000 / 25 = 120 tr/min</span>, <span class="fx">v = π × 0,20 × 120 / 60 ≈ 1,26 m/s ≈ 4,5 km/h</span> ≥ 4 km/h. Le 1/30 donnerait 3,8 km/h (insuffisant) et le 1/20 une vitesse inutilement élevée (5,7 km/h) avec un couple disponible plus faible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Autonomie <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'énergie stockée dans la batterie en W·h, puis la puissance totale absorbée en déplacement. En déduire l'autonomie. L'exigence 2 est-elle respectée ? Que se passerait-il si la lance orientable (moteurs d'orientation : 150 W) fonctionnait en permanence ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E = U · Q = 48 × 60 = 2 880 W·h</span>.<br>
+  <span class="b">0,5</span><span class="fx">P = 2 · P<sub>mot</sub> + P<sub>élec</sub> = 2 × 600 + 100 = 1 300 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">t = E / P = 2 880 / 1 300 ≈ 2,2 h</span> ≥ 2 h : exigence 2 <strong>respectée</strong>, avec une faible marge.<br>
+  <span class="b">1</span>Avec la lance : <span class="fx">P = 1 300 + 150 = 1 450 W</span>, <span class="fx">t = 2 880 / 1 450 ≈ 1,99 h</span> : l'exigence ne serait plus tout à fait respectée. La marge est donc très faible.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Relation de satisfaction <span class="niv">· restituer</span><span class="pts">2 pts</span></h3>
+  <p>Dans un diagramme d'exigences, quelle relation relie un bloc à l'exigence qu'il remplit ? Associer chacune des exigences 1, 2 et 3 au bloc qui la satisfait principalement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Relation <strong>«satisfy»</strong> (satisfaire), flèche pointillée du bloc vers l'exigence.<br>
+  <span class="b">1,5</span>Exigence 1 : Motorisation ; exigence 2 : Batterie ; exigence 3 : module radio (et télécommande).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Lire un diagramme de définition de blocs</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Compléter un diagramme de blocs à partir d'une description</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Identifier la nature des flux dans un diagramme de blocs internes</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Décrire une séquence d'échanges entre blocs</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Vérifier une exigence de vitesse</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Dimensionner un rapport de réduction</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Vérifier une exigence d'autonomie par un bilan d'énergie</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Relier exigences et blocs</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> En Q4, on accepte toute séquence cohérente qui fait apparaître la télécommande, la liaison radio, la carte de commande et les motorisations. En Q6, tout choix justifié par un calcul de vitesse est accepté. Une erreur de calcul reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

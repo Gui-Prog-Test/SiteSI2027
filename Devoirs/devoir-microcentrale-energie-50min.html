@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Microcentrale hydroélectrique : de la chute d'eau au réseau</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance et rendement</div>
+  <h1>Microcentrale hydroélectrique : de la chute d'eau au réseau</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Sur une rivière de montagne, une <strong>microcentrale</strong> produit de l'électricité. Une conduite forcée amène l'eau 25 m plus bas jusqu'à une <strong>turbine</strong>. La turbine fait tourner un <strong>alternateur triphasé</strong>, et un <strong>transformateur</strong> envoie l'électricité sur le réseau.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Chute</td><td>hauteur h = 25 m ; débit q<sub>v</sub> = 0,8 m³/s ; masse volumique de l'eau 1 000 kg/m³ ; g = 9,81 m/s²</td></tr>
+    <tr><td>Turbine</td><td>rendement 0,88 ; vitesse de rotation 750 tr/min</td></tr>
+    <tr><td>Alternateur</td><td>rendement 0,95 ; 400 V entre phases ; cos φ = 0,9</td></tr>
+    <tr><td>Transformateur</td><td>rendement 0,98</td></tr>
+    <tr><td>Fonctionnement</td><td>6 000 h par an ; un foyer consomme en moyenne 4,5 MWh par an</td></tr>
+  </table>
+  <p>Rappels : la pression due à une hauteur d'eau h vaut <span class="fx">p = ρ · g · h</span> ; <span class="fx">P = p · q<sub>v</sub></span> ; <span class="fx">P = C · ω</span> ; triphasé : <span class="fx">P = √3 · U · I · cos φ</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Puissance de la chute <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la pression de l'eau en bas de la conduite, puis la puissance hydraulique disponible.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">p = ρ · g · h = 1 000 × 9,81 × 25 = 245 250 Pa</span> (environ 2,5 bar).<br>
+  <span class="b">1,5</span><span class="fx">P<sub>hyd</sub> = p · q<sub>v</sub> = 245 250 × 0,8 ≈ 196 200 W ≈ 196 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Puissance de la turbine <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance mécanique fournie par la turbine.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Puissance utile = rendement × puissance reçue : <span class="fx">P<sub>turb</sub> = η<sub>turb</sub> · P<sub>hyd</sub> = 0,88 × 196 200 ≈ 172 700 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance de l'alternateur <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance électrique fournie par l'alternateur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span><span class="fx">P<sub>alt</sub> = η<sub>alt</sub> · P<sub>turb</sub> = 0,95 × 172 700 ≈ 164 000 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Puissance envoyée sur le réseau <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement global de la microcentrale, puis la puissance envoyée sur le réseau.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span>Éléments en série : <span class="fx">η = η<sub>turb</sub> · η<sub>alt</sub> · η<sub>tr</sub> = 0,88 × 0,95 × 0,98 ≈ 0,82</span>.<br>
+  <span class="b">1,25</span><span class="fx">P<sub>réseau</sub> = η · P<sub>hyd</sub> = 0,82 × 196 200 ≈ 160 700 W ≈ 161 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Courant de l'alternateur <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le courant dans chaque fil de sortie de l'alternateur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">P = √3 · U · I · cos φ</span>, on tire <span class="fx">I = P<sub>alt</sub> / (√3 · U · cos φ)</span>.<br>
+  <span class="b">2</span><span class="fx">I = P<sub>alt</sub> / (√3 · U · cos φ) = 164 000 / (1,732 × 400 × 0,9) ≈ 263 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Couple sur l'arbre <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple exercé par la turbine sur l'arbre de l'alternateur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ω = N · 2π / 60 = 750 × 2π / 60 ≈ 78,5 rad/s</span>.<br>
+  <span class="b">1,5</span>De <span class="fx">P = C · ω</span>, on tire <span class="fx">C = P<sub>turb</sub> / ω = 172 700 / 78,5 ≈ 2 200 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Production annuelle <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer l'énergie envoyée sur le réseau en un an, en MWh. Combien de foyers cela représente-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">E = P<sub>réseau</sub> · t = 160,7 × 6 000 ≈ 964 000 kWh ≈ 964 MWh</span>.<br>
+  <span class="b">1,5</span><span class="fx">n = E / E<sub>foyer</sub> = 964 / 4,5 ≈ 214 foyers</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Les pertes <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la puissance perdue entre la chute d'eau et le réseau. Citer deux causes de ces pertes.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">P<sub>pertes</sub> = P<sub>hyd</sub> − P<sub>réseau</sub> = 196,2 − 160,7 ≈ 35,5 kW</span>.<br>
+  <span class="b">1</span>Frottements de l'eau et des paliers dans la turbine ; effet Joule et pertes magnétiques dans l'alternateur et le transformateur. Tout finit en chaleur.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance hydraulique</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Exploiter un rendement</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Exploiter un rendement</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer un rendement global</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance électrique en triphasé</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Relier puissance, couple et vitesse angulaire</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une énergie produite</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Identifier des pertes</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot livreur de trottoir</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Asservissements · Écarts de performances</div>
+  <h1>Robot livreur de trottoir</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un petit <strong>robot à quatre roues</strong> livre des colis sur les trottoirs d'une ville. Il doit monter les rampes, garder une vitesse régulière et s'arrêter très vite si un enfant passe devant lui.</p>
+  <figure>
+    <svg viewBox="0 0 600 200" role="img" aria-label="Robot livreur sur une rampe de 8 pour cent">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker></defs>
+      <line x1="40" y1="170" x2="500" y2="133" stroke="#1c2033" stroke-width="3"/>
+      <g transform="translate(260,152) rotate(-4.6)"><rect x="-75" y="-78" width="150" height="56" rx="10" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><g fill="#e3e6ef" stroke="#1c2033" stroke-width="2"><circle cx="-50" cy="-14" r="14"/><circle cx="50" cy="-14" r="14"/></g><line x1="80" y1="-48" x2="145" y2="-48" stroke="#1d7a3a" stroke-width="3" marker-end="url(#g)"/></g>
+      <circle cx="256" cy="102" r="4" fill="#1c2033"/><line x1="256" y1="102" x2="256" y2="186" stroke="#c2410c" stroke-width="3" marker-end="url(#f)"/>
+      <g font-size="13"><text x="240" y="100" text-anchor="end">G</text><text x="266" y="184" fill="#c2410c">P</text><text x="412" y="92" fill="#1d7a3a">vitesse v</text><text x="420" y="164">rampe de 8 %</text><text x="180" y="54">caisse et colis</text></g>
+    </svg>
+    <figcaption>Figure 1 – Robot dans une rampe.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Robot chargé</td><td>m = 60 kg ; roues de rayon 0,10 m ; roulement 2 % du poids ; g = 9,81 m/s²</td></tr>
+    <tr><td>Parcours</td><td>rampe de 8 % : sin α ≈ 0,08 et cos α ≈ 1 ; vitesse 1,5 m/s ; accélération 0,50 m/s² ; adhérence μ = 0,50</td></tr>
+    <tr><td>Motorisation</td><td>2 moteurs identiques, réducteur 1/20 de rendement 0,80 ; batterie 24 V</td></tr>
+    <tr><td>Arrêt d'urgence</td><td>temps de réaction 0,10 s puis décélération 2,5 m/s² ; exigence : distance ≤ 0,80 m</td></tr>
+    <tr><td>Modèle tension → vitesse</td><td>H(p) = K / (1 + T·p) ; K = 0,075 (m/s)/V ; T = 0,60 s ; retour unitaire</td></tr>
+  </table>
+  <p>Les parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Dynamique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Effort dans la rampe <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le robot démarre au bas de la rampe avec l'accélération de 0,50 m/s². Faire le bilan des efforts, puis calculer l'effort moteur total au sol.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 1. On isole le robot. 2. On liste les actions : poids, sol (appui et roulement), effort moteur F. 3. On projette le PFD <strong>sur l'axe de la pente</strong> : <span class="fx">F − m·g·sin α − 0,02·m·g = m·a</span>. 4. On isole F avant de remplacer par les valeurs.</div>
+  <p><span class="b">0,5</span>F = m·a + m·g·sin α + 0,02·m·g.<br>
+  <span class="b">0,5</span>Accélérer : <span class="fx">60 × 0,50 = 30 N</span>.<br>
+  <span class="b">0,5</span>Monter : <span class="fx">60 × 9,81 × 0,08 ≈ 47,1 N</span>.<br>
+  <span class="b">0,5</span>Rouler : <span class="fx">0,02 × 60 × 9,81 ≈ 11,8 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">F = 30 + 47,1 + 11,8 = 88,9 N</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Calculez chaque terme séparément : on voit tout de suite lequel domine. Ici, c'est la pente.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Couple et vitesse d'un moteur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple que doit fournir chaque moteur, puis sa vitesse de rotation en tr/min à 1,5 m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On remonte de la roue au moteur. Le réducteur <strong>divise le couple</strong> à fournir par 20 et par le rendement, mais <strong>multiplie la vitesse</strong> par 20. Le rendement n'intervient jamais sur la vitesse.</div>
+  <p><span class="b">0,5</span>Couple total aux roues, C = F·r : <span class="fx">88,9 × 0,10 = 8,89 N·m</span>.<br>
+  <span class="b">1</span>Par moteur, C / (2 × 20 × η) : <span class="fx">8,89 / (2 × 20 × 0,80) ≈ 0,278 N·m</span>.<br>
+  <span class="b">0,5</span>Roue, ω = v / r : <span class="fx">1,5 / 0,10 = 15 rad/s</span> ; moteur : <span class="fx">15 × 20 = 300 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">N = 300 × 60 / (2 × π) ≈ 2 865 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Arrêt d'urgence <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la distance d'arrêt sur sol plat à 1,5 m/s. Vérifier que les roues ne glissent pas. Conclure sur l'exigence.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Deux phases : pendant la réaction, la vitesse est constante (<span class="fx">d = v·t</span>) ; pendant le freinage, <span class="fx">d = v² / (2·a)</span>. Pour l'adhérence, on compare l'effort de freinage m·a à la limite μ·m·g.</div>
+  <p><span class="b">0,5</span>Réaction : <span class="fx">1,5 × 0,10 = 0,15 m</span>.<br>
+  <span class="b">0,5</span>Freinage : <span class="fx">1,5² / (2 × 2,5) = 0,45 m</span>.<br>
+  <span class="b">0,25</span><span class="fx">0,15 + 0,45 = 0,60 m</span>.<br>
+  <span class="b">0,75</span>Effort : <span class="fx">60 × 2,5 = 150 N</span> ; limite : <span class="fx">0,50 × 60 × 9,81 ≈ 294 N</span>. Pas de glissement.<br>
+  <span class="b">0,5</span>0,60 m ≤ 0,80 m : exigence respectée.</p>
+  <div class="cons"><strong>Conseil.</strong> La masse se simplifie : comparer a à μ·g (2,5 et 4,9 m/s²) suffit.</div></div>
+</section>
+
+<h2>Partie B – Asservissement de la vitesse</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Correcteur proportionnel <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le correcteur est un gain K<sub>p</sub> = 60 V/(m/s). Établir la fonction de transfert en boucle fermée. En déduire le gain statique, la constante de temps et l'écart relatif en régime permanent.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> FTBF = A / (1 + A) avec A = K<sub>p</sub>·K / (1 + T·p). On multiplie haut et bas par (1 + T·p), puis on met le terme constant du dénominateur en facteur pour retrouver la <strong>forme canonique</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">K<sub>p</sub>·K = 60 × 0,075 = 4,5</span>.<br>
+  <span class="b">0,75</span>FTBF = [4,5 / (1 + 4,5)] / [1 + (0,60 / 5,5)·p].<br>
+  <span class="b">0,75</span>Gain : <span class="fx">4,5 / 5,5 ≈ 0,818</span> ; constante de temps : <span class="fx">0,60 / 5,5 ≈ 0,109 s</span>.<br>
+  <span class="b">0,5</span>Écart : <span class="fx">1 − 0,818 = 0,182</span>, soit 18 % : le robot n'atteint jamais sa consigne.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Ajout d'une action intégrale <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>On utilise C(p) = K<sub>p</sub>·(1 + T<sub>i</sub>·p) / (T<sub>i</sub>·p) avec T<sub>i</sub> = T = 0,60 s et K<sub>p</sub> = 60. Montrer que la boucle fermée est du premier ordre. Calculer sa constante de temps et son temps de réponse à 5 %. Que devient l'écart en régime permanent ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On choisit T<sub>i</sub> = T pour que le numérateur du correcteur <strong>se simplifie</strong> avec le dénominateur du moteur. Il ne reste qu'un intégrateur, très simple à étudier.</div>
+  <p><span class="b">0,75</span>Boucle ouverte : K<sub>p</sub>·K / (T·p), car (1 + T·p) se simplifie.<br>
+  <span class="b">0,75</span>Boucle fermée : 1 / [1 + (T / (K<sub>p</sub>·K))·p] : premier ordre, gain 1.<br>
+  <span class="b">0,5</span><span class="fx">0,60 / 4,5 ≈ 0,133 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">t<sub>5%</sub> = 3 × 0,133 ≈ 0,40 s</span>.<br>
+  <span class="b">0,5</span>Gain statique 1 : écart nul. L'intégrateur augmente la commande tant qu'il reste un écart.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Consigne en rampe <span class="niv">· justifier</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la tension demandée à l'instant du départ si la consigne passe d'un coup à 1,5 m/s. Pourquoi est-ce irréalisable ? La tension en rampe vaut u = (v + T·a) / K : la calculer à la fin de l'accélération de 0,50 m/s².</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Au premier instant, la vitesse est nulle : l'écart est égal à la consigne et <span class="fx">u = K<sub>p</sub>·ε</span>. On compare toujours la commande à ce que la <strong>batterie</strong> peut fournir.</div>
+  <p><span class="b">0,5</span><span class="fx">60 × 1,5 = 90 V</span>.<br>
+  <span class="b">0,5</span>La batterie ne donne que 24 V : la commande sature et le modèle linéaire n'est plus valable.<br>
+  <span class="b">0,5</span><span class="fx">u = (1,5 + 0,60 × 0,50) / 0,075 = 24 V</span>.<br>
+  <span class="b">0,5</span>La rampe est tout juste réalisable. Il vaut mieux prendre une accélération un peu plus faible pour garder une marge.</p></div>
+</section>
+
+<h2>Partie C – Essais d'arrêt</h2>
+<table class="c"><tr><th>Essai à 1,5 m/s</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Distance (m)</th><td>0,66</td><td>0,64</td><td>0,68</td><td>0,65</td><td>0,67</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Mesure et écart <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la moyenne et l'incertitude-type u. Calculer l'écart relatif du modèle (0,60 m) par rapport à la mesure, puis z = |écart| / u. L'exigence de 0,80 m est-elle tenue ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">s = √(Σ(x<sub>i</sub> − moyenne)² / (n − 1))</span> puis <span class="fx">u = s / √n</span>. Si z > 2, l'écart ne vient pas du hasard des mesures : <strong>le modèle est incomplet</strong>.</div>
+  <p><span class="b">0,25</span><span class="fx">(0,66 + 0,64 + 0,68 + 0,65 + 0,67) / 5 = 0,66 m</span>.<br>
+  <span class="b">0,75</span><span class="fx">s = √((0² + 0,02² + 0,02² + 0,01² + 0,01²) / 4) ≈ 0,0158 m</span> ; <span class="fx">u = 0,0158 / √5 ≈ 0,00707 m</span>.<br>
+  <span class="b">0,5</span><span class="fx">(0,60 − 0,66) / 0,66 ≈ −0,0909</span>, soit −9 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 0,06 / 0,00707 ≈ 8,5</span> : écart significatif.<br>
+  <span class="b">0,5</span>Même avec l'incertitude, <span class="fx">0,66 + 2 × 0,00707 ≈ 0,674 m</span>, inférieur à 0,80 m : exigence tenue.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Recaler le modèle <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>On pense que le temps de réaction réel est plus long que 0,10 s. Calculer la valeur qui explique l'écart. Prévoir la distance d'arrêt à 1,0 m/s. On mesure 0,35 m avec u = 0,007 m : conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Recaler = modifier <strong>un seul</strong> paramètre, pour une raison physique. Puis on vérifie avec un essai différent, sinon on ne prouve rien.</div>
+  <p><span class="b">0,75</span>Temps supplémentaire : <span class="fx">0,06 / 1,5 = 0,04 s</span>, donc <span class="fx">0,10 + 0,04 = 0,14 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">1,0 × 0,14 + 1,0² / (2 × 2,5) = 0,34 m</span>.<br>
+  <span class="b">0,5</span><span class="fx">z = (0,35 − 0,34) / 0,007 ≈ 1,43</span>, inférieur à 2.<br>
+  <span class="b">0,5</span>Le modèle recalé est validé. Les 0,04 s peuvent venir du traitement des images par la caméra.</p>
+  <div class="cons"><strong>Conseil.</strong> On aurait aussi pu soupçonner la décélération. L'essai à une autre vitesse permet de trancher, car les deux causes n'évoluent pas de la même façon.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer le PFD en translation sur une pente</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Remonter une chaîne de puissance</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une distance d'arrêt et vérifier l'adhérence</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Calculer les performances en boucle fermée</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Régler un correcteur PI par compensation</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Tenir compte de la saturation</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Quantifier un écart modèle-mesure</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Recaler puis valider un modèle</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

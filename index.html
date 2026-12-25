@@ -283,6 +283,7 @@ td:last-child{color:var(--mut);font-size:14px}
 .fbar button{font:inherit;font-size:15px;padding:11px 16px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer}
 .fbar a{font-size:15px;padding:11px 16px;border-radius:12px;border:1px solid var(--line2);color:var(--ink);text-decoration:none}
 .fbar button:hover,.fbar a:hover{border-color:var(--inf)}
+.dvf{margin-top:18px}.dvf .fbar{margin-top:8px}.fbar select{flex:0 1 auto;min-width:0;max-width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink)}#dvk{margin-top:14px}.dvs .ann{margin-top:12px}.dvs .ann summary .y{font-size:20px;line-height:1.25}.dvs .ann ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.dvs li.sj small{color:var(--mut);font-size:13px}.dvs li.sj .t{flex:1}
 .fyear{margin:34px 0 4px;font-size:clamp(22px,2.6vw,28px)}
 .fch{display:grid;gap:12px;margin-top:12px}
 .fch details{padding:0;overflow:hidden}
@@ -421,6 +422,7 @@ p .frac,li .frac,dd .frac,.expl .frac,.card .frac{font-size:.92em}
 .blk2 table,.synth table{margin-top:8px}
 :is(#s-cours,#s-methodes,#s-exos) table:not(.mat) :is(th,td){border:1px solid var(--line2)}
 :is(#s-cours,#s-methodes,#s-exos) thead th{text-align:center;font:700 18.5px/1.3 "Space Grotesk",Inter,sans-serif;color:var(--ink);background:rgba(127,156,255,.08)}
+.preqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}.preq{padding:18px 20px;display:flex;flex-direction:column;gap:8px}.preq h3{font-size:19px;margin:0}.preq p{margin:0}.preq .ut{color:var(--mut);font-size:15px}.preq a{margin-top:auto;padding-top:6px;font-weight:600}.preq code,.preqq code{white-space:normal}.pret{margin:32px 0 8px}
 .meth{padding:20px 22px;margin-top:18px}
 .meth ol{margin:0;padding-left:22px}
 .meth li{margin-bottom:6px}
@@ -653,6 +655,7 @@ html.light #net{opacity:.3}
 nav .wrap>a{padding:9px 8px;font-size:15px}
 body>nav .wrap{max-width:1480px;padding:12px 24px}.ddB{margin-right:0;padding:8px 11px;font-size:15px}
 nav .wrap>a.dup{display:none}
+@media(max-width:1420px){nav .wrap>a{padding:9px 5px;font-size:14px}body>nav .wrap{padding:12px 16px}.ddB{padding:8px 9px;font-size:14px}}
 @media(max-width:1250px){nav .wrap>a,.ddB.dd2{display:none}.ddB .dk{display:none}.ddB .mb{display:inline}.ddB[data-on]{background:rgba(255,255,255,.06)}body>nav .wrap{padding:12px max(5vw,16px)}.ddg .m-rub ul{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 @media(max-width:820px){nav{position:sticky}}
 </style>
@@ -662,7 +665,7 @@ nav .wrap>a.dup{display:none}
 <nav><div class="wrap">
   <b><a href="#accueil" aria-label="Atelier SI, accueil"><svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#lg)"/><rect x="6" y="7" width="8" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="16" y="17" width="8" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 10h6v7" fill="none" stroke="#fff" stroke-width="2"/></svg>Atelier <span>SI</span></a></b>
   <button class="ddB" id="ddB" type="button" data-m="cours" aria-expanded="false" aria-controls="ddP"><span class="hbg" aria-hidden="true"><i></i><i></i><i></i></span><span class="dk">Cours</span><span class="mb">Menu</span></button>
-  <a href="#cours">Cours</a><a href="#physique">Physique</a><a href="#chaines">Chaînes</a><a href="#programme">Programme</a><a href="#outils">Outils</a><a href="#simulateurs">Simulateurs</a><a href="#formules">Formules</a><a href="#ch-maths">Maths</a><a href="#bac">Bac</a><a href="#annales">Annales</a><a href="#e3c">E3C</a>
+  <a href="#cours">Cours</a><a href="#physique">Physique</a><a href="#chaines">Chaînes</a><a href="#programme">Programme</a><a href="#outils">Outils</a><a href="#simulateurs">Simulateurs</a><a href="#formules">Formules</a><a href="#ch-maths">Maths</a><a href="#bac">Bac</a><a href="#annales">Annales</a><a href="#devoirs">Devoirs</a><a href="#e3c">E3C</a>
   <button class="thm" id="thm" type="button" aria-pressed="false" aria-label="Passer en mode clair" title="Passer en mode clair"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
 </div><div class="ddp" id="ddP" hidden></div></nav>
 
@@ -703,13 +706,13 @@ nav .wrap>a.dup{display:none}
 
 <section class="band" id="cours"><div class="wrap">
   <h2>Les cours</h2>
-  <p class="lead">Chaque cours contient le cours, les méthodes, des exercices corrigés, un sujet type bac, un QCM, des flashcards, une synthèse et des vidéos.</p>
+  <p class="lead">Chaque cours contient les prérequis, le cours, les méthodes, des exercices corrigés, un sujet type bac, un QCM, des flashcards, une synthèse et des vidéos.</p>
   <div class="courses" id="courses"></div>
 </div></section>
 
 <section class="band" id="physique"><div class="wrap">
   <h2>Sciences physiques</h2>
-  <p class="lead">Le complément de sciences physiques de la spécialité SI, en Terminale : 2 heures par semaine avec un professeur de physique-chimie. Les chapitres suivent le programme officiel. Chacun contient le cours, les méthodes, des exercices corrigés, des sujets type bac, un QCM, des flashcards, une synthèse, des vidéos et des simulations.</p>
+  <p class="lead">Le complément de sciences physiques de la spécialité SI, en Terminale : 2 heures par semaine avec un professeur de physique-chimie. Les chapitres suivent le programme officiel. Chacun contient les prérequis, le cours, les méthodes, des exercices corrigés, des sujets type bac, un QCM, des flashcards, une synthèse, des vidéos et des simulations.</p>
   <div id="phys"></div>
 </div></section>
 
@@ -807,6 +810,18 @@ nav .wrap>a.dup{display:none}
   <div class="glass scroll matw"><table class="mat" id="mat"></table></div>
   <p class="note"><span class="d d2" role="img" aria-label="au cœur du sujet"></span> au cœur du sujet (plusieurs questions) · <span class="d d1" role="img" aria-label="abordé"></span> abordé. Les colonnes grisées sont des notions de Terminale qui n'ont pas encore de cours sur le site. Tableau établi en repérant le vocabulaire de chaque chapitre dans la partie SI des sujets : c'est une indication fiable mais pas une lecture question par question ; les schémas fournis en image (diagrammes SysML, schémas cinématiques) ne sont pas comptés, ces deux colonnes sont donc un peu sous-estimées.</p>
   <p class="note" data-src>Sources : Éduscol et Éduscol STI pour la plupart des sujets ; archives recensées par toutmonexam.fr (hébergées sur tiplanet.org) pour les sessions absentes d'Éduscol ; sujetdebac.fr pour la Nouvelle-Calédonie 2019. Corrigés : éléments de correction officiels publiés sur Éduscol STI (ceux fournis au format Word ont été convertis en PDF) ; pas encore de corrigé officiel pour 2026. Liste établie en décembre 2026. Avant 2021, l'épreuve était celle de l'ancien bac S, option sciences de l'ingénieur : le format diffère, mais les notions restent utiles.</p>
+</div></section>
+
+<section class="band" id="devoirs"><div class="wrap">
+  <h2>Devoirs corrigés</h2>
+  <p class="lead" id="dvt"></p>
+  <div class="dvf">
+    <div class="seg matf" id="dvn" role="group" aria-label="Filtrer par niveau"></div>
+    <div class="fbar"><input type="search" id="dvq" placeholder="Rechercher : ascenseur, statique, batterie…" aria-label="Rechercher un devoir"><select id="dvc" aria-label="Filtrer par chapitre"></select><select id="dvd" aria-label="Filtrer par durée"></select></div>
+  </div>
+  <p class="k" id="dvk" aria-live="polite"></p>
+  <div id="dvl"></div>
+  <p class="note">Ce sont des devoirs d'entraînement, non officiels. Cherchez d'abord sans aide, avec la durée indiquée, puis affichez le corrigé avec le bouton en haut du devoir. Pour les sujets type bac, les chapitres du filtre sont donnés à titre indicatif.</p>
 </div></section>
 
 <section class="band alt" id="e3c"><div class="wrap">
@@ -21152,6 +21167,749 @@ videos:[
 
 </script>
 <script>
+/* chapitres/prerequis.js */
+/* Prérequis de chaque chapitre : onglet « Prérequis » des cours (rendu par renderChap dans index.html).
+   n : [notion, rappel en bref, à quoi elle sert dans le chapitre, lien « chapitre/partie » ou ""]
+   q : [question pour se tester, réponse]
+   Un lien vers un chapitre absent de la page (version physique seule) n'est pas affiché. */
+window.PREREQ={
+
+/* ---------- Première ---------- */
+sysml:{i:"C'est le premier chapitre de l'année : aucune connaissance de SI n'est demandée.",
+n:[
+["Fonction d'usage d'un objet","Vu au collège, en technologie : à quoi l'objet sert, pour qui, et ce qu'il apporte à l'utilisateur.","Le diagramme des cas d'utilisation part de cette question.",""],
+["Lire un schéma","Des blocs reliés par des traits : chaque bloc est un élément, chaque trait un lien entre deux éléments.","Les diagrammes SysML se lisent de cette façon.",""],
+["Grandeurs et unités","Une valeur n'a de sens qu'avec son unité : 2 kg, 15 m/s, 230 V.","Une exigence s'écrit avec une valeur, une unité et une tolérance.","maths/calcul"],
+["Comparer une valeur à une limite","« au plus 5 s » signifie ≤ 5 s ; « au moins 5 kg » signifie ≥ 5 kg.","On vérifie ainsi qu'une exigence est respectée.",""]],
+q:[
+["À quoi sert un aspirateur robot ? Répondez sans parler de ses composants.","Il nettoie le sol sans intervention de l'utilisateur. On décrit le service rendu, pas la solution technique."],
+["Une exigence demande une masse de 3 kg au plus. Un produit de 2,8 kg convient-il ?","Oui, car 2,8 kg ≤ 3 kg."]]},
+
+chaines:{i:"Il faut savoir décrire un système dans son ensemble avant de détailler ses composants.",
+n:[
+["Système, frontière et environnement","La frontière sépare ce qui fait partie du système de ce qui est à l'extérieur (utilisateur, réseau électrique…).","On place les entrées et les sorties des deux chaînes.","sysml/demarche"],
+["Formes d'énergie","Électrique, mécanique, thermique, chimique, lumineuse : elles ont été vues au collège et en Seconde.","On nomme l'énergie qui passe d'un composant au suivant.","energie/formes"],
+["Tension, courant, puissance","La tension s'exprime en volts (V), le courant en ampères (A) et la puissance en watts (W) : <code>P = U × I</code>.","On calcule la puissance fournie par l'alimentation.","energie/electrique"],
+["Pourcentages","85 % = [[85::100]] = 0,85.","Un rendement s'écrit souvent en pourcentage.","maths/calcul"]],
+q:[
+["Quelle conversion d'énergie réalise un moteur électrique ?","Il transforme l'énergie électrique en énergie mécanique (et un peu en chaleur)."],
+["Un appareil absorbe 3 A sous 12 V. Quelle est sa puissance ?","<code>P = U × I = 12 × 3 = 36 W</code>"],
+["Un thermomètre électronique agit-il sur la température ou la mesure-t-il ?","Il la mesure : c'est un capteur. Il fait partie de la chaîne d'information."]]},
+
+energie:{i:"Le chapitre utilise surtout des calculs simples. Le point délicat est la conversion des unités.",
+n:[
+["Isoler une grandeur","De <code>P = U × I</code>, on tire <code>I = [[P::U]]</code>.","Presque toutes les questions demandent de transformer une formule.","maths/equations"],
+["Convertir des unités","1 h = 3 600 s ; 1 kW = 1 000 W ; 1 km/h = [[1::3,6]] m/s.","On passe du joule au kilowattheure, ou des tr/min aux rad/s.","maths/calcul"],
+["Tension et intensité","La tension se mesure entre deux points, l'intensité dans un fil. Loi d'Ohm : <code>U = R × I</code>.","Elles donnent la puissance électrique.",""],
+["Force et vitesse","Une force s'exprime en newtons (N), une vitesse en mètres par seconde (m/s). Poids : <code>P = m × g</code>.","Elles donnent la puissance mécanique.",""],
+["Chaîne de puissance","Alimenter, distribuer, convertir, transmettre, agir.","On calcule la puissance à l'entrée et à la sortie de chaque bloc.","chaines/puissance"]],
+q:[
+["Convertissez 72 km/h en m/s.","<code>[[72::3,6]] = 20 m/s</code>"],
+["Un appareil de 60 W fonctionne pendant 2 h. Quelle énergie consomme-t-il en Wh ?","<code>E = P × t = 60 × 2 = 120 Wh</code>"],
+["De <code>E = P × t</code>, exprimez t.","<code>t = [[E::P]]</code>"]]},
+
+statique:{i:"Les vecteurs et la trigonométrie servent à chaque question. Revoyez-les avant de commencer.",
+n:[
+["Vecteurs et projections","Un vecteur a une direction, un sens et une norme. Avec un angle α par rapport à x : <code>F<sub>x</sub> = F × cos α</code> et <code>F<sub>y</sub> = F × sin α</code>.","On projette les forces sur les axes.","maths/vecteurs"],
+["Trigonométrie du triangle rectangle","cos = adjacent / hypoténuse ; sin = opposé / hypoténuse ; tan = opposé / adjacent.","On calcule les composantes des forces et les bras de levier.","maths/trigo"],
+["Résoudre un système d'équations","On cherche d'abord l'équation qui ne contient qu'une inconnue, puis on remplace dans les autres.","Les équations d'équilibre donnent les efforts inconnus.","maths/equations"],
+["Masse et poids","<code>P = m × g</code>, avec g ≈ 9,81 N/kg. Le poids est vertical, vers le bas, appliqué au centre de gravité.","C'est souvent la première force du bilan.",""],
+["Liaisons entre solides","Une liaison empêche certains mouvements. Elle peut transmettre un effort dans ces directions.","On en déduit les inconnues de chaque liaison.","liaisons/mouvements"]],
+q:[
+["Quel est le poids d'une charge de 20 kg ?","<code>P = m × g = 20 × 9,81 ≈ 196 N</code>"],
+["Une force de 100 N fait un angle de 30° avec l'axe x. Quelle est sa composante sur x ?","<code>F<sub>x</sub> = F × cos α = 100 × cos 30° ≈ 86,6 N</code>"],
+["Résolvez : A + B = 50 et 2 × B = 60.","B = 30, puis A = 50 − 30 = 20."]]},
+
+liaisons:{i:"Il faut surtout savoir se représenter un objet en trois dimensions.",
+n:[
+["Repère à trois axes","Trois axes perpendiculaires x, y et z permettent de repérer tout point de l'espace.","Les degrés de liberté se décrivent selon ces axes.","cinematique/repere"],
+["Translation et rotation","Translation : le solide se déplace sans tourner sur lui-même. Rotation : il tourne autour d'un axe.","Chaque liaison autorise certains de ces mouvements.","cinematique/types"],
+["Formes géométriques","Plan, cylindre, sphère, hélice ; contact en un point, sur une ligne ou sur une surface.","La forme du contact permet de reconnaître la liaison.",""],
+["Diagramme de blocs","Il donne la liste des composants du système et ce que chacun contient.","On regroupe les pièces en classes d'équivalence.","sysml/diagrammes"]],
+q:[
+["Une porte tourne sur ses gonds. Translation ou rotation ?","Rotation autour d'un axe vertical."],
+["Un tiroir bien guidé peut-il tourner ?","Non : il peut seulement se déplacer en translation, dans une direction."],
+["Quelle est la forme du contact entre une bille et une table ?","Un contact en un point."]]},
+
+cinematique:{i:"Le chapitre s'appuie sur la lecture de graphiques et sur les fonctions simples.",
+n:[
+["Vitesse moyenne","<code>v = [[d::t]]</code>, avec d en mètres, t en secondes et v en m/s.","C'est le point de départ de tout le chapitre.",""],
+["Lire un graphique","On repère les grandeurs et les unités de chaque axe avant de lire une valeur.","On exploite les courbes x(t), v(t) et a(t).","maths/fonctions"],
+["Coefficient directeur d'une droite","<code>[[y<sub>B</sub> − y<sub>A</sub>::x<sub>B</sub> − x<sub>A</sub>]]</code>","La pente de v(t) donne l'accélération.","maths/fonctions"],
+["Aires du rectangle et du triangle","Rectangle : base × hauteur. Triangle : [[base × hauteur::2]].","L'aire sous la courbe v(t) donne la distance parcourue.",""],
+["Radians et périmètre du cercle","Un tour = 360° = 2π rad ; périmètre = 2π × R.","On relie la rotation à la translation.","maths/trigo"]],
+q:[
+["Une voiture parcourt 150 m en 10 s. Quelle est sa vitesse moyenne ?","<code>v = [[d::t]] = [[150::10]] = 15 m/s</code>"],
+["Combien de radians y a-t-il dans un quart de tour ?","<code>[[2π::4]] = [[π::2]] ≈ 1,57 rad</code>"],
+["Une droite passe par (0 ; 0) et (4 ; 12). Quelle est sa pente ?","<code>[[12 − 0::4 − 0]] = 3</code>"]]},
+
+transmetteurs:{i:"On adapte ici la vitesse et le couple d'un moteur : il faut connaître ces deux grandeurs.",
+n:[
+["Vitesse de rotation","<code>ω = [[2π × N::60]]</code>, avec N en tr/min et ω en rad/s.","Le rapport de transmission compare deux vitesses de rotation.","cinematique/rotation"],
+["Relation v = R × ω","La vitesse d'un point du bord dépend du rayon et de la vitesse de rotation.","Elle sert pour les poulies, les roues et les crémaillères.","cinematique/conversion"],
+["Couple","Un couple fait tourner. Pour une force perpendiculaire au rayon : <code>C = F × R</code>, en N·m.","Un réducteur diminue la vitesse et augmente le couple.","statique/moment"],
+["Puissance et rendement","En rotation : <code>P = C × ω</code>. Rendement : <code>η = [[P utile::P absorbée]]</code>.","On calcule le couple en sortie en tenant compte des pertes.","energie/mecanique"],
+["Proportionnalité et fractions","Si une roue a deux fois plus de dents, elle tourne deux fois moins vite.","Tous les rapports de transmission reposent sur cette idée.","maths/calcul"]],
+q:[
+["Convertissez 1 500 tr/min en rad/s.","<code>ω = [[2π × 1 500::60]] ≈ 157 rad/s</code>"],
+["Une roue de 0,30 m de rayon tourne à 10 rad/s. Quelle est la vitesse d'un point du bord ?","<code>v = R × ω = 0,30 × 10 = 3 m/s</code>"],
+["Un arbre transmet 2 N·m à 100 rad/s. Quelle est la puissance ?","<code>P = C × ω = 2 × 100 = 200 W</code>"]]},
+
+mcc:{i:"Le chapitre réunit l'électricité et la mécanique de rotation.",
+n:[
+["Loi d'Ohm","<code>U = R × I</code>, avec U en volts, R en ohms et I en ampères.","Elle donne la chute de tension dans le bobinage du moteur.",""],
+["Loi des mailles","Dans une boucle fermée, la somme algébrique des tensions est nulle.","Elle donne l'équation électrique du moteur.",""],
+["Puissances électrique et mécanique","<code>P = U × I</code> et <code>P = C × ω</code>","On fait le bilan entre l'entrée et la sortie du moteur.","energie/mecanique"],
+["Rendement","<code>η = [[P utile::P absorbée]]</code>, toujours inférieur à 1.","On évalue les pertes du moteur.","energie/rendement"],
+["Vitesse en rad/s","<code>ω = [[2π × N::60]]</code>","Les constantes du moteur s'utilisent avec des rad/s.","cinematique/rotation"],
+["Préactionneur","Il distribue l'énergie au moteur sur ordre de la carte de commande.","Le hacheur et le pont en H sont des préactionneurs.","chaines/composants"]],
+q:[
+["Une résistance de 2 Ω est traversée par 3 A. Quelle est la tension à ses bornes ?","<code>U = R × I = 2 × 3 = 6 V</code>"],
+["Un moteur absorbe 100 W et fournit 80 W. Quel est son rendement ?","<code>η = [[80::100]] = 0,80</code>, soit 80 %."],
+["Une pile de 12 V alimente en série une lampe et une résistance qui a 5 V à ses bornes. Quelle est la tension de la lampe ?","<code>12 − 5 = 7 V</code>, d'après la loi des mailles."]]},
+
+numerisation:{i:"Il faut être à l'aise avec les puissances et la division entière.",
+n:[
+["Puissances de 2","2⁰ = 1 ; 2¹ = 2 ; 2² = 4 ; 2³ = 8 ; 2⁴ = 16 ; 2⁸ = 256 ; 2¹⁰ = 1 024.","Avec n bits, on peut coder 2ⁿ valeurs.","maths/calcul"],
+["Division euclidienne","13 = 2 × 6 + 1 : le quotient est 6 et le reste est 1.","Les restes successifs donnent l'écriture en binaire.",""],
+["Proportionnalité","Si 5 V correspondent à 1 023, alors 2,5 V correspondent à environ 511.","On relie la tension mesurée et le nombre obtenu par le convertisseur.","maths/calcul"],
+["Rôle d'un capteur","Il transforme une grandeur physique en un signal, souvent une tension.","C'est ce signal que l'on numérise.","chaines/capteurs"],
+["Préfixes et unités","1 ms = 0,001 s ; 1 kHz = 1 000 Hz ; <code>f = [[1::T]]</code>.","On calcule des débits et des périodes d'échantillonnage.","maths/calcul"]],
+q:[
+["Combien vaut 2⁵ ?","2 × 2 × 2 × 2 × 2 = 32"],
+["Quel est le reste de la division de 25 par 2 ?","25 = 2 × 12 + 1 : le reste est 1."],
+["Une mesure est faite toutes les 10 ms. Quelle est la fréquence ?","<code>f = [[1::T]] = [[1::0,010]] = 100 Hz</code>"]]},
+
+logique:{i:"Aucun calcul compliqué : il faut surtout de la rigueur dans le raisonnement.",
+n:[
+["Vrai ou faux","Une phrase comme « la porte est fermée » est soit vraie (1), soit fausse (0).","Une variable logique ne prend que ces deux valeurs.",""],
+["Sens de ET et de OU","« A et B » : les deux conditions sont vraies. « A ou B » : au moins une est vraie, peut-être les deux.","Ce sont les deux opérations de base.",""],
+["Compter en binaire","Sur 2 bits : 00, 01, 10, 11.","On remplit les lignes d'une table de vérité dans cet ordre.","numerisation/codage"],
+["Signal tout ou rien","Un bouton ou un détecteur de fin de course fournit seulement deux états.","Ce sont les entrées des systèmes étudiés.","chaines/capteurs"],
+["Développer et factoriser","a × (b + c) = a × b + a × c","L'algèbre de Boole utilise la même règle.","maths/equations"]],
+q:[
+["Combien de combinaisons peut-on former avec 3 interrupteurs ?","2 × 2 × 2 = 8 combinaisons."],
+["Une machine démarre si le capot est fermé ET si le bouton est appuyé. Le capot est ouvert, le bouton appuyé : démarre-t-elle ?","Non : les deux conditions doivent être vraies en même temps."],
+["Écrivez les nombres de 0 à 3 en binaire sur 2 bits.","00, 01, 10, 11"]]},
+
+programmation:{i:"Les bases du langage sont reprises depuis le début. Avoir déjà utilisé Python en Seconde aide.",
+n:[
+["Algorithme","Une suite d'instructions exécutées dans l'ordre pour obtenir un résultat.","Un programme est un algorithme écrit dans un langage.",""],
+["Variable","Un nom qui désigne une valeur. En Python, <code>x = 3</code> range 3 dans x.","Tous les programmes utilisent des variables.",""],
+["Condition","Un test est vrai ou faux. On combine les tests avec « et », « ou » et « non ».","Il commande les instructions if et while.","logique/fonctions"],
+["Priorité des opérations","La multiplication passe avant l'addition ; les parenthèses passent en premier.","Python applique les mêmes règles.","maths/calcul"],
+["Capteurs et actionneurs","Le capteur informe la carte, la carte commande l'actionneur.","On les utilise avec MicroPython et Arduino.","chaines/information"],
+["Tension et nombre numérisé","Un convertisseur 10 bits donne un nombre de 0 à 1 023.","On convertit la valeur lue en une grandeur physique.","numerisation/acquisition"]],
+q:[
+["Combien vaut 2 + 3 × 4 ?","14, car la multiplication passe avant l'addition."],
+["On exécute a = 5, puis a = a + 2. Combien vaut a ?","7 : on calcule 5 + 2, puis on range le résultat dans a."],
+["Pour x = 8, le test « x > 5 et x &lt; 10 » est-il vrai ?","Oui, les deux conditions sont vraies."]]},
+
+reseaux:{i:"Le chapitre utilise beaucoup le binaire. Assurez-vous de savoir convertir un octet.",
+n:[
+["Bit et octet","1 octet = 8 bits, soit 256 valeurs, de 0 à 255.","Une adresse IPv4 est formée de 4 octets.","numerisation/codage"],
+["Binaire et décimal","1100 0000 en binaire = 128 + 64 = 192.","Les masques de sous-réseau se comprennent en binaire.","numerisation/codage"],
+["Hexadécimal","Un chiffre hexadécimal représente 4 bits : A = 10, F = 15.","Les adresses MAC et les trames s'écrivent en hexadécimal.","numerisation/codage"],
+["Fonction ET","1 ET 1 = 1 ; tous les autres cas donnent 0.","L'adresse du réseau s'obtient par un ET entre l'adresse IP et le masque.","logique/fonctions"],
+["Débit","<code>débit = [[nombre de bits::durée]]</code>, en bit/s.","On calcule un temps de transmission.","numerisation/transmission"]],
+q:[
+["Écrivez 192 en binaire sur 8 bits.","192 = 128 + 64, soit 1100 0000."],
+["Combien de bits y a-t-il dans 100 octets ?","100 × 8 = 800 bits"],
+["Combien de temps faut-il pour envoyer 1 Mbit à 10 Mbit/s ?","<code>t = [[1::10]] = 0,1 s</code>"]]},
+
+projet1:{i:"Le projet réutilise ce que vous avez vu pendant l'année. Aucune partie n'est à connaître par cœur.",
+n:[
+["Besoin et exigences","Une exigence se vérifie : elle contient une valeur et une tolérance.","Le cahier des charges est la base du projet.","sysml/diagrammes"],
+["Chaînes d'information et de puissance","Elles décrivent le rôle de chaque composant.","On choisit les composants du prototype à partir d'elles.","chaines/archi"],
+["Écrire un petit programme","Lire un capteur, faire un test, commander un actionneur.","La plupart des prototypes utilisent une carte programmable.","programmation/controle"],
+["Moyenne et pourcentage","Moyenne = [[somme des valeurs::nombre de valeurs]].","On analyse les mesures faites sur le prototype.","maths/calcul"],
+["Travailler en équipe","Se répartir les tâches, écrire ce qui est décidé, respecter les dates.","C'est nécessaire pour tenir le planning.",""]],
+q:[
+["« Le robot doit être rapide » : est-ce une bonne exigence ?","Non, on ne peut pas la vérifier. Il vaut mieux écrire : « le robot parcourt 2 m en 5 s au plus »."],
+["Quelle est la moyenne de 38 g, 41 g et 41 g ?","<code>[[38 + 41 + 41::3]] = 40 g</code>"]]},
+
+/* ---------- Terminale ---------- */
+dynamique:{i:"Ce chapitre prolonge la statique et la cinématique de Première. Revoyez ces deux cours avant de commencer.",
+n:[
+["Bilan des actions mécaniques","On isole le solide, puis on liste toutes les actions extérieures : poids, contacts, moteur…","C'est la première étape de chaque exercice.","statique/actions"],
+["Moment d'une force","<code>M = F × d</code>, où d est la distance entre l'axe et la droite d'action de la force.","Le principe fondamental en rotation utilise les moments.","statique/moment"],
+["Vitesse et accélération","L'accélération est la variation de la vitesse par seconde : <code>a = [[Δv::Δt]]</code>.","On relie l'accélération aux efforts.","cinematique/derivees"],
+["Profil de vitesse en trois phases","Accélération, vitesse constante, freinage.","Le moteur se dimensionne pendant la phase d'accélération.","cinematique/trois-phases"],
+["Rapport de réduction et rendement","Un réducteur divise la vitesse et multiplie le couple.","On ramène l'inertie et le couple sur l'arbre du moteur.","transmetteurs/couple"],
+["Projections","<code>F<sub>x</sub> = F × cos α</code>","On projette les forces, par exemple sur un plan incliné.","maths/vecteurs"]],
+q:[
+["Un chariot passe de 0 à 2 m/s en 0,5 s. Quelle est son accélération ?","<code>a = [[Δv::Δt]] = [[2::0,5]] = 4 m/s²</code>"],
+["Une force de 50 N agit à 0,2 m d'un axe, perpendiculairement au bras. Quel est son moment ?","<code>M = F × d = 50 × 0,2 = 10 N·m</code>"],
+["En statique, que vaut la somme des forces ?","Elle est nulle. En dynamique, elle vaut m × a."]]},
+
+rdm:{i:"On calcule des contraintes à partir des efforts : il faut savoir les trouver avec la statique.",
+n:[
+["Principe fondamental de la statique","À l'équilibre, la somme des forces et la somme des moments sont nulles.","On calcule les réactions des appuis d'une poutre.","statique/plan"],
+["Moment d'une force","<code>M = F × d</code>","Il sert à calculer le moment fléchissant.","statique/moment"],
+["Aire d'une section","Rectangle : <code>S = b × h</code>. Disque : <code>S = [[π × d²::4]]</code>.","La contrainte est un effort divisé par une surface.",""],
+["Unités et conversions","1 MPa = 1 N/mm² ; 1 m² = 1 000 000 mm².","La plupart des erreurs viennent des unités.","maths/calcul"],
+["Puissances d'un nombre","2³ = 2 × 2 × 2 = 8","La hauteur d'une poutre rectangulaire intervient au cube.","maths/calcul"],
+["Lecture d'une droite","La pente est le rapport entre la variation verticale et la variation horizontale.","Le module d'élasticité est la pente de la courbe de traction.","maths/fonctions"]],
+q:[
+["Quelle est l'aire d'une section ronde de 10 mm de diamètre ?","<code>S = [[π × 10²::4]] ≈ 78,5 mm²</code>"],
+["Une poutre sur deux appuis porte 1 000 N en son milieu. Que vaut la réaction de chaque appui ?","500 N chacune, par symétrie."],
+["Combien vaut 200 N/mm² en MPa ?","200 MPa, car 1 N/mm² = 1 MPa."]]},
+
+energetique:{i:"Ce chapitre va plus loin que le cours « Énergie, puissance, rendement » de Première.",
+n:[
+["Puissance et énergie","<code>E = P × t</code> ; 1 Wh = 3 600 J.","Les bilans d'énergie additionnent des énergies sur un cycle.","energie/puissance"],
+["Rendement d'une chaîne","Le rendement global est le produit des rendements des composants.","On remonte de l'effet utile jusqu'à la batterie.","energie/rendement"],
+["Puissance mécanique","<code>P = F × v</code> et <code>P = C × ω</code>","On calcule la puissance nécessaire pour faire avancer un véhicule.","energie/mecanique"],
+["Énergies cinétique et potentielle","<code>E<sub>c</sub> = [[1::2]] × m × v²</code> et <code>E<sub>p</sub> = m × g × h</code>","Elles servent pour le freinage récupératif et le stockage.","dynamique/energie"],
+["Profil de vitesse","Accélération, vitesse constante, freinage.","La puissance change à chaque phase du cycle.","cinematique/trois-phases"],
+["Aire sous une courbe","L'aire sous la courbe P(t) est une énergie.","On calcule l'énergie d'un cycle.","maths/derivees"]],
+q:[
+["Deux composants de rendement 0,90 et 0,80 se suivent. Quel est le rendement global ?","<code>η = 0,90 × 0,80 = 0,72</code>, soit 72 %."],
+["Quelle est l'énergie cinétique d'un objet de 10 kg à 4 m/s ?","<code>E<sub>c</sub> = [[1::2]] × 10 × 4² = 80 J</code>"],
+["Convertissez 2 Wh en joules.","2 × 3 600 = 7 200 J"]]},
+
+machines:{i:"Le moteur à courant continu vu en Première sert de point de départ pour les autres machines.",
+n:[
+["Modèle du moteur à courant continu","<code>U = E + R × I</code>, <code>E = K × ω</code> et <code>C = K × I</code>","On compare les autres moteurs à celui-ci.","mcc/modele"],
+["Hacheur et MLI","<code>U moyen = α × U alimentation</code>, où α est le rapport cyclique.","C'est le plus simple des convertisseurs étudiés.","mcc/hacheur"],
+["Bilan de puissances et rendement","Puissance absorbée = puissance utile + pertes.","On choisit une motorisation en tenant compte des pertes.","energie/rendement"],
+["Signal sinusoïdal","Valeur maximale, période T et fréquence <code>f = [[1::T]]</code>.","Les machines asynchrones et synchrones fonctionnent en alternatif.","modulation/sinus"],
+["Couple et vitesse de rotation","<code>P = C × ω</code>, avec ω en rad/s.","On lit les caractéristiques des moteurs.","cinematique/rotation"],
+["Interrupteur commandé","Un transistor se ferme ou s'ouvre sur ordre d'une carte.","Les convertisseurs statiques sont faits de ces interrupteurs.","chaines/composants"]],
+q:[
+["Un hacheur alimenté en 24 V a un rapport cyclique de 0,5. Quelle est la tension moyenne ?","<code>0,5 × 24 = 12 V</code>"],
+["Quelle est la période d'un signal à 50 Hz ?","<code>T = [[1::f]] = [[1::50]] = 0,02 s</code>, soit 20 ms."],
+["Un moteur a R = 1 Ω, I = 2 A et U = 12 V. Que vaut E ?","<code>E = U − R × I = 12 − 1 × 2 = 10 V</code>"]]},
+
+asservissements:{i:"Le cours part de zéro, mais il suppose de savoir lire une courbe et de connaître le rôle d'un capteur.",
+n:[
+["Chaînes d'information et de puissance","Le capteur informe, la carte décide, l'actionneur agit.","La boucle relie ces deux chaînes.","chaines/archi"],
+["Capteurs","Un capteur donne une image de la grandeur mesurée, souvent une tension.","Sans mesure, il n'y a pas de boucle fermée.","chaines/capteurs"],
+["Lire une courbe","Repérer les axes, la valeur finale, un maximum, une durée.","On juge la précision, la rapidité et la stabilité sur une courbe.","maths/fonctions"],
+["Pourcentages","5 % de 200 = 0,05 × 200 = 10","Le temps de réponse à 5 % utilise une bande autour de la valeur finale.","maths/calcul"],
+["Fractions","Simplifier et mettre au même dénominateur.","Les fonctions de transfert sont des fractions.","maths/calcul"],
+["Équation différentielle du premier ordre","Une équation qui relie une grandeur et sa dérivée. Elle a une constante de temps τ.","Utile pour la partie sur les fonctions de transfert.","maths/equadiff"]],
+q:[
+["La valeur finale d'une courbe est 60 °C. Entre quelles valeurs se trouve la bande à ± 5 % ?","5 % de 60 = 3, donc entre 57 °C et 63 °C."],
+["Quel composant mesure la température dans un four ?","Un capteur de température, dans la chaîne d'information."],
+["La consigne est 100 tr/min et la mesure 92 tr/min. Quel est l'écart ?","100 − 92 = 8 tr/min"]]},
+
+multiphysique:{i:"Un modèle réunit plusieurs chapitres : électricité, mécanique, énergie et commande.",
+n:[
+["Schéma-bloc et boucle fermée","Chaque bloc reçoit une entrée et calcule une sortie. Le comparateur calcule l'écart.","Simulink se construit avec des schémas-blocs.","asservissements/schema"],
+["Principe fondamental de la dynamique","<code>ΣF = m × a</code>","On le transforme en schéma-bloc.","dynamique/translation"],
+["Modèle du moteur à courant continu","<code>U = E + R × I</code>, <code>E = K × ω</code> et <code>C = K × I</code>","C'est l'exemple le plus courant de modèle multiphysique.","mcc/modele"],
+["Variables, boucles et fonctions","Les idées sont les mêmes qu'en Python ; l'écriture change un peu.","On écrit des scripts MATLAB.","programmation/controle"],
+["Dérivée et primitive","La vitesse est la dérivée de la position ; la position est une primitive de la vitesse.","Le bloc intégrateur est au centre des modèles.","maths/derivees"],
+["Rendement et pertes","Une partie de la puissance est toujours perdue en chaleur.","Oublier les pertes crée un écart avec le système réel.","energetique/pertes"]],
+q:[
+["Quelle grandeur obtient-on en intégrant l'accélération ?","La vitesse."],
+["On applique 20 N à une masse de 5 kg, sans frottement. Quelle est l'accélération ?","<code>a = [[F::m]] = [[20::5]] = 4 m/s²</code>"],
+["Dans une boucle fermée, que calcule le comparateur ?","La différence entre la consigne et la mesure : l'écart."]]},
+
+traitement:{i:"Il faut connaître le binaire et le rôle des capteurs, vus en Première.",
+n:[
+["Capteurs et types de signaux","Un signal est analogique, numérique ou logique (tout ou rien).","Le traitement dépend de la nature du signal.","chaines/capteurs"],
+["Conversion analogique-numérique","Avec n bits, il y a 2ⁿ valeurs. <code>quantum = [[pleine échelle::2ⁿ]]</code>","On relie la tension du capteur au nombre lu.","numerisation/acquisition"],
+["Bus série","UART, I²C, SPI et CAN envoient les bits les uns après les autres.","On choisit une liaison entre composants.","numerisation/bus"],
+["Loi d'Ohm et pont diviseur","<code>U<sub>2</sub> = U × [[R<sub>2</sub>::R<sub>1</sub> + R<sub>2</sub>]]</code>","De nombreux capteurs résistifs utilisent ce montage.",""],
+["Adresses IP et protocoles","Une adresse identifie un appareil ; un protocole fixe les règles d'échange.","On envoie les mesures vers Internet.","reseaux/adresses"],
+["Boucles et conditions","Répéter une mesure et la comparer à un seuil.","On programme le filtrage et les alertes.","programmation/controle"]],
+q:[
+["Deux résistances de 10 kΩ en série sont alimentées sous 5 V. Quelle est la tension aux bornes de l'une d'elles ?","<code>5 × [[10::10 + 10]] = 2,5 V</code>"],
+["Un convertisseur 8 bits mesure de 0 à 5,12 V. Que vaut le quantum ?","<code>[[5,12::256]] = 0,02 V</code>, soit 20 mV."],
+["La sortie d'un bouton-poussoir est-elle analogique ou logique ?","Logique : elle n'a que deux états."]]},
+
+modulation:{i:"Les signaux sinusoïdaux sont rappelés au début du chapitre. Le reste demande un peu de trigonométrie.",
+n:[
+["Fréquence et période","<code>f = [[1::T]]</code>, avec T en secondes et f en hertz.","Le son et la porteuse sont décrits par leur fréquence.",""],
+["Fonctions sinus et cosinus","Elles varient entre −1 et 1 et se répètent à chaque tour (2π).","Un signal modulé s'écrit avec ces fonctions.","maths/trigo"],
+["Vitesse et longueur d'onde","<code>λ = [[c::f]]</code>, avec c = 3 × 10⁸ m/s pour les ondes radio.","Elle explique la taille des antennes.",""],
+["Bits et débit","Le débit est le nombre de bits envoyés par seconde.","On étudie les modulations numériques ASK, FSK et PSK.","numerisation/transmission"],
+["Filtrage","Un filtre laisse passer certaines fréquences et atténue les autres.","Il permet de récupérer le son dans le récepteur.","traitement/filtrer"],
+["Puissances de 10","1 kHz = 10³ Hz ; 1 MHz = 10⁶ Hz.","On compare des fréquences très différentes.","maths/calcul"]],
+q:[
+["Quelle est la période d'un signal à 1 kHz ?","<code>T = [[1::1 000]] = 0,001 s</code>, soit 1 ms."],
+["Quelle est la longueur d'onde d'une radio à 100 MHz ?","<code>λ = [[c::f]] = [[3 × 10⁸::100 × 10⁶]] = 3 m</code>"],
+["Entre quelles valeurs varie 5 × sin(x) ?","Entre −5 et 5."]]},
+
+embarque:{i:"Ce chapitre suit directement « Programmation et algorithmique » de Première.",
+n:[
+["Conditions et boucles","if, for et while, avec une indentation correcte.","Tous les programmes du chapitre les utilisent.","programmation/controle"],
+["Fonctions et listes","Une fonction regroupe des instructions ; une liste range plusieurs valeurs.","On construit des files et des tampons.","programmation/fonctions"],
+["Bases d'Arduino","setup() s'exécute une fois ; loop() se répète.","Les programmes sont écrits en MicroPython et en Arduino.","programmation/arduino"],
+["Binaire et hexadécimal","1 octet = 8 bits ; 0x0F = 0000 1111 en binaire.","On manipule les bits avec des masques.","numerisation/codage"],
+["Fonctions logiques","ET, OU, NON et OU exclusif.","Elles s'appliquent bit à bit.","logique/fonctions"],
+["Diagramme d'états","Des états, reliés par des transitions qui portent une condition.","Il se traduit en programme avec une machine à états.","sysml/diagrammes"]],
+q:[
+["Que vaut 1010 ET 0110, bit à bit ?","0010"],
+["Combien de fois s'exécute la boucle « for i in range(5) » ?","5 fois, avec i de 0 à 4."],
+["Dans Arduino, quelle fonction se répète sans fin ?","loop()"]]},
+
+ecarts:{i:"Le chapitre utilise les résultats de tous les autres. Les calculs restent simples.",
+n:[
+["Exigences du cahier des charges","Une exigence donne une valeur attendue et une tolérance.","C'est la première des trois valeurs à comparer.","sysml/diagrammes"],
+["Pourcentages","Écart en % = [[différence::valeur de référence]] × 100.","L'écart relatif s'exprime en pourcentage.","maths/calcul"],
+["Valeur absolue","|−3| = 3","On compare un écart à une tolérance sans tenir compte du signe.",""],
+["Lire une courbe","Repérer les axes, les unités et l'échelle.","On compare une courbe mesurée et une courbe simulée.","maths/fonctions"],
+["Précision, rapidité, stabilité","Ce sont les trois critères de performance d'un système commandé.","On calcule des écarts sur ces critères.","asservissements/precision"],
+["Modèle et simulation","Un modèle simplifie toujours la réalité : il a des hypothèses.","Les hypothèses expliquent souvent l'écart entre simulation et mesure.","multiphysique/modeliser"]],
+q:[
+["Une durée attendue est de 10 s et la mesure donne 11 s. Quel est l'écart relatif ?","<code>[[11 − 10::10]] × 100 = 10 %</code>"],
+["La tolérance est de ± 5 %. Un écart de −3 % est-il acceptable ?","Oui, car 3 % est inférieur à 5 %."],
+["Donnez une hypothèse courante d'un modèle mécanique.","Par exemple : les frottements sont négligés, ou les pièces ne se déforment pas."]]},
+
+projet2:{i:"Le grand projet reprend la démarche de Première, avec plus d'autonomie.",
+n:[
+["Démarche de projet","Besoin, cahier des charges, recherche de solutions, prototype, essais.","Les étapes sont les mêmes, mais plus approfondies.","projet1/demarche"],
+["Planifier avec un Gantt","Chaque tâche a une durée, une date et un responsable.","48 heures de travail demandent une organisation claire.","projet1/planifier"],
+["Diagrammes SysML","Exigences, cas d'utilisation, blocs, états.","On décrit le système pour les revues de projet.","sysml/diagrammes"],
+["Modéliser et simuler","On prévoit une performance avant de fabriquer.","On choisit les composants avec un modèle.","multiphysique/modeliser"],
+["Analyser les écarts","Comparer l'attendu, le simulé et le mesuré.","On valide le prototype.","ecarts/calculer"],
+["Écoconception","Réduire l'impact du produit à chaque étape de sa vie.","Un critère de choix des solutions.","sysml/eco"]],
+q:[
+["Que montre un diagramme de Gantt ?","Les tâches, leur durée et leur ordre dans le temps."],
+["Quelles sont les trois valeurs à comparer pour valider un prototype ?","La valeur attendue, la valeur simulée et la valeur mesurée."]]},
+
+grandoral:{i:"Pas de formule ici : il faut surtout bien connaître un ou deux sujets de l'année.",
+n:[
+["Un projet ou un système que vous maîtrisez","Vous devez pouvoir l'expliquer sans notes à quelqu'un qui ne le connaît pas.","Il fournit une bonne question et des exemples.","projet2/sujet"],
+["Trois valeurs et leurs écarts","Attendu, simulé, mesuré.","C'est une bonne structure pour un exposé de SI.","ecarts/valeurs"],
+["Présenter des résultats","Une idée par phrase, un ordre de grandeur, une unité.","Le jury évalue la clarté de l'explication.","projet2/communiquer"],
+["Réfléchir à son orientation","Connaître quelques formations et métiers qui vous intéressent.","Le jury peut poser des questions sur votre projet.",""]],
+q:[
+["Pouvez-vous expliquer votre projet en une minute, sans mot technique ?","Entraînez-vous à voix haute, avec un chronomètre. Si vous bloquez, notez trois mots-clés et recommencez."],
+["Quel résultat chiffré de votre projet pouvez-vous citer ?","Choisissez une valeur que vous savez justifier, avec son unité et la façon dont vous l'avez obtenue."]]},
+
+/* ---------- Boîte à outils ---------- */
+maths:{i:"Cette boîte à outils reprend les bases. Voici ce qu'il vaut mieux avoir vu en Seconde.",
+n:[
+["Les quatre opérations et les nombres négatifs","−3 × 4 = −12 ; −3 × (−4) = 12 ; 5 − (−2) = 7.","Tous les calculs reposent sur ces règles.",""],
+["Fractions","[[1::2]] + [[1::4]] = [[3::4]] ; diviser par une fraction revient à multiplier par son inverse.","Elles sont revues dans la partie « Calcul et unités ».","maths/calcul"],
+["Théorème de Pythagore","Dans un triangle rectangle : hypoténuse² = somme des carrés des deux autres côtés.","Il donne la norme d'un vecteur.",""],
+["Utiliser une lettre pour un nombre","Dans U = R × I, chaque lettre représente une valeur avec une unité.","On manipule des formules littérales.","maths/equations"],
+["Se repérer dans un plan","Un point a deux coordonnées : l'abscisse x, puis l'ordonnée y.","On lit et on trace des graphiques.","maths/fonctions"]],
+q:[
+["Calculez −2 × (−5) + 3.","10 + 3 = 13"],
+["Un triangle rectangle a deux côtés de 3 cm et 4 cm. Quelle est l'hypoténuse ?","<code>{√3² + 4²} = {√25} = 5 cm</code>"],
+["Résolvez 2x + 3 = 11.","2x = 8, donc x = 4."]]},
+
+/* ---------- Sciences physiques ---------- */
+"pc-mesure":{i:"Le chapitre utilise des notions de statistiques vues en Seconde et en Première.",
+n:[
+["Moyenne","[[somme des valeurs::nombre de valeurs]]","Elle donne la meilleure estimation d'une série de mesures.",""],
+["Racine carrée et carré","{√25} = 5, car 5² = 25.","On les retrouve dans l'écart-type et les incertitudes composées.","maths/calcul"],
+["Pourcentages","Incertitude relative = [[incertitude::valeur]] × 100.","On compare la qualité de deux mesures.","maths/calcul"],
+["Chiffres significatifs et arrondis","12,34 arrondi au dixième donne 12,3.","On écrit correctement un résultat.","maths/calcul"],
+["Lire un appareil de mesure","Repérer l'unité, la plus petite graduation et le calibre.","L'incertitude de type B vient de l'instrument.",""]],
+q:[
+["Quelle est la moyenne de 9,8 ; 10,0 et 10,2 ?","<code>[[9,8 + 10,0 + 10,2::3]] = 10,0</code>"],
+["Arrondissez 0,0476 à deux chiffres significatifs.","0,048"],
+["Combien vaut {√0,09} ?","0,3, car 0,3 × 0,3 = 0,09."]]},
+
+"pc-mouvement":{i:"Les dérivées et les vecteurs sont indispensables dans ce chapitre.",
+n:[
+["Vecteurs et coordonnées","Un vecteur du plan a deux coordonnées. Sa norme vaut {√x² + y²}.","La position, la vitesse et l'accélération sont des vecteurs.","maths/vecteurs"],
+["Dérivée d'une fonction","La dérivée de 3t² est 6t ; celle de 5t est 5 ; celle d'une constante est 0.","La vitesse est la dérivée de la position.","maths/derivees"],
+["Vitesse moyenne","<code>v = [[d::Δt]]</code>","On estime une vitesse à partir d'une chronophotographie.","cinematique/vitesses"],
+["Types de mouvement","Rectiligne ou circulaire ; uniforme, accéléré ou ralenti.","On caractérise l'accélération de chaque mouvement.","cinematique/types"],
+["Référentiel","L'objet par rapport auquel on décrit le mouvement.","On le précise au début de chaque exercice.",""]],
+q:[
+["Dérivez x(t) = 2t² + 3t.","x'(t) = 4t + 3"],
+["Quelle est la norme d'un vecteur de coordonnées (6 ; 8) ?","<code>{√6² + 8²} = {√100} = 10</code>"],
+["Assis dans un train qui roule, êtes-vous en mouvement ?","Oui par rapport au sol, non par rapport au train : cela dépend du référentiel."]]},
+
+"pc-newton":{i:"Il faut avoir compris le vecteur accélération avant d'étudier ses causes.",
+n:[
+["Vecteurs vitesse et accélération","L'accélération est la dérivée du vecteur vitesse.","La deuxième loi relie les forces à l'accélération.","pc-mouvement/acceleration"],
+["Modéliser une action par une force","Une force a un point d'application, une direction, un sens et une valeur en newtons.","On fait le bilan des forces.","statique/actions"],
+["Poids","<code>P = m × g</code>, vertical et vers le bas.","Il est présent dans presque tous les exercices.",""],
+["Projeter un vecteur","<code>F<sub>x</sub> = F × cos α</code> ; <code>F<sub>y</sub> = F × sin α</code>","La relation vectorielle devient deux équations.","maths/vecteurs"],
+["Principe d'inertie","Si les forces se compensent, l'objet est immobile ou va en ligne droite à vitesse constante.","C'est la première loi de Newton, vue en Seconde.",""]],
+q:[
+["Quel est le poids d'un objet de 2 kg ?","<code>P = 2 × 9,81 ≈ 19,6 N</code>"],
+["Un palet glisse en ligne droite à vitesse constante. Que vaut la somme des forces ?","Elle est nulle."],
+["La vitesse passe de 4 à 10 m/s en 3 s, en ligne droite. Quelle est l'accélération ?","<code>a = [[10 − 4::3]] = 2 m/s²</code>"]]},
+
+"pc-champ":{i:"Ce chapitre est une application directe de la deuxième loi de Newton.",
+n:[
+["Deuxième loi de Newton","La somme des forces est égale à m × {->a}.","Elle donne l'accélération dans le champ.","pc-newton/lois"],
+["Primitives","Une primitive de 3 est 3t + C ; une primitive de 4t est 2t² + C.","On passe de l'accélération à la vitesse, puis à la position.","maths/derivees"],
+["Trigonométrie","Une vitesse v₀ inclinée d'un angle α a pour coordonnées v₀ × cos α et v₀ × sin α.","On écrit les conditions initiales.","maths/trigo"],
+["Équation du second degré","at² + bt + c = 0 se résout avec Δ = b² − 4ac.","On trouve le point de chute.","maths/equations"],
+["Énergies cinétique et potentielle","<code>E<sub>c</sub> = [[1::2]] × m × v²</code> ; <code>E<sub>pp</sub> = m × g × z</code>","On calcule une vitesse sans passer par le temps.","dynamique/energie"],
+["Charge électrique","Deux charges de même signe se repoussent, deux charges de signes contraires s'attirent.","On prévoit la déviation d'une particule.",""]],
+q:[
+["Donnez une primitive de −9,81.","−9,81 × t + C"],
+["Une balle part à 10 m/s avec un angle de 30°. Quelle est sa vitesse verticale au départ ?","<code>10 × sin 30° = 5 m/s</code>"],
+["Vers quelle plaque un électron est-il attiré ?","Vers la plaque positive, car sa charge est négative."]]},
+
+"pc-gravitation":{i:"On étudie des mouvements circulaires avec la deuxième loi de Newton.",
+n:[
+["Mouvement circulaire uniforme","L'accélération est dirigée vers le centre et vaut [[v²::R]].","C'est le mouvement d'un satellite.","pc-mouvement/frenet"],
+["Deuxième loi de Newton","La somme des forces est égale à m × {->a}.","Elle donne la vitesse du satellite.","pc-newton/lois"],
+["Puissances de 10","10³ × 10⁴ = 10⁷ ; [[10⁸::10³]] = 10⁵.","Les masses et les distances sont très grandes.","maths/calcul"],
+["Isoler une grandeur au carré ou au cube","Si x² = a, avec x positif, alors x = {√a}. Si x³ = a, alors x est la racine cubique de a.","La troisième loi de Kepler relie T² et r³.","maths/equations"],
+["Périmètre d'un cercle","2π × r","On calcule la période de révolution.",""]],
+q:[
+["Calculez [[6 × 10²⁴::2 × 10⁶]].","3 × 10¹⁸"],
+["Un point tourne à 4 m/s sur un cercle de 2 m de rayon. Que vaut son accélération ?","<code>[[v²::R]] = [[4²::2]] = 8 m/s²</code>"],
+["Une période de 24 h correspond à combien de secondes ?","24 × 3 600 = 86 400 s"]]},
+
+"pc-thermo":{i:"Le chapitre s'appuie sur les échanges d'énergie vus en Seconde et en Première.",
+n:[
+["Énergie et puissance","<code>E = P × t</code>, avec E en joules, P en watts et t en secondes.","On calcule une durée de chauffage.","energie/puissance"],
+["Température et agitation","Plus un corps est chaud, plus ses molécules ou ses atomes sont agités.","Cette idée explique l'énergie interne.",""],
+["Masse et masse volumique","<code>m = ρ × V</code> ; 1 L d'eau a une masse d'environ 1 kg.","La capacité thermique dépend de la masse.",""],
+["Travail d'une force","<code>W = F × d</code> si la force est dans le sens du déplacement.","C'est l'un des deux modes d'échange d'énergie.","dynamique/energie"],
+["Signe d'une variation","Δ = valeur finale − valeur initiale : positif si la grandeur augmente.","Le signe indique si le système reçoit ou cède de l'énergie.","maths/calcul"]],
+q:[
+["Une résistance de 1 000 W fonctionne pendant 1 min. Quelle énergie fournit-elle ?","<code>E = 1 000 × 60 = 60 000 J</code>"],
+["Une boisson passe de 20 °C à 5 °C. Que vaut ΔT ?","5 − 20 = −15 °C : la boisson a cédé de l'énergie."],
+["Quelle est la masse de 0,5 L d'eau ?","Environ 0,5 kg."]]},
+
+"pc-transferts":{i:"Il faut connaître le premier principe et avoir déjà vu une équation différentielle.",
+n:[
+["Premier principe et capacité thermique","<code>ΔU = W + Q</code> ; pour un solide ou un liquide : <code>ΔU = m × c × ΔT</code>.","On établit la loi d'évolution de la température.","pc-thermo/capacite"],
+["Puissance","Une puissance est une énergie par seconde : 1 W = 1 J/s.","Le flux thermique est une puissance.","energie/thermique"],
+["Loi d'Ohm","<code>U = R × I</code>","La résistance thermique suit la même idée : ΔT = R × Φ.",""],
+["Équation différentielle du premier ordre","La solution de y' = a × y + b contient une exponentielle.","La température suit cette loi au cours du temps.","maths/equadiff"],
+["Exponentielle et logarithme","e⁰ = 1 ; ln(eˣ) = x.","On calcule une température ou une durée.","maths/fonctions"]],
+q:[
+["Quelle énergie faut-il pour chauffer 1 kg d'eau de 10 °C ? (c = 4 180 J/(kg·°C))","<code>1 × 4 180 × 10 = 41 800 J</code>"],
+["Combien vaut e⁻ˣ quand x devient très grand ?","Il se rapproche de 0."],
+["Dans quel sens va la chaleur entre deux corps en contact ?","Du corps le plus chaud vers le corps le plus froid."]]},
+
+"pc-son":{i:"Le logarithme décimal est l'outil principal de ce chapitre.",
+n:[
+["Onde sonore","Le son se propage dans un milieu matériel, à environ 340 m/s dans l'air.","Le chapitre étudie son intensité et sa fréquence.",""],
+["Fréquence, période, longueur d'onde","<code>f = [[1::T]]</code> et <code>λ = [[v::f]]</code>","L'effet Doppler modifie la fréquence reçue.",""],
+["Logarithme décimal","log(10) = 1 ; log(100) = 2 ; si log(x) = a, alors x = 10ᵃ.","Il permet de calculer un niveau en décibels.","maths/fonctions"],
+["Aire d'une sphère","<code>S = 4π × R²</code>","L'intensité sonore diminue quand on s'éloigne de la source.",""],
+["Puissances de 10","10⁻¹² × 10⁸ = 10⁻⁴","L'intensité de référence vaut 10⁻¹² W/m².","maths/calcul"]],
+q:[
+["Combien vaut log(1 000) ?","3, car 10³ = 1 000."],
+["Quelle est la longueur d'onde d'un son de 680 Hz dans l'air ?","<code>λ = [[340::680]] = 0,50 m</code>"],
+["À quelle distance est l'orage si le tonnerre arrive 3 s après l'éclair ?","<code>d = 340 × 3 ≈ 1 020 m</code>, soit environ 1 km."]]},
+
+"pc-diffraction":{i:"Les formules sont courtes, mais les longueurs sont très petites : attention aux unités.",
+n:[
+["Longueur d'onde","<code>λ = [[c::f]]</code>. La lumière visible va d'environ 400 nm à 800 nm.","Elle apparaît dans toutes les formules du chapitre.",""],
+["Petites unités de longueur","1 mm = 10⁻³ m ; 1 µm = 10⁻⁶ m ; 1 nm = 10⁻⁹ m.","On convertit toujours en mètres avant de calculer.","maths/calcul"],
+["Petits angles en radians","Si l'angle est petit, tan θ ≈ θ, avec θ en radians.","On relie l'angle à la taille de la tache sur l'écran.","maths/trigo"],
+["Isoler une grandeur","De <code>θ = [[λ::a]]</code>, on tire <code>a = [[λ::θ]]</code>.","On mesure ainsi la largeur d'une fente ou d'un cheveu.","maths/equations"],
+["Signal périodique","Deux ondes peuvent être en phase ou en opposition de phase.","On explique les interférences.","modulation/sinus"]],
+q:[
+["Convertissez 650 nm en mètres.","650 × 10⁻⁹ m, soit 6,5 × 10⁻⁷ m."],
+["De θ = λ/a, exprimez a.","<code>a = [[λ::θ]]</code>"],
+["Que donne l'addition de deux ondes identiques en opposition de phase ?","Elles s'annulent."]]},
+
+"pc-photons":{i:"Le chapitre demande de bien manipuler les puissances de 10.",
+n:[
+["Fréquence et longueur d'onde","<code>ν = [[c::λ]]</code>, avec c = 3,00 × 10⁸ m/s.","L'énergie d'un photon dépend de sa fréquence.","pc-diffraction/theta"],
+["Puissances de 10","10⁻³⁴ × 10¹⁵ = 10⁻¹⁹","La constante de Planck est très petite.","maths/calcul"],
+["Structure de l'atome","Un noyau positif entouré d'électrons négatifs.","La lumière peut arracher un électron ou changer son énergie.",""],
+["Énergie cinétique","<code>E<sub>c</sub> = [[1::2]] × m × v²</code>","On calcule la vitesse d'un électron arraché.","dynamique/energie"],
+["Puissance et rendement","<code>P = U × I</code> et <code>η = [[P utile::P reçue]]</code>","On évalue une cellule photovoltaïque.","energie/rendement"]],
+q:[
+["Quelle est la fréquence d'une lumière de 600 nm ?","<code>ν = [[3,00 × 10⁸::600 × 10⁻⁹]] = 5,0 × 10¹⁴ Hz</code>"],
+["Une cellule fournit 0,5 V et 2 A. Quelle est sa puissance ?","<code>P = 0,5 × 2 = 1 W</code>"],
+["Quelle lumière a la plus grande longueur d'onde : bleue ou rouge ?","La lumière rouge."]]}
+};
+
+</script>
+<script>
+/* chapitres/devoirs.js */
+/* Fabriqué par Devoirs/lister.py : ne pas modifier à la main */
+window.DEVOIRS=[
+["ch","Première","50 min","ADSL, 4G ou fibre : choisir son accès à internet","devoir-acces-internet-reseaux-50min.html",["reseaux"],"",0],
+["ch","Première","50 min","Air comprimé dans un garage : une énergie pratique mais coûteuse","devoir-air-comprime-energie-50min.html",["energie"],"",0],
+["ch","Première","50 min","Analyse d'une trame capturée sur le réseau","devoir-analyse-trame-reseaux-50min.html",["reseaux"],"",0],
+["ch","Terminale","50 min","Ascenseur d'immeuble : cinématique et dynamique – Sujet B","devoir-ascenseur-cinematique-dynamique-B.html",["dynamique","cinematique"],"",0],
+["ch","Terminale","50 min","Ascenseur d'immeuble : cinématique et dynamique","devoir-ascenseur-cinematique-dynamique.html",["dynamique","cinematique"],"",0],
+["ch","Terminale","45 min","Ascenseur incliné : profil de vitesse et effort de traction","devoir-ascenseur-incline-cinematique-dynamique-45min.html",["dynamique","cinematique"],"",0],
+["ch","Terminale","50 min","Ascenseur à récupération d'énergie : bilan sur un cycle","devoir-ascenseur-recuperation-energetique-50min.html",["energetique"],"",0],
+["ch","Terminale","45 min","Barre de traction de porte : choisir le bon tube","devoir-barre-traction-rdm-45min.html",["rdm"],"",0],
+["ch","Terminale","45 min","Barrière de parking : ouvrir la lisse en 2 secondes","devoir-barriere-parking-dynamique-45min.html",["dynamique"],"",0],
+["ch","Terminale","45 min","Bateau de promenade électrique : vitesse, autonomie et recharge solaire","devoir-bateau-electrique-energetique-45min.html",["energetique"],"",0],
+["ch","Terminale","50 min","Panneaux solaires et batterie domestique : passer la nuit","devoir-batterie-domestique-energetique-50min.html",["energetique"],"",0],
+["ch","Terminale","50 min","Recharger une voiture électrique : borne, prise domestique et pertes","devoir-borne-recharge-energetique-50min.html",["energetique"],"",0],
+["ch","Première","50 min","Bouilloire, plaque à induction ou plaque en fonte : quel rendement ?","devoir-bouilloire-induction-energie-50min.html",["energie"],"",0],
+["ch","Première","45 min","Bureau assis-debout : engrenages et vis-écrou dans les pieds","devoir-bureau-reglable-transmetteurs-45min.html",["transmetteurs"],"",0],
+["ch","Terminale","50 min","Camion benne à ordures électrique : freinage récupératif sur une tournée","devoir-camion-benne-energetique-50min.html",["energetique"],"",0],
+["ch","Terminale","50 min","Serre connectée : capteur de température, pont diviseur et CAN","devoir-capteur-pont-diviseur-can.html",["traitement","numerisation"],"",0],
+["ch","Terminale","45 min","Carte graphique d'ordinateur : modèle thermique du refroidissement","devoir-carte-graphique-multiphysique-45min.html",["multiphysique"],"",0],
+["ch","Terminale","50 min","Chariot élévateur électrique : bilan d'un cycle et autonomie sur un poste","devoir-chariot-elevateur-energetique-50min.html",["energetique"],"",0],
+["ch","Première","50 min","Château d'eau : remplir le réservoir la nuit","devoir-chateau-eau-energie-50min.html",["energie"],"",0],
+["ch","Première","50 min","Chauffe-eau électrique : chauffer, garder la chaleur, payer moins","devoir-chauffe-eau-energie-50min.html",["energie"],"",0],
+["ch","Terminale","45 min","Convoyeur de bagages incliné : les valises vont-elles glisser ?","devoir-convoyeur-bagages-dynamique-45min.html",["dynamique"],"",0],
+["ch","Terminale","45 min","Cuve d'eau de pluie connectée : du capteur de niveau au message","devoir-cuve-eau-pluie-traitement-45min.html",["traitement"],"",0],
+["ch","Terminale","45 min","Distributeur de gel hydroalcoolique : la dose est-elle correcte ?","devoir-distributeur-gel-ecarts-45min.html",["ecarts"],"",0],
+["ch","Terminale","50 min","Drone agricole : pack de batteries, autonomie et échauffement","devoir-drone-agricole-energetique-50min.html",["energetique"],"",0],
+["ch","Terminale","1 h 30","Drone de livraison : décollage, vol stationnaire et largage du colis","devoir-drone-livraison-cinematique-dynamique-1h30.html",["dynamique","cinematique"],"",0],
+["ch","Terminale","50 min","Éclairage public : remplacer les lampes au sodium par des LED","devoir-eclairage-public-energetique-50min.html",["energetique"],"",0],
+["ch","Première","50 min","Petite éolienne : le multiplicateur à engrenages","devoir-eolienne-transmetteurs-50min.html",["transmetteurs"],"",0],
+["ch","Première","50 min","Moteur d'essuie-glace : roue et vis sans fin","devoir-essuie-glace-transmetteurs-50min.html",["transmetteurs"],"",0],
+["ch","Première","50 min","Fauteuil roulant électrique : puissance et autonomie","devoir-fauteuil-roulant-energie-50min.html",["energie"],"",0],
+["ch","Terminale","45 min","Feu tricolore de chantier : programme, temps réel et autonomie","devoir-feu-chantier-embarque-45min.html",["embarque"],"",0],
+["ch","Terminale","1 h 30","Grue à tour : levage de la charge et rotation de la flèche","devoir-grue-tour-cinematique-dynamique-1h30.html",["dynamique","cinematique"],"",0],
+["ch","Première","45 min","Imprimante 3D : axe vertical à vis et moteur pas à pas","devoir-imprimante-3d-cinematique-45min.html",["cinematique"],"",0],
+["ch","Première","50 min","Imprimante 3D : courroie crantée de l'axe horizontal","devoir-imprimante-3d-courroie-transmetteurs-50min.html",["transmetteurs"],"",0],
+["ch","Terminale","45 min","Rampe de lancement de drone : 20 m/s en 4 mètres","devoir-lanceur-drone-dynamique-45min.html",["dynamique"],"",0],
+["ch","Première","45 min","Lave-linge : rotation du tambour pendant l'essorage","devoir-lave-linge-cinematique-45min.html",["cinematique"],"",0],
+["ch","Terminale","45 min","Luge d'été sur rail : descendre vite et s'arrêter à temps","devoir-luge-ete-dynamique-45min.html",["dynamique"],"",0],
+["ch","Première","50 min","Une maison en IPv6 : écrire et comprendre les adresses","devoir-maison-ipv6-reseaux-50min.html",["reseaux"],"",0],
+["ch","Terminale","45 min","Manège de fête foraine : démarrage, rotation et arrêt d'urgence","devoir-manege-dynamique-45min.html",["dynamique"],"",0],
+["ch","Terminale","45 min","Micro sans fil de théâtre : modulation de fréquence","devoir-micro-theatre-modulation-45min.html",["modulation"],"",0],
+["ch","Première","50 min","Microcentrale hydroélectrique : de la chute d'eau au réseau","devoir-microcentrale-energie-50min.html",["energie"],"",0],
+["ch","Première","50 min","Mini-pelle hydraulique : du gazole au vérin","devoir-mini-pelle-energie-50min.html",["energie"],"",0],
+["ch","Première","45 min","Monte-escalier : roue et vis sans fin, pignon et crémaillère","devoir-monte-escalier-transmetteurs-45min.html",["transmetteurs"],"",0],
+["ch","Première","50 min","Montre connectée : Bluetooth ou Wi-Fi ?","devoir-montre-connectee-reseaux-50min.html",["reseaux"],"",0],
+["ch","Terminale","50 min","Moteur de convoyeur et son variateur : pertes et échauffement","devoir-moteur-convoyeur-energetique-50min.html",["energetique"],"",0],
+["ch","Première","45 min","Moto électrique : transmission par chaîne et choix de la couronne","devoir-moto-electrique-transmetteurs-45min.html",["transmetteurs"],"",0],
+["ch","Terminale","50 min","Navette autonome urbaine : puissance de traction et autonomie","devoir-navette-autonome-energetique-50min.html",["energetique"],"",0],
+["ch","Première","50 min","Ordinateur de bureau : alimentation, consommation et refroidissement","devoir-ordinateur-energie-50min.html",["energie"],"",0],
+["ch","Première","50 min","Afficher une page web sur un smartphone : couches et protocoles","devoir-page-web-reseaux-50min.html",["reseaux"],"",0],
+["ch","Première","50 min","Perceuse à colonne : poulies étagées et descente de la broche","devoir-perceuse-colonne-transmetteurs-50min.html",["transmetteurs"],"",0],
+["ch","Première","45 min","Perceuse-visseuse sans fil : le réducteur à engrenages","devoir-perceuse-visseuse-transmetteurs-45min.html",["transmetteurs"],"",0],
+["ch","Première","50 min","Réseau d'une PME : passerelle, ARP et routage","devoir-pme-routage-reseaux-50min.html",["reseaux"],"",0],
+["ch","Première","50 min","Pont roulant d'atelier : lever une charge de 2 tonnes","devoir-pont-roulant-energie-50min.html",["energie"],"",0],
+["ch","Terminale","50 min","Portail coulissant motorisé : cinématique et dynamique","devoir-portail-cinematique-dynamique.html",["dynamique","cinematique"],"",0],
+["ch","Première","45 min","Porte automatique coulissante : profil de vitesse et motorisation","devoir-porte-coulissante-cinematique-45min.html",["cinematique"],"",0],
+["ch","Première","1 h 50","Barrière levante de parking : statique et conversion analogique-numérique","devoir-premiere-barriere-statique-can.html",["statique","numerisation"],"",0],
+["ch","Première","1 h 50","Diable peseur : statique et conversion analogique-numérique","devoir-premiere-diable-statique-can.html",["statique","numerisation"],"",0],
+["ch","Première","1 h 50","Grue d'atelier hydraulique : statique et conversion analogique-numérique","devoir-premiere-grue-statique-can.html",["statique","numerisation"],"",0],
+["ch","Première","1 h 50","Mât de station météo haubané : statique et conversion analogique-numérique","devoir-premiere-mat-meteo-statique-can.html",["statique","numerisation"],"",0],
+["ch","Terminale","45 min","Régulateur de vitesse d'une voiture : du correcteur P au correcteur PI","devoir-regulateur-vitesse-asservissements-45min.html",["asservissements"],"",0],
+["ch","Terminale","45 min","Robot aspirateur : le moteur d'une roue et son hacheur","devoir-robot-aspirateur-machines-45min.html",["machines"],"",0],
+["ch","Terminale","1 h 30","Robot d'entrepôt : déplacer une étagère sans la faire glisser","devoir-robot-entrepot-cinematique-dynamique-1h30.html",["dynamique","cinematique"],"",0],
+["ch","Première","50 min","Salle informatique du lycée : adressage, DHCP et débit","devoir-salle-informatique-reseaux-50min.html",["reseaux"],"",0],
+["ch","Terminale","45 min","Scie circulaire sur table : démarrage, coupe et freinage de la lame","devoir-scie-circulaire-cinematique-dynamique-45min.html",["dynamique","cinematique"],"",0],
+["ch","Première","50 min","Serre connectée : des capteurs qui publient en MQTT","devoir-serre-mqtt-reseaux-50min.html",["reseaux"],"",0],
+["ch","Terminale","50 min","Station de pompage-turbinage : stocker l'électricité dans un lac","devoir-step-pompage-energetique-50min.html",["energetique"],"",0],
+["ch","Terminale","50 min","Suiveur solaire : capteurs, ponts diviseurs et CAN","devoir-suiveur-solaire-capteurs-can.html",["traitement","numerisation"],"",0],
+["ch","Première","45 min","Tapis de course : poulies, courroie et vitesse de la bande","devoir-tapis-course-transmetteurs-45min.html",["transmetteurs"],"",0],
+["ch","Terminale","1 h 30","Tramway : d'une station à l'autre, motorisation et freinage","devoir-tramway-cinematique-dynamique-1h30.html",["dynamique","cinematique"],"",0],
+["ch","Terminale","45 min","Treuil de chantier : levage d'une charge et inertie du tambour","devoir-treuil-chantier-cinematique-dynamique-45min.html",["dynamique","cinematique"],"",0],
+["ch","Première","45 min","Trottinette électrique : exploitation d'un relevé de vitesse","devoir-trottinette-cinematique-45min.html",["cinematique"],"",0],
+["ch","Première","50 min","Réseau d'une usine : découper en sous-réseaux","devoir-usine-sous-reseaux-reseaux-50min.html",["reseaux"],"",0],
+["ch","Terminale","45 min","Vélo à assistance électrique : démarrage, montée et freinage","devoir-velo-electrique-cinematique-dynamique-45min.html",["dynamique","cinematique"],"",0],
+["ch","Première","50 min","Vélo générateur : produire son électricité en pédalant","devoir-velo-generateur-energie-50min.html",["energie"],"",0],
+["ch","Première","50 min","Vidéosurveillance d'un parking : débit, câblage et stockage","devoir-videosurveillance-reseaux-50min.html",["reseaux"],"",0],
+["ch","Terminale","45 min","Voiture électrique : de 0 à 100 km/h","devoir-voiture-electrique-dynamique-45min.html",["dynamique"],"",0],
+["ch","Terminale","1 h 30","Volant d'inertie : stocker de l'énergie dans un rotor qui tourne","devoir-volant-inertie-cinematique-dynamique-1h30.html",["dynamique","cinematique"],"",0],
+["ch","Première","50 min","Volet roulant motorisé : moteur tubulaire et enroulement du tablier","devoir-volet-roulant-transmetteurs-50min.html",["transmetteurs"],"",0],
+["ch","Première","1 h 50","Planche à foil électrique : du besoin à la vérification des exigences","Devoir par chapitre/1re-01-sysml/sysml-1h50-A.html",["sysml"],"",14],
+["ch","Première","1 h 50","Robot de télé-échographie : modéliser et vérifier un système communicant","Devoir par chapitre/1re-01-sysml/sysml-1h50-B.html",["sysml"],"",14],
+["ch","Première","50 min","Siège releveur électrique : exigences, structure et comportement","Devoir par chapitre/1re-01-sysml/sysml-50min-A.html",["sysml"],"",8],
+["ch","Première","50 min","Robot anti-incendie téléopéré : architecture et vérification d'exigences","Devoir par chapitre/1re-01-sysml/sysml-50min-B.html",["sysml"],"",8],
+["ch","Première","1 h 50","Trottinette électrique : analyser et dimensionner ses chaînes de puissance et d'information","Devoir par chapitre/1re-02-chaines/chaines-1h50-A.html",["chaines"],"",15],
+["ch","Première","1 h 50","Robot nettoyeur de piscine : énergie, déplacement et information","Devoir par chapitre/1re-02-chaines/chaines-1h50-B.html",["chaines"],"",15],
+["ch","Première","50 min","Robot désherbeur solaire pour vignes : chaînes de puissance et d'information","Devoir par chapitre/1re-02-chaines/chaines-50min-A.html",["chaines"],"",8],
+["ch","Première","50 min","Volet roulant connecté : de la box domotique au tablier","Devoir par chapitre/1re-02-chaines/chaines-50min-B.html",["chaines"],"",8],
+["ch","Première","1 h 50","Navire autonome à hydrogène : stocker l'énergie du soleil","Devoir par chapitre/1re-03-energie/energie-1h50-A.html",["energie"],"",15],
+["ch","Première","1 h 50","Avion solaire : voler jour et nuit sans carburant","Devoir par chapitre/1re-03-energie/energie-1h50-B.html",["energie"],"",16],
+["ch","Première","50 min","Vélo à assistance électrique : monter un col","Devoir par chapitre/1re-03-energie/energie-50min-A.html",["energie"],"",8],
+["ch","Première","50 min","Conteneur solaire de chantier : produire, stocker et distribuer l'énergie","Devoir par chapitre/1re-03-energie/energie-50min-B.html",["energie"],"",8],
+["ch","Première","1 h 50","Camion à benne basculante : vérin, articulation et glissement du chargement","Devoir par chapitre/1re-04-statique/statique-1h50-A.html",["statique"],"",15],
+["ch","Première","1 h 50","Robot de palettisation : préhenseur à mâchoires et couple à l'épaule","Devoir par chapitre/1re-04-statique/statique-1h50-B.html",["statique"],"",15],
+["ch","Première","50 min","Échelle d'intervention : équilibre et risque de glissement","Devoir par chapitre/1re-04-statique/statique-50min-A.html",["statique"],"",8],
+["ch","Première","50 min","Lève-personne : dimensionner le vérin du bras","Devoir par chapitre/1re-04-statique/statique-50min-B.html",["statique"],"",8],
+["ch","Première","1 h 50","Compresseur d'air à piston : modéliser le système bielle-manivelle","Devoir par chapitre/1re-05-liaisons/liaisons-1h50-A.html",["liaisons"],"",15],
+["ch","Première","1 h 50","Suspension arrière pilotée de VTT : liaisons, rapport de levier et amortisseur","Devoir par chapitre/1re-05-liaisons/liaisons-1h50-B.html",["liaisons"],"",15],
+["ch","Première","50 min","Robot SCARA d'assemblage : liaisons, graphe et schéma cinématique","Devoir par chapitre/1re-05-liaisons/liaisons-50min-A.html",["liaisons"],"",8],
+["ch","Première","50 min","Dérailleur électronique de vélo : un parallélogramme déformable","Devoir par chapitre/1re-05-liaisons/liaisons-50min-B.html",["liaisons"],"",8],
+["ch","Première","1 h 50","Ascenseur de chantier : profil de vitesse, treuil et précision d'arrêt","Devoir par chapitre/1re-06-cinematique/cinematique-1h50-A.html",["cinematique"],"",15],
+["ch","Première","1 h 50","Robot tondeuse : trajectoires, vitesses des roues et couverture du terrain","Devoir par chapitre/1re-06-cinematique/cinematique-1h50-B.html",["cinematique"],"",14],
+["ch","Première","50 min","Navette urbaine autonome : profil de vitesse entre deux stations","Devoir par chapitre/1re-06-cinematique/cinematique-50min-A.html",["cinematique"],"",8],
+["ch","Première","50 min","Plateau tournant d'indexage : rotation, vitesse et glissement des pièces","Devoir par chapitre/1re-06-cinematique/cinematique-50min-B.html",["cinematique"],"",8],
+["ch","Première","1 h 50","Plateforme élévatrice pour fauteuil roulant : courroie crantée et vis à billes","Devoir par chapitre/1re-07-transmetteurs/transmetteurs-1h50-A.html",["transmetteurs"],"",15],
+["ch","Première","1 h 50","Vélo cargo à assistance : moteur pédalier, chaîne et braquets","Devoir par chapitre/1re-07-transmetteurs/transmetteurs-1h50-B.html",["transmetteurs"],"",14],
+["ch","Première","50 min","Treuil de voilier électrique : engrenages, couple et rendement","Devoir par chapitre/1re-07-transmetteurs/transmetteurs-50min-A.html",["transmetteurs"],"",8],
+["ch","Première","50 min","Portail coulissant motorisé : réducteur, pignon-crémaillère et effort de poussée","Devoir par chapitre/1re-07-transmetteurs/transmetteurs-50min-B.html",["transmetteurs"],"",8],
+["ch","Première","1 h 50","Fauteuil roulant électrique : moteurs de roue, hacheur et autonomie","Devoir par chapitre/1re-08-mcc/mcc-1h50-A.html",["mcc"],"",15],
+["ch","Première","1 h 50","Robot nettoyeur de panneaux solaires : identification du moteur et commande MLI","Devoir par chapitre/1re-08-mcc/mcc-1h50-B.html",["mcc"],"",15],
+["ch","Première","50 min","Robot aspirateur : modèle du moteur de roue à courant continu","Devoir par chapitre/1re-08-mcc/mcc-50min-A.html",["mcc"],"",8],
+["ch","Première","50 min","Store banne motorisé : point de fonctionnement du moteur à courant continu","Devoir par chapitre/1re-08-mcc/mcc-50min-B.html",["mcc"],"",8],
+["ch","Première","1 h 50","Bras de robot collaboratif : codeurs incrémental et absolu","Devoir par chapitre/1re-09-numerisation/numerisation-1h50-A.html",["numerisation"],"",15],
+["ch","Première","1 h 50","Respirateur de réanimation : acquisition de la pression et transmission des alarmes","Devoir par chapitre/1re-09-numerisation/numerisation-1h50-B.html",["numerisation"],"",15],
+["ch","Première","50 min","Station météo connectée : numérisation d'un capteur de température","Devoir par chapitre/1re-09-numerisation/numerisation-50min-A.html",["numerisation"],"",8],
+["ch","Première","50 min","Interphone vidéo : numérisation du son et de l'image","Devoir par chapitre/1re-09-numerisation/numerisation-50min-B.html",["numerisation"],"",8],
+["ch","Première","1 h 50","Passage piéton intelligent : programme Arduino et machine à états","Devoir par chapitre/1re-10-programmation/programmation-1h50-A.html",["programmation"],"",14],
+["ch","Première","1 h 50","Robot logistique d'entrepôt : tri, recherche et trajets en Python","Devoir par chapitre/1re-10-programmation/programmation-1h50-B.html",["programmation"],"",15],
+["ch","Première","50 min","Serre connectée : lire, compléter et corriger un programme Python","Devoir par chapitre/1re-10-programmation/programmation-50min-A.html",["programmation"],"",8],
+["ch","Première","50 min","Compteur de passages d'une piste cyclable : algorithmes sur des listes","Devoir par chapitre/1re-10-programmation/programmation-50min-B.html",["programmation"],"",8],
+["ch","Première","1 h 50","Atelier de production connecté : sous-réseaux, encapsulation et temps de réponse","Devoir par chapitre/1re-11-reseaux/reseaux-1h50-A.html",["reseaux"],"",15],
+["ch","Première","1 h 50","Navette autonome supervisée à distance : latence, débit et protocoles","Devoir par chapitre/1re-11-reseaux/reseaux-1h50-B.html",["reseaux"],"",15],
+["ch","Première","50 min","Réseau domotique d'une maison : adressage IP et masque","Devoir par chapitre/1re-11-reseaux/reseaux-50min-A.html",["reseaux"],"",8],
+["ch","Première","50 min","Capteurs connectés d'une vigne : trames LoRa et autonomie","Devoir par chapitre/1re-11-reseaux/reseaux-50min-B.html",["reseaux"],"",8],
+["ch","Première","1 h 50","Grue d'atelier à limiteur de charge : statique du bras et acquisition de la pression","Devoir par chapitre/1re-12-statique-can/statique-can-1h50-A.html",["statique","numerisation"],"",16],
+["ch","Première","1 h 50","Hayon élévateur de camion : tension des chaînes et capteur de force numérisé","Devoir par chapitre/1re-12-statique-can/statique-can-1h50-B.html",["statique","numerisation"],"",17],
+["ch","Première","1 h 50","Pèse-personne connecté : appuis, cellules de charge et numérisation","Devoir par chapitre/1re-12-statique-can/statique-can-1h50-C.html",["statique","numerisation"],"",16],
+["ch","Terminale","1 h 50","Téléski débrayable : dynamique de la remontée et dimensionnement du moteur","Devoir par chapitre/Tle-01-dynamique/dynamique-1h50-A.html",["dynamique"],"",15],
+["ch","Terminale","1 h 50","Hoverboard d'aide à la mobilité : dynamique d'un véhicule électrique léger","Devoir par chapitre/Tle-01-dynamique/dynamique-1h50-B.html",["dynamique"],"",15],
+["ch","Terminale","50 min","Monte-charge de restaurant : principe fondamental de la dynamique en translation","Devoir par chapitre/Tle-01-dynamique/dynamique-50min-A.html",["dynamique"],"",8],
+["ch","Terminale","50 min","Plateau tournant de micro-ondes industriel : moment d'inertie et démarrage","Devoir par chapitre/Tle-01-dynamique/dynamique-50min-B.html",["dynamique"],"",8],
+["ch","Terminale","1 h 50","Potence de levage d'atelier : flexion d'une console encastrée et boulons cisaillés","Devoir par chapitre/Tle-02-rdm/rdm-1h50-A.html",["rdm"],"",15],
+["ch","Terminale","1 h 50","Pédalier de vélo cargo : torsion de l'axe, flexion de la manivelle et choix du matériau","Devoir par chapitre/Tle-02-rdm/rdm-1h50-B.html",["rdm"],"",15],
+["ch","Terminale","50 min","Hauban de mât d'éolienne domestique : traction et allongement","Devoir par chapitre/Tle-02-rdm/rdm-50min-A.html",["rdm"],"",8],
+["ch","Terminale","50 min","Passerelle piétonne de jardin : flexion d'une poutre en bois","Devoir par chapitre/Tle-02-rdm/rdm-50min-B.html",["rdm"],"",8],
+["ch","Terminale","1 h 50","Bus électrique urbain : bilan énergétique d'une ligne et dimensionnement de la batterie","Devoir par chapitre/Tle-03-energetique/energetique-1h50-A.html",["energetique"],"",15],
+["ch","Terminale","1 h 50","Refuge de montagne autonome : micro-hydroélectricité, solaire et stockage","Devoir par chapitre/Tle-03-energetique/energetique-1h50-B.html",["energetique"],"",14],
+["ch","Terminale","50 min","Tramway à supercondensateurs : freinage récupératif entre deux stations","Devoir par chapitre/Tle-03-energetique/energetique-50min-A.html",["energetique"],"",8],
+["ch","Terminale","50 min","Tondeuse autoportée électrique : puissance de traction, pertes et autonomie","Devoir par chapitre/Tle-03-energetique/energetique-50min-B.html",["energetique"],"",8],
+["ch","Terminale","1 h 50","Drone d'inspection d'ouvrages d'art : moteurs brushless, variateurs et batterie","Devoir par chapitre/Tle-04-machines/machines-1h50-A.html",["machines"],"",15],
+["ch","Terminale","1 h 50","Convoyeur à bagages d'aéroport : choisir une motorisation asynchrone et son variateur","Devoir par chapitre/Tle-04-machines/machines-1h50-B.html",["machines"],"",14],
+["ch","Terminale","50 min","Imprimante 3D : moteurs pas à pas et résolution du déplacement","Devoir par chapitre/Tle-04-machines/machines-50min-A.html",["machines"],"",8],
+["ch","Terminale","50 min","Pompe de piscine à vitesse variable : moteur asynchrone et variateur de fréquence","Devoir par chapitre/Tle-04-machines/machines-50min-B.html",["machines"],"",8],
+["ch","Terminale","1 h 50","Réservoir d'eau potable d'un village : régulation de niveau et choix du correcteur","Devoir par chapitre/Tle-05-asservissements/asservissements-1h50-A.html",["asservissements"],"",14],
+["ch","Terminale","1 h 50","Bras de robot d'assistance : asservissement de vitesse d'une articulation","Devoir par chapitre/Tle-05-asservissements/asservissements-1h50-B.html",["asservissements"],"",15],
+["ch","Terminale","50 min","Four de céramique : asservissement de température et lecture de réponse","Devoir par chapitre/Tle-05-asservissements/asservissements-50min-A.html",["asservissements"],"",8],
+["ch","Terminale","50 min","Antenne satellite motorisée de camping-car : asservissement de position","Devoir par chapitre/Tle-05-asservissements/asservissements-50min-B.html",["asservissements"],"",8],
+["ch","Terminale","1 h 50","Kart électrique de loisir : modèle Simulink de l'accélération et validation","Devoir par chapitre/Tle-06-multiphysique/multiphysique-1h50-A.html",["multiphysique"],"",14],
+["ch","Terminale","1 h 50","Petite éolienne de toit : modèle multiphysique du vent jusqu'à la batterie","Devoir par chapitre/Tle-06-multiphysique/multiphysique-1h50-B.html",["multiphysique"],"",14],
+["ch","Terminale","50 min","Chauffe-eau thermodynamique : script MATLAB et modèle de montée en température","Devoir par chapitre/Tle-06-multiphysique/multiphysique-50min-A.html",["multiphysique"],"",8],
+["ch","Terminale","50 min","Store vénitien motorisé : modèle Simscape et écarts avec la mesure","Devoir par chapitre/Tle-06-multiphysique/multiphysique-50min-B.html",["multiphysique"],"",8],
+["ch","Terminale","1 h 50","Station de surveillance de la qualité de l'air d'une école : du capteur au tableau de bord","Devoir par chapitre/Tle-07-traitement/traitement-1h50-A.html",["traitement"],"",15],
+["ch","Terminale","1 h 50","Vélo partagé à assistance électrique : bus CAN, géolocalisation et réseau cellulaire","Devoir par chapitre/Tle-07-traitement/traitement-1h50-B.html",["traitement"],"",14],
+["ch","Terminale","50 min","Balance connectée de cuisine : jauge de contrainte, amplification et liaison série","Devoir par chapitre/Tle-07-traitement/traitement-50min-A.html",["traitement"],"",8],
+["ch","Terminale","50 min","Parking connecté : capteurs de place, réseau LoRaWAN et MQTT","Devoir par chapitre/Tle-07-traitement/traitement-50min-B.html",["traitement"],"",8],
+["ch","Terminale","1 h 50","Talkies-walkies d'une station de ski : modulation de fréquence et portée","Devoir par chapitre/Tle-08-modulation/modulation-1h50-A.html",["modulation"],"",15],
+["ch","Terminale","1 h 50","Badge d'accès sans contact : modulations ASK et PSK à 13,56 MHz","Devoir par chapitre/Tle-08-modulation/modulation-1h50-B.html",["modulation"],"",14],
+["ch","Terminale","50 min","Radio d'aérodrome : modulation d'amplitude en bande aéronautique","Devoir par chapitre/Tle-08-modulation/modulation-50min-A.html",["modulation"],"",8],
+["ch","Terminale","50 min","Télécommande de portail 433 MHz : modulations numériques ASK et FSK","Devoir par chapitre/Tle-08-modulation/modulation-50min-B.html",["modulation"],"",8],
+["ch","Terminale","1 h 50","Ascenseur privatif de maison : machine à états, tâches périodiques et chien de garde","Devoir par chapitre/Tle-09-embarque/embarque-1h50-A.html",["embarque"],"",15],
+["ch","Terminale","1 h 50","Altimètre de fusée à eau : acquisition, détection d'apogée et enregistrement (MicroPython)","Devoir par chapitre/Tle-09-embarque/embarque-1h50-B.html",["embarque"],"",14],
+["ch","Terminale","50 min","Distributeur de croquettes connecté : types, registres et machine à états (Arduino)","Devoir par chapitre/Tle-09-embarque/embarque-50min-A.html",["embarque"],"",8],
+["ch","Terminale","50 min","Cardiofréquencemètre de course : tampon circulaire, interruption et filtrage (MicroPython)","Devoir par chapitre/Tle-09-embarque/embarque-50min-B.html",["embarque"],"",8],
+["ch","Terminale","1 h 50","Scooter électrique : autonomie annoncée, mesurée et simulée","Devoir par chapitre/Tle-10-ecarts/ecarts-1h50-A.html",["ecarts"],"",15],
+["ch","Terminale","1 h 50","Pont élévateur de garage : vitesse de levée, puissance et flèche des bras","Devoir par chapitre/Tle-10-ecarts/ecarts-1h50-B.html",["ecarts"],"",15],
+["ch","Terminale","50 min","Monte-escalier : performances attendues, mesurées et simulées","Devoir par chapitre/Tle-10-ecarts/ecarts-50min-A.html",["ecarts"],"",8],
+["ch","Terminale","50 min","Bouilloire électrique : temps de chauffe annoncé, mesuré et simulé","Devoir par chapitre/Tle-10-ecarts/ecarts-50min-B.html",["ecarts"],"",8],
+["3","Première","1 h 50","Passerelle levante d'un port de plaisance","Devoirs 3 chapitres/1re-01-passerelle-levante.html",["sysml","statique","energie"],"",13],
+["3","Première","1 h 50","Robot tondeuse autonome","Devoirs 3 chapitres/1re-02-robot-tondeuse.html",["chaines","cinematique","programmation"],"",12],
+["3","Première","1 h 50","Portique de lavage automobile","Devoirs 3 chapitres/1re-03-portique-lavage.html",["cinematique","transmetteurs","mcc"],"",12],
+["3","Première","1 h 50","Silo à granulés pesé d'une chaufferie bois","Devoirs 3 chapitres/1re-04-silo-granules.html",["statique","numerisation","programmation"],"",12],
+["3","Première","1 h 50","Table élévatrice à vis d'un poste de montage","Devoirs 3 chapitres/1re-05-table-elevatrice.html",["liaisons","statique","transmetteurs"],"",12],
+["3","Première","1 h 50","Serrure de porte connectée","Devoirs 3 chapitres/1re-06-serrure-connectee.html",["sysml","mcc","reseaux"],"",12],
+["3","Première","1 h 50","Ruche connectée","Devoirs 3 chapitres/1re-07-ruche-connectee.html",["numerisation","programmation","reseaux"],"",11],
+["3","Première","1 h 50","Monte-plats d'un restaurant","Devoirs 3 chapitres/1re-08-monte-plats.html",["sysml","energie","transmetteurs"],"",12],
+["3","Première","1 h 50","Rail motorisé pour caméra","Devoirs 3 chapitres/1re-09-rail-camera.html",["liaisons","cinematique","numerisation"],"",11],
+["3","Première","1 h 50","Pompe solaire d'un jardin partagé","Devoirs 3 chapitres/1re-10-pompe-solaire.html",["chaines","energie","mcc"],"",11],
+["3","Terminale","1 h 50","Télécabine urbaine","Devoirs 3 chapitres/Tle-01-telepherique-urbain.html",["dynamique","rdm","energetique"],"",12],
+["3","Terminale","1 h 50","Ventilation d'un tunnel routier","Devoirs 3 chapitres/Tle-02-ventilation-tunnel.html",["machines","energetique","ecarts"],"",12],
+["3","Terminale","1 h 50","Nacelle stabilisée d'un drone de prise de vue","Devoirs 3 chapitres/Tle-03-nacelle-drone.html",["dynamique","asservissements","embarque"],"",12],
+["3","Terminale","1 h 50","Four électrique de céramiste","Devoirs 3 chapitres/Tle-04-four-ceramique.html",["multiphysique","asservissements","ecarts"],"",11],
+["3","Terminale","1 h 50","Collier GPS pour troupeau en estive","Devoirs 3 chapitres/Tle-05-collier-gps.html",["traitement","modulation","embarque"],"",12],
+["3","Terminale","1 h 50","Potence de levage d'atelier","Devoirs 3 chapitres/Tle-06-potence-atelier.html",["rdm","machines","ecarts"],"",11],
+["3","Terminale","1 h 50","Kart électrique de location","Devoirs 3 chapitres/Tle-07-kart-electrique.html",["dynamique","machines","multiphysique"],"",11],
+["3","Terminale","1 h 50","Surveillance d'un pont ferroviaire","Devoirs 3 chapitres/Tle-08-pont-ferroviaire.html",["rdm","traitement","modulation"],"",11],
+["3","Terminale","1 h 50","Refuge de montagne autonome en énergie","Devoirs 3 chapitres/Tle-09-refuge-solaire.html",["energetique","multiphysique","embarque"],"",11],
+["3","Terminale","1 h 50","Antenne de suivi d'un satellite météo","Devoirs 3 chapitres/Tle-10-antenne-satellite.html",["asservissements","traitement","modulation"],"",12],
+["3","Terminale","1 h 50","Transstockeur d'un entrepôt automatisé","Devoirs 3 chapitres/Tle-11-transstockeur.html",["dynamique","machines","asservissements"],"",11],
+["3","Terminale","1 h 50","Petite éolienne d'une ferme","Devoirs 3 chapitres/Tle-12-eolienne-ferme.html",["rdm","energetique","multiphysique"],"",11],
+["3","Terminale","1 h 50","Station d'alerte de crue","Devoirs 3 chapitres/Tle-13-alerte-crue.html",["traitement","embarque","ecarts"],"",10],
+["3","Terminale","1 h 50","Trolleybus à batterie","Devoirs 3 chapitres/Tle-14-trolleybus.html",["dynamique","energetique","machines"],"",10],
+["3","Terminale","1 h 50","Voilier autonome de mesure en mer","Devoirs 3 chapitres/Tle-15-voilier-autonome.html",["modulation","asservissements","embarque"],"",11],
+["3","Terminale","1 h 50","Tour de chute d'un parc d'attractions","Devoirs 3 chapitres/Tle-16-tour-de-chute.html",["rdm","dynamique","ecarts"],"",10],
+["3","Terminale","1 h 50","Couveuse pour nouveau-nés","Devoirs 3 chapitres/Tle-17-couveuse.html",["multiphysique","traitement","asservissements"],"",11],
+["3","Terminale","1 h 50","Vélo cargo à assistance électrique","Devoirs 3 chapitres/Tle-18-velo-cargo.html",["machines","embarque","energetique"],"",9],
+["3","Terminale","1 h 50","Détecteur de victimes d'avalanche","Devoirs 3 chapitres/Tle-19-balise-avalanche.html",["modulation","traitement","ecarts"],"",10],
+["3","Terminale","1 h 50","Fourche suspendue d'un VTT","Devoirs 3 chapitres/Tle-20-fourche-vtt.html",["dynamique","rdm","multiphysique"],"",11],
+["3","Terminale","1 h 50","Centrifugeuse de laboratoire","Devoirs 3 chapitres/Tle-21-centrifugeuse.html",["machines","asservissements","multiphysique"],"",11],
+["3","Terminale","1 h 50","Chauffe-eau solaire d'une maison","Devoirs 3 chapitres/Tle-22-chauffe-eau-solaire.html",["energetique","embarque","ecarts"],"",10],
+["3","Terminale","1 h 50","Machine d'essai de traction","Devoirs 3 chapitres/Tle-23-machine-traction.html",["rdm","traitement","asservissements"],"",10],
+["3","Terminale","1 h 50","Robot d'intervention des pompiers","Devoirs 3 chapitres/Tle-24-robot-pompier.html",["dynamique","modulation","embarque"],"",10],
+["3","Terminale","1 h 50","Station de pompage d'eau potable","Devoirs 3 chapitres/Tle-25-station-pompage.html",["machines","traitement","ecarts"],"",9],
+["3","Terminale","1 h 50","Nanosatellite étudiant","Devoirs 3 chapitres/Tle-26-nanosatellite.html",["energetique","multiphysique","modulation"],"",10],
+["3","Terminale","1 h 50","Vanne motorisée d'un canal d'irrigation","Devoirs 3 chapitres/Tle-27-vanne-irrigation.html",["rdm","machines","embarque"],"",10],
+["3","Terminale","1 h 50","Simulateur de conduite dynamique","Devoirs 3 chapitres/Tle-28-simulateur-conduite.html",["dynamique","asservissements","multiphysique"],"",10],
+["3","Terminale","1 h 50","Train à crémaillère de montagne","Devoirs 3 chapitres/Tle-29-train-cremaillere.html",["dynamique","energetique","traitement"],"",10],
+["3","Terminale","1 h 50","Pylône d'une radio locale","Devoirs 3 chapitres/Tle-30-pylone-radio.html",["rdm","modulation","ecarts"],"",11],
+["3","Terminale","1 h 30","Robot livreur de trottoir","Devoirs 3 chapitres/Tle-31-robot-livreur.html",["dynamique","asservissements","ecarts"],"",8],
+["3","Terminale","1 h 30","Ruche connectée","Devoirs 3 chapitres/Tle-32-ruche-connectee.html",["rdm","traitement","embarque"],"",8],
+["3","Terminale","1 h 30","Pompe de piscine à vitesse variable","Devoirs 3 chapitres/Tle-33-pompe-piscine.html",["energetique","machines","asservissements"],"",8],
+["3","Terminale","1 h 30","Capteur de pression de pneu","Devoirs 3 chapitres/Tle-34-capteur-pneu.html",["multiphysique","traitement","modulation"],"",8],
+["3","Terminale","1 h 30","Portail coulissant automatique","Devoirs 3 chapitres/Tle-35-portail-coulissant.html",["dynamique","machines","embarque"],"",8],
+["3","Terminale","1 h 30","Ombrière photovoltaïque de parking","Devoirs 3 chapitres/Tle-36-ombriere-parking.html",["rdm","energetique","ecarts"],"",8],
+["3","Terminale","1 h 30","Buse chauffante d'une imprimante 3D","Devoirs 3 chapitres/Tle-37-imprimante-3d.html",["asservissements","multiphysique","embarque"],"",8],
+["3","Terminale","1 h 30","Pont roulant radiocommandé","Devoirs 3 chapitres/Tle-38-pont-roulant.html",["machines","traitement","modulation"],"",8],
+["3","Terminale","1 h 30","Plongeoir instrumenté","Devoirs 3 chapitres/Tle-39-plongeoir.html",["dynamique","rdm","traitement"],"",8],
+["3","Terminale","1 h 30","Éclairage régulé d'une salle de classe","Devoirs 3 chapitres/Tle-40-eclairage-classe.html",["energetique","asservissements","ecarts"],"",8],
+["3","Terminale","1 h 30","Machine à café expresso","Devoirs 3 chapitres/Tle-41-machine-expresso.html",["multiphysique","embarque","ecarts"],"",8],
+["3","Terminale","1 h 30","Radar pédagogique","Devoirs 3 chapitres/Tle-42-radar-pedagogique.html",["dynamique","modulation","ecarts"],"",8],
+["3","Terminale","1 h 30","Axe d'une fraiseuse numérique","Devoirs 3 chapitres/Tle-43-fraiseuse-numerique.html",["rdm","machines","asservissements"],"",8],
+["3","Terminale","1 h 30","Lampadaire solaire connecté","Devoirs 3 chapitres/Tle-44-lampadaire-solaire.html",["energetique","traitement","embarque"],"",8],
+["3","Terminale","1 h 30","Siège suspendu de tracteur","Devoirs 3 chapitres/Tle-45-siege-tracteur.html",["dynamique","multiphysique","ecarts"],"",8],
+["3","Terminale","1 h 30","Voiture radiocommandée de compétition","Devoirs 3 chapitres/Tle-46-voiture-radiocommandee.html",["machines","multiphysique","modulation"],"",8],
+["3","Terminale","1 h 30","Grue de cinéma motorisée","Devoirs 3 chapitres/Tle-47-grue-cinema.html",["rdm","asservissements","embarque"],"",8],
+["3","Terminale","1 h 30","Petite centrale hydroélectrique","Devoirs 3 chapitres/Tle-48-centrale-hydroelectrique.html",["energetique","traitement","ecarts"],"",8],
+["3","Terminale","1 h 30","Tyrolienne à frein radiocommandé","Devoirs 3 chapitres/Tle-49-tyrolienne.html",["dynamique","rdm","modulation"],"",8],
+["3","Terminale","1 h 30","Glacière connectée pour vaccins","Devoirs 3 chapitres/Tle-50-glaciere-vaccins.html",["multiphysique","traitement","ecarts"],"",8],
+["bac","Terminale","3 h 30","1 · Drone de transport de poches de sang","Sujets BAC 2027/01-drone-sang.html",["dynamique","energetique","machines","numerisation","programmation","ecarts"],"Dynamique · Énergétique · Machines électriques · Numérisation · Programmation · Écarts · Largage d'un colis de secours · Conserver le sang au froid",0],
+["bac","Terminale","3 h 30","2 · Passerelle télescopique d'embarquement","Sujets BAC 2027/02-passerelle-aeroport.html",["statique","dynamique","cinematique","transmetteurs","reseaux","embarque"],"Statique · Transmetteurs · Cinématique et dynamique · Machine à états · Réseaux · Bruit d'un réacteur sur la piste · Atterrissage d'un avion",0],
+["bac","Terminale","3 h 30","3 · Exosquelette d'aide au port de charges","Sujets BAC 2027/03-exosquelette.html",["statique","machines","asservissements","numerisation","programmation"],"Statique · Machines électriques · Asservissements · Numérisation · Programmation · Colis sur un plan incliné · Peser avec précision",0],
+["bac","Terminale","3 h 30","4 · Robot de nettoyage de panneaux photovoltaïques","Sujets BAC 2027/04-robot-panneaux.html",["dynamique","transmetteurs","energetique","numerisation","logique","programmation"],"Dynamique et adhérence · Transmetteurs · Énergétique · Logique · Programmation · Communication I2C · De la lumière à l'électricité · Chauffer l'eau avec le Soleil",0],
+["bac","Terminale","3 h 30","5 · Ombrières photovoltaïques orientables au-dessus d'une vigne","Sujets BAC 2027/05-ombriere-vigne.html",["statique","energetique","programmation","reseaux","rdm"],"Statique · Résistance des matériaux · Énergétique · Algorithmique · Transmission sans fil · Un détecteur de lumière à effet photoélectrique · Refroidissement d'une grappe de raisin",0],
+["bac","Terminale","3 h 30","6 · Ascenseur à bateaux","Sujets BAC 2027/06-ascenseur-bateaux.html",["statique","dynamique","machines","numerisation","logique"],"Statique et traction · Dynamique · Machines électriques · Logique et code Gray · Acquisition · Contrôler la vitesse des bateaux · Chauffer la salle de commande",0],
+["bac","Terminale","3 h 30","7 · Dameuse électrique","Sujets BAC 2027/07-dameuse-electrique.html",["dynamique","energetique","machines","programmation"],"Dynamique et adhérence · Machine asynchrone · Bilan énergétique · Positionnement GPS · Programmation · Le saut du skieur · Préchauffer la batterie",0],
+["bac","Terminale","3 h 30","8 · Prothèse de main myoélectrique","Sujets BAC 2027/08-main-myoelectrique.html",["statique","machines","asservissements","programmation","traitement"],"Statique et frottement · Moteur à courant continu · Asservissement de force · Traitement du signal · Python · Mesurer un fil très fin avec un laser · Produire des rayons X pour une radiographie",0],
+["bac","Terminale","3 h 30","9 · Automate de pharmacie","Sujets BAC 2027/09-automate-pharmacie.html",["dynamique","cinematique","transmetteurs","machines","asservissements","programmation"],"Adhérence et dépression · Cinématique · Moteur et courroie · Asservissement de position · Algorithmique · Vérifier le laser du lecteur de codes-barres · Garder les vaccins au froid",0],
+["bac","Terminale","3 h 30","10 · Barrière mobile anti-crue","Sujets BAC 2027/10-barriere-crue.html",["logique","programmation","rdm"],"Actions de l'eau · Résistance des matériaux · Hydraulique · Vote majoritaire · Prévision en Python · Entendre la sirène d'alerte · Surveiller les crues depuis l'espace",0],
+["bac","Terminale","3 h 30","11 · Funiculaire automatique","Sujets BAC 2027/11-funiculaire.html",["dynamique","energetique","asservissements","traitement","embarque"],"Dynamique · Énergétique · Asservissement de vitesse · Codeur incrémental · Machine à états · Le petit train dans un virage · Chauffer la cabine en hiver",0],
+["bac","Terminale","3 h 30","12 · Robot d'inspection de pales d'éolienne","Sujets BAC 2027/12-inspection-eolienne.html",["statique","energetique","machines","traitement"],"Statique à trois forces · Motorisation · Énergétique · Ultrasons · Images et intelligence artificielle · Projection d'un morceau de glace · Le bruit d'une éolienne",0],
+["bac","Terminale","3 h 30","13 · Toit mobile d'un court de tennis","Sujets BAC 2027/13-toit-tennis.html",["dynamique","machines","logique","rdm"],"Flèche d'une poutre · Motorisation et adhérence · Machine asynchrone · Synchronisation · Logique de sécurité · Trajectoire d'une balle de tennis · L'éclairage du court par LED",0],
+["bac","Terminale","3 h 30","14 · Station d'échange de batteries pour scooters","Sujets BAC 2027/14-station-batteries.html",["transmetteurs","energetique","numerisation","programmation"],"Association de cellules · Bilan d'énergie · Pignon-crémaillère · Bus CAN · Algorithme de choix · Prendre un rond-point en scooter · Laisser refroidir une batterie",0],
+["bac","Terminale","3 h 30","15 · Robot de récolte de fraises sous serre","Sujets BAC 2027/15-robot-fraises.html",["statique","cinematique","energetique","machines","programmation","traitement"],"Cinématique d'un bras · Statique et pas à pas · Énergétique · Vision par caméra · Programmation · Mesurer la taille des gouttelettes de brume · Chauffer la serre la nuit",0],
+["bac","Terminale","3 h 30","16 · Triporteur frigorifique","Sujets BAC 2027/16-triporteur-frigo.html",["statique","dynamique","machines","asservissements","traitement"],"Équilibre en virage · Moteur et hacheur · Modèle thermique · Régulation tout ou rien · Mesure par sonde Pt1000 · Freiner sans renverser la marchandise · Mélange thermique dans le caisson",0],
+["bac","Terminale","3 h 30","17 · Bouée de mesure alimentée par la houle","Sujets BAC 2027/17-bouee-houle.html",["statique","energetique","traitement","modulation"],"Flottaison et amarrage · Conversion d'énergie · Accélérométrie · Traitement de données · Modulation · Interférences de vagues dans un port · Le satellite de communication",0],
+["bac","Terminale","3 h 30","18 · Lit médicalisé connecté","Sujets BAC 2027/18-lit-medicalise.html",["statique","reseaux","traitement"],"Statique · Vérin électrique · Détection d'obstacle · Jauges de déformation · Réseau et trame série · Un thermomètre est-il fiable ? · Mesurer la vitesse du sang par échographie Doppler",0],
+["bac","Terminale","3 h 30","19 · Rover d'exploration lunaire","Sujets BAC 2027/19-rover-lunaire.html",["dynamique","energetique","machines","traitement","modulation"],"Adhérence sur sol meuble · Motorisation · Énergie solaire et batterie · Odométrie · Télécommunications · Lancer une balle sur la Lune · Un satellite relais autour de la Lune",0],
+["bac","Terminale","3 h 30","20 · Nacelle élévatrice électrique à ciseaux","Sujets BAC 2027/20-nacelle-elevatrice.html",["statique","cinematique","logique","traitement"],"Stabilité · Hydraulique · Cinématique d'un mécanisme · Étalonnage de capteurs · Logique de sécurité · Chute d'un outil · Un télémètre laser pour mesurer la hauteur",0],
+["bac","Terminale","3 h 30","21 · Téléphérique urbain","Sujets BAC 2027/21-telepherique-urbain.html",["statique","cinematique","machines","programmation","reseaux","traitement"],"Statique d'un câble · Cinématique · Motorisation · Mesure du vent · Réseau et programmation · Le bruit près d'un pylône · Localiser les cabines par satellite",0],
+["bac","Terminale","3 h 30","22 · Portique à conteneurs automatisé","Sujets BAC 2027/22-portique-conteneurs.html",["dynamique","energetique","logique","programmation"],"Levage · Énergétique · Anti-balancement · Logique de sécurité · Clé de contrôle · Contrôler un conteneur aux rayons X · Peser un conteneur",0],
+["bac","Terminale","3 h 30","23 · Déambulateur motorisé","Sujets BAC 2027/23-deambulateur.html",["statique","machines","asservissements","programmation","traitement"],"Équilibre · Moteur et hacheur · Asservissement de vitesse · Accéléromètre · Détection par programme · Mesurer la vitesse de marche · Un radar pour surveiller les chutes à la maison",0],
+["bac","Terminale","3 h 30","24 · Tunnelier","Sujets BAC 2027/24-tunnelier.html",["transmetteurs","asservissements","rdm"],"Vérins hydrauliques · Transmission de puissance · Résistance du béton · Régulation de pression · Guidage · Écouter le sol avant de creuser · Refroidir le tunnel",0],
+["bac","Terminale","3 h 30","25 · Bouée de sauvetage télécommandée","Sujets BAC 2027/25-bouee-sauvetage.html",["dynamique","energetique","asservissements","programmation","modulation"],"Dynamique · Batterie · Asservissement de cap · Liaison radio · Programmation · Lancer une ligne au nageur · Prévoir la perte de chaleur du nageur",0],
+["bac","Terminale","3 h 30","26 · Poubelle solaire compactrice","Sujets BAC 2027/26-poubelle-compactrice.html",["sysml","transmetteurs","energetique","machines","reseaux","traitement"],"Vis et moteur · Énergie solaire · Capteur à ultrasons · Réseau LoRa · Diagramme d'états · Le panneau solaire et les photons · Un refroidissement lent",0],
+["bac","Terminale","3 h 30","27 · Robot désherbeur de vigne","Sujets BAC 2027/27-robot-desherbeur.html",["statique","dynamique","transmetteurs","asservissements","rdm"],"Statique et motricité · Transmission · Résistance des matériaux · Palpeur · GPS et guidage · Un caillou projeté par la lame · Un champ électrique pour désherber",0],
+["bac","Terminale","3 h 30","28 · Fenêtre de toit automatique","Sujets BAC 2027/28-fenetre-toit.html",["logique","reseaux","traitement"],"Actionneur à chaîne · Thermique du bâtiment · Capteur de pluie et de CO₂ · Logique · Domotique · Les pertes de chaleur en hiver · Le bruit de la pluie",0],
+["bac","Terminale","3 h 30","29 · Grande roue panoramique","Sujets BAC 2027/29-grande-roue.html",["dynamique","cinematique","machines","traitement"],"Cinématique de rotation · Balourd et couple · Moteur asynchrone · Codeur · Éclairage DMX · Un visiteur sur la grande roue · Le son des haut-parleurs et de la sirène",0],
+["bac","Terminale","3 h 30","30 · Machine de tri optique des déchets","Sujets BAC 2027/30-tri-optique.html",["cinematique","traitement","embarque"],"Convoyeur · Pneumatique · Trajectoire · Traitement d'image · Temps réel · La lumière qui reconnaît le plastique · Faire fondre le plastique trié",0],
+["bac","Terminale","3 h 30","31 · Borne escamotable de centre-ville","Sujets BAC 2027/31-borne-escamotable.html",["dynamique","energetique","numerisation"],"Choc et énergie · Vérin hydraulique · Boucle magnétique · Badge et parité · Sécurité · Freiner avant la borne · Le radar de contrôle de vitesse",0],
+["bac","Terminale","3 h 30","32 · Pousse-seringue électrique","Sujets BAC 2027/32-pousse-seringue.html",["transmetteurs","machines","numerisation","traitement"],"Moteur pas à pas · Vis-écrou · Mesure de force · Alarmes · Bus I²C et arrondis · Vérifier le débit par pesée · Réchauffer le médicament avant l'injection",0],
+["bac","Terminale","3 h 30","33 · Pont levant","Sujets BAC 2027/33-pont-levant.html",["statique","machines","embarque"],"Contrepoids · Treuil et variateur · Synchronisation · Séquence de sécurité · Statistiques de trafic · Le mouvement du tablier · La dilatation et la température",0],
+["bac","Terminale","3 h 30","34 · Balayeuse de voirie électrique","Sujets BAC 2027/34-balayeuse-electrique.html",["statique","transmetteurs","energetique","numerisation","traitement"],"Aspiration et puissance · Batterie · Transmission hydrostatique · Bus CAN · Détection du trottoir · Le bruit de la balayeuse · Le refroidissement de la batterie",0],
+["bac","Terminale","3 h 30","35 · Consigne à colis automatique","Sujets BAC 2027/35-casiers-colis.html",["transmetteurs","energetique","machines","programmation","reseaux"],"Portique deux axes · Courroie et pas à pas · Énergie · Code-barres et clé · Réseau · Lire un code-barres avec un laser · La batterie de secours et l'écran",0],
+["bac","Terminale","3 h 30","36 · Imprimante 3D pour maison en béton","Sujets BAC 2027/36-imprimante-beton.html",["cinematique","asservissements","rdm"],"Bras articulé · Pompe et débit · Résistance du béton frais · Trajectoires · Régulation · Isoler les murs imprimés · Contrôler le béton avec des ultrasons",0],
+["bac","Terminale","3 h 30","37 · Hydrolienne fluviale","Sujets BAC 2027/37-hydrolienne.html",["statique","transmetteurs","energetique"],"Énergie d'un courant · Multiplicateur · Amarrage · Recherche du maximum de puissance · Supervision · Mesurer la vitesse du courant par effet Doppler · Le générateur chauffe",0],
+["bac","Terminale","3 h 30","38 · Table d'opération motorisée","Sujets BAC 2027/38-table-operation.html",["dynamique","transmetteurs","machines","traitement"],"Colonne télescopique · Adhérence · Moteur et vis · Inclinomètre · Sûreté de fonctionnement · Le laser du chirurgien · Le patient se refroidit",0],
+["bac","Terminale","3 h 30","39 · Planche à aile immergée électrique","Sujets BAC 2027/39-planche-surf-foil.html",["statique","energetique","asservissements","reseaux"],"Portance et équilibre · Propulsion · Énergie embarquée · Stabilisation · Liaison sans fil · Le saut d'une vague · Refroidir la batterie avec l'eau de mer",0],
+["bac","Terminale","3 h 30","40 · Télescope robotisé","Sujets BAC 2027/40-telescope-robotise.html",["transmetteurs","machines","asservissements","traitement"],"Transmission à grand rapport · Pas à pas · Asservissement et guidage · Image et statistiques · Coupole · Le mouvement de la planète · La lumière de l'étoile et les limites du télescope",0],
+["off","Terminale","3 h 30","1 · Robot de nettoyage de coques de navires","01-robot-coque",["statique","cinematique","traitement"],"Tenue du robot sur la coque · Déplacement et productivité · Mesure de la distance et pilotage",0],
+["off","Terminale","3 h 30","2 · Ballon captif d'observation","02-ballon-captif",["statique","traitement"],"Tenue du ballon dans le vent · Treuil et alimentation de la nacelle · Images et sécurité du ballon",0],
+["off","Terminale","3 h 30","3 · Bus électrique à recharge rapide par pantographe","03-bus-pantographe",["cinematique","energetique"],"Trajet entre deux arrêts · Énergie et recharge au terminus · Surveillance de la température de contact",0],
+["off","Terminale","3 h 30","4 · Écluse fluviale automatisée","04-ecluse",["traitement"],"Portes de l'écluse · Remplissage du sas · Mesure des niveaux et sécurité",0],
+["off","Terminale","3 h 30","5 · Cintre motorisé de théâtre","05-cintre-theatre",["statique","dynamique","machines"],"Tenue de la perche · Motorisation et freinage · Positionnement et sécurité",0],
+["off","Terminale","3 h 30","6 · Attelle motorisée de rééducation du genou","06-attelle-genou",["cinematique","energetique","machines"],"Couple nécessaire à l'articulation · Motorisation et autonomie · Contrôle du mouvement et protection du patient",0],
+["off","Terminale","3 h 30","7 · Planeur sous-marin","07-planeur-sous-marin",["cinematique","energetique","traitement"],"Déplacement du planeur · Énergie et autonomie · Mesure de profondeur et transmission",0],
+["off","Terminale","3 h 30","8 · Enneigeur automatisé","08-enneigeur",["statique","energetique"],"Tenue du mât · Alimentation en eau et énergie · Décision et communication",0],
+["off","Terminale","3 h 30","9 · Nacelle de nettoyage de façades vitrées","09-nacelle-facades",["statique","energetique"],"Stabilité du chariot sur le toit · Treuils et énergie · Horizontalité et contrôle des vitres",0],
+["off","Terminale","3 h 30","10 · Robot de transport hospitalier","10-robot-hospitalier",["statique","dynamique","energetique","machines"],"Freinage et stabilité du chargement · Motorisation et autonomie · Perception et navigation",0],
+["off","Terminale","3 h 30","11 · Portes palières de métro","11-portes-palieres",["cinematique","traitement","rdm"],"Résistance à la poussée de la foule · Mouvement des vantaux · Détection d'obstacle et autorisation de départ",0],
+["off","Terminale","3 h 30","12 · Héliostat d'une centrale solaire à tour","12-heliostat",["statique","energetique","machines","traitement"],"Orientation et tenue au vent · Motorisation et énergie · Mesure de position et suivi du Soleil",0],
+["off","Terminale","3 h 30","13 · Éolienne flottante à pales orientables","13-eolienne-flottante",["statique","energetique"],"Stabilité du flotteur · Production d'énergie · Orientation des pales et surveillance",0],
+["off","Terminale","3 h 30","14 · Rameur d'entraînement connecté","14-rameur-connecte",["statique","dynamique","traitement"],"Tenue du rail · Transmission et freinage du volant · Mesure et affichage de l'effort",0],
+["off","Terminale","3 h 30","15 · Caméra suspendue par câbles","15-camera-cables",["statique","machines","asservissements"],"Tension des câbles · Motorisation des treuils · Stabilisation et commande des câbles",0],
+["off","Terminale","3 h 30","16 · Escalier mécanique à vitesse variable","16-escalier-mecanique",["dynamique","energetique","machines"],"Capacité de transport et motorisation · Freinage et économies d'énergie · Commande et surveillance",0],
+["off","Terminale","3 h 30","17 · Avion-école électrique","17-avion-ecole",["energetique","machines"],"Vol en palier et décollage · Énergie et motorisation · Surveillance des batteries",0],
+["off","Terminale","3 h 30","18 · Bras robotisé d'une station spatiale","18-bras-spatial",["cinematique","machines"],"Mouvement de la charge · Motorisation de l'épaule · Positionnement de l'effecteur",0],
+["off","Terminale","3 h 30","19 · Carottier de glace polaire","19-carottier-glace",["statique"],"Tenue du câble · Remontée et coupe · Mesures et transmission",0],
+["off","Terminale","3 h 30","20 · Voiture solaire de compétition","20-voiture-solaire",["energetique"],"Résistances à l'avancement · Production et stockage de l'énergie · Commande et télémétrie",0]
+];
+
+</script>
+<script>
 /* chapitres/outils.js */
 /* Outils de calcul : 13 outils décrits par leurs champs et leur calcul, affichés un par un dans la rubrique « Outils ».
    Chaque calc(v) renvoie : fig (SVG), res (résultats), et (étapes : titre, formule littérale, application numérique, résultat), bx (conclusions).
@@ -25799,11 +26557,13 @@ drawYears();
 
 /* chapitres */
 const chap=$("#chap"),home=$("#home");
-const SECS=[["cours","Cours"],["methodes","Méthodes"],["exos","Exercices corrigés"],["bac","Type bac"],["qcm","QCM"],["cartes","Flashcards"],["synth","Synthèse"],["videos","Vidéos"]];
+const SECS=[["prereq","Prérequis"],["cours","Cours"],["methodes","Méthodes"],["exos","Exercices corrigés"],["bac","Type bac"],["qcm","QCM"],["cartes","Flashcards"],["synth","Synthèse"],["videos","Vidéos"]];
 const ALL=[...P1.map(c=>[...c,"Première"]),...P2.map(c=>[...c,"Terminale"])];
 const lvl=n=>`<span class="niv">${["Facile","Moyen","Difficile"][n-1]} ${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
 const sec=(k,t,sub,body)=>`<section class="band sec" id="s-${k}"><div class="wrap cw"><h2>${t}${sub?`<small>${sub}</small>`:""}</h2>${body}</div></section>`;
 let Q={},fc={i:0,flip:false,id:""};
+/* onglet « Prérequis » : notions à revoir (avec lien vers le bon cours s'il est dans la page) et questions pour se tester ; textes dans chapitres/prerequis.js */
+const prereqH=p=>`<p>${p.i}</p><div class="preqs">${p.n.map(([t,r,u,l])=>{const [cid,pt]=l.split("/"),k=CH[cid],q=k&&(k.parties||[]).find(x=>x.id===pt);return `<article class="preq glass"><h3>${t}</h3><p>${r}</p><p class="ut"><strong>Pourquoi ?</strong> ${u}</p>${k?`<a href="#ch-${l}">Revoir « ${q?q.t:k.titre} » →</a>`:""}</article>`}).join("")}</div><h3 class="pret">Testez-vous</h3><p>Répondez sur une feuille, puis ouvrez la réponse. Si vous hésitez, revoyez la notion avant de commencer le cours.</p>${p.q.map(([q,r])=>`<details class="preqq"><summary>${q}</summary><div>${r}</div></details>`).join("")}`;
 /* titre au-dessus de chaque schéma, tiré de son aria-label */
 function figTitles(root){
  let n=0;
@@ -25822,11 +26582,12 @@ function figTitles(root){
 function renderChap(id){
  const c=CH[id],ph=PH.findIndex(x=>x[4]==id),L=ph<0?ALL:PH,pos=L.findIndex(x=>x[4]==id),hors=pos<0&&c,meta=hors?[c.titre,"","Boîte à outils","",id,"Première et Terminale"]:L[pos];
  if(!c){chap.innerHTML=`<section class="band chead"><div class="wrap"><a class="back" href="#programme">← Programme</a><h1>${meta?meta[0]:"Chapitre introuvable"}</h1><p class="lead">Ce chapitre est en cours de rédaction. Les chapitres déjà complets sont marqués « 8 rubriques » dans le programme.</p></div></section>`;return}
- const yr=meta[5],exos=[...(c.exercices||[])].sort((a,b)=>a.niv-b.niv),BACS=[c.bac,...(c.bacs||[])].filter(Boolean),has={methodes:!!(c.methodes&&c.methodes.length),exos:!!c.exercices,bac:BACS.length>0,qcm:!!c.qcm,cartes:!!c.cartes,synth:!!c.synthese,videos:!!c.videos};
+ const yr=meta[5],exos=[...(c.exercices||[])].sort((a,b)=>a.niv-b.niv),BACS=[c.bac,...(c.bacs||[])].filter(Boolean),PR=window.PREREQ&&PREREQ[id],has={prereq:!!PR,methodes:!!(c.methodes&&c.methodes.length),exos:!!c.exercices,bac:BACS.length>0,qcm:!!c.qcm,cartes:!!c.cartes,synth:!!c.synthese,videos:!!c.videos};
  const prev=hors?null:avail(pos,-1,L),next=hors?null:avail(pos,1,L);
  Q={n:c.qcm?c.qcm.length:0,ok:0,done:0};fc={i:0,flip:false,id};
  chap.innerHTML=fmtF(`<header class="band chead"><div class="wrap">${hors?`<a class="back" href="#formules">← Fiche formules</a>`:ph>=0?`<a class="back" href="#physique">← Sciences physiques</a>`:`<a class="back" href="#programme">← Programme de ${yr}</a>`}<span class="k">${yr} · ${ph>=0?"Sciences physiques · ":""}${meta[2]}</span><h1>${c.titre}</h1><p class="lead" style="margin-top:10px">${c.resume}</p><p class="cprint"><button type="button" id="pcours">🖨 Imprimer le cours (PDF)</button><small>Tout le cours du chapitre, sans les exercices : choisissez « Enregistrer au format PDF » comme imprimante.</small></p>${c.parties?`<nav class="parts" aria-label="Parties du chapitre">${c.parties.map((p,i)=>`<a href="#ch-${id}/${p.id}" data-part="${p.id}"><b>${i+1}</b><span><strong>${p.t}</strong><small>${p.d}</small></span></a>`).join("")}</nav>`:""}</div></header>
- <div class="tabs"><div class="wrap scroll">${(c.init?[SECS[0],["simus","Simulations"],...SECS.slice(1)]:SECS).filter(s=>has[s[0]]!==false).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join("")}</div></div>
+ <div class="tabs"><div class="wrap scroll">${(c.init?SECS.flatMap(s=>s[0]==="cours"?[s,["simus","Simulations"]]:[s]):SECS).filter(s=>has[s[0]]!==false).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join("")}</div></div>
+ ${PR?sec("prereq","Prérequis","ce qu'il faut savoir avant de commencer",prereqH(PR)):""}
  ${sec("cours","Cours","",c.cours.map(b=>`<article class="blk2"><h3>${b.t}</h3>${b.html}</article>`).join(""))}
  ${c.init?sec("simus","Simulations",c.simTitre||"",'<div id="simroot"></div>'):""}
  ${!has.methodes?"":sec("methodes","Méthodes",c.methodes.length+" fiches",c.methodes.map(m=>`<div class="meth glass"><h3>${m.t}</h3><ol>${m.etapes.map(e=>`<li>${e}</li>`).join("")}</ol>${m.exemple?`<div class="ex"><strong>Exemple</strong>${m.exemple}</div>`:""}</div>`).join(""))}
@@ -25918,7 +26679,7 @@ $("#courses").innerHTML=ALL.map(c=>CH[c[4]]?`<a class="cc glass" href="#ch-${c[4
 /* sciences physiques : chapitres rangés par thème */
 $("#phys").innerHTML=[["Mesure et incertitudes","Mesure"],["Mouvement et interactions","Mouvement"],["L'énergie : conversions et transferts","Énergie"],["Ondes et signaux","Ondes"]].map(([t,k])=>`<h3 class="fyear">${t}</h3><div class="courses">`+PH.filter(c=>c[2]===k).map(c=>CH[c[4]]?`<a class="cc glass" href="#ch-${c[4]}"><span class="k">Terminale · ${c[2]}</span><h3>${c[0]}</h3><span class="k">${c[1]}</span><span class="go">Ouvrir le cours →</span></a>`:`<div class="cc glass todo"><span class="k">Bientôt</span><h3>${c[0]}</h3><span class="k">${c[1]}</span></div>`).join("")+`</div>`).join("");
 /* menu de l'accueil : reprend les liens de la barre du haut, avec une courte description */
-const MENU={cours:["Cours",`${ALL.filter(x=>CH[x[4]]).length} chapitres avec exercices et QCM`],physique:["Physique",`${PH.filter(x=>CH[x[4]]).length} chapitres de sciences physiques, en Terminale`],chaines:["Chaînes","Information et puissance, bloc par bloc"],programme:["Programme","Suivre ce que vous avez revu"],outils:["Outils","15 outils de calcul, avec le détail"],simulateurs:["Simulateurs","Toutes les simulations interactives"],formules:["Formules","Par chapitre, avec fiches à imprimer"],"ch-maths":["Maths","Les outils mathématiques utiles en SI"],bac:["Bac","Les épreuves de la spécialité"],annales:["Annales","Sujets et corrigés depuis 2019"],e3c:["E3C","79 sujets de Première, par système"]};
+const MENU={cours:["Cours",`${ALL.filter(x=>CH[x[4]]).length} chapitres avec exercices et QCM`],physique:["Physique",`${PH.filter(x=>CH[x[4]]).length} chapitres de sciences physiques, en Terminale`],chaines:["Chaînes","Information et puissance, bloc par bloc"],programme:["Programme","Suivre ce que vous avez revu"],outils:["Outils","15 outils de calcul, avec le détail"],simulateurs:["Simulateurs","Toutes les simulations interactives"],formules:["Formules","Par chapitre, avec fiches à imprimer"],"ch-maths":["Maths","Les outils mathématiques utiles en SI"],bac:["Bac","Les épreuves de la spécialité"],annales:["Annales","Sujets et corrigés depuis 2019"],devoirs:["Devoirs",`${(window.DEVOIRS||[]).length} devoirs corrigés, par chapitre`],e3c:["E3C","79 sujets de Première, par système"]};
 const navA=[...document.querySelectorAll("nav .wrap>a")];
 $("#menu").innerHTML=navA.map(a=>{const k=a.getAttribute("href").slice(1),m=MENU[k]||[a.textContent,""];return `<li><a href="#${k}"><strong>${m[0]}</strong><small>${m[1]}</small></a></li>`}).join("");
 /* fond : réseau de points reliés */
@@ -26231,7 +26992,7 @@ drawSims();
 /* ouvre la simulation demandée une fois le chapitre affiché, sous la barre d'onglets */
 function goSim(){
  if(pendingGo){const [k,i]=pendingGo.split(":");pendingGo=null;pickSec(k);if(k==="cartes"){fc.i=+i;fc.flip=false;drawCard()}
-  const el=chap.querySelectorAll({cours:"#s-cours article.blk2",methodes:"#s-methodes .meth",exos:"#s-exos .exo",bac:"#s-bac .bacbox",qcm:"#s-qcm .qq",cartes:"#s-cartes .fc",synth:"#s-synth .synth li",videos:"#s-videos .vid"}[k])[k==="cartes"?0:+i];if(!el)return;
+  const el=chap.querySelectorAll({prereq:"#s-prereq .preq",cours:"#s-cours article.blk2",methodes:"#s-methodes .meth",exos:"#s-exos .exo",bac:"#s-bac .bacbox",qcm:"#s-qcm .qq",cartes:"#s-cartes .fc",synth:"#s-synth .synth li",videos:"#s-videos .vid"}[k])[k==="cartes"?0:+i];if(!el)return;
   const o=$("nav").offsetHeight+((chap.querySelector(".tabs")||{}).offsetHeight||0)+12;
   scrollTo({top:el.getBoundingClientRect().top+scrollY-o,behavior:"instant"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2300);return}
  if(!pendingSim)return;pickSec("simus");const el=document.getElementById("sim-"+pendingSim);pendingSim=null;if(!el)return;
@@ -26385,9 +27146,41 @@ function drawE3c(){
 }
 $("#e3q").addEventListener("input",drawE3c);
 drawE3c();
+/* devoirs : liste de chapitres/devoirs.js, fabriquée par Devoirs/lister.py ; pages dans Devoirs/ */
+const DV=window.DEVOIRS||[],DVT={ch:"par chapitre","3":"sur trois chapitres",bac:"type bac",off:"type bac, PDF et Word"};
+const dvNom=id=>(ALL.find(c=>c[4]===id)||[id])[0];
+let dvN="";
+function dvLiens(d){
+ const a=(h,t,c)=>`<a class="${c}" href="${encodeURI(h)}" target="_blank" rel="noopener">${t}</a>`;
+ if(d[0]!=="off")return a("Devoirs/"+d[4],"Ouvrir le devoir","al-d");
+ const f=(r,n,e)=>`Devoirs/Sujets BAC 2027 - format officiel/${r}/${d[4]}-${n}.${e}`;
+ return a(f("PDF","sujet","pdf"),"Sujet · PDF ↓","al-s")+a(f("PDF","corrige","pdf"),"Corrigé · PDF ↓","al-s")+a(f("Word","sujet","docx"),"Sujet · Word ↓","al-s")+a(f("Word","corrige","docx"),"Corrigé · Word ↓","al-s")}
+function drawDv(){
+ const q=fnorm($("#dvq").value.trim()).split(/\s+/).filter(Boolean),ch=$("#dvc").value,du=$("#dvd").value,bac=d=>d[0]==="bac"||d[0]==="off";
+ const vus=DV.filter(d=>(!dvN||(dvN==="bac"?bac(d):d[1]===dvN&&!bac(d)))&&(!ch||d[5].includes(ch))&&(!du||d[2]===du)&&(!q.length||q.every(w=>fnorm(plainT(d[3])+" "+plainT(d[6])+" "+d[5].map(dvNom).join(" ")).includes(w))));
+ const filtre=!!(q.length||ch||du),G=new Map();
+ for(const d of vus){const s=bac(d)?"Sujets type bac":d[1],g=d[0]==="bac"?"Sujets à ouvrir dans le navigateur":d[0]==="off"?"Sujets à télécharger, en PDF et en Word":d[0]==="3"?"Trois chapitres dans un devoir":dvNom(d[5][0]);
+  if(!G.has(s))G.set(s,new Map());const m=G.get(s);if(!m.has(g))m.set(g,[]);m.get(g).push(d)}
+ const rang=g=>{const i=ALL.findIndex(c=>c[0]===g);return i<0?99:i};
+ $("#dvl").innerHTML=["Première","Terminale","Sujets type bac"].filter(s=>G.has(s)).map(s=>`<div class="dvs"><h3 class="fyear">${s}</h3><div class="ann">`+[...G.get(s)].sort((a,b)=>rang(a[0])-rang(b[0])).map(([g,l])=>`<details class="glass"${filtre?" open":""}><summary><span class="y">${g}</span><span class="c">${l.length} ${bac(l[0])?"sujet":"devoir"}${l.length>1?"s":""}</span></summary><ul>${l.map(d=>`<li class="sj"><span class="t">${d[3]}</span><small>${d[2]}${d[7]?` · ${d[7]} questions`:""}${d[6]?" · "+d[6]:d[5].length>1?" · "+d[5].map(dvNom).join(" · "):""}</small><span class="lk">${dvLiens(d)}</span></li>`).join("")}</ul></details>`).join("")+`</div></div>`).join("");
+ $("#dvk").textContent=vus.length?`${vus.length} devoir${vus.length>1?"s":""}`:"Aucun devoir ne correspond. Essayez un autre mot ou enlevez un filtre.";
+}
+const plainT=s=>s.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+if($("#devoirs")){
+ const bacs=DV.filter(d=>d[0]==="bac"||d[0]==="off").length,n1=DV.filter(d=>d[1]==="Première").length;
+ $("#dvt").textContent=`${DV.length} devoirs et sujets avec un corrigé détaillé : par chapitre, sur trois chapitres ou type bac.`;
+ $("#dvn").innerHTML=[["","Tous",DV.length],["Première","Première",n1],["Terminale","Terminale",DV.length-n1-bacs],["bac","Type bac",bacs]].map(([k,t,n])=>`<button type="button" data-n="${k}" aria-pressed="${!k}">${t} <small>${n}</small></button>`).join("");
+ const opt=(v,t)=>`<option value="${v}">${t}</option>`,grp=(t,P)=>`<optgroup label="${t}">${P.filter(c=>DV.some(d=>d[5].includes(c[4]))).map(c=>opt(c[4],c[0])).join("")}</optgroup>`;
+ $("#dvc").innerHTML=opt("","Tous les chapitres")+grp("Première",P1)+grp("Terminale",P2);
+ const mn=t=>{const m=t.match(/(?:(\d+) h)? ?(\d+)?/);return (+m[1]||0)*60+(+m[2]||0)};
+ $("#dvd").innerHTML=opt("","Toutes les durées")+[...new Set(DV.map(d=>d[2]))].sort((a,b)=>mn(a)-mn(b)).map(t=>opt(t,t)).join("");
+ $("#dvq").addEventListener("input",()=>drawDv());$("#dvc").addEventListener("change",drawDv);$("#dvd").addEventListener("change",drawDv);
+ $("#dvn").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dvN=b.dataset.n;$("#dvn").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawDv()});
+ drawDv();
+}
 /* recherche sur tout le site, depuis l'accueil : l'index est construit à la première frappe */
 {
-const KD=[["chap","Chapitres"],["cours","Cours"],["meth","Méthodes"],["form","Formules"],["sim","Simulateurs"],["out","Outils de calcul"],["exo","Exercices"],["bac","Type bac"],["qcm","QCM"],["car","Flashcards"],["syn","Synthèses"],["vid","Vidéos"],["cha","Chaînes"],["ann","Annales"],["e3c","E3C"],["rub","Rubriques"]];
+const KD=[["chap","Chapitres"],["cours","Cours"],["pre","Prérequis"],["meth","Méthodes"],["form","Formules"],["sim","Simulateurs"],["out","Outils de calcul"],["exo","Exercices"],["bac","Type bac"],["qcm","QCM"],["car","Flashcards"],["syn","Synthèses"],["vid","Vidéos"],["cha","Chaînes"],["ann","Annales"],["dev","Devoirs"],["e3c","E3C"],["rub","Rubriques"]];
 const plain=h=>fmtN(String(h||""),(m,x)=>/^\S+$/.test(x)?"non "+x:"non ("+x+")").replace(/<svg[\s\S]*?<\/svg>/g," ").replace(/<\/?(sub|sup|strong|em|b|i|small|span|code)\b[^>]*>/g,"").replace(/<[^>]+>/g," ").replace(/\[\[(.+?)::(.+?)\]\]/g,"$1 / $2").replace(/\{->([^{}]+)\}/g,"$1").replace(/\{√([^{}]+)\}/g,"√($1)").replace(/\{([^{}|]+)\|([^{}|]+)\}/g,"$1").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 let IDX=null,kind="";
@@ -26398,6 +27191,7 @@ function build(){
  for(const m of LS){const id=m[4],c=CH[id],H="#ch-"+id,ps=c.parties||[],pt=(key,i)=>{const p=ps.find(p=>(p[key]||[]).includes(i));return H+(p?"/"+p.id:"")};
   add("chap",c.titre,m[5]+" · "+m[1],H,m[0]+" "+m[1]+" "+c.resume);
   (c.cours||[]).forEach((a,i)=>add("cours",a.t,c.titre,pt("c",i),a.html,{at:"cours:"+i}));
+  (window.PREREQ&&PREREQ[id]||{n:[]}).n.forEach((a,i)=>add("pre",a[0],c.titre,H,a[1]+" "+a[2],{at:"prereq:"+i}));
   (c.methodes||[]).forEach((a,i)=>add("meth",a.t,c.titre,pt("m",i),a.etapes.join(" ")+" "+(a.exemple||""),{at:"methodes:"+i}));
   [...(c.exercices||[])].sort((a,b)=>a.niv-b.niv).forEach((e,i)=>add("exo","Exercice "+(i+1)+" · "+e.t,c.titre,H,e.enonce+" Correction : "+e.correction,{at:"exos:"+i}));
   [c.bac,...(c.bacs||[])].filter(Boolean).forEach((b,i)=>add("bac",b.titre,c.titre,H,b.contexte+" "+b.questions.map(q=>q.q).join(" ")+" Correction : "+b.questions.map(q=>q.r+" "+(q.c||"")).join(" "),{at:"bac:"+i}));
@@ -26415,6 +27209,7 @@ function build(){
    for(const l of ["I","E"])y[l].forEach((b,i)=>add("cha",b[0]+" · "+b[1],y.n+" · chaîne "+(l==="I"?"d'information":"de puissance"),"#chaines",b[2],{sy:k+"|"+l+"|"+i}))}
   Object.values(FLX).forEach((f,i)=>add("cha",f[1],"Types de flux","#chaines",f[2]+". Exemple : "+f[3],{fl:i}))}
  if(has("bac"))B.forEach((b,i)=>add("rub",b[1],"Bac · "+b[0]+" · "+b[3],"#bac",b[2],{ep:i}));
+ if(has("devoirs"))DV.forEach(d=>add("dev",d[3],(d[0]==="bac"||d[0]==="off"?"Sujet ":"Devoir ")+DVT[d[0]]+" · "+d[1]+" · "+d[2],"#devoirs",d[5].map(dvNom).join(" · ")+" "+d[6],{dv:plainT(d[3])}));
  if(has("e3c"))E3C.forEach(([n,l])=>add("e3c",n,l.length+" sujet"+(l.length>1?"s":"")+" E3C de Première","#e3c","e3c "+l.map(s=>"sujet "+s[0]+" "+E3CH.filter((x,i)=>s[2][i]==="2").join(" ")).join(" "),{e3:n}));
  navA.forEach(a=>{const k=a.getAttribute("href").slice(1),m=MENU[k];if(m)add("rub",m[0],m[1],"#"+k,{outils:"calcul calculatrice",chaines:"flux information puissance acquérir traiter communiquer alimenter distribuer convertir transmettre agir",bac:"épreuve coefficient grand oral durée"}[k]||"")});
  if(window.OUTI&&has("outils"))OUTI.liste.forEach(o=>add("out",o.n,"Outils de calcul · "+o.g,"#outil-"+o.id,o.d+" "+o.mots));
@@ -26445,7 +27240,7 @@ function near(q){
 const item=({e},f)=>{let sub=e.s;
  const p=e.k!=="form"&&!f.ws.every((w,i)=>f.rp[i].test(e.nt))?e.nb.search(f.rp.find(r=>!r.test(e.nt))):-1;
  if(p>=0&&e.nb.length===e.b.length&&e.k!=="e3c"&&(e.k!=="rub"||e.x.ep>=0)){let a=Math.max(0,p-45);if(a)a=e.b.indexOf(" ",a)+1;sub=e.s+" · "+(a?"… ":"")+e.b.slice(a,p+75)+(e.b.length>p+75?"…":"")}
- return `<a href="${e.h}"${e.x.at?` data-at="${e.x.at}"`:""}${e.x.sim?` data-sim="${e.x.sim}"`:""}${e.x.fq?` data-fq="${esc(e.x.fq)}"`:""}${e.x.an?` data-an="${esc(e.x.an)}"`:""}${e.x.sy?` data-sy="${e.x.sy}"`:""}${e.x.fl>=0?` data-fl="${e.x.fl}"`:""}${e.x.ep>=0?` data-ep="${e.x.ep}"`:""}${e.x.e3?` data-e3="${esc(e.x.e3)}"`:""}><strong>${hl(e.t,f.ws)}</strong><small>${hl(sub,f.ws)}</small></a>`};
+ return `<a href="${e.h}"${e.x.at?` data-at="${e.x.at}"`:""}${e.x.sim?` data-sim="${e.x.sim}"`:""}${e.x.fq?` data-fq="${esc(e.x.fq)}"`:""}${e.x.an?` data-an="${esc(e.x.an)}"`:""}${e.x.sy?` data-sy="${e.x.sy}"`:""}${e.x.fl>=0?` data-fl="${e.x.fl}"`:""}${e.x.ep>=0?` data-ep="${e.x.ep}"`:""}${e.x.e3?` data-e3="${esc(e.x.e3)}"`:""}${e.x.dv?` data-dv="${esc(e.x.dv)}"`:""}><strong>${hl(e.t,f.ws)}</strong><small>${hl(sub,f.ws)}</small></a>`};
 function draw(){
  const q=$("#hq").value.trim(),f=q.length>1?(IDX=IDX||build(),find(q)):null;
  $("#hr").hidden=!f;$("#hs").classList.toggle("on",!!f);if(!f){kind="";return}
@@ -26466,6 +27261,7 @@ function aller(a){
  const set=(s,v)=>{const i=$(s);i.value=v;i.dispatchEvent(new Event("input"))};
  if(a.dataset.fq)set("#fq",a.dataset.fq);
  if(a.dataset.e3)set("#e3q",a.dataset.e3);
+ if(a.dataset.dv){$("#dvc").value=$("#dvd").value="";$("#dvn button").click();set("#dvq",a.dataset.dv)}
  /* une fois la rubrique affichée (écouteur du document), on va jusqu'à l'élément trouvé */
  const voir=g=>setTimeout(()=>{const x=g();if(!x)return;scrollTo({top:x.getBoundingClientRect().top+scrollY-$("nav").offsetHeight-20,behavior:"instant"});x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),2300)});
  if(a.dataset.an){const [y,z]=a.dataset.an.split("|");let li=null;document.querySelectorAll("#ann details").forEach(d=>{d.open=d.querySelector(".y").textContent===y;if(d.open)li=[...d.querySelectorAll("li")].find(l=>l.querySelector(".t").textContent===z)});voir(()=>li)}

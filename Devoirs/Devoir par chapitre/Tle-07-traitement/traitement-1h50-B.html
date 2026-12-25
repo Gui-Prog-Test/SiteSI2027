@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Vélo partagé à assistance électrique : bus CAN, géolocalisation et réseau cellulaire</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Traitement et transmission de l'information</div>
+  <h1>Vélo partagé à assistance électrique : bus CAN, géolocalisation et réseau cellulaire</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une métropole déploie 2 000 <strong>vélos partagés à assistance électrique</strong>. Dans chaque vélo, le contrôleur du moteur, la batterie, l'afficheur et le boîtier connecté communiquent par un <strong>bus CAN</strong>. Le boîtier connecté contient un récepteur <strong>GNSS</strong> (GPS), un accéléromètre et un modem <strong>cellulaire</strong> basse consommation (LTE-M) qui transmet la position et l'état du vélo au serveur de l'opérateur.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Bus CAN</td><td>débit 250 kbit/s ; une trame transporte au plus 8 octets de données ; longueur totale d'une trame de 8 octets : 125 bits environ (avec en-tête, contrôle et bits de bourrage)</td></tr>
+    <tr><td>Messages sur le bus</td><td>vitesse et couple d'assistance (contrôleur) : 50 fois par seconde ; état de la batterie : 10 fois par seconde ; affichage : 5 fois par seconde</td></tr>
+    <tr><td>GNSS</td><td>précision 3 m ; trame NMEA texte d'environ 70 caractères par position</td></tr>
+    <tr><td>Envoi au serveur</td><td>en location : une position toutes les 30 s ; à l'arrêt : une position toutes les 15 min ; message binaire de 24 octets + 60 octets d'en-têtes réseau</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Bus CAN</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Intérêt d'un bus <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Pourquoi relier les éléments du vélo par un bus CAN (deux fils partagés) plutôt que par des liaisons séparées entre chaque élément ? Donner deux arguments.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Moins de câbles (masse, coût, fiabilité des connecteurs) ; ajout facile d'un nouvel élément ; transmission différentielle robuste aux parasites du moteur ; détection d'erreurs et priorité des messages gérées par le protocole.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durée d'une trame <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée d'une trame CAN de 8 octets.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">t = n<sub>bits</sub> / D = 125 / 250 000 = 0,5 ms</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Charge du bus <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le nombre de trames par seconde (on suppose une trame de 8 octets par message), puis le taux d'occupation du bus.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">f = 50 + 10 + 5 = 65</span> trames/s.<br>
+  <span class="b">0,75</span>Temps occupé par seconde : <span class="fx">65 × 0,5 ms = 32,5 ms</span> → taux <span class="fx">32,5 / 1 000 = 3,25 %</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Priorité <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Sur un bus CAN, chaque message a un identifiant ; en cas d'émission simultanée, l'identifiant le plus petit gagne. Quel message faut-il rendre prioritaire ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le message du contrôleur moteur (vitesse et couple d'assistance) : il concerne la sécurité (couper l'assistance au freinage, au-delà de 25 km/h) et doit arriver sans retard. On lui donne l'identifiant le plus petit ; l'affichage, moins critique, reçoit un identifiant plus grand.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Codage de la vitesse <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>La vitesse est codée sur 2 octets en centièmes de km/h. Écrire en hexadécimal les octets transmis pour 23,45 km/h. Quelle vitesse maximale peut-on coder ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N = 23,45 × 100 = 2 345</span> ; octet fort = quotient par 256, octet faible = reste : <span class="fx">2 345 = 9 × 256 + 41</span> → octets <span class="fx">0x09</span> et <span class="fx">0x29</span> (41 = 2 × 16 + 9).<br>
+  <span class="b">0,5</span>Maximum : <span class="fx">2<sup>16</sup> − 1 = 65 535</span> centièmes, soit 655,35 km/h : largement suffisant.</p></div>
+</section>
+
+<h2>Partie B – Géolocalisation</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Trame NMEA <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le GNSS fournit la trame : <code>$GPGGA,083215.00,4850.6120,N,00221.0870,E,1,08,0.9,42.3,M,…</code>. La latitude est au format ddmm.mmmm. Convertir la latitude en degrés décimaux. Quelle heure (UTC) indique la trame ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">φ = dd + mm,mmmm / 60 = 48° + 50,6120' / 60 ≈ 48,8435°</span> N.<br>
+  <span class="b">0,5</span><span class="fx">08 h 32 min 15 s</span> UTC.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Codage binaire de la position <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour réduire la taille du message, la latitude est envoyée en entier signé, en millionièmes de degré. Combien de bits faut-il au minimum pour coder une latitude de −90° à +90° ? Combien d'octets ? Comparer à la trame NMEA.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Nombre de valeurs <span class="fx">180 / 10<sup>−6</sup> = 180 × 10<sup>6</sup></span> : <span class="fx">2<sup>27</sup> ≈ 1,34 × 10<sup>8</sup> &lt; 1,8 × 10<sup>8</sup> ≤ 2<sup>28</sup></span> → 28 bits → 4 octets.<br>
+  <span class="b">0,5</span>4 octets au lieu d'une vingtaine de caractères pour la latitude en texte : codage beaucoup plus compact.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Résolution <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Un millionième de degré de latitude correspond à quelle distance au sol (rayon de la Terre : 6 371 km) ? Est-ce adapté à la précision du GNSS ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Longueur d'arc <span class="fx">d = R · θ</span> (θ en rad) : <span class="fx">d = 6 371 000 × 10<sup>−6</sup> × π / 180 ≈ 0,11 m</span> : bien plus fin que la précision de 3 m ; un codage en cent-millièmes de degré (1,1 m) suffirait.</p></div>
+</section>
+
+<h2>Partie C – Réseau cellulaire et énergie</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Données mensuelles <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Un vélo est loué en moyenne 3 h par jour. Calculer le nombre de messages par jour, puis le volume mensuel (30 jours) en Mo.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Location : <span class="fx">3 h × 120 messages/h = 360</span> ; arrêt : <span class="fx">21 h × 4 = 84</span> ; total <span class="fx">360 + 84 = 444</span> messages/jour.<br>
+  <span class="b">0,75</span><span class="fx">V = 444 × (24 + 60) octets × 30 j = 444 × 84 × 30 ≈ 1,12 Mo</span> par mois.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Part des en-têtes <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle part du volume est due aux en-têtes réseau ? Proposer une solution pour réduire le volume.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">60 / (24 + 60) = 60 / 84 ≈ 71 %</span>. Regrouper plusieurs positions dans un même message (par exemple 4 positions toutes les 2 min) : un seul en-tête pour 4 × 24 octets.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Mode veille <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>À l'arrêt, le boîtier est alimenté par une petite batterie séparée. L'accéléromètre réveille le boîtier quand le vélo bouge. Expliquer l'intérêt de cette stratégie contre le vol et pour l'énergie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le modem et le GNSS, gros consommateurs, restent en veille ; l'accéléromètre consomme quelques µA et ne réveille le système qu'en cas de mouvement. Un vélo déplacé sans location déclenche immédiatement l'envoi de sa position (alarme de vol), sans attendre 15 min.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Faux réveils <span class="niv">· proposer</span><span class="pts">1 pt</span></h3>
+  <p>Le passage d'un camion fait vibrer les vélos garés et provoque des réveils inutiles. Proposer un traitement pour les éviter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Ne déclencher l'alarme que si le mouvement dure plusieurs secondes ou si l'inclinaison du vélo change (redressé de sa béquille) ; utiliser un seuil d'accélération et une durée minimale (filtrage temporel).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Serveur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le nombre moyen de messages reçus par seconde par le serveur pour la flotte de 2 000 vélos, puis le débit moyen en kbit/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">f = N<sub>vélos</sub> × n / 86 400 = 2 000 × 444 / 86 400 ≈ 10,3</span> messages/s.<br>
+  <span class="b">0,75</span><span class="fx">D = f × 84 × 8 = 10,3 × 84 × 8 ≈ 6 900 bit/s ≈ 6,9 kbit/s</span> : très faible ; le serveur doit surtout gérer les pointes (heures de pointe, tous les vélos en location).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur l'architecture de communication du vélo.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Bus CAN peu chargé (3,25 %) et robuste pour les échanges internes temps réel ; liaison cellulaire basse consommation adaptée à de petits messages peu fréquents ; codage binaire compact. L'amélioration principale porte sur le regroupement des messages (71 % d'en-têtes) et la gestion de la veille.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Justifier le choix d'un bus de terrain</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Calculer une durée de transmission</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer un taux d'occupation de bus</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Expliquer l'arbitrage d'un bus</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Coder une grandeur physique dans une trame</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Extraire une information d'une trame texte</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Choisir un codage numérique</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Relier une résolution angulaire à une distance</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer un volume de données</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Analyser l'efficacité d'une transmission</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Analyser une stratégie d'économie d'énergie</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Proposer un traitement de signal</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Dimensionner un flux de données</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Conclure sur une architecture de communication</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions doivent être exactes. Les résultats numériques sont acceptés à 3 % près.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

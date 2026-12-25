@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Simulateur de conduite dynamique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Asservissements · Modélisation multiphysique</div>
+  <h1>Simulateur de conduite dynamique</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une auto-école utilise un <strong>simulateur dynamique</strong>. Le siège, le volant et les écrans sont posés sur une plateforme que trois vérins électriques font monter, descendre et s'incliner. Le conducteur ressent ainsi les bosses, les freinages et les virages.</p>
+  <figure>
+    <svg viewBox="0 0 620 220" role="img" aria-label="Plateforme sur vérins électriques à vis, conducteur assis, mouvement vertical z et inclinaison">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <line x1="60" y1="204" x2="420" y2="204" stroke="#1c2033" stroke-width="3"/><rect x="110" y="112" width="260" height="16" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <g fill="#e3e6ef" stroke="#1c2033" stroke-width="2"><rect x="130" y="160" width="22" height="44"/><rect x="230" y="160" width="22" height="44"/><rect x="330" y="160" width="22" height="44"/></g><g fill="#1d7a3a"><rect x="137" y="128" width="8" height="32"/><rect x="237" y="128" width="8" height="32"/><rect x="337" y="128" width="8" height="32"/></g>
+      <path d="M180,112 V60 M180,100 H232" stroke="#5b6275" stroke-width="7" fill="none"/><circle cx="194" cy="40" r="13" fill="#1c2033"/><path d="M194,54 L198,94 L240,96 L258,110" stroke="#1c2033" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M270,112 V74 M258,66 L282,82" stroke="#5b6275" stroke-width="5"/><rect x="320" y="30" width="10" height="82" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/>
+      <line x1="484" y1="140" x2="484" y2="84" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/>
+      <g font-size="13"><text x="496" y="104" fill="#c2410c">mouvement z(t)</text><text x="340" y="60">écran</text><text x="386" y="124">plateforme</text><text x="386" y="186">vérins électriques</text></g>
+    </svg>
+    <figcaption>Figure 1 – Simulateur et ses vérins (moteur, vis à billes et écrou).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Ensemble mobile</td><td>m = 250 kg avec le conducteur ; g = 9,81 m/s² ; 3 vérins également chargés</td></tr>
+    <tr><td>Mouvement d'essai</td><td>z(t) = 0,10 · sin(2π · t), en mètres (amplitude 0,10 m, fréquence 1,0 Hz)</td></tr>
+    <tr><td>Vérin</td><td>vis à billes au pas de 10 mm ; rendement 0,90 ; inertie du moteur 2,0 × 10<sup>−4</sup> kg·m² ; moteur : 4 000 tr/min et 4,0 N·m au maximum</td></tr>
+    <tr><td>Boucle de position</td><td>vitesse = K<sub>p</sub> · ε ; premier réglage K<sub>p</sub> = 12 s<sup>−1</sup> ; retour unitaire</td></tr>
+    <tr><td>Exigences</td><td>retard entre l'image et le mouvement ≤ 50 ms (sinon : mal des transports) ; amplitude restituée à plus de 90 % à 1 Hz</td></tr>
+    <tr><td>Structure</td><td>raideur verticale totale k = 1,6 × 10<sup>6</sup> N/m</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Vitesse et accélération maximales <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la vitesse maximale et l'accélération maximale de la plateforme. À quels endroits de la course sont-elles atteintes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On dérive : pour z = A · sin(ω·t), <span class="fx">v<sub>max</sub> = A · ω</span> et <span class="fx">a<sub>max</sub> = A · ω²</span>, avec ω = 2π · f. Quand la vitesse est maximale, l'accélération est nulle, et <strong>inversement</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">v<sub>max</sub> = 0,10 × 2 × π × 1,0 ≈ 0,628 m/s</span>, au milieu de la course.<br>
+  <span class="b">0,75</span><span class="fx">a<sub>max</sub> = 0,10 × (2 × π × 1,0)² ≈ 3,95 m/s²</span>.<br>
+  <span class="b">0,5</span>Aux extrémités : vers le haut en bas, vers le bas en haut.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Effort dans un vérin <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'effort maximal d'un vérin. La plateforme peut-elle décoller des vérins si la fréquence augmente ? Calculer la fréquence limite pour la même amplitude.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On isole l'ensemble mobile : <span class="fx">3 · F − m · g = m · a</span>. L'effort est maximal en bas de course (a vers le haut). En haut, si l'accélération vers le bas dépasse <strong>g</strong>, l'effort devient négatif : le vérin doit retenir.</div>
+  <p><span class="b">1</span><span class="fx">F = 250 × (9,81 + 3,95) / 3 ≈ 1 147 N</span>.<br>
+  <span class="b">1</span>Limite : A · ω² = g, donc <span class="fx">ω = √(9,81 / 0,10) ≈ 9,90 rad/s</span> et <span class="fx">f = 9,90 / (2 × π) ≈ 1,58 Hz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Couple du moteur <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le couple nécessaire pour l'effort de 1 147 N, l'accélération angulaire du moteur, puis le couple total. Calculer la vitesse maximale du moteur. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Vis : <span class="fx">C = F · pas / (2π · η)</span>. Rotation et translation sont liées par <span class="fx">ω = 2π · v / pas</span>, et de même pour les accélérations. Le rotor ajoute <span class="fx">J · α</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">C<sub>1</sub> = 1 147 × 0,010 / (2 × π × 0,90) ≈ 2,03 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">α = 2 × π × 3,95 / 0,010 ≈ 2 482 rad/s²</span>.<br>
+  <span class="b">0,5</span><span class="fx">C = 2,03 + 2,0 × 10<sup>−4</sup> × 2 482 ≈ 2,53 N·m</span>.<br>
+  <span class="b">0,75</span><span class="fx">N = 60 × 0,628 / 0,010 ≈ 3 768 tr/min</span>. 2,53 &lt; 4,0 N·m et 3 768 &lt; 4 000 tr/min : le moteur convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Simuler un freinage par inclinaison <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Pour faire ressentir un freinage prolongé, on incline la plateforme vers l'avant. Quelle inclinaison donne la même sensation qu'un freinage à 2,5 m/s² ? Pourquoi incliner lentement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le conducteur, les yeux sur l'écran, ne distingue pas un freinage d'une <strong>composante du poids</strong> parallèle au siège : g · sin θ.</div>
+  <p><span class="b">1</span><span class="fx">sin θ = 2,5 / 9,81 ≈ 0,255</span>, donc θ ≈ 14,8°.<br>
+  <span class="b">0,5</span>Une rotation rapide serait perçue par l'oreille interne et casserait l'illusion. On reste sous quelques degrés par seconde.</p></div>
+</section>
+
+<h2>Partie B – Asservissement d'un vérin</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Boucle fermée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir la fonction de transfert en boucle fermée. Calculer la constante de temps avec K<sub>p</sub> = 12 s<sup>−1</sup> et la comparer au retard admissible.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Chaîne directe : K<sub>p</sub> / p. Pour un mouvement lent devant le système, le retard d'un premier ordre est à peu près égal à <strong>sa constante de temps</strong> τ.</div>
+  <p><span class="b">0,75</span>FTBF = 1 / (1 + p / K<sub>p</sub>).<br>
+  <span class="b">0,75</span><span class="fx">τ = 1 / 12 ≈ 0,0833 s</span>, soit 83 ms, supérieur à 50 ms : non conforme.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Réponse à 1 Hz <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Le gain à la pulsation ω est 1 / √(1 + (ω·τ)²). Calculer l'amplitude restituée à 1 Hz avec K<sub>p</sub> = 12, puis avec K<sub>p</sub> = 25. Conclure sur les deux exigences.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un premier ordre suit bien les mouvements lents et atténue les mouvements rapides. On compare ω · τ à 1 : <strong>plus il est petit</strong>, mieux le système suit.</div>
+  <p><span class="b">0,75</span>K<sub>p</sub> = 12 : <span class="fx">ω · τ = 2 × π / 12 ≈ 0,524</span> ; gain : <span class="fx">1 / √(1 + 0,524²) ≈ 0,886</span> : 88,6 %, insuffisant.<br>
+  <span class="b">1</span>K<sub>p</sub> = 25 : <span class="fx">ω · τ = 2 × π / 25 ≈ 0,251</span> ; gain : <span class="fx">1 / √(1 + 0,251²) ≈ 0,970</span> : 97 %.<br>
+  <span class="b">0,75</span><span class="fx">τ = 1 / 25 = 0,040 s</span>, soit 40 ms : inférieur à 50 ms. Avec K<sub>p</sub> = 25, les deux exigences sont respectées.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Écart et anticipation <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'écart de position maximal pendant le mouvement avec K<sub>p</sub> = 25 s<sup>−1</sup>, en prenant la vitesse maximale de 0,628 m/s. Comment réduire encore cet écart sans augmenter le gain ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">v = K<sub>p</sub> · ε</span>, donc <span class="fx">ε = v / K<sub>p</sub></span>. Le logiciel de conduite <strong>connaît à l'avance</strong> le mouvement voulu : autant s'en servir.</div>
+  <p><span class="b">0,75</span><span class="fx">ε = 0,628 / 25 ≈ 0,0251 m</span>, soit 25 mm.<br>
+  <span class="b">0,75</span>Anticipation : on ajoute directement la vitesse calculée à la commande du moteur. La boucle ne corrige plus que les petites erreurs.</p></div>
+</section>
+
+<h2>Partie C – Modèle multiphysique</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Construire le modèle <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>Le vérin est modélisé avec Simscape. Citer les composants, du circuit électrique jusqu'à la masse. Préciser le rôle du composant vis-écrou et donner les variables « across » et « through » de chaque côté.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On suit l'énergie : électrique → rotation → translation. Chaque changement de domaine demande un <strong>composant convertisseur</strong>.</div>
+  <p><span class="b">1</span>Source de tension commandée, résistance, inductance, convertisseur électromécanique, inertie, vis-écrou, masse, force de pesanteur, références.<br>
+  <span class="b">0,5</span>Vis-écrou : transforme rotation en translation, <span class="fx">v = pas · ω / 2π</span>.<br>
+  <span class="b">0,5</span>Rotation : ω et C ; translation : v et F (across en premier).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Fréquence propre de la structure <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la fréquence propre de l'ensemble mobile sur sa structure. La fréquence limite de la boucle est 1 / (2π·τ) avec τ = 40 ms : la calculer. Pourquoi l'écart entre les deux est-il rassurant ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">ω<sub>0</sub> = √(k / m)</span>, puis f = ω / 2π. Si la boucle agit à une fréquence proche de la fréquence propre, elle <strong>entretient</strong> les vibrations.</div>
+  <p><span class="b">0,75</span><span class="fx">ω<sub>0</sub> = √(1,6 × 10<sup>6</sup> / 250) = 80 rad/s</span> ; <span class="fx">80 / (2 × π) ≈ 12,7 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">1 / (2 × π × 0,040) ≈ 3,98 Hz</span>.<br>
+  <span class="b">0,75</span>La boucle réagit 3 fois plus lentement que la structure ne vibre : elle ne l'excite pas. Un gain 3 fois plus grand créerait en revanche des vibrations.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Comparer simulation et essai <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>À 1 Hz, le modèle prévoit une amplitude de 97 mm et un retard de 40 ms. On mesure 96 mm et 55 ms. Calculer les écarts relatifs du modèle par rapport à la mesure. Le modèle est-il validé ? L'exigence est-elle tenue ? Proposer une cause et une amélioration.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un modèle peut être bon pour <strong>une grandeur</strong> et mauvais pour une autre. On analyse chaque écart séparément, puis on cherche un phénomène qui agit seulement sur la grandeur mal prévue.</div>
+  <p><span class="b">0,5</span>Amplitude : <span class="fx">(97 − 96) / 96 ≈ 0,0104</span>, soit +1 % : validé.<br>
+  <span class="b">0,5</span>Retard : <span class="fx">(40 − 55) / 55 ≈ −0,273</span>, soit −27 % : non validé.<br>
+  <span class="b">0,5</span>55 ms > 50 ms : exigence non tenue.<br>
+  <span class="b">1</span>Cause : <span class="fx">55 − 40 = 15 ms</span> de retard pur, dus au calcul et à la communication entre l'ordinateur et les variateurs. Il retarde sans changer l'amplitude. Amélioration : bloc « retard » dans le modèle ; bus plus rapide ou anticipation sur la machine.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Étudier un mouvement sinusoïdal</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFD en translation</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Appliquer le PFD en rotation</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Projeter un vecteur accélération</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une fonction de transfert en boucle fermée</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Exploiter une réponse fréquentielle</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Améliorer une poursuite</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Choisir des composants multiphysiques</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Vérifier une séparation des fréquences</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Valider et améliorer un modèle</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 4, accepter θ entre 14,5° et 15°.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

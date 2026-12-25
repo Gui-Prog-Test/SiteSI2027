@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ascenseur incliné : profil de vitesse et effort de traction</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique et dynamique</div>
+  <h1>Ascenseur incliné : profil de vitesse et effort de traction</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une ville de montagne relie son centre à la gare par un <strong>ascenseur incliné</strong> : une cabine roule sur des rails posés sur une pente rectiligne et elle est tirée par un câble. En haut de la pente, le câble s'enroule sur une poulie motrice entraînée par un moteur et un réducteur. La cabine suit un profil de vitesse en <strong>trapèze</strong> : accélération constante, vitesse constante, puis décélération constante de même valeur que l'accélération.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Masse de la cabine chargée</td><td>m = 3 000 kg</td></tr>
+    <tr><td>Pente</td><td>angle α avec l'horizontale, sin α = 0,25</td></tr>
+    <tr><td>Longueur du trajet</td><td>L = 400 m</td></tr>
+    <tr><td>Vitesse maximale</td><td>V = 4 m/s</td></tr>
+    <tr><td>Accélération et décélération</td><td>a = 0,5 m/s² (en valeur absolue)</td></tr>
+    <tr><td>Poulie motrice</td><td>rayon R = 1 m</td></tr>
+    <tr><td>Réducteur</td><td>rapport 1/30 (le moteur tourne 30 fois plus vite que la poulie), rendement 0,9</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; frottements et résistance au roulement négligés ; câble parallèle à la pente, de masse négligeable</td></tr>
+  </table>
+  <p>On étudie la <strong>montée</strong> de la cabine chargée. T est la tension du câble.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Phase d'accélération <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la durée t<sub>1</sub> et la distance d<sub>1</sub> de la phase d'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Mouvement uniformément accéléré depuis l'arrêt : <span class="fx">v(t) = a · t</span>. La vitesse V est atteinte à <span class="fx">t<sub>1</sub> = V / a = 4 / 0,5 = 8 s</span>.<br>
+  <span class="b">1,5</span><span class="fx">d<sub>1</sub> = ½ · a · t<sub>1</sub>² = ½ × 0,5 × 8² = 16 m</span> (ou aire du triangle sous v(t) : ½ × 8 × 4).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durée du trajet <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la durée de la phase à vitesse constante, puis la durée totale du trajet.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La décélération, de même valeur, prend aussi 8 s et 16 m : <span class="fx">d<sub>2</sub> = L − 2 · d<sub>1</sub> = 400 − 2 × 16 = 368 m</span>.<br>
+  <span class="b">1</span>Mouvement uniforme : <span class="fx">t<sub>2</sub> = d<sub>2</sub> / V = 368 / 4 = 92 s</span>.<br>
+  <span class="b">1</span><span class="fx">T = 2 · t<sub>1</sub> + t<sub>2</sub> = 8 + 92 + 8 = 108 s</span>, soit 1 min 48 s.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Bilan des actions <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>On isole la cabine. Faire le bilan des actions mécaniques extérieures qui s'exercent sur elle, en précisant leur direction et leur sens.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le <strong>poids</strong> m·g, vertical vers le bas, et la <strong>tension du câble</strong> T, parallèle à la pente, vers le haut.<br>
+  <span class="b">1</span>L'<strong>action des rails</strong>, perpendiculaire à la pente (frottements négligés).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Tension pendant l'accélération <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Écrire le principe fondamental de la dynamique en projection sur la direction de la pente, pendant la phase d'accélération. En déduire la tension T<sub>1</sub>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Sur la direction de la pente (orientée vers le haut), l'action des rails n'a pas de composante ; le poids a la composante −m·g·sin α. PFD : <span class="fx">T<sub>1</sub> − m · g · sin α = m · a</span>.<br>
+  <span class="b">1,5</span><span class="fx">T<sub>1</sub> = m · (g · sin α + a) = 3 000 × (9,81 × 0,25 + 0,5) = 3 000 × (2,45 + 0,5) ≈ 8 860 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Tension dans les autres phases <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la tension du câble pendant la phase à vitesse constante, puis pendant la décélération. Dans quelle phase le câble est-il le plus sollicité ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Même PFD : <span class="fx">T = m · (g · sin α + a)</span> avec l'accélération de chaque phase.<br>
+  <span class="b">1</span>Vitesse constante (a = 0) : <span class="fx">T<sub>2</sub> = m · g · sin α = 3 000 × 2,45 ≈ 7 360 N</span>.<br>
+  <span class="b">1</span>Décélération (a = −0,5 m/s²) : <span class="fx">T<sub>3</sub> = m · (g · sin α − |a|) = 3 000 × (2,45 − 0,5) ≈ 5 860 N</span>.<br>
+  <span class="b">1</span>Le câble est le plus tendu pendant l'<strong>accélération</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Poulie motrice <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la vitesse angulaire de la poulie à la vitesse maximale, le couple maximal sur la poulie, puis la puissance maximale à fournir (juste avant la fin de l'accélération).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le câble avance à V sur la poulie de rayon R : <span class="fx">ω = V / R = 4 / 1 = 4 rad/s</span>.<br>
+  <span class="b">1</span><span class="fx">C = T<sub>1</sub> · R = 8 860 × 1 ≈ 8 860 N·m</span>.<br>
+  <span class="b">1</span><span class="fx">P = T<sub>1</sub> · V = 8 860 × 4 ≈ 35,4 kW</span> (ou <span class="fx">C · ω</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Choix du moteur <span class="niv">· dimensionner</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la fréquence de rotation du moteur à la vitesse maximale, puis la puissance maximale que doit fournir le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le moteur tourne 30 fois plus vite : <span class="fx">ω<sub>mot</sub> = 30 · ω = 30 × 4 = 120 rad/s</span> ; <span class="fx">N = ω<sub>mot</sub> · 60 / (2π) = 120 × 60 / (2π) ≈ 1 146 tr/min</span>.<br>
+  <span class="b">1,5</span>On remonte la chaîne en divisant par le rendement du réducteur : <span class="fx">P<sub>mot</sub> = P / η = 35,4 / 0,9 ≈ 39,4 kW</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter un mouvement uniformément varié</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Exploiter un profil de vitesse en trapèze</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Faire le bilan des actions mécaniques sur un solide</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Appliquer le PFD en translation</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Exploiter le PFD dans différentes phases</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Relier grandeurs de translation et de rotation</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Dimensionner un moteur à partir d'un besoin</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute convention de signe cohérente est acceptée. Une erreur reportée n'est pénalisée qu'une fois. En Q4, accepter g sin α ≈ 2,45 m/s².</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

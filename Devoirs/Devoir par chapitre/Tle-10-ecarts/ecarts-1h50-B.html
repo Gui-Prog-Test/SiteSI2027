@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Pont élévateur de garage : vitesse de levée, puissance et flèche des bras</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Analyse des écarts</div>
+  <h1>Pont élévateur de garage : vitesse de levée, puissance et flèche des bras</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>pont élévateur à deux colonnes</strong> soulève les véhicules dans un garage. Dans chaque colonne, un moteur asynchrone entraîne par courroie une vis trapézoïdale ; l'écrou porte un chariot muni de deux bras qui se placent sous le véhicule. Le constructeur valide un nouveau modèle en comparant le cahier des charges, un modèle numérique et des mesures sur prototype.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Source</th><th>Informations</th></tr>
+    <tr><td>Cahier des charges</td><td>charge 3 000 kg ; hauteur de levée 1,80 m en 50 s au plus ; flèche à l'extrémité d'un bras ≤ 5 mm en charge</td></tr>
+    <tr><td>Chaîne de transmission (par colonne)</td><td>moteur asynchrone 4 pôles alimenté en 50 Hz ; courroie rapport 1/3,5 ; vis de pas 6 mm ; chariot 150 kg ; la colonne porte la moitié du véhicule</td></tr>
+    <tr><td>Modèle numérique</td><td>vitesse du moteur prise égale à 1 500 tr/min ; rendement de la courroie 0,95 ; rendement de la vis 0,40 ; flèche du bras (calcul par éléments finis, bras encastré dans le chariot) : 3,2 mm</td></tr>
+    <tr><td>Mesures (charge 3 000 kg)</td><td>durées de levée (5 essais) : 45,6 s ; 46,3 s ; 46,0 s ; 45,8 s ; 46,3 s ; vitesse du moteur : 1 410 tr/min ; puissance électrique absorbée par un moteur : 2 450 W (rendement du moteur : 0,80) ; flèche mesurée au comparateur : 4,1 mm ± 0,2 mm</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Durée de levée</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Les trois domaines <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Pour la durée de levée, donner la valeur souhaitée, et indiquer d'où viendront la valeur simulée et la valeur mesurée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Souhaité : 50 s au plus (cahier des charges). Simulé : calcul à partir du modèle (1 500 tr/min, rapports). Réel : chronométrage sur le prototype.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Durée simulée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse de levée et la durée de levée prévues par le modèle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N<sub>vis</sub> = N<sub>m</sub> × r = 1 500 / 3,5 ≈ 428,6 tr/min</span> ; l'écrou avance d'un pas par tour : <span class="fx">v = N<sub>vis</sub> × p / 60 = 428,6 × 6 / 60 ≈ 42,9 mm/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">t = h / v = 1 800 / 42,9 ≈ 42,0 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Mesures <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée moyenne mesurée, l'écart-type expérimental, l'incertitude élargie <span class="fx">U = 2·s / √n</span>, et écrire le résultat.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">t̄ = Σ t<sub>i</sub> / n = 230,0 / 5 = 46,0 s</span>.<br>
+  <span class="b">1</span>Écarts : −0,4 ; 0,3 ; 0 ; −0,2 ; 0,3 → somme des carrés 0,38 ; <span class="fx">s = √(Σ (t<sub>i</sub> − t̄)² / (n − 1)) = √(0,38 / 4) ≈ 0,31 s</span> ; <span class="fx">U = 2 · s / √n = 2 × 0,31 / √5 ≈ 0,28 s</span> → <span class="fx">t = 46,0 ± 0,3 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Écarts sur la durée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'écart entre la mesure et le cahier des charges, puis l'écart entre le modèle et la mesure. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Souhaité–réel : <span class="fx">(t<sub>réel</sub> − t<sub>max</sub>) / t<sub>max</sub> = (46,0 − 50) / 50 = −8 %</span> : exigence respectée.<br>
+  <span class="b">0,75</span>Simulé–réel : <span class="fx">(t<sub>sim</sub> − t<sub>réel</sub>) / t<sub>réel</sub> = (42,0 − 46,0) / 46,0 ≈ −8,7 %</span>, bien supérieur à l'incertitude (<span class="fx">0,3 / 46,0 ≈ 0,7 %</span>) : le modèle est trop optimiste.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Glissement du moteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le modèle utilise la vitesse de synchronisme. Recalculer la durée de levée avec la vitesse mesurée du moteur (1 410 tr/min). Quelle part de l'écart est ainsi expliquée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = (N<sub>mes</sub> / 3,5) × p / 60 = 1 410 / 3,5 × 6 / 60 ≈ 40,3 mm/s</span> → <span class="fx">t = h / v = 1 800 / 40,3 ≈ 44,7 s</span>.<br>
+  <span class="b">0,5</span>L'écart passe de −8,7 % à <span class="fx">(44,7 − 46,0) / 46,0 ≈ −2,8 %</span> : le glissement du moteur asynchrone en charge explique les deux tiers de l'écart.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Écart restant <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Proposer deux causes de l'écart restant (≈ 1,3 s).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Glissement de la courroie sous fort couple ; phases de démarrage et d'arrêt (accélération, ralentissement en fin de course) non modélisées ; détection de fin de course et temps de réponse du contacteur ; vitesse du moteur variable pendant la levée.</p></div>
+</section>
+
+<h2>Partie B – Puissance et rendement</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Puissance utile <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance utile pour lever la charge portée par une colonne (moitié du véhicule + chariot) à la vitesse mesurée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">v = h / t̄ = 1 800 / 46,0 ≈ 39,1 mm/s</span> ; masse : <span class="fx">m = M<sub>véh</sub> / 2 + m<sub>chariot</sub> = 1 500 + 150 = 1 650 kg</span> ; <span class="fx">P<sub>u</sub> = m · g · v = 1 650 × 9,81 × 0,0391 ≈ 633 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Puissance prévue et mesurée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance mécanique que devrait fournir le moteur selon le modèle, puis la puissance mécanique réellement fournie. Calculer l'écart relatif.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Modèle : <span class="fx">P<sub>m</sub> = P<sub>u</sub> / (η<sub>c</sub> · η<sub>vis</sub>) = 633 / (0,95 × 0,40) ≈ 1 666 W</span> ; réel : <span class="fx">P<sub>m</sub> = η<sub>mot</sub> · P<sub>abs</sub> = 2 450 × 0,80 = 1 960 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">ε = (1 666 − 1 960) / 1 960 ≈ −15 %</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Recalage du rendement <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En attribuant tout l'écart à la vis, calculer son rendement réel. Proposer une explication.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">P<sub>u</sub> = η<sub>c</sub> · η<sub>vis</sub> · P<sub>m</sub></span> : <span class="fx">η<sub>vis</sub> = P<sub>u</sub> / (P<sub>m</sub> · η<sub>c</sub>) = 633 / (1 960 × 0,95) ≈ 0,34</span>.<br>
+  <span class="b">0,5</span>Frottement de l'écrou plus important que prévu : graissage insuffisant, écrou neuf pas encore rodé, défaut d'alignement entre la vis et le guidage du chariot.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Irréversibilité <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Une vis dont le rendement est inférieur à 0,5 est en général irréversible : la charge ne peut pas la faire tourner seule. Quel est l'intérêt de cette propriété pour un pont élévateur ? Le recalage remet-il en cause ce point ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>En cas de coupure de courant ou de rupture de la courroie, le véhicule ne redescend pas tout seul : la vis est un élément de sécurité (doublé par un écrou de sécurité). Un rendement de 0,34 &lt; 0,40 &lt; 0,5 renforce l'irréversibilité : pas de remise en cause, au prix d'une consommation plus élevée.</p></div>
+</section>
+
+<h2>Partie C – Flèche des bras</h2>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Écart sur la flèche <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'écart relatif entre la flèche simulée et la flèche mesurée. Est-il significatif ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">ε = (f<sub>sim</sub> − f<sub>réel</sub>) / f<sub>réel</sub> = (3,2 − 4,1) / 4,1 ≈ −22 %</span>. L'incertitude de mesure (<span class="fx">0,2 / 4,1 ≈ ±5 %</span>) ne l'explique pas : significatif.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Respect du cahier des charges <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>L'exigence sur la flèche est-elle respectée ? Quelle est la marge ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Valeur haute : <span class="fx">4,1 + 0,2 = 4,3 mm</span> ≤ 5 mm : respectée, avec une marge de <span class="fx">5 − 4,3 = 0,7 mm</span> seulement (<span class="fx">0,7 / 5 = 14 %</span>), contre <span class="fx">(5 − 3,2) / 5 = 36 %</span> selon le modèle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Causes <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le modèle suppose le bras parfaitement encastré dans le chariot. Expliquer pourquoi cette hypothèse conduit à sous-estimer la flèche et citer un autre élément non modélisé.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>En réalité, le bras est articulé sur le chariot (pour s'orienter sous le véhicule) avec un jeu, et le chariot bascule légèrement dans la colonne : l'extrémité descend en plus de la flexion du bras. Autres : déformation de la colonne elle-même, tampons caoutchouc en extrémité de bras, flexion du chariot.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Recalage de la flèche <span class="niv">· proposer</span><span class="pts">1 pt</span></h3>
+  <p>Proposer une manière de recaler le modèle par éléments finis.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Remplacer l'encastrement par une liaison avec une raideur (ressort de torsion) identifiée par un essai, ou modéliser la colonne et le chariot ; vérifier ensuite le modèle sur un autre cas de charge (bras déployé au maximum, charge dissymétrique).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur le respect du cahier des charges et sur la confiance à accorder au modèle.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Toutes les exigences sont respectées (46 s ≤ 50 s ; 4,3 mm ≤ 5 mm), mais avec des marges plus faibles que prévu. Le modèle était optimiste sur trois points (glissement du moteur, rendement de la vis, liaison bras-chariot) ; une fois recalé, il pourra servir à étudier un pont de 3,5 t sans multiplier les prototypes.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier les domaines souhaité, réel et simulé</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer une vitesse à travers une chaîne de transmission</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Évaluer une incertitude de mesure</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Calculer des écarts relatifs</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Expliquer un écart par une hypothèse du modèle</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Rechercher les causes d'un écart</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Calculer une puissance mécanique</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Comparer une puissance simulée et mesurée</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Recaler un paramètre de modèle</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Exploiter un résultat pour la sécurité</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer un écart entre modèle et réel</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Vérifier une exigence en tenant compte de l'incertitude</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Rechercher les causes d'un écart</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Proposer un recalage de modèle</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur une analyse d'écarts</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

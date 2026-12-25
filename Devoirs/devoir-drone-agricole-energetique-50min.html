@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Drone agricole : pack de batteries, autonomie et échauffement</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergétique des systèmes</div>
+  <h1>Drone agricole : pack de batteries, autonomie et échauffement</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un agriculteur utilise un <strong>drone à quatre rotors</strong> pour photographier ses champs et repérer les zones malades. Le drone vole en stationnaire ou lentement. On étudie son pack de batteries, son autonomie et l'échauffement de ses variateurs (ESC).</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Cellules lithium</td><td>3,7 V ; 5 Ah chacune ; montage <strong>6S2P</strong> (6 en série, 2 branches en parallèle)</td></tr>
+    <tr><td>Pack</td><td>profondeur de décharge 80 % ; résistance interne 0,03 Ω ; énergie massique 180 Wh/kg</td></tr>
+    <tr><td>Vol stationnaire</td><td>puissance mécanique sur les hélices : 4 × 120 W</td></tr>
+    <tr><td>Chaîne</td><td>4 variateurs, η = 0,95 ; 4 moteurs, η = 0,85</td></tr>
+    <tr><td>Dissipateur d'un variateur</td><td>R<sub>th</sub> = 6 °C/W ; air à 35 °C ; température maximale des transistors : 100 °C</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Le pack <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la tension, la capacité et l'énergie du pack.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>En série, les tensions s'ajoutent : <span class="fx">U<sub>pack</sub> = n<sub>s</sub> · U<sub>cell</sub> = 6 × 3,7 = 22,2 V</span>.</p>
+  <p><span class="b">1</span>En parallèle, les capacités s'ajoutent : <span class="fx">Q<sub>pack</sub> = n<sub>p</sub> · Q<sub>cell</sub> = 2 × 5 = 10 Ah</span>.</p>
+  <p><span class="b">1</span>Énergie stockée : <span class="fx">E = U<sub>pack</sub> · Q<sub>pack</sub> = 22,2 × 10 = 222 Wh</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Énergie utilisable <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'énergie réellement utilisable. Pourquoi ne vide-t-on pas complètement la batterie ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E<sub>util</sub> = E · DoD = 222 × 0,8 ≈ 178 Wh</span>.</p>
+  <p><span class="b">1</span>Une décharge complète abîme les cellules lithium et réduit fortement leur durée de vie.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Rendement de la chaîne <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le rendement de la chaîne, de la batterie aux hélices.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Variateur et moteur sont en série : <span class="fx">η = η<sub>ESC</sub> · η<sub>mot</sub> = 0,95 × 0,85 ≈ 0,81</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Puissance tirée de la batterie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance tirée de la batterie en vol stationnaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Puissance utile totale : <span class="fx">P<sub>u</sub> = 4 × P<sub>hélice</sub> = 4 × 120 = 480 W</span>.</p>
+  <p><span class="b">1,5</span>On remonte la chaîne en divisant par le rendement : <span class="fx">P<sub>batt</sub> = P<sub>u</sub> / η = 480 / 0,81 ≈ 594 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Autonomie <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'autonomie en vol stationnaire, en minutes.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Autonomie = énergie utilisable / puissance moyenne tirée : <span class="fx">t = E<sub>util</sub> / P<sub>batt</sub> = 178 / 594 ≈ 0,30 h</span>.</p>
+  <p><span class="b">1</span>Conversion : <span class="fx">t = 0,30 × 60 ≈ 18 min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Courant et pertes internes <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le courant débité par le pack, puis les pertes Joule dans sa résistance interne. Que deviennent ces pertes ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">I = P<sub>batt</sub> / U<sub>pack</sub> = 594 / 22,2 ≈ 26,8 A</span>.</p>
+  <p><span class="b">1,5</span><span class="fx">P<sub>J</sub> = R<sub>int</sub> · I² = 0,03 × 26,8² ≈ 21,5 W</span>.</p>
+  <p><span class="b">0,5</span>Ces pertes chauffent la batterie.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Échauffement d'un variateur <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer les pertes d'un variateur, puis la température de ses transistors. Est-elle acceptable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les 4 variateurs reçoivent 594 W et en perdent 5 % : <span class="fx">P<sub>pertes</sub> = P<sub>batt</sub> · (1 − η<sub>ESC</sub>) = 594 × 0,05 ≈ 30 W</span>, soit <span class="fx">30 / 4 ≈ 7,4 W</span> par variateur.</p>
+  <p><span class="b">1</span><span class="fx">T = T<sub>air</sub> + R<sub>th</sub> · P<sub>1 ESC</sub> = 35 + 6 × 7,4 ≈ 80 °C</span>.</p>
+  <p><span class="b">0,5</span>80 °C &lt; 100 °C : la température est acceptable.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Une plus grosse batterie ? <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la masse du pack. Un pilote propose de doubler le pack pour doubler l'autonomie. Pourquoi l'autonomie ne sera-t-elle pas doublée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">m = E / e<sub>massique</sub> = 222 / 180 ≈ 1,23 kg</span>.</p>
+  <p><span class="b">1,5</span>Le drone serait plus lourd de 1,23 kg : les hélices devraient fournir plus de poussée, donc plus de puissance. L'énergie double, mais la puissance consommée augmente aussi : l'autonomie augmente moins que du double.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Associer des cellules en série et en parallèle</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Calculer une énergie utilisable</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer un rendement global</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Remonter une chaîne de puissance</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une autonomie</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer des pertes par effet Joule</td><td>3</td></tr>
+    <tr><td>Q7</td><td>Exploiter une résistance thermique</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Analyser un compromis masse-énergie</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis. La formule littérale doit apparaître avant l'application numérique.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Vélo cargo à assistance électrique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Machines électriques et convertisseurs · Programmation embarquée · Énergétique des systèmes</div>
+  <h1>Vélo cargo à assistance électrique</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une entreprise livre des colis en ville avec des <strong>vélos cargos électriques</strong>. Un moteur sans balais, placé dans la roue arrière avec un réducteur, aide le cycliste. La loi limite l'aide à 250 W et la coupe à 25 km/h. Un microcontrôleur mesure la vitesse et règle l'assistance.</p>
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-label="Batterie, onduleur, moteur, réducteur, roue ; microcontrôleur avec capteur de vitesse et capteur de pédalage">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="10" y="20" width="96" height="48" rx="6"/><rect x="144" y="20" width="96" height="48" rx="6"/><rect x="278" y="20" width="96" height="48" rx="6"/><rect x="412" y="20" width="96" height="48" rx="6"/></g><circle cx="585" cy="44" r="34" fill="#e3e6ef" stroke="#1c2033" stroke-width="3"/><rect x="122" y="112" width="140" height="42" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g font-size="13" text-anchor="middle"><text x="58" y="41">Batterie</text><text x="58" y="58" font-size="11">36 V – 14 A·h</text><text x="192" y="41">Onduleur</text><text x="192" y="58" font-size="11">η = 0,96</text><text x="326" y="41">Moteur</text><text x="326" y="58" font-size="11">8 paires de pôles</text><text x="460" y="41">Réducteur</text><text x="460" y="58" font-size="11">1/5 – η = 0,95</text><text x="585" y="49">Roue</text><text x="192" y="138">Microcontrôleur</text></g>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="106" y1="44" x2="142" y2="44" marker-end="url(#f)"/><line x1="240" y1="44" x2="276" y2="44" marker-end="url(#f)"/><line x1="374" y1="44" x2="410" y2="44" marker-end="url(#f)"/><line x1="508" y1="44" x2="549" y2="44" marker-end="url(#f)"/><line x1="192" y1="112" x2="192" y2="70" marker-end="url(#f)"/><path d="M585,78 V133 H264" stroke-dasharray="5 4" marker-end="url(#f)"/></g>
+      <text x="420" y="126" font-size="12" text-anchor="middle" fill="#5b6275">capteur de vitesse : 12 aimants</text>
+    </svg>
+    <figcaption>Figure 1 – Chaîne d'assistance du vélo.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Vélo chargé avec cycliste</td><td>m = 180 kg ; roulement 1,0 % du poids ; ½·ρ·S·C<sub>x</sub> = 0,48 N·s²/m² ; g = 9,81 m/s²</td></tr>
+    <tr><td>Roue arrière</td><td>rayon 0,25 m, circonférence 1,571 m</td></tr>
+    <tr><td>Moteur (modèle continu équivalent)</td><td>k = 0,20 N·m/A = 0,20 V·s/rad ; R<sub>m</sub> = 0,080 Ω ; R<sub>th</sub> = 1,8 °C/W ; 110 °C au maximum</td></tr>
+    <tr><td>Côte étudiée</td><td>pente de 5 % à 12 km/h ; le cycliste fournit 120 W</td></tr>
+    <tr><td>Plat</td><td>20 km/h ; le cycliste fournit 100 W ; rendement batterie → roue 0,82</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Bilan énergétique du trajet</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Puissance en côte <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Dans la côte de 5 %, calculer la force à vaincre (air négligé), la puissance à la roue, puis la part fournie par le moteur. La limite de 250 W est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À vitesse constante : force motrice = roulement + pente. Puis <span class="fx">P = F · v</span> avec v en m/s. On retranche la puissance du cycliste.</div>
+  <p><span class="b">0,75</span><span class="fx">F = 180 × 9,81 × (0,010 + 0,05) ≈ 106 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">v = 12 / 3,6 ≈ 3,33 m/s</span>, donc <span class="fx">P = 106 × 3,33 ≈ 353 W</span>.<br>
+  <span class="b">0,75</span>Moteur : <span class="fx">353 − 120 = 233 W</span> à la roue : inférieur à 250 W, conforme.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Consommation sur le plat <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>À 20 km/h sur le plat, calculer la force résistante, la puissance à la roue, la puissance prise à la batterie, puis la consommation en Wh/km.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une puissance en watts divisée par une vitesse en km/h donne des <strong>Wh par km</strong>. C'est l'unité la plus pratique pour comparer des véhicules.</div>
+  <p><span class="b">0,75</span><span class="fx">v = 20 / 3,6 ≈ 5,56 m/s</span> ; <span class="fx">F = 0,010 × 180 × 9,81 + 0,48 × 5,56² ≈ 32,5 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">P = 32,5 × 5,56 ≈ 181 W</span>, dont <span class="fx">181 − 100 = 81 W</span> pour le moteur.<br>
+  <span class="b">0,5</span>Batterie : <span class="fx">81 / 0,82 ≈ 98,8 W</span>.<br>
+  <span class="b">0,75</span><span class="fx">98,8 / 20 = 4,94 Wh/km</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Nombre de tournées <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Une tournée comporte 8 km de plat et 2 km de côte. En côte, la batterie fournit 284 W à 12 km/h. Calculer l'énergie d'une tournée. Combien de tournées complètes peut-on faire en gardant 10 % de réserve ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule chaque tronçon séparément (Wh/km × km), puis on additionne. Le nombre de tournées s'arrondit toujours <strong>vers le bas</strong>.</div>
+  <p><span class="b">0,75</span>Côte : <span class="fx">284 / 12 ≈ 23,7 Wh/km</span>, soit <span class="fx">23,7 × 2 = 47,4 Wh</span>.<br>
+  <span class="b">0,5</span>Total : <span class="fx">4,94 × 8 + 47,4 ≈ 86,9 Wh</span>.<br>
+  <span class="b">0,75</span>Batterie : <span class="fx">36 × 14 = 504 Wh</span> ; <span class="fx">504 × 0,90 / 86,9 ≈ 5,22</span> : 5 tournées complètes.</p>
+  <div class="cons"><strong>Conseil.</strong> Les 2 km de côte consomment plus que les 8 km de plat. Choisir un itinéraire un peu plus long, mais plat, peut donc économiser la batterie.</div></div>
+</section>
+
+<h2>Partie B – Moteur et onduleur</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Point de fonctionnement <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>En côte (233 W à la roue, 3,33 m/s), calculer la vitesse angulaire du moteur, la puissance sur son arbre, son couple, puis son courant.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On remonte de la roue vers le moteur : la vitesse est <strong>multipliée</strong> par 5, la puissance est <strong>divisée</strong> par le rendement du réducteur. Le couple fixe ensuite le courant : <span class="fx">I = C / k</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">ω = 5 × 3,33 / 0,25 = 66,6 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>m</sub> = 233 / 0,95 ≈ 245 W</span>.<br>
+  <span class="b">0,5</span><span class="fx">C = 245 / 66,6 ≈ 3,68 N·m</span>.<br>
+  <span class="b">0,75</span><span class="fx">I = 3,68 / 0,20 = 18,4 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Tension, rendement et rapport cyclique <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la tension du moteur, la puissance absorbée, le rendement et le rapport cyclique avec une batterie de 36 V.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">U = k · ω + R<sub>m</sub> · I</span>, puis <span class="fx">P<sub>a</sub> = U · I</span>. L'onduleur découpe la tension de la batterie : <span class="fx">α = U / 36</span>.</div>
+  <p><span class="b">0,75</span><span class="fx">U = 0,20 × 66,6 + 0,080 × 18,4 ≈ 14,8 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>a</sub> = 14,8 × 18,4 ≈ 272 W</span>.<br>
+  <span class="b">0,25</span><span class="fx">η = 245 / 272 ≈ 0,90</span>.<br>
+  <span class="b">0,5</span><span class="fx">α = 14,8 / 36 ≈ 0,411</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Fréquence et échauffement <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la vitesse du moteur en tr/min et la fréquence des courants. Calculer sa température en régime permanent dans la côte, avec un air à 30 °C. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Machine synchrone : <span class="fx">f = p · n / 60</span>, sans glissement. Température : pertes = P<sub>a</sub> − P<sub>m</sub>, puis <span class="fx">T = T<sub>air</sub> + R<sub>th</sub> · pertes</span>.</div>
+  <p><span class="b">0,5</span><span class="fx">n = 60 × 66,6 / (2 × π) ≈ 636 tr/min</span>.<br>
+  <span class="b">0,5</span><span class="fx">f = 8 × 636 / 60 = 84,8 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 30 + 1,8 × (272 − 245) = 78,6 °C</span>.<br>
+  <span class="b">0,5</span>Inférieure à 110 °C : le moteur supporte la côte, même longue.</p></div>
+</section>
+
+<h2>Partie C – Programme d'assistance</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Mesure de la vitesse <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Douze aimants passent devant un capteur à chaque tour de roue. Un compteur, incrémenté toutes les 10 µs, donne 2 360 entre deux aimants. Calculer la vitesse en km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Vitesse = distance entre deux aimants / temps entre deux aimants. La distance est la circonférence divisée par 12.</div>
+  <p><span class="b">0,5</span><span class="fx">t = 2 360 × 10 × 10<sup>−6</sup> = 0,0236 s</span>.<br>
+  <span class="b">0,75</span><span class="fx">1,571 / 12 ≈ 0,131 m</span>.<br>
+  <span class="b">0,75</span><span class="fx">v = 0,131 / 0,0236 ≈ 5,55 m/s</span>, soit <span class="fx">5,55 × 3,6 ≈ 20,0 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Loi d'assistance <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>L'assistance vaut 100 % jusqu'à 20 km/h, puis diminue linéairement pour devenir nulle à 25 km/h. Elle est nulle si le cycliste ne pédale pas ou s'il freine. Écrire la fonction <code>assistance(v, pedale, frein)</code>. Donner le résultat à 22 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On traite <strong>d'abord les cas de sécurité</strong>, puis les intervalles de vitesse dans l'ordre. Partie linéaire : la fonction vaut 100 à 20 km/h et 0 à 25 km/h, donc <span class="fx">(25 − v) / 5 × 100</span>.</div>
+  <pre>def assistance(v, pedale, frein):
+    if frein or not pedale:
+        return 0
+    if v &lt;= 20:
+        return 100
+    if v &lt; 25:
+        return (25 - v) / 5 * 100
+    return 0</pre>
+  <p><span class="b">0,75</span>Cas de sécurité en premier.<br>
+  <span class="b">1</span>Trois intervalles corrects.<br>
+  <span class="b">0,75</span>À 22 km/h : <span class="fx">(25 − 22) / 5 × 100 = 60 %</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Vérifiez toujours les bornes : à 20, la formule donne 100 ; à 25, elle donne 0. La courbe est continue, le cycliste ne sent aucun à-coup.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Message de la batterie <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>La batterie envoie 4 octets sur le bus CAN : 0E 10 FC EC. Les deux premiers donnent la tension en centièmes de volt, les deux derniers le courant en centièmes d'ampère, en complément à deux (négatif = décharge), octet de poids fort en premier. Décoder le message et écrire l'instruction qui reconstruit le courant.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Mot de 16 bits = poids fort × 256 + poids faible. Pour un nombre signé, s'il est ≥ 32 768, on <strong>retranche 65 536</strong>.</div>
+  <p><span class="b">0,75</span>0x0E10 : <span class="fx">14 × 256 + 16 = 3 600</span>, soit 36,00 V.<br>
+  <span class="b">0,75</span>0xFCEC : <span class="fx">252 × 256 + 236 = 64 748</span> ; <span class="fx">64 748 − 65 536 = −788</span>, soit −7,88 A : la batterie se décharge.<br>
+  <span class="b">1</span>Instructions :</p>
+  <pre>i = (d[2] &lt;&lt; 8) | d[3]
+if i &gt;= 32768:
+    i = i - 65536
+courant = i / 100</pre></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance résistante</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer une consommation au kilomètre</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Établir l'autonomie d'un système</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Déterminer un point de fonctionnement</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Appliquer le modèle électrique d'un moteur</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Exploiter une machine synchrone</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Mesurer une vitesse avec un temporisateur</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Programmer une fonction par intervalles</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Décoder une trame et des entiers signés</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

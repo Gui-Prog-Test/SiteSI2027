@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot d'entrepôt : déplacer une étagère sans la faire glisser</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Cinématique et dynamique</div>
+  <h1>Robot d'entrepôt : déplacer une étagère sans la faire glisser</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un entrepôt de vente en ligne, des <strong>robots mobiles autonomes</strong> se glissent sous les étagères de produits, les soulèvent de quelques centimètres et les apportent au poste de préparation. L'étagère est simplement <strong>posée</strong> sur le plateau du robot : si le robot accélère ou freine trop fort, elle glisse et peut tomber. Le robot avance grâce à deux roues motrices, chacune entraînée par son propre motoréducteur.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Robot</td><td>masse m<sub>r</sub> = 400 kg ; 2 roues motrices de rayon r = 0,10 m ; roulement sans glissement</td></tr>
+    <tr><td>Étagère chargée</td><td>masse m<sub>e</sub> = 600 kg</td></tr>
+    <tr><td>Adhérence étagère / plateau</td><td>coefficient f = 0,30</td></tr>
+    <tr><td>Mouvement</td><td>vitesse maximale V = 2 m/s ; accélération et décélération a = 1 m/s² (en valeur absolue)</td></tr>
+    <tr><td>Résistance au roulement</td><td>F<sub>r</sub> = 1 % du poids total, toujours opposée au mouvement</td></tr>
+    <tr><td>Motoréducteurs</td><td>réducteur de rapport 1/16 (le moteur tourne 16 fois plus vite que la roue), rendement 1</td></tr>
+    <tr><td>Exigence</td><td>parcourir les 50 m qui séparent le stockage du poste de préparation en moins de 30 s</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; sol horizontal</td></tr>
+  </table>
+  <p>L'étagère ne glisse pas tant que l'effort horizontal du plateau sur elle reste inférieur à <span class="fx">f × N</span>, où N est l'effort normal du plateau sur l'étagère.</p>
+</section>
+
+<h2>Partie A – Le trajet</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nature des mouvements <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Le robot va tout droit. Quel est le mouvement du robot par rapport au sol ? Celui d'une roue par rapport au châssis du robot ? Quelle est la trajectoire du centre d'une roue par rapport au sol ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Robot : translation rectiligne.<br>
+  <span class="b">0,5</span>Roue / châssis : rotation autour de l'axe de la roue.<br>
+  <span class="b">0,5</span>Centre de la roue / sol : une droite parallèle au sol.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Phase d'accélération <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la durée t<sub>1</sub> et la distance d<sub>1</sub> de la phase d'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Accélération constante depuis l'arrêt : <span class="fx">t<sub>1</sub> = V / a = 2 / 1 = 2 s</span>.<br>
+  <span class="b">1</span><span class="fx">d<sub>1</sub> = ½ · a · t<sub>1</sub>² = ½ × 1 × 2² = 2 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Durée du trajet <span class="niv">· vérifier</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la durée de la phase à vitesse constante, puis la durée totale du trajet. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La décélération, de même valeur, prend aussi 2 s et 2 m : <span class="fx">d<sub>2</sub> = L − 2 · d<sub>1</sub> = 50 − 4 = 46 m</span> ; <span class="fx">t<sub>2</sub> = d<sub>2</sub> / V = 46 / 2 = 23 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 2 · t<sub>1</sub> + t<sub>2</sub> = 2 + 23 + 2 = 27 s</span>.<br>
+  <span class="b">0,5</span>27 s &lt; 30 s : exigence <strong>respectée</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Graphes du mouvement <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer l'allure de ẋ(t) et de x(t) pendant le trajet, avec les valeurs remarquables.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>ẋ(t) : trapèze, montée de 0 à 2 m/s entre 0 et 2 s, palier jusqu'à 25 s, descente jusqu'à 0 à 27 s.<br>
+  <span class="b">0,75</span>x(t) : arc de parabole jusqu'à 2 m (t = 2 s), droite de pente 2 m/s jusqu'à 48 m (t = 25 s), arc de parabole jusqu'à 50 m où la courbe devient horizontale (t = 27 s).</p></div>
+</section>
+
+<h2>Partie B – L'étagère et les efforts</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> L'étagère glisse-t-elle ? <span class="niv">· vérifier</span><span class="pts">2 pts</span></h3>
+  <p>On isole l'étagère pendant l'accélération. Faire le bilan des actions qui s'exercent sur elle. Écrire le PFD en projection sur l'horizontale et sur la verticale. L'étagère glisse-t-elle ? Quelle est l'accélération maximale possible sans glissement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Actions : poids m<sub>e</sub>·g (vertical) ; action du plateau, avec une composante normale N et une composante horizontale T.<br>
+  <span class="b">0,5</span>Verticale (pas d'accélération verticale) : <span class="fx">N − m<sub>e</sub> · g = 0</span>, donc <span class="fx">N = m<sub>e</sub> · g = 600 × 9,81 ≈ 5 886 N</span>. Horizontale : <span class="fx">T = m<sub>e</sub> · a = 600 × 1 = 600 N</span>.<br>
+  <span class="b">0,5</span>Limite d'adhérence : <span class="fx">f · N = 0,30 × 5 886 ≈ 1 766 N</span> &gt; 600 N : pas de glissement.<br>
+  <span class="b">0,5</span>Limite : <span class="fx">m<sub>e</sub> · a<sub>max</sub> = f · m<sub>e</sub> · g</span>, donc <span class="fx">a<sub>max</sub> = f · g = 0,30 × 9,81 ≈ 2,94 m/s²</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Effort de propulsion <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>On isole l'ensemble robot + étagère. Calculer la résistance au roulement F<sub>r</sub>, puis, avec le PFD, l'effort de propulsion F exercé par le sol sur les roues motrices pendant l'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">F<sub>r</sub> = 0,01 · (m<sub>r</sub> + m<sub>e</sub>) · g = 0,01 × 1 000 × 9,81 ≈ 98 N</span>.<br>
+  <span class="b">1,5</span>PFD sur l'horizontale : <span class="fx">F − F<sub>r</sub> = (m<sub>r</sub> + m<sub>e</sub>) · a</span>, donc <span class="fx">F = (m<sub>r</sub> + m<sub>e</sub>) · a + F<sub>r</sub> = 1 000 × 1 + 98 ≈ 1 098 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Autres phases <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer F pendant la phase à vitesse constante et pendant la décélération. Interpréter le signe obtenu pendant la décélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Même PFD : <span class="fx">F = (m<sub>r</sub> + m<sub>e</sub>) · a + F<sub>r</sub></span> avec l'accélération de chaque phase.<br>
+  <span class="b">0,5</span>Vitesse constante (a = 0) : <span class="fx">F = F<sub>r</sub> ≈ 98 N</span>.<br>
+  <span class="b">0,5</span>Décélération (a = −1 m/s²) : <span class="fx">F = 1 000 × (−1) + 98 ≈ −902 N</span>.<br>
+  <span class="b">0,5</span>F est négatif : les moteurs <strong>freinent</strong> le robot.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Côté roues <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Les deux roues motrices se partagent l'effort de propulsion. Calculer la vitesse angulaire d'une roue à la vitesse V, et le couple sur chaque roue pendant l'accélération.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Roulement sans glissement : <span class="fx">ω<sub>roue</sub> = V / r = 2 / 0,10 = 20 rad/s</span>.<br>
+  <span class="b">1</span>Chaque roue transmet F/2 au contact du sol, à la distance r : <span class="fx">C<sub>roue</sub> = (F / 2) · r = (1 098 / 2) × 0,10 ≈ 54,9 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Côté moteurs <span class="niv">· dimensionner</span><span class="pts">2 pts</span></h3>
+  <p>Calculer, pour un moteur, la fréquence de rotation à la vitesse V, le couple pendant l'accélération et la puissance maximale (juste avant la fin de l'accélération).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">ω<sub>m</sub> = 16 · ω<sub>roue</sub> = 16 × 20 = 320 rad/s</span>, soit <span class="fx">N = 320 × 60 / (2π) ≈ 3 056 tr/min</span>.<br>
+  <span class="b">0,75</span>Rendement 1 : <span class="fx">C<sub>m</sub> = C<sub>roue</sub> / 16 = 54,9 / 16 ≈ 3,43 N·m</span>.<br>
+  <span class="b">0,75</span><span class="fx">P = C<sub>m</sub> · ω<sub>m</sub> = 3,43 × 320 ≈ 1 100 W</span> (ou <span class="fx">(F/2) · V = 549 × 2</span>).</p></div>
+</section>
+
+<h2>Partie C – Arrêt d'urgence</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Freinage d'urgence <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Un opérateur entre dans la zone des robots. Le robot qui roule à 2 m/s doit s'arrêter le plus vite possible sans faire glisser l'étagère. Calculer la décélération maximale, puis la distance de freinage correspondante.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>La décélération est limitée par l'adhérence de l'étagère (même calcul qu'en Q5) : <span class="fx">|a| = f · g = 0,30 × 9,81 ≈ 2,94 m/s²</span>.<br>
+  <span class="b">0,75</span><span class="fx">d = V² / (2|a|) = 2² / (2 × 2,94) ≈ 0,68 m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Portée du capteur <span class="niv">· dimensionner</span><span class="pts">2 pts</span></h3>
+  <p>Le capteur laser et le calculateur mettent 0,2 s à réagir, pendant lesquelles le robot garde sa vitesse. Calculer la distance d'arrêt totale. Le capteur détecte les obstacles jusqu'à 1,5 m : est-ce suffisant ? Combien de temps dure l'arrêt complet ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Pendant la réaction, mouvement uniforme : <span class="fx">d<sub>r</sub> = V · t<sub>r</sub> = 2 × 0,2 = 0,4 m</span> ; distance totale <span class="fx">D = d<sub>r</sub> + d = 0,4 + 0,68 ≈ 1,08 m</span>.<br>
+  <span class="b">0,5</span>1,08 m &lt; 1,5 m : la portée est suffisante.<br>
+  <span class="b">0,75</span><span class="fx">t = t<sub>r</sub> + V / |a| = 0,2 + 2 / 2,94 ≈ 0,88 s</span>.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Caractériser le mouvement d'un solide</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Exploiter un mouvement uniformément varié</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Vérifier une exigence de durée</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Tracer les graphes du mouvement</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Appliquer le PFD avec une limite d'adhérence</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Appliquer le PFD en translation</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Exploiter le PFD dans différentes phases</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Relier grandeurs de translation et de rotation</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Dimensionner un moteur à partir d'un besoin</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Déterminer une distance d'arrêt</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Dimensionner un capteur à partir d'une exigence</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Toute convention de signe cohérente est acceptée. Une erreur reportée n'est pénalisée qu'une fois. En Q5, le bilan peut aussi être présenté avec une seule action du plateau et ses deux composantes.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

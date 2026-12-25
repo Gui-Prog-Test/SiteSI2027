@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Antenne de suivi d'un satellite météo</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Asservissements · Traitement et transmission de l'information · Modulation et démodulation</div>
+  <h1>Antenne de suivi d'un satellite météo</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Le club scientifique d'un lycée reçoit des images envoyées par un <strong>satellite météo</strong> en orbite basse. Le satellite traverse le ciel en 12 minutes. Une <strong>antenne motorisée</strong> le suit : un ordinateur calcule la direction à viser et l'envoie à la carte de commande. Le signal, modulé en fréquence à 137,1 MHz, est ensuite démodulé pour reconstruire l'image.</p>
+  <figure>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Schéma-bloc de l'asservissement de position : comparateur, correcteur Kp, moteur Km sur p, capteur d'angle">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <circle cx="130" cy="60" r="16" fill="#fff" stroke="#1c2033" stroke-width="2"/><path d="M119,49 L141,71 M141,49 L119,71" stroke="#1c2033"/>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="210" y="36" width="90" height="48" rx="6"/><rect x="370" y="36" width="120" height="48" rx="6"/></g><rect x="280" y="112" width="130" height="36" rx="6" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="30" y1="60" x2="112" y2="60" marker-end="url(#f)"/><line x1="146" y1="60" x2="208" y2="60" marker-end="url(#f)"/><line x1="300" y1="60" x2="368" y2="60" marker-end="url(#f)"/><line x1="490" y1="60" x2="610" y2="60" marker-end="url(#f)"/><path d="M550,60 V130 H412" marker-end="url(#f)"/><path d="M280,130 H130 V78" marker-end="url(#f)"/></g>
+      <g font-size="13" text-anchor="middle"><text x="255" y="65">Kp</text><text x="430" y="65">Km / p</text><text x="345" y="135">capteur d'angle : 1</text><text x="66" y="48">θc (°)</text><text x="178" y="50">ε (°)</text><text x="334" y="50">u (V)</text><text x="572" y="48">θ (°)</text><text x="106" y="50">+</text><text x="144" y="92">−</text></g>
+    </svg>
+    <figcaption>Figure 1 – Asservissement de l'orientation de l'antenne. Le bloc 1/p traduit l'intégration : le moteur donne une vitesse, l'angle est le cumul de cette vitesse.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Moteur et réducteur</td><td>K<sub>m</sub> = 2,0 (°/s)/V ; tension limitée à 12 V</td></tr>
+    <tr><td>Correcteur</td><td>K<sub>p</sub> = 0,50 V/° au premier réglage</td></tr>
+    <tr><td>Vitesse maximale du satellite dans le ciel</td><td>1,2 °/s</td></tr>
+    <tr><td>Exigences</td><td>retard de poursuite ≤ 1,0° ; temps de réponse à 5 % ≤ 2,5 s ; résolution de la mesure d'angle ≤ 0,5°</td></tr>
+    <tr><td>Capteur d'angle</td><td>potentiomètre 0 à 5 V pour 0 à 360° ; CAN 10 bits, V<sub>réf</sub> = 5,0 V</td></tr>
+    <tr><td>Signal du satellite</td><td>image transmise en AM sur une sous-porteuse de 2 400 Hz ; signal d'image jusqu'à 1 600 Hz ; puis FM à 137,1 MHz avec Δf = 17 kHz</td></tr>
+    <tr><td>Son enregistré</td><td>11 025 Hz, 16 bits, une voie, pendant 12 min</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Asservissement de l'antenne</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Poursuite ou régulation <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>S'agit-il d'un asservissement (poursuite) ou d'une régulation ? Citer une perturbation.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On regarde la <strong>consigne</strong> : si elle varie et que la sortie doit la suivre, c'est une poursuite ; si elle est constante et qu'on lutte contre les perturbations, c'est une régulation.</div>
+  <p><span class="b">0,5</span>La direction du satellite change en permanence : c'est un asservissement de poursuite.<br>
+  <span class="b">0,5</span>Perturbation : le vent sur l'antenne (ou le frottement, le givre).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Fonction de transfert en boucle fermée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Montrer que la fonction de transfert en boucle fermée est celle d'un premier ordre de gain 1. Exprimer puis calculer sa constante de temps τ.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">FTBF = A / (1 + A)</span> avec A = K<sub>p</sub>·K<sub>m</sub> / p. On multiplie haut et bas par p, puis on divise par K<sub>p</sub>·K<sub>m</sub> pour faire apparaître la forme 1 / (1 + τ p).</div>
+  <p><span class="b">0,75</span>FTBF = K<sub>p</sub>·K<sub>m</sub> / (p + K<sub>p</sub>·K<sub>m</sub>).<br>
+  <span class="b">0,5</span>FTBF = 1 / (1 + p / (K<sub>p</sub>·K<sub>m</sub>)), donc τ = 1 / (K<sub>p</sub>·K<sub>m</sub>).<br>
+  <span class="b">0,75</span><span class="fx">τ = 1 / (0,50 × 2,0) = 1,0 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Précision et rapidité pour un échelon <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle est l'erreur statique pour une consigne constante ? Expliquer physiquement. Le temps de réponse respecte-t-il l'exigence ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Gain statique 1 : la sortie finale est égale à la consigne. La raison physique est l'<strong>intégration</strong> réalisée par le moteur : tant qu'il reste un écart, il continue de tourner.</div>
+  <p><span class="b">0,75</span>Erreur statique nulle : le moteur ne s'arrête que lorsque ε = 0.<br>
+  <span class="b">0,75</span><span class="fx">t<sub>5%</sub> = 3 · τ = 3 × 1,0 = 3,0 s</span>, supérieur à 2,5 s : exigence non satisfaite.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Retard de poursuite <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le satellite se déplace à 1,2 °/s. En régime établi, l'antenne tourne à la même vitesse, mais en retard. En déduire la tension du moteur, puis l'écart ε. Calculer la valeur de K<sub>p</sub> qui ramène ce retard à 0,80°. Vérifier le temps de réponse.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On raisonne <strong>à rebours</strong> dans la boucle : la vitesse impose la tension, et la tension ne peut venir que d'un écart, <span class="fx">u = K<sub>p</sub> · ε</span>. Un écart est donc nécessaire pour que l'antenne avance.</div>
+  <p><span class="b">0,5</span><span class="fx">u = 1,2 / 2,0 = 0,60 V</span>.<br>
+  <span class="b">0,75</span><span class="fx">ε = u / K<sub>p</sub> = 0,60 / 0,50 = 1,2°</span>, supérieur à 1,0° : non conforme.<br>
+  <span class="b">0,5</span><span class="fx">K<sub>p</sub> = 0,60 / 0,80 = 0,75 V/°</span>.<br>
+  <span class="b">0,75</span><span class="fx">τ = 1 / (0,75 × 2,0) ≈ 0,667 s</span>, donc <span class="fx">t = 3 × 0,667 ≈ 2,0 s</span> : les deux exigences sont satisfaites.</p>
+  <div class="cons"><strong>Conseil.</strong> Ne confondez pas l'erreur <strong>statique</strong> (consigne constante, ici nulle) et l'erreur de <strong>traînage</strong> (consigne qui avance, ici non nulle).</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Limite du modèle <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Au début du passage, l'antenne doit tourner de 90°. Quelle tension le correcteur demande-t-il avec K<sub>p</sub> = 0,75 V/° ? Que se passe-t-il réellement ? Estimer la durée minimale du mouvement.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compare la tension <strong>calculée</strong> à la tension <strong>disponible</strong>. Quand il y a saturation, le modèle linéaire n'est plus valable : le moteur tourne à sa vitesse maximale.</div>
+  <p><span class="b">0,5</span><span class="fx">u = 0,75 × 90 = 67,5 V</span>, supérieur à 12 V : le moteur est saturé.<br>
+  <span class="b">0,5</span>Vitesse maximale : <span class="fx">2,0 × 12 = 24 °/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">90 / 24 = 3,75 s</span> au moins. On oriente donc l'antenne avant l'arrivée du satellite.</p></div>
+</section>
+
+<h2>Partie B – Mesure et transmission des données</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Résolution de la mesure d'angle <span class="niv">· conclure</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la résolution de la mesure d'angle, puis le nombre lu pour 137°. L'exigence est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Capteur et CAN ont la même pleine échelle (5 V) : les 360° sont donc directement partagés en 2<sup>10</sup> pas.</div>
+  <p><span class="b">0,5</span><span class="fx">360 / 1 024 ≈ 0,352°</span>.<br>
+  <span class="b">0,5</span><span class="fx">137 × 1 024 / 360 ≈ 389,7</span>, donc N = 389.<br>
+  <span class="b">0,5</span>0,352° ≤ 0,5° : l'exigence est respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Trame de commande <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>L'ordinateur envoie 5 fois par seconde un message de 17 caractères (par exemple « AZ137.0 EL045.2 » suivi de deux caractères de fin de ligne) sur une liaison série à 9 600 bauds, format 8N1. Calculer la durée d'un message et le taux d'occupation de la ligne.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 8N1 = 8 bits de données, pas de parité, 1 bit de stop. Avec le bit de start, cela fait <strong>10 bits</strong> par caractère.</div>
+  <p><span class="b">0,75</span><span class="fx">17 × 10 / 9 600 ≈ 0,0177 s</span>, soit 17,7 ms.<br>
+  <span class="b">0,75</span><span class="fx">5 × 0,0177 = 0,0885</span>, soit 9 % : la liaison est largement suffisante.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Enregistrement du signal <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le signal démodulé contient des fréquences jusqu'à 4 000 Hz. L'échantillonnage à 11 025 Hz convient-il ? Calculer la taille de l'enregistrement en Mo (1 Mo = 10<sup>6</sup> octets). Comparer à celle de l'image reconstruite : 2 lignes par seconde, 2 080 pixels par ligne, 1 octet par pixel.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Shannon : f<sub>e</sub> > 2 · f<sub>max</sub>. Pour la taille : fréquence × octets par échantillon × durée en <strong>secondes</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">2 × 4 000 = 8 000 Hz</span>, inférieur à 11 025 Hz : convient.<br>
+  <span class="b">0,75</span><span class="fx">11 025 × 2 × 12 × 60 = 15 876 000 octets</span>, soit 15,9 Mo.<br>
+  <span class="b">0,75</span>Image : <span class="fx">2 × 2 080 × 720 = 2 995 200 octets</span>, soit 3,0 Mo : le traitement garde l'information utile et divise la taille par 5.</p></div>
+</section>
+
+<h2>Partie C – Modulation du signal</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Bande occupée par la sous-porteuse <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>L'image module en amplitude la sous-porteuse de 2 400 Hz. Donner les fréquences extrêmes du spectre obtenu et sa largeur. Sur un enregistrement, l'enveloppe varie entre 0,10 V et 0,90 V : calculer le taux de modulation.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un spectre AM comporte la porteuse et deux bandes latérales, de <span class="fx">f<sub>p</sub> − f<sub>max</sub></span> à <span class="fx">f<sub>p</sub> + f<sub>max</sub></span>.</div>
+  <p><span class="b">1</span>De <span class="fx">2 400 − 1 600 = 800 Hz</span> à <span class="fx">2 400 + 1 600 = 4 000 Hz</span> ; largeur <span class="fx">2 × 1 600 = 3 200 Hz</span>.<br>
+  <span class="b">1</span><span class="fx">m = (0,90 − 0,10) / (0,90 + 0,10) = 0,80</span> : pas de surmodulation, car m &lt; 1.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Bande occupée en FM <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Le signal précédent (jusqu'à 4 000 Hz) module en fréquence la porteuse de 137,1 MHz. Calculer la bande nécessaire. À cause de la vitesse du satellite, la fréquence reçue se décale au maximum de ± 3 kHz (effet Doppler). Un filtre de réception de 50 kHz convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Carson avec <strong>la fréquence maximale du signal modulant</strong> : c'est ici 4 000 Hz, le haut du spectre de la question précédente, et non 1 600 Hz. Le décalage Doppler élargit la bande à prévoir de chaque côté.</div>
+  <p><span class="b">1</span><span class="fx">B = 2 × (17 + 4) = 42 kHz</span>.<br>
+  <span class="b">1</span>Avec le Doppler : <span class="fx">42 + 2 × 3 = 48 kHz</span>, inférieur à 50 kHz : le filtre convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Démoduler la sous-porteuse <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Peut-on utiliser un simple détecteur d'enveloppe pour récupérer l'image ? Comparer la période de la sous-porteuse à celle du signal d'image le plus rapide.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le détecteur exige <span class="fx">T<sub>p</sub> ≪ R · C ≪ T<sub>m</sub></span>. Il faut donc que les deux périodes soient <strong>très différentes</strong>, d'un facteur 10 au moins, pour pouvoir placer R · C entre les deux.</div>
+  <p><span class="b">0,5</span><span class="fx">T<sub>p</sub> = 1 / 2 400 ≈ 0,000417 s</span> et <span class="fx">T<sub>m</sub> = 1 / 1 600 = 0,000625 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,000625 / 0,000417 ≈ 1,5</span> : les deux périodes sont presque égales.<br>
+  <span class="b">0,5</span>Aucune valeur de R · C ne convient. On démodule par calcul sur ordinateur (démodulation synchrone ou calcul numérique de l'enveloppe).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Antenne <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>L'antenne est formée de deux brins quart d'onde. Calculer la longueur d'un brin (c = 3,0 × 10<sup>8</sup> m/s).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">λ = c / f</span>, avec f en <strong>hertz</strong> : 137,1 MHz = 137,1 × 10<sup>6</sup> Hz.</div>
+  <p><span class="b">0,5</span><span class="fx">λ = 3,0 × 10<sup>8</sup> / (137,1 × 10<sup>6</sup>) ≈ 2,19 m</span>.<br>
+  <span class="b">0,5</span><span class="fx">2,19 / 4 ≈ 0,547 m</span>, soit 55 cm par brin.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Caractériser un asservissement</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer une fonction de transfert en boucle fermée</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Évaluer des performances</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Analyser l'erreur de traînage</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Identifier une saturation</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Exploiter une chaîne d'acquisition</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Calculer une durée de transmission série</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Appliquer Shannon et calculer une taille</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Analyser un spectre AM</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Appliquer la règle de Carson</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Vérifier les conditions du détecteur d'enveloppe</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Calculer une longueur d'onde</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. En partie A, accepter tout raisonnement correct sur la boucle, même sans la notation en p.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

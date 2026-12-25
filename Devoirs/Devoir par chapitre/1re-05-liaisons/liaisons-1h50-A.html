@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Compresseur d'air à piston : modéliser le système bielle-manivelle</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Liaisons et schéma cinématique</div>
+  <h1>Compresseur d'air à piston : modéliser le système bielle-manivelle</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>compresseur d'air</strong> d'atelier remplit un réservoir d'air comprimé utilisé par des outils pneumatiques. Un moteur électrique entraîne, par une <strong>courroie</strong>, le <strong>vilebrequin</strong> du compresseur ; un système <strong>bielle-manivelle</strong> transforme la rotation du vilebrequin en translation alternative du <strong>piston</strong>, qui aspire puis comprime l'air dans le cylindre.</p>
+  <p>Constituants étudiés :</p>
+  <ul>
+    <li><strong>carter-cylindre 0</strong> (fixe) ;</li>
+    <li><strong>vilebrequin 1</strong>, guidé en rotation dans le carter par deux roulements à billes, d'axe (O, z) ; son maneton, de centre A, est excentré de R = OA ;</li>
+    <li><strong>bielle 2</strong>, articulée sur le maneton (axe (A, z)) par une bague en bronze, et sur l'axe du piston (axe (B, z)) ;</li>
+    <li><strong>piston 3</strong>, qui coulisse dans le cylindre (contact cylindrique d'axe (O, y)) et porte l'axe de piston, d'axe (B, z) ;</li>
+    <li><strong>poulie 4</strong>, clavetée sur le vilebrequin.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 300 330" role="img" aria-label="Système bielle-manivelle : vilebrequin de centre O, maneton A, bielle AB, piston B dans un cylindre vertical">
+      <rect x="100" y="20" width="100" height="150" fill="none" stroke="#1c2033" stroke-width="2"/>
+      <rect x="104" y="70" width="92" height="50" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><text x="150" y="88" font-size="12" text-anchor="middle">piston 3</text>
+      <circle cx="150" cy="105" r="5" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="160" y="110" font-size="13" font-weight="700">B</text>
+      <circle cx="150" cy="250" r="44" fill="none" stroke="#5b6275" stroke-dasharray="4 3"/>
+      <line x1="150" y1="250" x2="181" y2="219" stroke="#1d7a3a" stroke-width="7" stroke-linecap="round"/>
+      <line x1="181" y1="219" x2="150" y2="105" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="150" cy="250" r="6" fill="#fff" stroke="#1c2033" stroke-width="2"/><circle cx="181" cy="219" r="5" fill="#fff" stroke="#1c2033" stroke-width="2"/>
+      <text x="138" y="268" font-size="13" font-weight="700">O</text><text x="188" y="222" font-size="13" font-weight="700">A</text>
+      <text x="196" y="160" font-size="12" fill="#c2410c">bielle 2</text><text x="190" y="262" font-size="12" fill="#1d7a3a">manivelle 1</text>
+      <line x1="150" y1="250" x2="150" y2="300" stroke="#5b6275" stroke-dasharray="3 3"/><path d="M150,225 A25,25 0 0 1 168,232" fill="none" stroke="#1c2033"/><text x="160" y="222" font-size="12">θ</text>
+      <line x1="30" y1="310" x2="70" y2="310" stroke="#1c2033" stroke-width="1.4"/><text x="74" y="314" font-size="12">x</text>
+      <line x1="30" y1="310" x2="30" y2="270" stroke="#1c2033" stroke-width="1.4"/><text x="20" y="270" font-size="12">y</text>
+    </svg>
+    <figcaption>Figure 1 – Système bielle-manivelle (θ : angle de OA avec l'axe du cylindre).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Manivelle</td><td>R = OA = 30 mm</td></tr>
+    <tr><td>Bielle</td><td>L = AB = 110 mm</td></tr>
+    <tr><td>Cylindre</td><td>alésage (diamètre) D = 60 mm</td></tr>
+    <tr><td>Moteur électrique</td><td>2 900 tr/min ; poulie motrice de diamètre 60 mm</td></tr>
+    <tr><td>Poulie 4 du vilebrequin</td><td>diamètre 120 mm</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Modélisation</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Classes d'équivalence <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Donner les classes d'équivalence du compresseur (moteur et courroie exclus). Justifier l'appartenance de la poulie 4.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>{0}, {1 ; 4}, {2}, {3}. La poulie est <strong>clavetée</strong> sur le vilebrequin : elle n'a pas de mouvement par rapport à lui.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Nature des liaisons <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Identifier, en justifiant, les liaisons 0/1, 1/2, 2/3 et 0/3 (nom et axe).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>0/1 : rotation seule autour de (O, z) → <strong>pivot</strong> d'axe (O, z).<br>
+  <span class="b">0,5</span>1/2 : rotation autour de l'axe du maneton → <strong>pivot</strong> d'axe (A, z).<br>
+  <span class="b">0,5</span>2/3 : rotation autour de l'axe de piston → <strong>pivot</strong> d'axe (B, z).<br>
+  <span class="b">0,5</span>0/3 : contact cylindrique, translation selon y et rotation autour de y possibles → <strong>pivot glissant</strong> d'axe (O, y).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Graphe des liaisons <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>Tracer le graphe des liaisons. Combien comporte-t-il de boucles ? Qu'est-ce que cela implique pour les mouvements des pièces ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>0 —pivot (O, z)— 1 —pivot (A, z)— 2 —pivot (B, z)— 3 —pivot glissant (O, y)— 0.<br>
+  <span class="b">0,5</span>Une boucle (chaîne fermée) : les mouvements ne sont pas indépendants ; la position du piston est imposée par celle du vilebrequin (une seule mobilité utile).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Schéma cinématique <span class="niv">· représenter</span><span class="pts">2,5 pts</span></h3>
+  <p>Réaliser le schéma cinématique plan du système dans le plan (O, x, y), pour θ ≈ 45°.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Bâti 0 hachuré ; symbole de pivot (cercle) en O ; manivelle OA en trait.<br>
+  <span class="b">1</span>Pivots en A et en B ; bielle AB en trait.<br>
+  <span class="b">0,5</span>Piston 3 dans le cylindre : symbole de glissière (ou pivot glissant vu de côté) d'axe vertical passant par O ; couleurs ou numéros cohérents avec le graphe.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Modèle plan <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Dans le plan (O, x, y), la liaison pivot glissant 0/3 est représentée par une glissière. Pourquoi cette simplification est-elle acceptable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La rotation du piston autour de (O, y) est possible mais n'a aucun effet sur le fonctionnement, et elle est d'ailleurs bloquée par la bielle (pivot d'axe z en B). Dans le plan, seule la translation selon y compte : on la modélise par une glissière.</p></div>
+</section>
+
+<h2>Partie B – Réalisation des liaisons</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Guidage du vilebrequin <span class="niv">· justifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Chaque roulement à billes se modélise par une liaison rotule (roulement qui supporte des efforts dans toutes les directions) ou linéaire annulaire (roulement libre en translation sur son arbre). Le vilebrequin est guidé par un roulement modélisé par une rotule de centre O<sub>1</sub> et un roulement modélisé par une linéaire annulaire de centre O<sub>2</sub>, sur l'axe (O, z). Montrer que l'association de ces deux liaisons équivaut à une pivot.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Rotule en O<sub>1</sub> : trois rotations possibles, aucune translation.<br>
+  <span class="b">0,5</span>Linéaire annulaire en O<sub>2</sub> : translation selon z et trois rotations possibles ; elle supprime les translations selon x et y en O<sub>2</sub>.<br>
+  <span class="b">0,5</span>Ensemble : les rotations autour de x et y sont bloquées (deux points de l'axe fixes), la translation selon z est bloquée par la rotule. Reste la rotation autour de (O, z) : <strong>pivot</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Articulation de la bielle <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>La liaison 1/2 est réalisée par une bague en bronze. Pourquoi utilise-t-on une bague (frottement de glissement) à cet endroit plutôt qu'un roulement ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La bague est compacte (faible encombrement autour du maneton), supporte de fortes charges alternées et des chocs, et coûte peu ; elle doit être lubrifiée. Un roulement serait plus encombrant.</p></div>
+</section>
+
+<h2>Partie C – Loi entrée-sortie</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Course du piston <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Déterminer la course du piston (distance entre ses positions extrêmes).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Point mort haut (θ = 0, y<sub>B</sub> = L + R) et point mort bas (θ = 180°, y<sub>B</sub> = L − R) : course <span class="fx">c = (L + R) − (L − R) = 2R = 2 × 30 = 60 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Position du piston <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec A (R sin θ ; R cos θ) et B (0 ; y<sub>B</sub>), écrire que AB = L et établir que <span class="fx">y<sub>B</sub> = R cos θ + √(L² − R² sin² θ)</span>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">AB² = (x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)² = (0 − R sin θ)² + (y<sub>B</sub> − R cos θ)² = L²</span>.<br>
+  <span class="b">0,5</span>Donc <span class="fx">(y<sub>B</sub> − R cos θ)² = L² − R² sin² θ</span> et, le piston étant au-dessus de A, <span class="fx">y<sub>B</sub> = R cos θ + √(L² − R² sin² θ)</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Positions particulières <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer y<sub>B</sub> pour θ = 0°, 90° et 180°. Le piston est-il à mi-course pour θ = 90° ? Expliquer.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">y<sub>B</sub>(0°) = R + L = 30 + 110 = 140 mm</span> ; <span class="fx">y<sub>B</sub>(90°) = 0 + √(L² − R²) = √(110² − 30²) ≈ 105,8 mm</span> ; <span class="fx">y<sub>B</sub>(180°) = −R + L = −30 + 110 = 80 mm</span>.<br>
+  <span class="b">0,75</span>Mi-course : <span class="fx">(140 + 80) / 2 = 110 mm</span>. À 90°, le piston est à 105,8 mm, donc <span class="fx">110 − 105,8 = 4,2 mm</span> plus bas : l'inclinaison de la bielle le « tire » vers le bas. La loi n'est pas sinusoïdale.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Cylindrée <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le volume balayé par le piston à chaque tour (cylindrée), en cm³.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Volume d'un cylindre de diamètre D et de hauteur c : <span class="fx">V = π · D² / 4 · c = π × 6,0² / 4 × 6,0 ≈ 170 cm³</span> (D et c en cm).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Débit théorique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation du vilebrequin, puis le débit d'air aspiré théorique en L/min (un cycle aspiration-compression par tour).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Courroie (vitesses inversement proportionnelles aux diamètres) : <span class="fx">N<sub>1</sub> = N<sub>m</sub> × d<sub>m</sub> / d<sub>4</sub> = 2 900 × 60 / 120 = 1 450 tr/min</span>.<br>
+  <span class="b">0,75</span>Une cylindrée par tour : <span class="fx">Q = V · N<sub>1</sub> = 170 × 1 450 ≈ 246 000 cm³/min ≈ 246 L/min</span>.</p></div>
+</section>
+
+<h2>Partie D – Transmission et conclusion</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Transmission par courroie <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Quel est le rapport de transmission de la courroie ? Pourquoi réduit-on la vitesse plutôt que d'accoupler le moteur directement au vilebrequin ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Rapport <span class="fx">r = d<sub>m</sub> / d<sub>4</sub> = 60 / 120 = 1/2</span>. Le compresseur tourne moins vite (moins d'usure, moins d'échauffement de l'air, moins de bruit) et le couple disponible sur le vilebrequin est doublé.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Vitesse moyenne du piston <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Le piston parcourt deux fois la course à chaque tour. Calculer sa vitesse moyenne en m/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Distance parcourue par tour 2c : <span class="fx">v<sub>moy</sub> = 2 · c · N<sub>1</sub> / 60 = 2 × 0,060 × 1 450 / 60 ≈ 2,9 m/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>L'atelier a besoin de 400 L/min. Proposer, en le justifiant par un calcul, une modification du compresseur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avec deux cylindres identiques (deux bielles sur le même vilebrequin), le débit théorique double : <span class="fx">2 × 246 ≈ 492 L/min</span> ≥ 400 L/min. Autre solution : augmenter l'alésage (le débit varie comme D² : <span class="fx">246 × (80/60)² ≈ 437 L/min</span> pour D = 80 mm), ou la vitesse de rotation (mais plus d'usure et d'échauffement).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Définir des classes d'équivalence</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Identifier les liaisons à partir des surfaces de contact et des mouvements</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Tracer un graphe des liaisons et identifier une boucle</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Réaliser un schéma cinématique plan</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Justifier une simplification de modèle</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Associer des liaisons en parallèle</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Analyser une solution technologique</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Déterminer une course</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Établir une loi entrée-sortie géométrique</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Exploiter une loi entrée-sortie</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Calculer un volume balayé</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Calculer un débit à partir d'une cylindrée</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Analyser une transmission par poulies et courroie</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Calculer une vitesse moyenne</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Proposer une évolution argumentée</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Le schéma (Q4) est évalué sur les symboles et la cohérence avec le graphe. Une erreur reportée n'est pénalisée qu'une fois. En Q15, toute proposition chiffrée et justifiée est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

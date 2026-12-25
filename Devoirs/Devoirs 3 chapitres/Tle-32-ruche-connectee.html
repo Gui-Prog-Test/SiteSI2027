@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ruche connectée</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Traitement et transmission de l'information · Programmation embarquée</div>
+  <h1>Ruche connectée</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un apiculteur pose ses ruches sur des <strong>balances connectées</strong>. La masse lui indique la récolte de miel et l'alerte si une partie des abeilles s'en va (essaimage). Le capteur est une barre d'aluminium qui fléchit sous le poids, équipée de jauges de déformation.</p>
+  <figure>
+    <svg viewBox="0 0 640 200" role="img" aria-label="Ruche posée sur une barre encastrée avec jauges, puis chaîne de mesure">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <rect x="20" y="130" width="24" height="56" fill="#5b6275"/><rect x="44" y="146" width="140" height="16" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="52" y="141" width="24" height="5" fill="#c2410c"/>
+      <rect x="120" y="50" width="120" height="82" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><path d="M112,50 L180,24 L248,50z" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><rect x="168" y="132" width="12" height="14" fill="#5b6275"/>
+      <g fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"><rect x="290" y="70" width="90" height="46" rx="5"/><rect x="410" y="70" width="80" height="46" rx="5"/><rect x="520" y="70" width="104" height="46" rx="5"/></g>
+      <g stroke="#1c2033" stroke-width="1.8"><line x1="380" y1="93" x2="409" y2="93" marker-end="url(#f)"/><line x1="490" y1="93" x2="519" y2="93" marker-end="url(#f)"/></g>
+      <g font-size="13"><text x="180" y="96" text-anchor="middle">ruche</text><text x="50" y="134" fill="#c2410c">jauges</text><text x="60" y="182">barre, L = 100 mm</text><text x="335" y="90" text-anchor="middle">Amplificateur</text><text x="335" y="107" text-anchor="middle" font-size="12">gain 128</text><text x="450" y="98" text-anchor="middle">Filtre RC</text><text x="572" y="90" text-anchor="middle">Microcontrôleur</text><text x="572" y="107" text-anchor="middle" font-size="12">CAN 12 bits</text></g>
+    </svg>
+    <figcaption>Figure 1 – Balance et chaîne de mesure.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Barre (encastrée d'un côté)</td><td>L = 100 mm ; largeur b = 30 mm ; épaisseur h = 15 mm ; aluminium E = 70 000 MPa ; R<sub>e</sub> = 240 MPa ; coefficient de sécurité exigé : 3</td></tr>
+    <tr><td>Charge maximale</td><td>80 kg ; g = 9,81 m/s²</td></tr>
+    <tr><td>Pont complet de jauges</td><td>V = V<sub>alim</sub> · k · ε ; V<sub>alim</sub> = 5,0 V ; k = 2,0</td></tr>
+    <tr><td>Numérisation</td><td>gain 128 ; CAN 12 bits ; V<sub>ref</sub> = 3,3 V ; résolution exigée : 100 g</td></tr>
+    <tr><td>Filtre RC</td><td>R = 100 kΩ ; C = 4,7 µF ; le vent fait trembler la mesure à 2,0 Hz</td></tr>
+    <tr><td>Énergie</td><td>pile 6 000 mAh ; sommeil 0,020 mA ; toutes les 5 min : 3 s d'activité à 80 mA</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – La barre de pesage</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Contrainte maximale <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Calculer le moment de flexion maximal, le module I/v, la contrainte maximale et le coefficient de sécurité. Où faut-il coller les jauges ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Console avec une force au bout : le moment est maximal <strong>à l'encastrement</strong>, Mf = F·L. Pour un rectangle, <span class="fx">I/v = b·h² / 6</span>. Avec des N et des mm, la contrainte <span class="fx">σ = Mf / (I/v)</span> sort directement en MPa.</div>
+  <p><span class="b">0,5</span><span class="fx">F = 80 × 9,81 ≈ 785 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">Mf = 785 × 100 = 78 500 N·mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">I/v = 30 × 15² / 6 = 1 125 mm³</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ = 78 500 / 1 125 ≈ 69,8 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 240 / 69,8 ≈ 3,44</span>, supérieur à 3 : convient.<br>
+  <span class="b">0,5</span>Près de l'encastrement, là où la déformation est la plus grande : le signal est plus fort.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Flèche de la barre <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la flèche au bout de la barre. Pourquoi ne pas choisir une barre deux fois plus épaisse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">f = F·L³ / (3·E·I)</span> avec <span class="fx">I = b·h³ / 12</span>. L'épaisseur est <strong>au cube</strong> : c'est elle qui compte le plus.</div>
+  <p><span class="b">0,5</span><span class="fx">I = 30 × 15³ / 12 ≈ 8 438 mm⁴</span>.<br>
+  <span class="b">0,75</span><span class="fx">f = 785 × 100³ / (3 × 70 000 × 8 438) ≈ 0,443 mm</span>.<br>
+  <span class="b">0,75</span>La contrainte serait divisée par 2² = 4, donc la déformation et le signal aussi : la mesure serait moins précise. Un capteur doit être solide, mais assez souple.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Signal des jauges <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la déformation ε à pleine charge, puis la tension du pont et la tension après l'amplificateur. Reste-t-elle dans la plage du CAN ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La loi de Hooke σ = E·ε fait le lien entre la mécanique et l'électricité. ε n'a <strong>pas d'unité</strong> et reste toujours très petit : d'où l'amplificateur.</div>
+  <p><span class="b">0,75</span><span class="fx">ε = 69,8 / 70 000 ≈ 0,000997</span>.<br>
+  <span class="b">0,75</span><span class="fx">V = 5,0 × 2,0 × 0,000997 = 0,00997 V</span>, soit environ 10 mV.<br>
+  <span class="b">0,5</span><span class="fx">0,00997 × 128 ≈ 1,28 V</span>.<br>
+  <span class="b">0,5</span>1,28 V &lt; 3,3 V : pas de saturation, mais on n'utilise que 39 % de la plage.</p></div>
+</section>
+
+<h2>Partie B – Chaîne de mesure</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Résolution de la balance <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le quantum du CAN, puis la plus petite variation de masse détectable. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le quantum est une tension. Pour le traduire en kilogrammes, on compte combien de quantums couvrent les 80 kg, puis on divise.</div>
+  <p><span class="b">0,75</span><span class="fx">q = 3,3 / 2<sup>12</sup> ≈ 0,000806 V</span>.<br>
+  <span class="b">0,75</span><span class="fx">1,28 / 0,000806 ≈ 1 588</span> pas pour 80 kg.<br>
+  <span class="b">0,5</span><span class="fx">80 / 1 588 ≈ 0,0504 kg</span>, soit 50 g.<br>
+  <span class="b">0,5</span>50 g ≤ 100 g : la résolution convient.</p>
+  <div class="cons"><strong>Conseil.</strong> Résolution ne veut pas dire exactitude : la balance voit 50 g, mais la température peut décaler la mesure de bien plus.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Filtrer le vent <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la fréquence de coupure du filtre et le gain à 2,0 Hz. Par combien la perturbation est-elle divisée ? Ce filtre gêne-t-il la mesure de la masse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">f<sub>c</sub> = 1 / (2π·R·C)</span> et gain <span class="fx">= 1 / √(1 + (f / f<sub>c</sub>)²)</span>. On vérifie que le signal utile est <strong>bien en dessous</strong> de f<sub>c</sub> et le parasite bien au-dessus.</div>
+  <p><span class="b">0,75</span><span class="fx">f<sub>c</sub> = 1 / (2 × π × 100 000 × 4,7 × 10<sup>−6</sup>) ≈ 0,339 Hz</span>.<br>
+  <span class="b">0,75</span><span class="fx">1 / √(1 + (2,0 / 0,339)²) ≈ 0,167</span>.<br>
+  <span class="b">0,5</span><span class="fx">1 / 0,167 ≈ 5,99</span> : divisée par 6.<br>
+  <span class="b">0,5</span>Non : la masse change en plusieurs minutes. Il faut seulement attendre environ <span class="fx">3 × 100 000 × 4,7 × 10<sup>−6</sup> = 1,41 s</span> après l'allumage.</p></div>
+</section>
+
+<h2>Partie C – Programme</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Étalonnage <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Balance vide, le CAN donne N0 = 212. Avec une masse connue de 10 kg, il donne 410. Calculer le coefficient en kg par pas, puis écrire la fonction <code>masse()</code> qui fait la moyenne de 10 lectures avec <code>lire_can()</code>.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le capteur est linéaire : deux points suffisent. On retire d'abord le <strong>zéro</strong> (la tare), puis on multiplie par le coefficient.</div>
+  <p><span class="b">0,75</span><span class="fx">10 / (410 − 212) ≈ 0,0505 kg/pas</span>, cohérent avec la question 4.</p>
+  <pre>N0 = 212
+K = 0.0505
+
+def masse():
+    somme = 0
+    for i in range(10):
+        somme = somme + lire_can()
+    return (somme / 10 - N0) * K</pre>
+  <p><span class="b">0,5</span>Somme initialisée à zéro hors de la boucle. <span class="b">0,5</span>Boucle de 10 lectures. <span class="b">0,75</span>Moyenne, tare et coefficient dans le bon ordre.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Alerte d'essaimage <span class="niv">· programmer</span><span class="pts">2,5 pts</span></h3>
+  <p>Une masse est enregistrée toutes les 5 min dans la liste <code>m</code>. Il faut une alerte si la ruche perd plus de 1,5 kg en 10 min. Écrire la fonction <code>essaimage(m)</code>. Pourquoi ne pas comparer seulement à un seuil de masse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 10 min = 2 intervalles : on compare la dernière valeur à celle placée <strong>deux rangs avant</strong>. En Python, <span class="fx">m[-1]</span> est la dernière et <span class="fx">m[-3]</span> l'avant-avant-dernière. On vérifie d'abord que la liste est assez longue.</div>
+  <pre>def essaimage(m):
+    if len(m) &lt; 3:
+        return False
+    return m[-3] - m[-1] > 1.5</pre>
+  <p><span class="b">0,5</span>Protection contre une liste trop courte. <span class="b">0,75</span>Bons indices. <span class="b">0,5</span>Comparaison dans le bon sens (une perte est positive).<br>
+  <span class="b">0,75</span>La masse d'une ruche change beaucoup selon la saison et la récolte. C'est la <strong>chute rapide</strong> qui signale le départ des abeilles, pas la valeur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Autonomie <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le courant moyen, puis l'autonomie en jours. L'apiculteur veut tenir 270 jours. Conclure et proposer une amélioration.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On additionne les charges (courant × durée) sur <strong>un cycle complet</strong> de 300 s, puis on divise par la durée du cycle. Autonomie = capacité / courant moyen.</div>
+  <p><span class="b">1</span><span class="fx">(3 × 80 + 297 × 0,020) / 300 ≈ 0,820 mA</span>.<br>
+  <span class="b">0,75</span><span class="fx">6 000 / 0,820 ≈ 7 317 h</span> ; <span class="fx">7 317 / 24 ≈ 305 jours</span>.<br>
+  <span class="b">0,25</span>305 > 270 : convient, avec peu de marge car le froid réduit la capacité.<br>
+  <span class="b">0,5</span>Mesurer toutes les 5 min, mais n'envoyer par radio qu'une fois par heure, sauf alerte : c'est l'émission qui consomme.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Vérifier une poutre console en flexion</td><td>3</td></tr>
+    <tr><td>Q2</td><td>Calculer une flèche</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Passer de la contrainte à la tension</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Calculer une résolution exprimée dans la grandeur mesurée</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Caractériser un filtre passe-bas</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Programmer une conversion linéaire</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Programmer une détection de variation</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Calculer un courant moyen</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le code est accepté en Python, en C ou en pseudo-code.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

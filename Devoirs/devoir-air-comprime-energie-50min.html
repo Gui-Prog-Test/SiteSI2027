@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Air comprimé dans un garage : une énergie pratique mais coûteuse</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance et rendement</div>
+  <h1>Air comprimé dans un garage : une énergie pratique mais coûteuse</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un garage, un <strong>compresseur</strong> électrique remplit une cuve d'air comprimé. Des tuyaux amènent l'air aux outils pneumatiques. On étudie une <strong>meuleuse pneumatique</strong> et on la compare à une meuleuse électrique.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Compresseur</td><td>puissance électrique absorbée 2 200 W ; fournit 125 L/min d'air à 6,3 bar</td></tr>
+    <tr><td>Meuleuse pneumatique</td><td>consomme 120 L/min d'air à 6,3 bar ; disque à 12 000 tr/min ; couple 0,32 N·m</td></tr>
+    <tr><td>Meuleuse électrique</td><td>rendement 0,67</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">P = p · q<sub>v</sub></span> ; <span class="fx">P = C · ω</span> ; <span class="fx">η = P<sub>utile</sub> / P<sub>absorbée</sub></span> ; 1 bar = 10<sup>5</sup> Pa ; 1 L = 10<sup>−3</sup> m³.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Conversions <span class="niv">· convertir</span><span class="pts">2 pts</span></h3>
+  <p>Convertir la pression en Pa et le débit du compresseur en m³/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avec 1 bar = 10<sup>5</sup> Pa : <span class="fx">p = p<sub>bar</sub> × 10<sup>5</sup> = 6,3 × 10<sup>5</sup> Pa</span>.<br>
+  <span class="b">1</span>Avec 1 L = 10<sup>−3</sup> m³ et 1 min = 60 s : <span class="fx">q<sub>v</sub> = q<sub>L/min</sub> × 10<sup>−3</sup> / 60 = 125 × 10<sup>−3</sup> / 60 ≈ 2,08 × 10<sup>−3</sup> m³/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Puissance pneumatique <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance pneumatique fournie par le compresseur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>La puissance pneumatique est le produit de la pression par le débit volumique, en unités SI :<br>
+  <span class="fx">P<sub>pn</sub> = p · q<sub>v</sub> = 6,3 × 10<sup>5</sup> × 2,08 × 10<sup>−3</sup> ≈ 1 310 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Rendement du compresseur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement du compresseur et ses pertes. Sous quelle forme sont-elles ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">η<sub>comp</sub> = P<sub>pn</sub> / P<sub>élec</sub> = 1 310 / 2 200 ≈ 0,60</span> ; pertes : <span class="fx">P<sub>pertes</sub> = P<sub>élec</sub> − P<sub>pn</sub> = 2 200 − 1 310 ≈ 890 W</span>.<br>
+  <span class="b">1</span>Surtout de la chaleur : l'air s'échauffe quand on le comprime, et le compresseur doit être refroidi.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Besoin de la meuleuse <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la puissance pneumatique consommée par la meuleuse. Le compresseur peut-il l'alimenter en continu ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Même formule avec le débit de la meuleuse, converti en m³/s :<br>
+  <span class="fx">P<sub>meul</sub> = p · q<sub>v meul</sub> = 6,3 × 10<sup>5</sup> × 120 × 10<sup>−3</sup> / 60 = 1 260 W</span>.<br>
+  <span class="b">1</span>On compare les débits : 120 L/min &lt; 125 L/min : oui, mais de justesse.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Rendement de la meuleuse <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la puissance mécanique fournie au disque, puis le rendement de la meuleuse pneumatique.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Conversion de la vitesse : <span class="fx">ω = N · 2π / 60 = 12 000 × 2π / 60 ≈ 1 257 rad/s</span>.<br>
+  <span class="b">1</span>Puissance mécanique en rotation : <span class="fx">P<sub>disque</sub> = C · ω = 0,32 × 1 257 ≈ 402 W</span>.<br>
+  <span class="b">1</span><span class="fx">η<sub>meul</sub> = P<sub>disque</sub> / P<sub>meul</sub> = 402 / 1 260 ≈ 0,32</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rendement global <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement global, de la prise électrique au disque de la meuleuse pneumatique.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Compresseur et meuleuse sont en série : le rendement global est le produit des rendements.<br>
+  <span class="fx">η<sub>g</sub> = η<sub>comp</sub> · η<sub>meul</sub> = 0,60 × 0,32 ≈ 0,19</span> : moins de 20 % de l'énergie électrique arrive au disque.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Comparaison avec la meuleuse électrique <span class="niv">· analyser</span><span class="pts">3 pts</span></h3>
+  <p>Pour fournir les mêmes 402 W au disque, quelle puissance électrique absorbe la meuleuse électrique ? Et la solution pneumatique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p>Pour obtenir une puissance utile donnée, il faut absorber <span class="fx">P<sub>abs</sub> = P<sub>u</sub> / η</span>.<br>
+  <span class="b">1,5</span>Électrique : <span class="fx">P<sub>abs</sub> = P<sub>disque</sub> / η<sub>élec</sub> = 402 / 0,67 = 600 W</span>.<br>
+  <span class="b">1,5</span>Pneumatique : <span class="fx">P<sub>abs</sub> = P<sub>disque</sub> / η<sub>g</sub> = 402 / 0,19 ≈ 2 100 W</span>, plus de trois fois plus.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Pourquoi l'air comprimé ? <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Malgré ce mauvais rendement, les garages utilisent beaucoup d'outils pneumatiques. Donner deux raisons.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>Outils légers et robustes, sans moteur électrique ; pas de risque électrique dans un atelier humide ; l'outil peut caler sans s'abîmer ; un seul compresseur alimente tous les outils.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Convertir des unités</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer une puissance pneumatique</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer un rendement et des pertes</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Vérifier un besoin de puissance</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance mécanique de rotation</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Calculer un rendement global</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Comparer des solutions sur un critère énergétique</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Justifier un choix technique</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Accepter les petits écarts dus aux arrondis. En Q8, deux raisons pertinentes suffisent.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

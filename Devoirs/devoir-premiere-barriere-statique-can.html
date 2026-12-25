@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI Première – Barrière de parking : statique et CAN</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:84px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  table.c td, table.c th { text-align:center; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  pre { background:#1c2033; color:#e8ebff; border-radius:8px; padding:12px 14px; overflow-x:auto; font:14px/1.5 ui-monospace,Consolas,monospace; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  .corr pre { margin:6px 0; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:60px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+    pre { background:#f2f2f2; color:#000; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Barrière levante de parking : statique et conversion analogique-numérique</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20 (partie A : 10 points, partie B : 10 points)</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>L'entrée d'un parking est fermée par une barrière levante. Un motoréducteur, placé dans un coffret, fait pivoter la <strong>lisse</strong> (le bras horizontal) autour de l'axe O de 0° (fermée, horizontale) à 90° (ouverte, verticale). Pour que le moteur ne porte pas tout le poids de la lisse, un <strong>ressort d'équilibrage</strong> tire sur un petit levier situé de l'autre côté de l'axe. Un <strong>capteur d'angle</strong> analogique, monté sur l'axe, renseigne le microcontrôleur sur la position de la lisse.</p>
+  <figure>
+    <svg id="fig-barriere" viewBox="0 0 760 300" role="img" aria-label="Barrière levante : coffret, axe O, lisse, centre de gravité G, ressort d'équilibrage en A"></svg>
+    <figcaption>Figure 1 – Barrière en position fermée (α = 0°), vue de face. Les longueurs ne sont pas à l'échelle.</figcaption>
+  </figure>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Lisse</td><td>longueur 4,0 m ; masse m = 8,0 kg ; centre de gravité G à OG = 2,0 m de l'axe O</td></tr>
+    <tr><td>Ressort d'équilibrage</td><td>accroché au levier en A, à OA = 0,12 m de l'axe, de l'autre côté de la lisse ; effort vertical vers le bas F<sub>r</sub> = 1 200 N lorsque la lisse est fermée</td></tr>
+    <tr><td>Motoréducteur</td><td>réducteur à roue et vis sans fin, rapport de réduction k = 1/50, rendement η = 0,7 ; couple maximal du moteur 0,5 N·m</td></tr>
+    <tr><td>Capteur d'angle</td><td>tension de sortie U = 0,5 V pour α = 0° et U = 4,5 V pour α = 90°, variation linéaire</td></tr>
+    <tr><td>Microcontrôleur</td><td>CAN 10 bits, tension de référence V<sub>ref</sub> = 5,0 V ; <span class="fx">N = partie entière de (U / q)</span>, q étant le quantum</td></tr>
+    <tr><td>Pesanteur</td><td>g = 9,81 N/kg</td></tr>
+  </table>
+  <p><strong>Hypothèses</strong> : le problème est plan ; la liaison en O est une liaison pivot parfaite (sans frottement) ; la lisse est à l'équilibre (mouvement très lent).</p>
+  <h2>Rappels</h2>
+  <ul>
+    <li>Moment d'une force par rapport à un point O : <span class="fx">M<sub>O</sub> = ± F × d</span>, d étant le bras de levier (distance de O à la droite d'action de la force) ; signe + si la force tend à faire tourner dans le sens trigonométrique.</li>
+    <li>Principe fondamental de la statique (PFS) : un solide est à l'équilibre si la somme des forces extérieures est nulle et si la somme de leurs moments en un point est nulle.</li>
+  </ul>
+</section>
+
+<h2>Partie A – Statique de la lisse (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">A1</span> Poids de la lisse <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Calculer le poids P de la lisse et donner ses caractéristiques (point d'application, direction, sens, intensité).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P = m·g = 8,0 × 9,81 ≈ 78,5 N</span> ; point d'application G ; direction verticale ; sens vers le bas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A2</span> Moment du poids <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>La lisse est fermée (horizontale). Calculer le moment du poids par rapport à O. Dans quel sens ce moment tend-il à faire tourner la lisse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Bras de levier : OG = 2,0 m (P est vertical, OG horizontal). <span class="fx">M<sub>O</sub>(P) = −P × OG = −78,5 × 2,0 ≈ −157 N·m</span>.<br><span class="b">0,25</span>Il tend à faire tourner la lisse dans le sens horaire, c'est-à-dire à la faire <strong>descendre</strong> (fermer).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A3</span> Couple moteur sans ressort <span class="niv">· modéliser</span><span class="pts">1 pt</span></h3>
+  <p>On suppose d'abord qu'il n'y a pas de ressort. On isole la lisse, soumise à son poids, à l'action de la liaison pivot en O et au couple C exercé par le réducteur. Faire le bilan des actions mécaniques, puis appliquer le PFS (équation des moments en O) pour calculer le couple C qui maintient la lisse fermée à l'équilibre.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Bilan : poids P en G (connu) ; action de la pivot en O, force passant par O (inconnue, moment nul en O) ; couple C du réducteur (inconnu).<br><span class="b">0,5</span>Moments en O : <span class="fx">C − P × OG = 0</span>, donc <span class="fx">C = 157 N·m</span> (sens trigonométrique).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A4</span> Influence de l'angle d'ouverture <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Quand la lisse est levée d'un angle α, le bras de levier du poids devient <span class="fx">d = OG × cos α</span>. Recopier et compléter le tableau du moment du poids (en valeur absolue). Pour quelle position le moteur est-il le plus sollicité ?</p>
+  <table class="c"><tr><th>α</th><td>0°</td><td>30°</td><td>60°</td><td>90°</td></tr><tr><th>|M<sub>O</sub>(P)| (N·m)</th><td>…</td><td>…</td><td>…</td><td>…</td></tr></table>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>157 N·m ; 157 × cos 30° ≈ 136 N·m ; 157 × cos 60° ≈ 78,5 N·m ; 0 N·m.<br><span class="b">0,25</span>Le moment est maximal lisse fermée (α = 0°) : c'est la position la plus contraignante. Lisse verticale, le poids passe par O et ne crée plus de moment.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A5</span> Équilibrage par contrepoids <span class="niv">· analyser</span><span class="pts">1,5 pt</span></h3>
+  <p>Une première solution consiste à fixer un contrepoids de masse m<sub>c</sub> sur le levier, à b = 0,40 m de O, de l'autre côté de la lisse. Calculer m<sub>c</sub> pour que la lisse fermée soit en équilibre sans couple moteur. Montrer qu'elle est alors en équilibre pour <strong>n'importe quel</strong> angle α (le levier et la lisse restent alignés).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Équilibre des moments en O, lisse fermée : <span class="fx">m<sub>c</sub>·g·b = m·g·OG</span>, donc <span class="fx">m<sub>c</sub> = 8,0 × 2,0 / 0,40 = 40 kg</span>.<br><span class="b">0,75</span>Pour un angle α, les deux bras de levier sont multipliés par cos α : m<sub>c</sub>·g·b·cos α = m·g·OG·cos α. L'égalité reste vraie quel que soit α : la lisse est équilibrée dans toutes les positions.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A6</span> Équilibrage par ressort <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Le constructeur préfère un ressort (figure 1). Citer un inconvénient du contrepoids. Calculer le moment en O de l'effort du ressort lisse fermée, puis le couple C que doit encore fournir le réducteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,25</span>Inconvénients du contrepoids : 40 kg de plus à mettre en mouvement (inertie), encombrement, efforts plus grands sur l'axe, coût.<br><span class="b">0,5</span>F<sub>r</sub> vertical vers le bas en A, à 0,12 m de l'autre côté de O : <span class="fx">M<sub>O</sub>(F<sub>r</sub>) = +1 200 × 0,12 = +144 N·m</span> (sens trigonométrique : il aide à lever).<br><span class="b">0,25</span>PFS : C + 144 − 157 = 0, donc <span class="fx">C ≈ 13 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A7</span> Vérification du moteur <span class="niv">· analyser</span><span class="pts">1,5 pt</span></h3>
+  <p>Le couple C est fourni par le réducteur. Sachant que <span class="fx">C<sub>moteur</sub> = k × C / η</span>, calculer le couple que doit fournir le moteur avec le ressort, puis sans ressort. Conclure sur le choix du moteur et sur l'intérêt du ressort.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Avec ressort : <span class="fx">C<sub>m</sub> = 13 / (50 × 0,7) ≈ 0,37 N·m</span>.<br><span class="b">0,5</span>Sans ressort : <span class="fx">C<sub>m</sub> = 157 / (50 × 0,7) ≈ 4,5 N·m</span>.<br><span class="b">0,5</span>Le moteur (0,5 N·m au maximum) convient avec le ressort mais pas sans : le ressort permet d'utiliser un moteur environ 12 fois moins puissant, moins cher et plus économe.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A8</span> Action de l'axe sur la lisse <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Lisse fermée et équilibrée par le ressort, appliquer l'équation des forces du PFS (projection verticale) pour calculer l'action R<sub>O</sub> de l'axe sur l'ensemble {lisse + levier}. Commenter sa valeur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Les forces sont verticales : R<sub>O</sub> − P − F<sub>r</sub> = 0, donc <span class="fx">R<sub>O</sub> = 78,5 + 1 200 ≈ 1 279 N</span>, verticale vers le haut.<br><span class="b">0,25</span>L'axe supporte environ 16 fois le poids de la lisse : il doit être dimensionné en conséquence (roulements, diamètre de l'axe).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">A9</span> Vandalisme <span class="niv">· justifier</span><span class="pts">1,5 pt</span></h3>
+  <p>Une personne s'appuie à l'extrémité de la lisse fermée avec un effort vertical de 200 N. Calculer le moment supplémentaire en O. Le moteur peut-il, à lui seul, s'opposer à ce moment ? Expliquer pourquoi la lisse ne descend pas, et le risque pour le réducteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Bras de levier 4,0 m : <span class="fx">M = 200 × 4,0 = 800 N·m</span>.<br><span class="b">0,5</span>Couple maximal disponible sur la lisse : 0,5 × 50 × 0,7 = 17,5 N·m, très inférieur à 800 N·m : le moteur seul ne peut pas résister.<br><span class="b">0,5</span>Le réducteur à roue et vis sans fin est <strong>irréversible</strong> : la lisse ne peut pas entraîner le moteur, c'est la denture qui encaisse l'effort. Risque de casse des dents : on prévoit un limiteur de couple ou une lisse qui se détache (fusible mécanique).</p></div>
+</section>
+
+<h2>Partie B – Mesure de l'angle et conversion analogique-numérique (10 points)</h2>
+
+<section class="q">
+  <h3><span class="num">B1</span> Chaîne d'information <span class="niv">· restituer</span><span class="pts">0,5 pt</span></h3>
+  <p>Citer les fonctions de la chaîne d'information réalisées par le capteur d'angle et par le CAN. Pourquoi le microcontrôleur a-t-il besoin d'un CAN ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Capteur : <strong>acquérir</strong> ; CAN : passage du signal analogique au signal numérique, en entrée de la fonction <strong>traiter</strong>. Le microcontrôleur ne traite que des nombres binaires : le CAN transforme la tension continue en un nombre.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B2</span> Caractéristiques du CAN <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Combien de valeurs différentes le CAN peut-il fournir ? Quelles sont la plus petite et la plus grande ? Calculer le quantum q.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">2<sup>10</sup> = 1 024 valeurs</span>, de 0 à 1 023.<br><span class="b">0,5</span><span class="fx">q = V<sub>ref</sub> / 2<sup>10</sup> = 5,0 / 1 024 ≈ 4,88 mV</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B3</span> Caractéristique du capteur <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Montrer que la tension du capteur s'écrit <span class="fx">U = 0,5 + 4·α / 90</span> (U en V, α en degrés). Calculer sa sensibilité en mV par degré et la tension pour α = 45°.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Caractéristique affine : U(0) = 0,5 V, pente <span class="fx">(4,5 − 0,5) / 90 = 4 / 90 V/°</span>, d'où la relation.<br><span class="b">0,5</span>Sensibilité <span class="fx">s ≈ 44,4 mV/°</span> ; <span class="fx">U(45°) = 0,5 + 2 = 2,5 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B4</span> Valeurs numériques extrêmes <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la valeur N fournie par le CAN lisse fermée, puis lisse ouverte.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Fermée : <span class="fx">N = partie entière de (0,5 / 0,004 883) = partie entière de 102,4 = 102</span>.<br><span class="b">0,5</span>Ouverte : <span class="fx">N = partie entière de (4,5 / 0,004 883) = partie entière de 921,6 = 921</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B5</span> Codage binaire et hexadécimal <span class="niv">· appliquer</span><span class="pts">1 pt</span></h3>
+  <p>Écrire la valeur 921 en binaire sur 10 bits, puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>921 = 512 + 256 + 128 + 16 + 8 + 1 → <span class="fx">11 1001 1001</span>.<br><span class="b">0,5</span>Groupes de 4 bits en partant de la droite : 11 | 1001 | 1001 → <span class="fx">0x399</span> (vérification : 3 × 256 + 9 × 16 + 9 = 921).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B6</span> Résolution de la mesure d'angle <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la plus petite variation d'angle détectable par le microcontrôleur. Combien de valeurs du CAN sont réellement utilisées entre 0° et 90° ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">Résolution = q / s = 4,88 / 44,4 ≈ 0,11°</span>.<br><span class="b">0,5</span>921 − 102 = 819 valeurs utilisées sur 1 024 (environ 80 %) ; on retrouve 90° / 819 ≈ 0,11°.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B7</span> Détection de la position « ouverte » <span class="niv">· modéliser, programmer</span><span class="pts">1,5 pt</span></h3>
+  <p>Le programme considère la barrière comme ouverte dès que α ≥ 85° : il allume alors le feu vert. Calculer la valeur seuil N<sub>s</sub> correspondante, puis compléter la condition du programme.</p>
+<pre>int N = analogRead(A0);
+if ( ........................ ) { allumerFeuVert(); }
+else                            { allumerFeuRouge(); }</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">U = 0,5 + 4 × 85 / 90 ≈ 4,278 V</span>.<br><span class="b">0,5</span><span class="fx">N<sub>s</sub> = partie entière de (4,278 / 0,004 883) = 876</span>.<br><span class="b">0,5</span>Condition : <code>N >= 876</code>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B8</span> Échantillonnage <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Le programme lit le CAN toutes les 20 ms. L'ouverture complète (0° à 90°) dure 3,0 s à vitesse constante. Calculer la fréquence d'échantillonnage, le nombre de mesures effectuées pendant une ouverture et la variation d'angle entre deux mesures successives. La détection du seuil de 85° est-elle assez précise ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,25</span><span class="fx">f<sub>e</sub> = 1 / 0,020 = 50 Hz</span>.<br><span class="b">0,25</span><span class="fx">3,0 / 0,020 = 150 mesures</span>.<br><span class="b">0,25</span><span class="fx">90° / 150 = 0,6°</span> entre deux mesures.<br><span class="b">0,25</span>Le seuil est détecté au plus 0,6° trop tard (entre 85° et 85,6°) : c'est suffisant pour allumer un feu.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">B9</span> Enregistrement des données <span class="niv">· analyser, conclure</span><span class="pts">2 pts</span></h3>
+  <p>Pour la maintenance, toutes les mesures d'angle sont enregistrées sur une carte mémoire de 4 Go. Chaque mesure (10 bits) occupe 2 octets. La barrière effectue 400 cycles par jour ; un cycle (ouverture puis fermeture) dure 6,0 s et la mesure n'est enregistrée que pendant les mouvements, toutes les 20 ms.</p>
+  <p>a) Pourquoi une mesure de 10 bits occupe-t-elle 2 octets ? Combien de bits sont inutilisés ?<br>b) Calculer la quantité de données enregistrées par jour, puis la durée (en années) pour remplir la carte (1 Go = 10<sup>9</sup> octets).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>a) Les mémoires sont organisées en octets (8 bits) : 10 bits ne tiennent pas dans un octet, il en faut 2 (16 bits), dont <strong>6 bits inutilisés</strong>.<br><span class="b">0,75</span>b) Mesures par cycle : 6,0 / 0,020 = 300 ; par jour : 300 × 400 = 120 000 mesures, soit <span class="fx">120 000 × 2 = 240 000 octets = 240 ko par jour</span>.<br><span class="b">0,75</span>Durée : <span class="fx">4 × 10<sup>9</sup> / 240 000 ≈ 16 700 jours ≈ 45 ans</span> : la carte ne sera jamais pleine, on peut même enregistrer plus d'informations (courant du moteur, date…).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>A1</td><td>Caractériser une force (poids)</td><td>0,5</td></tr>
+    <tr><td>A2</td><td>Calculer le moment d'une force</td><td>1</td></tr>
+    <tr><td>A3</td><td>Isoler un solide, faire un bilan des actions, appliquer le PFS en moment</td><td>1</td></tr>
+    <tr><td>A4</td><td>Déterminer un bras de levier variable</td><td>1</td></tr>
+    <tr><td>A5</td><td>Dimensionner un contrepoids, généraliser un résultat</td><td>1,5</td></tr>
+    <tr><td>A6</td><td>Calculer le moment d'un ressort, appliquer le PFS</td><td>1</td></tr>
+    <tr><td>A7</td><td>Exploiter un rapport de réduction et un rendement, valider un choix</td><td>1,5</td></tr>
+    <tr><td>A8</td><td>Appliquer le PFS en résultante</td><td>1</td></tr>
+    <tr><td>A9</td><td>Évaluer un cas de sollicitation exceptionnelle, justifier une solution</td><td>1,5</td></tr>
+    <tr><td>B1</td><td>Situer le CAN dans la chaîne d'information</td><td>0,5</td></tr>
+    <tr><td>B2</td><td>Déterminer le nombre de valeurs et le quantum d'un CAN</td><td>1</td></tr>
+    <tr><td>B3</td><td>Établir la caractéristique d'un capteur linéaire</td><td>1</td></tr>
+    <tr><td>B4</td><td>Calculer une valeur numérique de conversion</td><td>1</td></tr>
+    <tr><td>B5</td><td>Coder en binaire et en hexadécimal</td><td>1</td></tr>
+    <tr><td>B6</td><td>Calculer une résolution de mesure</td><td>1</td></tr>
+    <tr><td>B7</td><td>Calculer un seuil, écrire une condition</td><td>1,5</td></tr>
+    <tr><td>B8</td><td>Exploiter une période d'échantillonnage</td><td>1</td></tr>
+    <tr><td>B9</td><td>Évaluer une taille de données, conclure</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Un résultat sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée n'est pénalisée qu'une fois. On accepte g = 10 N/kg si l'élève le précise. En B4 et B7, on accepte l'arrondi au plus proche (102 ou 103, 921 ou 922, 876).</p></div>
+</section>
+
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c, w) { ligne(svg, x1, y1, x2, y2, c, w || 1.8); const a = Math.atan2(y2 - y1, x2 - x1), L = 10; el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" }); }
+function cote(svg, x1, x2, y, t, c) { ligne(svg, x1, y, x2, y, c, 1); ligne(svg, x1, y - 5, x1, y + 5, c, 1); ligne(svg, x2, y - 5, x2, y + 5, c, 1); texte(svg, (x1 + x2) / 2, y - 6, t, { s: 12, c }); }
+
+/* figure : barrière fermée */
+(function () {
+  const s = document.getElementById("fig-barriere");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", M = "#5b6275", K = "#1c2033", R = "#b42318";
+  const ox = 170, oy = 110;
+  ligne(s, 20, 272, 740, 272, M, 3);
+  el(s, "rect", { x: 100, y: 90, width: 120, height: 182, rx: 6, fill: "#eef0f6", stroke: K, "stroke-width": 2 });
+  texte(s, 160, 262, "coffret", { s: 11, c: M });
+  // lisse
+  el(s, "rect", { x: ox, y: oy - 8, width: 540, height: 16, rx: 4, fill: "#fff", stroke: R, "stroke-width": 2 });
+  for (let x = ox + 40; x < ox + 540; x += 80) el(s, "rect", { x, y: oy - 6, width: Math.min(40, ox + 536 - x), height: 12, fill: "#f6c3bd" });
+  // levier
+  ligne(s, ox, oy, ox - 50, oy, K, 6);
+  el(s, "circle", { cx: ox, cy: oy, r: 7, fill: "#fff", stroke: K, "stroke-width": 2.5 });
+  texte(s, ox + 4, oy - 16, "O", { s: 14, b: 1 });
+  // ressort
+  const ax = ox - 50; el(s, "circle", { cx: ax, cy: oy, r: 4, fill: K });
+  texte(s, ax - 4, oy + 22, "A", { s: 14, b: 1, a: "end" });
+  let pts = `${ax},${oy} ${ax},${oy + 16} `;
+  for (let k = 0; k < 8; k++) pts += `${ax + (k % 2 ? -9 : 9)},${oy + 22 + k * 10} `;
+  pts += `${ax},${oy + 104} ${ax},${oy + 130}`;
+  el(s, "polyline", { points: pts, fill: "none", stroke: O, "stroke-width": 2 });
+  ligne(s, ax - 14, oy + 130, ax + 14, oy + 130, K, 3);
+  texte(s, ax + 16, oy + 64, "ressort", { s: 11, c: O, a: "start" });
+  // G et P
+  const gx = ox + 270;
+  el(s, "circle", { cx: gx, cy: oy, r: 4, fill: K });
+  texte(s, gx + 10, oy - 14, "G", { s: 14, b: 1, a: "start" });
+  fleche(s, gx, oy, gx, oy + 80, B, 2.2); texte(s, gx + 8, oy + 70, "P", { s: 14, b: 1, c: B, a: "start" });
+  // cotes
+  cote(s, ox, gx, 60, "OG = 2,0 m", G);
+  cote(s, ox, ox + 540, 34, "4,0 m", M);
+  cote(s, ax, ox, 84, "0,12 m", G);
+  // angle
+  el(s, "path", { d: `M ${ox + 90} ${oy} A 90 90 0 0 0 ${ox + 90 * Math.cos(-0.5)} ${oy + 90 * Math.sin(-0.5)}`, fill: "none", stroke: M, "stroke-width": 1.2, "stroke-dasharray": "4 3" });
+  texte(s, ox + 102, oy - 24, "α", { s: 14, i: 1, c: M });
+})();
+
+/* chronomètre et corrigé */
+(function () {
+  const DUREE = 110 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const h = Math.floor(reste / 3600), m = Math.floor(reste % 3600 / 60), s = reste % 60; aff.textContent = `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 600); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => { const on = document.body.classList.toggle("voir-corr"); bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé"; });
+  maj();
+})();
+</script>
+</body>
+</html>

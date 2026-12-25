@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ruche connectée</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Numérisation de l'information · Programmation et algorithmique · Réseaux et communication</div>
+  <h1>Ruche connectée</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un apiculteur surveille ses ruches à distance. Chaque ruche mesure sa <strong>masse</strong>, sa <strong>température</strong> intérieure et le <strong>son</strong> de la colonie. Un microcontrôleur envoie les données par radio LoRa à une passerelle, qui les transmet au serveur par le réseau IP. Une perte brutale de masse signale un <strong>essaimage</strong> (départ d'une partie de la colonie) ou un vol.</p>
+  <figure>
+    <svg viewBox="0 0 640 120" role="img" aria-label="Chaîne de communication : ruche, passerelle LoRa, serveur, téléphone">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"><rect x="10" y="40" width="120" height="46" rx="6"/><rect x="190" y="40" width="120" height="46" rx="6"/><rect x="370" y="40" width="110" height="46" rx="6"/><rect x="530" y="40" width="100" height="46" rx="6"/></g>
+      <g font-size="13" text-anchor="middle"><text x="70" y="60">Ruche</text><text x="70" y="77" font-size="11">capteurs + LoRa</text><text x="250" y="68">Passerelle</text><text x="425" y="68">Serveur</text><text x="580" y="68">Téléphone</text></g>
+      <g stroke="#1c2033" stroke-width="1.8"><line x1="130" y1="63" x2="188" y2="63" stroke-dasharray="5 4" marker-end="url(#f)"/><line x1="310" y1="63" x2="368" y2="63" marker-end="url(#f)"/><line x1="480" y1="63" x2="528" y2="63" marker-end="url(#f)"/></g>
+      <g font-size="12" fill="#5b6275" text-anchor="middle"><text x="159" y="28">868 MHz</text><text x="339" y="28">IP / MQTT</text><text x="504" y="28">IP</text></g>
+    </svg>
+    <figcaption>Figure 1 – Chemin des données.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Capteur de température</td><td>U = 0,500 + 0,010 · T (U en volts, T en °C)</td></tr>
+    <tr><td>Convertisseur</td><td>12 bits, V<sub>réf</sub> = 3,3 V, quantum q = V<sub>réf</sub> / 2<sup>n</sup></td></tr>
+    <tr><td>Microphone</td><td>le bourdonnement utile va jusqu'à 1 000 Hz ; codage sur 16 bits, une voie</td></tr>
+    <tr><td>Message radio</td><td>13 octets d'en-tête + 6 octets utiles : température (2 octets, en dixièmes de °C, signée), masse (2 octets, en dizaines de grammes), humidité (1 octet), niveau sonore (1 octet)</td></tr>
+    <tr><td>Radio LoRa 868 MHz</td><td>débit 250 bit/s en longue portée ; la loi limite l'émission à 1 % du temps ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+    <tr><td>Passerelle</td><td>10.42.18.200/22</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Numérisation</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Conversion de la température <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>La ruche est à 35 °C. Calculer la tension du capteur, puis le nombre N fourni par le convertisseur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On suit la chaîne dans l'ordre : <strong>température → tension → nombre</strong>. Ici le capteur a un décalage : la tension n'est pas proportionnelle à T, il faut utiliser la relation complète.</div>
+  <p><span class="b">0,75</span><span class="fx">U = 0,500 + 0,010 × 35 = 0,850 V</span>.<br>
+  <span class="b">1,25</span><span class="fx">N = U / q = 0,850 × 4 096 / 3,3 ≈ 1 055,03</span>, donc N = 1 055 (partie entière).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Résolution en température <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle est la plus petite variation de température détectable ? Le dixième de degré transmis a-t-il un sens ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> La plus petite variation correspond à <strong>un quantum</strong>. On la convertit en degrés avec la sensibilité 0,010 V/°C : le décalage de 0,5 V ne compte pas dans une <strong>variation</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">q = 3,3 / 4 096 ≈ 0,000806 V</span>.<br>
+  <span class="b">0,5</span><span class="fx">ΔT = q / s = 0,000806 / 0,010 ≈ 0,081 °C</span>.<br>
+  <span class="b">0,5</span>0,081 °C &lt; 0,1 °C : transmettre le dixième de degré est cohérent. Transmettre le centième serait inutile.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Codage d'un nombre négatif <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>En hiver, une ruche abandonnée descend à −5,5 °C. Quel entier est transmis ? Donner son codage en complément à 2 sur 16 bits, en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Complément à 2 sur n bits : un entier négatif x est codé par <strong>2<sup>n</sup> + x</strong>. Autre méthode : écrire la valeur absolue en binaire, inverser tous les bits, ajouter 1.</div>
+  <p><span class="b">0,5</span>En dixièmes de degré : −55.<br>
+  <span class="b">0,75</span><span class="fx">65 536 − 55 = 65 481</span>.<br>
+  <span class="b">0,75</span><span class="fx">65 481 = 65 280 + 201</span>, et 65 280 = 0xFF00, 201 = 0xC9 : le codage est 0xFFC9.</p>
+  <div class="cons"><strong>Conseil.</strong> Le bit de gauche vaut 1 : c'est la signature d'un nombre négatif. Si le programme oublie que la valeur est signée, il affichera 6 548,1 °C.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Échantillonnage du son <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Quelle est la fréquence d'échantillonnage minimale ? On choisit 4 000 Hz. Calculer la taille d'un enregistrement de 5 s, en ko (1 ko = 1 000 octets).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Shannon : <span class="fx">F<sub>e</sub> > 2 · f<sub>max</sub></span>. Taille en bits = fréquence × bits × durée × nombre de voies, puis on divise par 8 pour avoir des octets.</div>
+  <p><span class="b">0,5</span><span class="fx">F<sub>e</sub> > 2 × 1 000 = 2 000 Hz</span> ; 4 000 Hz convient.<br>
+  <span class="b">0,5</span><span class="fx">4 000 × 16 × 5 × 1 = 320 000 bit</span>.<br>
+  <span class="b">0,5</span><span class="fx">320 000 / 8 = 40 000 octets</span>, soit 40 ko.</p></div>
+</section>
+
+<h2>Partie B – Programmation</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Construire le message <span class="niv">· programmer</span><span class="pts">2 pts</span></h3>
+  <p>Écrire une fonction <code>coder_masse(m)</code> qui reçoit une masse en kg (par exemple 42.37) et renvoie la liste des deux octets à transmettre, octet de poids fort en premier. Donner le résultat pour 42.37 kg.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On passe à un <strong>entier</strong> (masse × 100, car l'unité est la dizaine de grammes). L'octet de poids fort est le quotient de la division par 256, l'octet de poids faible est le reste.</div>
+  <pre>def coder_masse(m):
+    n = round(m * 100)
+    return [n // 256, n % 256]</pre>
+  <p><span class="b">1</span>Fonction correcte (round évite les erreurs d'arrondi des nombres à virgule).<br>
+  <span class="b">0,5</span><span class="fx">n = 42,37 × 100 = 4 237</span>.<br>
+  <span class="b">0,5</span><span class="fx">4 237 = 16 × 256 + 141</span> : la fonction renvoie [16, 141], soit 0x10 et 0x8D.</p>
+  <div class="cons"><strong>Conseil.</strong> Avec <span class="fx">int(42.37 * 100)</span>, Python peut donner 4236, car 42.37 n'est pas exact en binaire. Préférez <span class="fx">round</span>.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Décoder côté serveur <span class="niv">· programmer</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire la fonction <code>decoder_temp(h, l)</code> qui reçoit l'octet de poids fort h et l'octet de poids faible l, et renvoie la température en °C, négative si besoin.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On fait le chemin inverse : recomposer l'entier (h × 256 + l), <strong>corriger le signe</strong> si le nombre dépasse 32 767, puis diviser par 10.</div>
+  <pre>def decoder_temp(h, l):
+    n = h * 256 + l
+    if n > 32767:
+        n = n - 65536
+    return n / 10</pre>
+  <p><span class="b">0,5</span>Recomposition de l'entier.<br>
+  <span class="b">0,5</span>Correction du signe.<br>
+  <span class="b">0,5</span>Division par 10. Contrôle avec 0xFF et 0xC9 : <span class="fx">255 × 256 + 201 = 65 481</span>, puis <span class="fx">65 481 − 65 536 = −55</span>, soit −5,5 °C.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Détecter un essaimage <span class="niv">· programmer</span><span class="pts">2 pts</span></h3>
+  <p>La liste <code>M</code> contient les masses mesurées toutes les 10 min. Écrire une fonction <code>essaimage(M)</code> qui renvoie <code>True</code> si la masse a baissé de plus de 1,5 kg entre deux mesures séparées de 30 min, et <code>False</code> sinon.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> 30 min = <strong>3 intervalles</strong> : on compare M[i] à M[i − 3]. L'indice doit donc commencer à 3 pour ne pas sortir de la liste. On renvoie True dès qu'on trouve ; False seulement <strong>après</strong> la boucle.</div>
+  <pre>def essaimage(M):
+    for i in range(3, len(M)):
+        if M[i - 3] - M[i] > 1.5:
+            return True
+    return False</pre>
+  <p><span class="b">0,75</span>Bornes de la boucle : de 3 à len(M) − 1.<br>
+  <span class="b">0,75</span>Test de la baisse dans le bon sens (ancienne valeur moins nouvelle).<br>
+  <span class="b">0,5</span>return False placé après la boucle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Tester la fonction <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Que renvoie la fonction pour M = [42.4, 42.3, 41.6, 41.0, 40.7, 40.6] ? Pour quel indice ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule les différences <strong>dans l'ordre de la boucle</strong> et on s'arrête à la première qui dépasse 1,5.</div>
+  <p><span class="b">0,5</span>i = 3 : <span class="fx">42,4 − 41,0 = 1,4</span>, non.<br>
+  <span class="b">0,5</span>i = 4 : <span class="fx">42,3 − 40,7 = 1,6</span>, supérieur à 1,5 : la fonction renvoie True pour i = 4.<br>
+  <span class="b">0,5</span>L'indice i = 5 n'est jamais examiné, car return arrête la fonction.</p></div>
+</section>
+
+<h2>Partie C – Réseaux</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Durée d'émission <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la taille totale d'un message en bits, sa durée d'émission à 250 bit/s, puis l'intervalle minimal entre deux messages imposé par la règle des 1 %.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On compte <strong>tous</strong> les octets émis, en-tête compris. La règle des 1 % signifie : durée d'émission ≤ 1 % de l'intervalle, donc intervalle ≥ 100 × durée.</div>
+  <p><span class="b">0,75</span><span class="fx">(13 + 6) × 8 = 152 bit</span>.<br>
+  <span class="b">0,75</span><span class="fx">t = 152 / 250 = 0,608 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,608 / 0,01 = 60,8 s</span> : un message toutes les 10 min respecte largement la règle.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Efficacité et antenne <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'efficacité du message. Pourquoi n'envoie-t-on pas l'enregistrement sonore par LoRa ? Calculer la longueur d'une antenne quart d'onde.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Pour juger une solution, on calcule un <strong>ordre de grandeur</strong> : ici, le temps nécessaire pour transmettre 40 ko à 250 bit/s.</div>
+  <p><span class="b">0,5</span><span class="fx">6 / 19 ≈ 0,316</span>, soit 32 %.<br>
+  <span class="b">0,5</span><span class="fx">320 000 / 250 = 1 280 s</span>, soit plus de 21 min d'émission : impossible avec la règle des 1 %. On n'envoie que le niveau sonore.<br>
+  <span class="b">0,5</span><span class="fx">λ / 4 = 3,0 × 10<sup>8</sup> / (868 × 10<sup>6</sup> × 4) ≈ 0,0864 m</span>, soit 8,6 cm.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Réseau de la passerelle <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour 10.42.18.200/22, donner le masque, l'adresse du réseau, l'adresse de diffusion et le nombre d'hôtes. L'adresse 10.42.20.5 est-elle dans ce réseau ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> /22 : les deux premiers octets sont complets (16 bits), il reste 6 bits dans le <strong>troisième</strong> octet : 252. Le pas est 256 − 252 = 4, et il s'applique au troisième octet : 0, 4, 8, 12, 16, 20…</div>
+  <p><span class="b">0,5</span>Masque : 255.255.252.0.<br>
+  <span class="b">0,5</span>18 est entre 16 et 19 : réseau 10.42.16.0.<br>
+  <span class="b">0,5</span>Diffusion : 10.42.19.255 (juste avant le réseau suivant, 10.42.20.0).<br>
+  <span class="b">0,5</span><span class="fx">2<sup>10</sup> − 2 = 1 022</span> hôtes.<br>
+  <span class="b">0,5</span>10.42.20.5 n'y est pas : 20 est le début du réseau suivant.</p>
+  <div class="cons"><strong>Conseil.</strong> Quand le masque coupe le troisième octet, le quatrième va de 0 à 255. L'erreur classique est de donner 10.42.18.255 pour la diffusion.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Convertir une grandeur en nombre</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Calculer une résolution</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Coder un entier signé</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Appliquer le théorème de Shannon</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Convertir des données en Python</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Écrire une fonction de décodage</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Concevoir un algorithme sur une liste</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Exécuter un algorithme à la main</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer un temps de transmission</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Calculer une efficacité et une longueur d'onde</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Exploiter une adresse IPv4 en /22</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. En programmation, toute solution correcte est acceptée ; une erreur d'indice coûte 0,25 point.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

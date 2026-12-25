@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Pylône d'une radio locale</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Résistance des matériaux · Modulation et démodulation · Écarts de performances</div>
+  <h1>Pylône d'une radio locale</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une radio associative installe son antenne en haut d'un <strong>pylône tubulaire</strong> de 15 m. Le vent pousse sur l'antenne et sur le tube : le pylône ne doit ni casser, ni trop bouger. On étudie sa résistance, l'émission en modulation de fréquence, puis on compare le modèle à des mesures sur place.</p>
+  <figure>
+    <svg viewBox="0 0 580 250" role="img" aria-label="Pylône encastré de 15 m avec force F en haut et charge répartie q du vent">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="150" y="222" width="120" height="22" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="203" y="50" width="14" height="172" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><path d="M210,50 V18 M196,26 H224 M200,36 H220" stroke="#1d7a3a" stroke-width="3"/>
+      <line x1="110" y1="50" x2="200" y2="50" stroke="#c2410c" stroke-width="3.4" marker-end="url(#f)"/><g stroke="#c2410c" stroke-width="1.8"><line x1="160" y1="80" x2="200" y2="80" marker-end="url(#f)"/><line x1="160" y1="108" x2="200" y2="108" marker-end="url(#f)"/><line x1="160" y1="136" x2="200" y2="136" marker-end="url(#f)"/><line x1="160" y1="164" x2="200" y2="164" marker-end="url(#f)"/><line x1="160" y1="192" x2="200" y2="192" marker-end="url(#f)"/><line x1="160" y1="80" x2="160" y2="192"/></g>
+      <path d="M210,222 Q214,130 250,50" fill="none" stroke="#c2410c" stroke-dasharray="5 4"/><g stroke="#5b6275"><line x1="320" y1="50" x2="320" y2="222"/><line x1="262" y1="50" x2="328" y2="50"/><line x1="276" y1="222" x2="328" y2="222"/></g>
+      <g font-size="13"><text x="70" y="40" fill="#c2410c">F = 3 000 N</text><text x="60" y="140" fill="#c2410c">q = 200 N/m</text><text x="332" y="140" fill="#5b6275">L = 15 m</text><text x="236" y="30" fill="#1d7a3a">antenne</text><text x="400" y="90">Tube acier :</text><text x="400" y="110">D = 320 mm</text><text x="400" y="130">d = 300 mm</text></g>
+    </svg>
+    <figcaption>Figure 1 – Pylône encastré, chargé par le vent (déformée exagérée).</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Acier S235</td><td>R<sub>e</sub> = 235 MPa ; E = 210 000 MPa ; I = π·(D⁴ − d⁴) / 64</td></tr>
+    <tr><td>Console, force F au bout</td><td>f = F·L³ / (3·E·I) ; rotation du sommet θ = F·L² / (2·E·I)</td></tr>
+    <tr><td>Console, charge répartie q</td><td>Mf = q·L² / 2 ; f = q·L⁴ / (8·E·I) ; θ = q·L³ / (6·E·I)</td></tr>
+    <tr><td>Exigences</td><td>coefficient de sécurité ≥ 2 ; flèche ≤ L/60 ; rotation de l'antenne ≤ 1,5°</td></tr>
+    <tr><td>Émetteur</td><td>porteuse 98,0 MHz ; FM ; signal audio jusqu'à 15 kHz ; sensibilité du modulateur 50 kHz/V ; amplitude audio maximale 1,5 V ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes, à l'exception de la valeur de la flèche, rappelée en partie C.</p>
+</section>
+
+<h2>Partie A – Résistance du pylône</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Moment à l'encastrement <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le moment de flexion au pied du pylône dû à la force F, celui dû à la charge répartie, puis le total.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Superposition : on calcule l'effet de <strong>chaque charge seule</strong>, puis on additionne. Pour la charge répartie, la résultante q · L agit au milieu, à L/2 du pied : d'où q·L²/2.</div>
+  <p><span class="b">0,5</span><span class="fx">3 000 × 15 = 45 000 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">200 × 15² / 2 = 22 500 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">Mf = 45 000 + 22 500 = 67 500 N·m</span>, soit 67 500 000 N·mm.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Contrainte et sécurité <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer I, I/v, la contrainte maximale et le coefficient de sécurité. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">σ = Mf / (I / v)</span> avec v = D / 2 = 160 mm. Moment en N·mm, module en mm³ : résultat en MPa.</div>
+  <p><span class="b">0,75</span><span class="fx">I = π × (320⁴ − 300⁴) / 64 ≈ 117 100 000 mm⁴</span>.<br>
+  <span class="b">0,25</span><span class="fx">I / v = 117 100 000 / 160 ≈ 731 900 mm³</span>.<br>
+  <span class="b">0,5</span><span class="fx">σ = 67 500 000 / 731 900 ≈ 92,2 MPa</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = 235 / 92,2 ≈ 2,55</span>, supérieur à 2 : le pylône résiste.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Flèche au sommet <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la flèche due à F, celle due à q, puis le total. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> q doit être en <strong>N/mm</strong> : 200 N/m = 0,200 N/mm. Les deux flèches ont le même sens : elles s'ajoutent.</div>
+  <p><span class="b">0,75</span><span class="fx">3 000 × 15 000³ / (3 × 210 000 × 117 100 000) ≈ 137 mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">0,200 × 15 000⁴ / (8 × 210 000 × 117 100 000) ≈ 51,5 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">137 + 51,5 = 188,5 mm</span>, inférieur à <span class="fx">15 000 / 60 = 250 mm</span> : convient.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Rotation de l'antenne <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la rotation du sommet du pylône en degrés. L'antenne reste-t-elle assez bien orientée ? Si l'exigence n'était pas tenue, quelle modification serait la plus efficace ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Même méthode : deux rotations, que l'on ajoute. Le résultat des formules est en <strong>radians</strong> : × 180 / π pour obtenir des degrés.</div>
+  <p><span class="b">0,5</span><span class="fx">3 000 × 15 000² / (2 × 210 000 × 117 100 000) ≈ 0,0137 rad</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,200 × 15 000³ / (6 × 210 000 × 117 100 000) ≈ 0,00457 rad</span>.<br>
+  <span class="b">0,5</span><span class="fx">(0,0137 + 0,00457) × 180 / π ≈ 1,05°</span>, inférieur à 1,5° : convient.<br>
+  <span class="b">0,5</span>Augmenter le diamètre du tube, ou ajouter des haubans (câbles) qui retiennent le sommet.</p></div>
+</section>
+
+<h2>Partie B – Émission en modulation de fréquence</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Excursion et bande occupée <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'excursion de fréquence maximale, puis la bande occupée. Les stations voisines sont à 97,7 MHz et 98,3 MHz : y a-t-il un risque de brouillage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">Δf = k · U<sub>m</sub></span>, puis Carson. Pour le brouillage, on compare les <strong>limites</strong> des bandes, c'est-à-dire f ± B/2, et non les porteuses seules.</div>
+  <p><span class="b">0,5</span><span class="fx">Δf = 50 × 1,5 = 75 kHz</span>.<br>
+  <span class="b">0,75</span><span class="fx">B = 2 × (75 + 15) = 180 kHz</span>.<br>
+  <span class="b">0,75</span>La station occupe de 97,91 à 98,09 MHz ; ses voisines s'arrêtent à 97,79 MHz et commencent à 98,21 MHz. Il reste <span class="fx">98,21 − 98,09 = 0,12 MHz</span>, soit 120 kHz de marge : pas de brouillage.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Réglage du son <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Un animateur règle le son trop fort : l'amplitude audio atteint 2,4 V. Calculer la nouvelle bande occupée. Quel appareil installe-t-on pour éviter ce problème ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> En FM, le <strong>volume</strong> fixe l'excursion et la <strong>hauteur</strong> du son fixe f<sub>max</sub>. Monter le son élargit donc la bande émise.</div>
+  <p><span class="b">1</span><span class="fx">Δf = 50 × 2,4 = 120 kHz</span>, donc <span class="fx">B = 2 × (120 + 15) = 270 kHz</span>. La limite autorisée de 75 kHz d'excursion est dépassée.<br>
+  <span class="b">0,5</span>Un limiteur (ou compresseur) audio avant l'émetteur bloque l'amplitude à 1,5 V.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Comparaison avec l'AM <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la bande qu'occuperait le même signal audio en AM. Pour un essai en AM, l'enveloppe varie de 0,60 V à 3,4 V : calculer le taux de modulation. Donner un avantage de chaque modulation.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> AM : <span class="fx">B = 2 · f<sub>max</sub></span> et <span class="fx">m = (S<sub>max</sub> − S<sub>min</sub>) / (S<sub>max</sub> + S<sub>min</sub>)</span>. Il faut m ≤ 1 pour pouvoir utiliser un détecteur d'enveloppe.</div>
+  <p><span class="b">0,5</span><span class="fx">B = 2 × 15 = 30 kHz</span>, 6 fois moins.<br>
+  <span class="b">0,5</span><span class="fx">m = (3,4 − 0,60) / (3,4 + 0,60) = 0,70</span>.<br>
+  <span class="b">0,5</span>AM : bande étroite et récepteur simple. FM : bien meilleure qualité, insensible aux parasites d'amplitude.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Antenne et circuit d'accord <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la longueur d'un brin quart d'onde. Dans un poste récepteur, L = 0,10 µH : calculer la capacité qui accorde le circuit sur la station.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">λ / 4 = c / (4 · f)</span> et <span class="fx">C = 1 / ((2π·f<sub>0</sub>)² · L)</span>. En tournant le bouton d'un poste, on change justement la valeur de C.</div>
+  <p><span class="b">0,5</span><span class="fx">3,0 × 10<sup>8</sup> / (4 × 98,0 × 10<sup>6</sup>) ≈ 0,765 m</span>.<br>
+  <span class="b">1</span><span class="fx">C = 1 / ((2 × π × 98,0 × 10<sup>6</sup>)² × 0,10 × 10<sup>−6</sup>) ≈ 2,64 × 10<sup>−11</sup> F</span>, soit 26,4 pF.</p></div>
+</section>
+
+<h2>Partie C – Mesures sur le pylône</h2>
+
+<p>Un jour de vent régulier à 20 m/s, un appareil laser mesure le déplacement du sommet. Pour ce vent, le modèle prévoit 112 mm.</p>
+<table class="c"><tr><th>Mesure</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>f (mm)</th><td>124</td><td>126</td><td>125</td><td>123</td><td>127</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Résultat de la mesure <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la moyenne, l'écart-type, puis l'incertitude-type u. Écrire le résultat avec U = 2u.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">s = √(Σ écarts² / (n − 1))</span>, <span class="fx">u = s / √n</span>, <span class="fx">U = 2 · u</span>.</div>
+  <p><span class="b">0,25</span><span class="fx">(124 + 126 + 125 + 123 + 127) / 5 = 125 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">s = √((1² + 1² + 0² + 2² + 2²) / 4) ≈ 1,58 mm</span>.<br>
+  <span class="b">0,75</span><span class="fx">u = 1,58 / √5 ≈ 0,707 mm</span> ; <span class="fx">U = 2 × 0,707 ≈ 1,41 mm</span> : f = 125,0 ± 1,5 mm.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Écart et hypothèse d'encastrement <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer l'écart relatif du modèle et l'écart normalisé z. On suppose que le massif de béton tourne légèrement dans le sol : calculer l'angle de rotation du pied qui expliquerait l'écart. Est-ce plausible ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une petite rotation β du pied déplace le sommet de <span class="fx">β × L</span>, avec β en radians. On calcule β, puis on juge si la valeur est <strong>réaliste</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">(112 − 125) / 125 = −0,104</span>, soit −10,4 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 13 / 0,707 ≈ 18,4</span>, supérieur à 2 : l'écart est significatif.<br>
+  <span class="b">0,75</span><span class="fx">β = 13 / 15 000 ≈ 0,000867 rad</span>, soit <span class="fx">0,000867 × 180 / π ≈ 0,0497°</span>.<br>
+  <span class="b">0,75</span>Un vingtième de degré : très plausible pour un massif posé dans la terre. L'encastrement parfait n'existe pas.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Valider le modèle recalé <span class="niv">· conclure</span><span class="pts">2 pts</span></h3>
+  <p>La poussée du vent varie comme le carré de sa vitesse. À partir de la mesure à 20 m/s (125 mm), prévoir la flèche à 15 m/s. On mesure 71 mm ce jour-là, avec u = 0,8 mm : conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un modèle recalé se vérifie toujours avec un essai <strong>différent</strong> de celui qui a servi au recalage. Flèche ∝ force ∝ V².</div>
+  <p><span class="b">1</span><span class="fx">125 × (15 / 20)² ≈ 70,3 mm</span>.<br>
+  <span class="b">0,5</span><span class="fx">z = (71 − 70,3) / 0,8 ≈ 0,875</span>, inférieur à 2 : l'écart s'explique par l'incertitude.<br>
+  <span class="b">0,5</span>Le modèle recalé est validé entre 15 et 20 m/s. On peut l'utiliser pour prévoir la tempête, avec prudence, car on sort du domaine vérifié.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer le principe de superposition</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Vérifier un tube en flexion</td><td>2</td></tr>
+    <tr><td>Q3</td><td>Calculer une flèche par superposition</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Calculer une rotation</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Appliquer la règle de Carson</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Analyser l'influence du signal modulant</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Comparer deux modulations</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une antenne et un circuit LC</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer une incertitude de type A</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Expliquer un écart</td><td>2,5</td></tr>
+    <tr><td>Q11</td><td>Valider un modèle recalé</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Pour la question 9, U peut être arrondie à 1,5 ou à 2 mm.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

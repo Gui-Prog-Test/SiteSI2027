@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Capteur de pression de pneu</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modélisation multiphysique · Traitement et transmission de l'information · Modulation et démodulation</div>
+  <h1>Capteur de pression de pneu</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Chaque roue d'une voiture récente contient un petit <strong>capteur de pression</strong> fixé à la valve. Il mesure la pression et la température de l'air, puis envoie le résultat par radio au tableau de bord. La pression change avec la température : il faut en tenir compte pour ne pas donner de fausse alerte.</p>
+  <figure>
+    <svg viewBox="0 0 640 210" role="img" aria-label="Roue avec capteur sur la valve et chaîne d'information jusqu'à l'émetteur">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <circle cx="105" cy="105" r="82" fill="#5b6275"/><circle cx="105" cy="105" r="62" fill="#dbe6fb" stroke="#1c2033"/><circle cx="105" cy="105" r="42" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="91" y="48" width="28" height="13" fill="#c2410c"/>
+      <g fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"><rect x="230" y="80" width="86" height="48" rx="5"/><rect x="346" y="80" width="74" height="48" rx="5"/><rect x="450" y="80" width="78" height="48" rx="5"/></g><rect x="558" y="80" width="74" height="48" rx="5" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/>
+      <g stroke="#1c2033" stroke-width="1.8" fill="none"><line x1="316" y1="104" x2="345" y2="104" marker-end="url(#f)"/><line x1="420" y1="104" x2="449" y2="104" marker-end="url(#f)"/><line x1="528" y1="104" x2="557" y2="104" marker-end="url(#f)"/><path d="M119,54 H273 V79" stroke-dasharray="5 4" marker-end="url(#f)"/></g>
+      <g font-size="13" text-anchor="middle"><text x="105" y="110">jante</text><text x="196" y="46" fill="#c2410c">capteur</text><text x="273" y="101">Capteur</text><text x="273" y="118" font-size="12">0 à 7 bar</text><text x="383" y="101">CAN</text><text x="383" y="118" font-size="12">10 bits</text><text x="489" y="101">Trame</text><text x="489" y="118" font-size="12">72 bits</text><text x="595" y="101">Émetteur</text><text x="595" y="118" font-size="12">433,92 MHz</text></g>
+    </svg>
+    <figcaption>Figure 1 – Capteur dans la roue et chaîne d'information.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Air du pneu</td><td>à 20 °C : 3,20 bar en pression absolue ; volume constant : P / T constant (T en kelvins, T(K) = T(°C) + 273) ; pression affichée = pression absolue − 1,00 bar</td></tr>
+    <tr><td>Thermique du pneu</td><td>chaleur produite en roulant : 90 W ; R<sub>th</sub> = 0,35 K/W ; C = 5 000 J/K ; air extérieur à 20 °C</td></tr>
+    <tr><td>Capteur</td><td>0 à 7,0 bar (absolu) → 0,30 à 2,70 V, linéaire</td></tr>
+    <tr><td>CAN</td><td>10 bits ; V<sub>ref</sub> = 3,0 V</td></tr>
+    <tr><td>Radio</td><td>433,92 MHz ; modulation d'amplitude tout ou rien ; 9 600 bit/s ; un message toutes les 60 s ; c = 3,0 × 10<sup>8</sup> m/s</td></tr>
+  </table>
+  <p>Les parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Modèle du pneu</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Pression à chaud <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Après une heure de route, l'air du pneu est à 50 °C. Calculer la pression absolue, puis la pression affichée. De combien a-t-elle augmenté ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À volume constant : P<sub>2</sub> = P<sub>1</sub> · T<sub>2</sub> / T<sub>1</sub>. Deux pièges : la température doit être en <strong>kelvins</strong> et la pression en <strong>absolu</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">20 + 273 = 293 K</span> et <span class="fx">50 + 273 = 323 K</span>.<br>
+  <span class="b">0,75</span><span class="fx">3,20 × 323 / 293 ≈ 3,53 bar</span> absolus.<br>
+  <span class="b">0,75</span>Affichée : <span class="fx">3,53 − 1,00 = 2,53 bar</span>, au lieu de 2,20 bar : <span class="fx">2,53 − 2,20 = 0,33 bar</span> de plus.</p>
+  <div class="cons"><strong>Conseil.</strong> C'est pourquoi on règle la pression des pneus à froid.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Échauffement du pneu <span class="niv">· modéliser</span><span class="pts">3 pts</span></h3>
+  <p>Écrire l'équation différentielle de la température du pneu. Calculer la température finale, la constante de temps, puis la température après 20 min de route.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Bilan : C · dT/dt = chaleur reçue − chaleur perdue, avec chaleur perdue = (T − T<sub>ext</sub>) / R<sub>th</sub>. La solution est un premier ordre : <span class="fx">T(t) = T<sub>ext</sub> + ΔT · (1 − e<sup>−t/τ</sup>)</span>, avec <span class="fx">τ = R<sub>th</sub> · C</span>.</div>
+  <p><span class="b">0,75</span>C · dT/dt = 90 − (T − 20) / R<sub>th</sub>.<br>
+  <span class="b">0,75</span>dT/dt = 0 : <span class="fx">T = 20 + 0,35 × 90 = 51,5 °C</span>.<br>
+  <span class="b">0,5</span><span class="fx">τ = 0,35 × 5 000 = 1 750 s</span>, soit 29 min.<br>
+  <span class="b">1</span>20 min = 1 200 s : <span class="fx">20 + 31,5 × (1 − exp(−1 200 / 1 750)) ≈ 35,6 °C</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Pneu sous-gonflé <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Un pneu sous-gonflé s'écrase plus : la chaleur produite augmente de 40 %. Calculer sa température finale. Quel est le danger ? Dans un modèle Simscape, quels composants représentent R<sub>th</sub> et C, et quelles sont les variables « across » et « through » du domaine thermique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le modèle est linéaire : l'échauffement est <strong>proportionnel</strong> à la chaleur produite. En thermique, la différence de température joue le rôle d'une tension et le flux de chaleur celui d'un courant.</div>
+  <p><span class="b">0,75</span><span class="fx">20 + 0,35 × 90 × 1,40 ≈ 64,1 °C</span>.<br>
+  <span class="b">0,5</span>La gomme chaude s'abîme et peut éclater à grande vitesse. De plus, l'air chaud masque une partie du manque de pression.<br>
+  <span class="b">0,5</span>Un composant de convection (ou résistance thermique) et une masse thermique.<br>
+  <span class="b">0,75</span>Across : température ; through : flux de chaleur en watts.</p></div>
+</section>
+
+<h2>Partie B – De la mesure à la trame</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Numériser la pression <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la sensibilité du capteur en V/bar, la tension pour 3,20 bar, puis le nombre donné par le CAN. Quelle est la plus petite variation de pression détectable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Capteur linéaire <strong>avec décalage</strong> : V = 0,30 + s · P. N'oubliez pas les 0,30 V de départ. Puis <span class="fx">N = V / q</span>, arrondi à l'entier.</div>
+  <p><span class="b">0,75</span><span class="fx">s = (2,70 − 0,30) / 7,0 ≈ 0,343 V/bar</span>.<br>
+  <span class="b">0,75</span><span class="fx">V = 0,30 + 0,343 × 3,20 ≈ 1,40 V</span>.<br>
+  <span class="b">0,75</span><span class="fx">q = 3,0 / 2<sup>10</sup> ≈ 0,00293 V</span> ; <span class="fx">1,40 / 0,00293 ≈ 478</span>.<br>
+  <span class="b">0,75</span><span class="fx">0,00293 / 0,343 ≈ 0,00854 bar</span>, soit 9 mbar : largement suffisant.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Durée et contrôle de la trame <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la durée d'une trame de 72 bits. L'octet de contrôle est le OU exclusif des octets de données. Le calculer pour 0x2A, 0x5C et 0x1F, en posant l'opération en binaire. Que fait le récepteur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> OU exclusif bit à bit : 1 si les deux bits sont <strong>différents</strong>, 0 sinon. On traite les octets deux par deux. On convertit chaque chiffre hexadécimal en 4 bits.</div>
+  <p><span class="b">0,5</span><span class="fx">72 / 9 600 = 0,0075 s</span>, soit 7,5 ms.</p>
+  <pre>0x2A       0010 1010
+0x5C       0101 1100
+           ---------
+           0111 0110   = 0x76
+0x1F       0001 1111
+           ---------
+           0110 1001   = 0x69</pre>
+  <p><span class="b">1,25</span>Octet de contrôle : 0x69.<br>
+  <span class="b">0,75</span>Il refait le calcul avec les octets reçus. Si le résultat n'est pas 0x69, la trame est abîmée : il l'ignore et attend la suivante.</p></div>
+</section>
+
+<h2>Partie C – Émission radio</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Antenne et circuit accordé <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la longueur d'une antenne quart d'onde. Est-elle adaptée à un capteur de 5 cm ? Calculer le condensateur qui accorde le circuit avec L = 27 nH.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">λ/4 = c / (4·f)</span> et, pour l'accord, <span class="fx">C = 1 / ((2π·f<sub>0</sub>)² · L)</span>. Pensez au carré sur <strong>toute</strong> la parenthèse.</div>
+  <p><span class="b">0,75</span><span class="fx">3,0 × 10<sup>8</sup> / (4 × 433,92 × 10<sup>6</sup>) ≈ 0,173 m</span>.<br>
+  <span class="b">0,5</span>17 cm : trop long. On enroule le fil en ressort, ce qui réduit la taille mais aussi l'efficacité ; la distance à couvrir n'est que de 2 à 3 m.<br>
+  <span class="b">1,25</span><span class="fx">C = 1 / ((2 × π × 433,92 × 10<sup>6</sup>)² × 27 × 10<sup>−9</sup>) ≈ 4,98 × 10<sup>−12</sup> F</span>, soit 5,0 pF.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Détecteur d'enveloppe <span class="niv">· choisir</span><span class="pts">2,5 pts</span></h3>
+  <p>Le récepteur utilise une diode, R et C = 100 pF. Rappeler la condition sur RC. Choisir R parmi 100 Ω, 100 kΩ et 10 MΩ. Quelle bande de fréquence occupe le signal ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">T<sub>p</sub> ≪ R·C ≪ T<sub>bit</sub></span> : assez lent pour <strong>effacer la porteuse</strong>, assez rapide pour <strong>suivre les bits</strong>. On calcule les deux bornes, puis RC pour chaque valeur.</div>
+  <p><span class="b">0,75</span><span class="fx">1 / (433,92 × 10<sup>6</sup>) ≈ 2,30 × 10<sup>−9</sup> s</span> et <span class="fx">1 / 9 600 ≈ 0,000104 s</span>, soit 2,3 ns et 104 µs.<br>
+  <span class="b">0,75</span>100 Ω : 10 ns, trop proche de la porteuse ; 10 MΩ : 1 ms, plus lent que les bits.<br>
+  <span class="b">0,5</span>100 kΩ : <span class="fx">100 000 × 100 × 10<sup>−12</sup> = 10<sup>−5</sup> s</span>, soit 10 µs : convient.<br>
+  <span class="b">0,5</span>f<sub>max</sub> = 4,8 kHz, donc <span class="fx">B = 2 × 4,8 = 9,6 kHz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Quatre roues, une seule fréquence <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>Les quatre capteurs émettent sur la même fréquence. Calculer la part du temps occupée. Deux capteurs peuvent-ils se brouiller à chaque message ? Proposer une solution. Comment la voiture reconnaît-elle ses propres roues ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Part de temps = durée totale d'émission / période. Une valeur faible ne suffit pas : si deux émetteurs sont <strong>synchronisés</strong>, ils se gênent à chaque fois.</div>
+  <p><span class="b">0,75</span><span class="fx">4 × 0,0075 / 60 = 0,0005</span>, soit 0,05 % du temps.<br>
+  <span class="b">0,75</span>C'est rare, mais si deux capteurs émettent au même moment avec la même période, la collision se répète. On ajoute donc un petit délai aléatoire à chaque envoi.<br>
+  <span class="b">0,5</span>Chaque trame contient l'identifiant unique du capteur, mémorisé par la voiture au montage des roues.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer la loi des gaz</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Établir et exploiter un modèle thermique du premier ordre</td><td>3</td></tr>
+    <tr><td>Q3</td><td>Exploiter un modèle multiphysique</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Exploiter une chaîne de mesure</td><td>3</td></tr>
+    <tr><td>Q5</td><td>Calculer une somme de contrôle</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer une antenne et un circuit LC</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Dimensionner un détecteur d'enveloppe</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Analyser un partage de canal radio</td><td>2</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Question 4 : accepter N entre 476 et 479 selon les arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

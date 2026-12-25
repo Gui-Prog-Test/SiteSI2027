@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Tapis de course : poulies, courroie et vitesse de la bande</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Transmetteurs de puissance</div>
+  <h1>Tapis de course : poulies, courroie et vitesse de la bande</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 45 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">45:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Sur un <strong>tapis de course</strong>, le coureur reste sur place pendant que la bande défile sous ses pieds. Un moteur électrique entraîne, par une <strong>courroie crantée</strong> et deux poulies, un rouleau (le tambour) qui fait avancer la bande.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Moteur</td><td>N<sub>m</sub> = 3 000 tr/min en fonctionnement normal ; vitesse maximale 4 000 tr/min</td></tr>
+    <tr><td>Poulie du moteur</td><td>diamètre d<sub>1</sub> = 50 mm</td></tr>
+    <tr><td>Poulie du tambour</td><td>diamètre d<sub>2</sub> = 125 mm</td></tr>
+    <tr><td>Tambour</td><td>diamètre D = 60 mm ; la bande ne glisse pas sur le tambour</td></tr>
+    <tr><td>Rendements</td><td>courroie η<sub>1</sub> = 0,95 ; tambour et bande η<sub>2</sub> = 0,90</td></tr>
+    <tr><td>Effort sur la bande</td><td>F = 150 N (frottements de la bande et action du coureur)</td></tr>
+  </table>
+  <p>Rappels : <span class="fx">r = ω<sub>s</sub> / ω<sub>e</sub> = d<sub>menante</sub> / d<sub>menée</sub></span> ; <span class="fx">v = R · ω</span> ; <span class="fx">P = F · v = C · ω</span> ; <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>.</p>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rapport de transmission <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le rapport de transmission de la courroie. Est-ce un réducteur ou un multiplicateur ? Les deux poulies tournent-elles dans le même sens ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">r = d<sub>menante</sub> / d<sub>menée</sub> = d<sub>1</sub> / d<sub>2</sub> = 50 / 125 = 0,4</span>.<br>
+  <span class="b">1</span>r &lt; 1 : réducteur. Avec une courroie (non croisée), les deux poulies tournent dans le même sens.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Vitesse du tambour <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le moteur tourne à 3 000 tr/min. Calculer la fréquence de rotation du tambour, puis sa vitesse angulaire en rad/s.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,25</span><span class="fx">N<sub>t</sub> = r · N<sub>m</sub> = 0,4 × 3 000 = 1 200 tr/min</span>.<br>
+  <span class="b">1,25</span><span class="fx">ω<sub>t</sub> = N<sub>t</sub> · 2π / 60 = 1 200 × 2π / 60 ≈ 125,7 rad/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Vitesse de la bande <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la vitesse de la bande en m/s, puis en km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>La bande ne glisse pas sur le tambour de rayon <span class="fx">R = D / 2 = 0,030 m</span> : <span class="fx">v = R · ω<sub>t</sub> = 0,030 × 125,7 ≈ 3,77 m/s</span>.<br>
+  <span class="b">1</span><span class="fx">v<sub>km/h</sub> = 3,6 · v = 3,6 × 3,77 ≈ 13,6 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Atteindre 20 km/h <span class="niv">· dimensionner</span><span class="pts">3,5 pts</span></h3>
+  <p>Le fabricant veut une vitesse maximale de bande de 20 km/h. Calculer la vitesse du tambour nécessaire, puis celle du moteur avec les poulies actuelles. Est-ce possible ? Sinon, quel diamètre de poulie moteur faut-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">v = 20 / 3,6 ≈ 5,56 m/s</span> ; <span class="fx">ω<sub>t</sub> = v / R = 5,56 / 0,030 ≈ 185 rad/s</span>, soit <span class="fx">N<sub>t</sub> = 185 × 60 / (2π) ≈ 1 768 tr/min</span>.<br>
+  <span class="b">1</span>Moteur : <span class="fx">N<sub>m</sub> = N<sub>t</sub> / r = 1 768 / 0,4 ≈ 4 420 tr/min</span> &gt; 4 000 tr/min : impossible.<br>
+  <span class="b">1,5</span>Il faut <span class="fx">r' = N<sub>t</sub> / N<sub>m max</sub> = 1 768 / 4 000 ≈ 0,442</span>, donc <span class="fx">d'<sub>1</sub> = r' · d<sub>2</sub> = 0,442 × 125 ≈ 55 mm</span> (on prendra 56 mm).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance utile <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Revenons au fonctionnement à 3 000 tr/min. Calculer la puissance nécessaire pour faire défiler la bande.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">P<sub>u</sub> = F · v = 150 × 3,77 ≈ 566 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Puissance du moteur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le rendement global de la transmission, puis la puissance que doit fournir le moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Transmetteurs en série : <span class="fx">η = η<sub>1</sub> · η<sub>2</sub> = 0,95 × 0,90 = 0,855</span>.<br>
+  <span class="b">1,5</span><span class="fx">P<sub>m</sub> = P<sub>u</sub> / η = 566 / 0,855 ≈ 661 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Couple du moteur <span class="niv">· calculer</span><span class="pts">4 pts</span></h3>
+  <p>Calculer le couple sur le tambour, puis le couple que doit fournir le moteur avec la relation des couples. Vérifier avec la puissance du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>L'effort s'exerce au rayon du tambour : <span class="fx">C<sub>t</sub> = F · R = 150 × 0,030 = 4,5 N·m</span>.<br>
+  <span class="b">1,5</span>De <span class="fx">C<sub>s</sub> = η · C<sub>e</sub> / r</span>, on tire <span class="fx">C<sub>m</sub> = C<sub>t</sub> · r / η = 4,5 × 0,4 / 0,855 ≈ 2,1 N·m</span>.<br>
+  <span class="b">1</span><span class="fx">ω<sub>m</sub> = N<sub>m</sub> · 2π / 60 = 3 000 × 2π / 60 ≈ 314 rad/s</span> ; <span class="fx">P = C<sub>m</sub> · ω<sub>m</sub> = 2,1 × 314 ≈ 661 W</span> : cohérent.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer le rapport d'un système poulies-courroie</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter un rapport de transmission</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Relier vitesse angulaire et vitesse linéaire</td><td>3</td></tr>
+    <tr><td>Q4</td><td>Modifier un transmetteur pour respecter une exigence</td><td>3,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance en translation</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer le rendement d'une chaîne de transmetteurs</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Calculer un couple d'entrée</td><td>4</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. En Q4, accepter toute valeur de d<sub>1</sub> entre 55 et 56 mm correctement justifiée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=45*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

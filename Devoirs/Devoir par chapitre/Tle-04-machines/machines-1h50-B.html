@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Convoyeur à bagages d'aéroport : choisir une motorisation asynchrone et son variateur</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Machines électriques et convertisseurs</div>
+  <h1>Convoyeur à bagages d'aéroport : choisir une motorisation asynchrone et son variateur</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un aéroport régional, les bagages enregistrés sont acheminés vers la zone de tri par des <strong>convoyeurs à bande</strong>. On étudie un tronçon incliné qui monte les bagages du niveau de l'enregistrement au niveau du tri. Le tambour moteur est entraîné par un <strong>moteur asynchrone triphasé</strong>, un <strong>réducteur</strong> et un <strong>variateur de fréquence</strong>, qui permet un démarrage doux et une vitesse réduite en période creuse.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Tronçon</td><td>longueur 24 m ; dénivelé 4,0 m ; vitesse nominale de bande 0,50 m/s</td></tr>
+    <tr><td>Charge</td><td>bagages de 23 kg en moyenne, au maximum un bagage tous les 1,2 m</td></tr>
+    <tr><td>Bande et rouleaux</td><td>effort résistant dû aux frottements (bande chargée) : 1 100 N</td></tr>
+    <tr><td>Tambour moteur</td><td>diamètre 320 mm</td></tr>
+    <tr><td>Réducteur</td><td>rendement 0,92</td></tr>
+    <tr><td>Réseau</td><td>400 V triphasé 50 Hz</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; démarrage en charge : accélération jusqu'à 0,50 m/s en 2 s ; masse en mouvement (bande + bagages + rouleaux ramenés) : 1 450 kg</td></tr>
+  </table>
+  <h3>Extrait du catalogue de moteurs asynchrones à 4 pôles (400 V, 50 Hz)</h3>
+  <table>
+    <tr><th>Référence</th><th>P<sub>u</sub> (kW)</th><th>n (tr/min)</th><th>C<sub>n</sub> (N·m)</th><th>C<sub>d</sub>/C<sub>n</sub></th><th>η</th><th>cos φ</th></tr>
+    <tr><td>M-0,75</td><td>0,75</td><td>1 430</td><td>5,0</td><td>2,3</td><td>0,80</td><td>0,76</td></tr>
+    <tr><td>M-1,1</td><td>1,1</td><td>1 435</td><td>7,3</td><td>2,4</td><td>0,82</td><td>0,78</td></tr>
+    <tr><td>M-1,5</td><td>1,5</td><td>1 440</td><td>9,9</td><td>2,5</td><td>0,84</td><td>0,80</td></tr>
+    <tr><td>M-2,2</td><td>2,2</td><td>1 445</td><td>14,5</td><td>2,5</td><td>0,86</td><td>0,81</td></tr>
+  </table>
+  <p>C<sub>d</sub>/C<sub>n</sub> : rapport entre le couple de démarrage (direct sur le réseau) et le couple nominal.</p>
+</section>
+
+<h2>Partie A – Puissance nécessaire en régime établi</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Masse de bagages <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le nombre maximal de bagages sur le tronçon et leur masse totale.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">n = L / e = 24 / 1,2 = 20</span> bagages ; <span class="fx">m = n · m<sub>b</sub> = 20 × 23 = 460 kg</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Effort de montée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'effort nécessaire pour monter les bagages (composante du poids le long de la bande : <span class="fx">m·g·sin α</span>), puis l'effort total à la bande.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">sin α = h / L = 4 / 24 ≈ 0,167</span> ; <span class="fx">F<sub>p</sub> = m · g · sin α = 460 × 9,81 × 0,167 ≈ 752 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">F = F<sub>p</sub> + F<sub>f</sub> = 752 + 1 100 = 1 852 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance et couple au tambour <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance à la bande, le couple sur le tambour et sa fréquence de rotation.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P = F · v = 1 852 × 0,50 = 926 W</span>.<br>
+  <span class="b">0,5</span>Rayon du tambour R = 0,16 m : <span class="fx">C<sub>t</sub> = F · R = 1 852 × 0,16 ≈ 296 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">ω<sub>t</sub> = v / R = 0,50 / 0,16 = 3,125 rad/s</span>, soit <span class="fx">N<sub>t</sub> = 3,125 × 60 / (2π) ≈ 29,8 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Rapport de réduction <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le moteur tourne à environ 1 440 tr/min. Calculer le rapport de réduction nécessaire.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">r = N<sub>t</sub> / N<sub>m</sub> = 29,8 / 1 440 ≈ 1/48,3</span> : on retient un réducteur de rapport 1/48.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance utile du moteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance utile et le couple que doit fournir le moteur en régime établi.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">P<sub>u</sub> = P / η<sub>réd</sub> = 926 / 0,92 ≈ 1 007 W</span> ; <span class="fx">C = P<sub>u</sub> / Ω<sub>m</sub> = 1 007 / (1 440 × 2π / 60) ≈ 6,68 N·m</span>.</p></div>
+</section>
+
+<h2>Partie B – Démarrage en charge</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Couple d'accélération <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'accélération de la bande et l'effort supplémentaire nécessaire pour accélérer les masses en mouvement. En déduire le couple moteur au démarrage (rendement du réducteur 0,92).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">a = v / t = 0,50 / 2 = 0,25 m/s²</span> ; <span class="fx">F<sub>acc</sub> = M · a = 1 450 × 0,25 ≈ 363 N</span>.<br>
+  <span class="b">1</span><span class="fx">F' = F + F<sub>acc</sub> = 1 852 + 363 = 2 215 N</span> ; <span class="fx">C<sub>t</sub>' = F' · R = 2 215 × 0,16 ≈ 354 N·m</span> ; <span class="fx">C<sub>m</sub> = C<sub>t</sub>' / (48 · η) = 354 / (48 × 0,92) ≈ 8,02 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Choix du moteur <span class="niv">· choisir</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec un variateur, le moteur peut fournir au démarrage jusqu'à 1,5 fois son couple nominal pendant quelques secondes. Choisir le moteur du catalogue. Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Régime permanent : 1,0 kW et 6,68 N·m → M-0,75 exclu (5,0 N·m) ; M-1,1 convient (7,3 N·m ≥ 6,68).<br>
+  <span class="b">0,75</span>Démarrage : <span class="fx">1,5 · C<sub>n</sub> = 1,5 × 7,3 = 10,95 N·m</span> ≥ 8,02 N·m ✓. On choisit <strong>M-1,1</strong>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Démarrage direct <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Sans variateur, le moteur M-1,1 démarrerait directement sur le réseau. Calculer son couple de démarrage. Quels inconvénients présenterait ce démarrage pour les bagages et pour le réseau électrique ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">C<sub>d</sub> = 2,4 · C<sub>n</sub> = 2,4 × 7,3 ≈ 17,5 N·m</span> : plus du double du nécessaire.<br>
+  <span class="b">0,75</span>Démarrage brutal : les bagages glissent ou basculent sur la bande inclinée, la bande et le réducteur subissent un choc ; l'appel de courant (5 à 7 fois le nominal) perturbe le réseau de l'aéroport.</p></div>
+</section>
+
+<h2>Partie C – Grandeurs électriques et variateur</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Courant nominal <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la puissance absorbée par le moteur M-1,1 au point de fonctionnement établi (1 007 W utiles ; on garde η = 0,82 et cos φ = 0,78), puis le courant en ligne.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">P<sub>a</sub> = P<sub>u</sub> / η = 1 007 / 0,82 ≈ 1 228 W</span>.<br>
+  <span class="b">0,75</span>De <span class="fx">P<sub>a</sub> = √3 · U · I · cos φ</span>, on tire <span class="fx">I = P<sub>a</sub> / (√3 · U · cos φ) = 1 228 / (√3 × 400 × 0,78) ≈ 2,27 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Glissement <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la vitesse de synchronisme et le glissement nominal du moteur M-1,1.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>4 pôles → p = 2 paires : <span class="fx">n<sub>s</sub> = 60 · f / p = 60 × 50 / 2 = 1 500 tr/min</span> ; <span class="fx">g = (n<sub>s</sub> − n) / n<sub>s</sub> = (1 500 − 1 435) / 1 500 ≈ 4,3 %</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Vitesse réduite <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>En période creuse, on veut une vitesse de bande de 0,30 m/s. Calculer la fréquence à appliquer (on suppose un glissement de 65 tr/min constant) et la tension (loi U/f constante).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>La vitesse du moteur est proportionnelle à celle de la bande : <span class="fx">n' = n · v' / v = 1 440 × 0,30 / 0,50 = 864 tr/min</span> ; <span class="fx">n<sub>s</sub>' = n' + 65 = 929 tr/min</span> → <span class="fx">f' = n<sub>s</sub>' · p / 60 = 929 × 2 / 60 ≈ 31 Hz</span>.<br>
+  <span class="b">0,75</span>U/f constant : <span class="fx">U' = U · f' / f = 400 × 31 / 50 ≈ 248 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Structure du variateur <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Décrire la structure d'un variateur de fréquence (de l'entrée 400 V 50 Hz à la sortie vers le moteur) et le rôle de chaque bloc.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Redresseur (pont de diodes) : alternatif → continu ; bus continu avec condensateurs de filtrage (tension lissée <span class="fx">≈ 400 × √2 ≈ 560 V</span>) ; onduleur triphasé à transistors commandés en MLI : continu → alternatif triphasé de fréquence et d'amplitude réglables ; carte de commande qui génère les ordres de commutation.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Freinage en descente <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Un autre tronçon descend les bagages. Le moteur y fonctionne en génératrice (le poids des bagages entraîne la bande). Où va l'énergie ? Pourquoi le variateur doit-il être équipé d'une résistance de freinage ou d'un redresseur réversible ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La machine renvoie de l'énergie vers le bus continu du variateur. Le pont de diodes ne peut pas la renvoyer au réseau : la tension du bus monte dangereusement. On la dissipe dans une <strong>résistance de freinage</strong> (commandée par un hacheur), ou on la renvoie au réseau avec un redresseur à transistors réversible (économie d'énergie).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure sur la motorisation retenue.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Moteur asynchrone M-1,1 (1,1 kW, 4 pôles) avec réducteur 1/48 et variateur de fréquence : couple suffisant en régime (6,68 sur 7,3 N·m) et au démarrage progressif (8,0 sur 10,95 N·m), vitesse réglable pour les périodes creuses, démarrage doux pour les bagages et le réseau.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter des données de chargement</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Calculer un effort résistant dû à la pente</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une puissance et un couple</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Déterminer un rapport de réduction</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Remonter une chaîne de puissance</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Appliquer le PFD pour un démarrage</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Choisir un moteur dans un catalogue</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Comparer deux modes de démarrage</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Calculer les grandeurs électriques d'un moteur triphasé</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Calculer un glissement</td><td>1</td></tr>
+    <tr><td>Q11</td><td>Exploiter la commande d'un variateur</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Expliquer la structure d'un convertisseur</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Analyser la réversibilité d'une machine et d'un convertisseur</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Conclure sur un choix de motorisation</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Trottinette électrique : analyser et dimensionner ses chaînes de puissance et d'information</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Chaînes de puissance et d'information</div>
+  <h1>Trottinette électrique : analyser et dimensionner ses chaînes de puissance et d'information</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>trottinette électrique</strong> est propulsée par un <strong>moteur-roue</strong> (moteur sans balais logé dans la roue arrière, sans réducteur). La batterie lithium-ion alimente un <strong>contrôleur</strong> qui fournit au moteur l'énergie demandée. L'utilisateur règle la vitesse avec une <strong>gâchette d'accélérateur</strong> (capteur à effet Hall délivrant une tension de 0,8 V à 4,2 V selon l'enfoncement) et freine avec un levier équipé d'un <strong>contact de frein</strong>. Des capteurs à effet Hall intégrés au moteur permettent au contrôleur de mesurer la vitesse de la roue. Un écran affiche la vitesse et l'état de charge ; une application sur smartphone, reliée en <strong>Bluetooth</strong>, permet de verrouiller la trottinette et de choisir un mode de conduite. La réglementation limite la vitesse à 25 km/h.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Batterie</td><td>36 V ; 10 A·h</td></tr>
+    <tr><td>Contrôleur</td><td>rendement 0,95</td></tr>
+    <tr><td>Moteur-roue</td><td>rendement 0,85 ; diamètre de roue 0,216 m ; les capteurs Hall délivrent 90 impulsions par tour de roue</td></tr>
+    <tr><td>Masse (trottinette + utilisateur)</td><td>95 kg</td></tr>
+    <tr><td>Résistance à l'avancement sur le plat</td><td>25 N (supposée constante)</td></tr>
+    <tr><td>Microcontrôleur du contrôleur</td><td>CAN 10 bits, tension de référence 5,0 V</td></tr>
+  </table>
+  <p>On prendra g = 9,81 N/kg. Sur une pente de p %, la composante du poids qui s'oppose à l'avancement vaut environ <span class="fx">m·g·p/100</span>.</p>
+</section>
+
+<h2>Partie A – Analyse des chaînes</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Chaîne de puissance <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Décrire la chaîne de puissance de la trottinette sous forme de schéma-blocs (fonctions, constituants, nature de l'énergie entre les blocs). Pourquoi n'y a-t-il pas de bloc « transmettre » distinct ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Alimenter (batterie, énergie électrique continue) → distribuer (contrôleur, énergie électrique adaptée au moteur) → convertir (moteur, énergie mécanique de rotation) → agir (roue, translation de la trottinette).<br>
+  <span class="b">0,5</span>Le moteur est logé <strong>dans</strong> la roue et l'entraîne directement : la fonction transmettre est réduite à la liaison moteur-roue, sans réducteur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Chaîne d'information <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>Associer aux fonctions acquérir, traiter et communiquer les constituants de la chaîne d'information.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Acquérir : gâchette, contact de frein, capteurs Hall du moteur, mesure de tension de la batterie. Traiter : microcontrôleur du contrôleur. Communiquer : écran, module Bluetooth (vers l'utilisateur et le smartphone), ordres vers l'étage de puissance du contrôleur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Nature des informations <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Préciser la nature (logique, analogique, numérique) de l'information issue : de la gâchette ; du contact de frein ; des capteurs Hall du moteur ; du module Bluetooth. Justifier brièvement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Gâchette : <strong>analogique</strong> (tension variant continûment de 0,8 à 4,2 V). Contact de frein : <strong>logique</strong> (freine / ne freine pas). Capteurs Hall : <strong>logique</strong>, train d'impulsions dont la fréquence porte l'information de vitesse. Bluetooth : <strong>numérique</strong> (trames de bits). (0,375 pt par réponse.)</p></div>
+</section>
+
+<h2>Partie B – Dimensionnement de la chaîne de puissance</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Fréquence de rotation de la roue <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation de la roue en tr/s et en tr/min lorsque la trottinette roule à 25 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">v = 25 / 3,6 ≈ 6,94 m/s</span>.<br>
+  <span class="b">1</span>La roue avance de π·D par tour : <span class="fx">N = v / (π · D) = 6,94 / (π × 0,216) ≈ 10,2 tr/s</span>, soit <span class="fx">10,2 × 60 ≈ 614 tr/min</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Puissance utile sur le plat <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance utile nécessaire pour rouler à 25 km/h sur le plat.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Puissance d'une force : <span class="fx">P<sub>u</sub> = F · v = 25 × 6,94 ≈ 174 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Montée d'une côte <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Dans une côte de 6 %, la trottinette roule à 15 km/h. Calculer la force motrice nécessaire, puis la puissance utile.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">F = F<sub>r</sub> + m · g · p / 100 = 25 + 95 × 9,81 × 6 / 100 = 25 + 55,9 ≈ 80,9 N</span>.<br>
+  <span class="b">0,75</span><span class="fx">v = 15 / 3,6 ≈ 4,17 m/s</span> ; <span class="fx">P<sub>u</sub> = F · v = 80,9 × 4,17 ≈ 337 W</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Puissance prélevée sur la batterie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le rendement global de la chaîne de puissance, puis la puissance prélevée sur la batterie et le courant débité dans les deux situations (plat à 25 km/h, côte à 15 km/h).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">η = η<sub>ctrl</sub> · η<sub>mot</sub> = 0,95 × 0,85 ≈ 0,81</span>.<br>
+  <span class="b">0,5</span>Plat : <span class="fx">P = P<sub>u</sub> / η = 174 / 0,81 ≈ 215 W</span>, <span class="fx">I = P / U = 215 / 36 ≈ 6,0 A</span>.<br>
+  <span class="b">0,5</span>Côte : <span class="fx">P = 337 / 0,81 ≈ 417 W</span>, <span class="fx">I = 417 / 36 ≈ 11,6 A</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Autonomie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie stockée dans la batterie, puis l'autonomie en heures et en kilomètres sur le plat à 25 km/h. Le constructeur annonce 30 km : commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">E = U · Q = 36 × 10 = 360 W·h</span>.<br>
+  <span class="b">0,5</span><span class="fx">t = E / P = 360 / 215 ≈ 1,67 h</span> ; <span class="fx">d = v · t = 25 × 1,67 ≈ 42 km</span>.<br>
+  <span class="b">0,5</span>Le calcul est optimiste : départs et arrêts, côtes, vent, baisse de tension de la batterie en fin de décharge, et on ne peut pas utiliser 100 % de l'énergie. L'annonce de 30 km est plus réaliste.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Freinage récupératif <span class="niv">· expliquer</span><span class="pts">1 pt</span></h3>
+  <p>Au freinage, le contrôleur fait fonctionner le moteur en génératrice. Décrire le sens des transferts d'énergie dans la chaîne de puissance. Quel est l'intérêt ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>L'énergie cinétique de la trottinette est convertie par le moteur (génératrice) en énergie électrique, que le contrôleur renvoie vers la batterie : la chaîne fonctionne en sens inverse. Intérêt : freiner sans user les patins et récupérer une partie de l'énergie, ce qui augmente l'autonomie.</p></div>
+</section>
+
+<h2>Partie C – Traitement de l'information</h2>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Conversion de la consigne <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le quantum du CAN, puis les valeurs numériques N<sub>min</sub> et N<sub>max</sub> obtenues pour la gâchette relâchée (0,8 V) et enfoncée à fond (4,2 V).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>CAN 10 bits : 2<sup>10</sup> = 1 024 niveaux, <span class="fx">q = U<sub>réf</sub> / 1 024 = 5,0 / 1 024 ≈ 4,88 mV</span>.<br>
+  <span class="b">1</span><span class="fx">N = U / q</span> : <span class="fx">N<sub>min</sub> = 0,8 / 0,004 88 ≈ 163</span> ; <span class="fx">N<sub>max</sub> = 4,2 / 0,004 88 ≈ 860</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Loi de commande <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le programme calcule une consigne de vitesse v<sub>c</sub> (en km/h) proportionnelle à l'enfoncement : 0 km/h pour N<sub>min</sub>, 25 km/h pour N<sub>max</sub>. Établir l'expression de v<sub>c</sub> en fonction de N, puis calculer v<sub>c</sub> pour N = 500.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Relation affine passant par (N<sub>min</sub> ; 0) et (N<sub>max</sub> ; 25) : <span class="fx">v<sub>c</sub> = 25 · (N − N<sub>min</sub>) / (N<sub>max</sub> − N<sub>min</sub>) = 25 × (N − 163) / 697</span>.<br>
+  <span class="b">0,5</span>Pour N = 500 : <span class="fx">v<sub>c</sub> = 25 × (500 − 163) / 697 = 25 × 337 / 697 ≈ 12,1 km/h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Mesure de la vitesse <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence des impulsions des capteurs Hall à 25 km/h. Le programme mesure la durée T entre deux impulsions : quelle valeur de T correspond à 25 km/h ? Exprimer la vitesse v (en km/h) en fonction de T (en s).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>90 impulsions par tour : <span class="fx">f = 90 · N = 90 × 10,2 ≈ 921 Hz</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 1 / f = 1 / 921 ≈ 1,09 ms</span>.<br>
+  <span class="b">0,5</span>Une impulsion correspond à <span class="fx">Δx = π · D / 90 = π × 0,216 / 90 ≈ 7,54 mm</span> : <span class="fx">v = 3,6 · Δx / T = 3,6 × 0,007 54 / T ≈ 0,0271 / T</span> (v en km/h, T en s).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Bridage et sécurité <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire un algorithme qui calcule la commande du moteur à chaque cycle : le moteur doit être coupé si le levier de frein est actionné, et la commande doit être réduite si la vitesse mesurée dépasse 25 km/h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Exemple : <em>lire N, frein, T ; v ← 0,0271 / T ; vc ← 25 × (N − 163) / 697 ; si frein = 1 alors commande ← 0 ; sinon si v &gt; 25 alors commande ← commande − pas (ou vc ← 25) ; sinon commande ← f(vc − v) ; appliquer commande.</em> La priorité au frein doit être explicite (premier test).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Communication Bluetooth <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Citer deux informations envoyées par la trottinette vers le smartphone et deux informations envoyées par le smartphone vers la trottinette.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Trottinette → smartphone : vitesse, état de charge, distance parcourue, défauts.<br>
+  <span class="b">0,5</span>Smartphone → trottinette : verrouillage/déverrouillage, mode de conduite (vitesse maximale), allumage des feux.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Synthèse <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Le contrôleur limite le courant à 15 A. La trottinette peut-elle monter une côte de 10 % à 15 km/h ? Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Mêmes formules : <span class="fx">F = F<sub>r</sub> + m · g · p / 100 = 25 + 95 × 9,81 × 0,10 ≈ 118 N</span> ; <span class="fx">P<sub>u</sub> = F · v = 118 × 4,17 ≈ 492 W</span> ; <span class="fx">P = P<sub>u</sub> / η = 492 / 0,81 ≈ 607 W</span> ; <span class="fx">I = P / U = 607 / 36 ≈ 16,9 A</span> &gt; 15 A : non, le contrôleur limitera le courant et la trottinette ralentira (environ 13 km/h).</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Associer fonctions et constituants d'une chaîne de puissance</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Associer les fonctions de la chaîne d'information</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Caractériser la nature d'un signal</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Relier vitesse linéaire et fréquence de rotation</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une puissance mécanique en translation</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Calculer une puissance mécanique en côte</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Utiliser un rendement global</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une autonomie en durée et en distance</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Décrire un transfert d'énergie réversible</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Calculer des valeurs numériques en sortie d'un CAN</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Établir une relation affine dans un programme</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Exploiter un capteur incrémental</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Écrire un algorithme de commande</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Identifier les flux d'information d'une communication</td><td>1</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un dimensionnement</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> En Q3, chaque nature correcte et justifiée vaut 0,375 pt. Les résultats acceptés en Q10 vont de 163 à 164 et de 860 à 861 selon l'arrondi. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

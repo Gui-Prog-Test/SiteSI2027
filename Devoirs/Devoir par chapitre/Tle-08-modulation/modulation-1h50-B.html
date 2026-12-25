@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Badge d'accès sans contact : modulations ASK et PSK à 13,56 MHz</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Modulation et démodulation</div>
+  <h1>Badge d'accès sans contact : modulations ASK et PSK à 13,56 MHz</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un lycée remplace les clés de ses salles par des <strong>badges sans contact</strong>. Le lecteur, fixé près de la porte, émet en permanence un champ magnétique à 13,56 MHz. Le badge n'a pas de pile : il tire son énergie de ce champ grâce à une bobine. Le lecteur envoie ses commandes en <strong>modulant l'amplitude</strong> du champ ; le badge répond en <strong>modulant sa charge</strong>, ce qui crée une sous-porteuse que le lecteur détecte.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Porteuse</td><td>f<sub>p</sub> = 13,56 MHz</td></tr>
+    <tr><td>Lecteur → badge</td><td>modulation ASK, taux de modulation 100 % (porteuse coupée pendant 2,5 µs) ; débit 106 kbit/s</td></tr>
+    <tr><td>Badge → lecteur</td><td>sous-porteuse f<sub>s</sub> = f<sub>p</sub> / 16 ; 8 périodes de sous-porteuse par bit (codage Manchester)</td></tr>
+    <tr><td>Badge</td><td>numéro unique (UID) sur 7 octets ; secteur de données protégé par clé</td></tr>
+    <tr><td>Échange d'ouverture</td><td>réveil 7 bits ; réponse 16 bits ; sélection 9 octets ; réponse UID 7 octets ; authentification 4 échanges de 8 octets ; lecture du secteur 16 octets</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Énergie et porteuse</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Principe de la téléalimentation <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer comment le badge, sans pile, est alimenté.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La bobine du lecteur crée un champ magnétique alternatif ; il traverse la bobine du badge et y induit une tension alternative (comme dans un transformateur sans noyau). Le badge la redresse et la filtre pour alimenter sa puce.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Circuit d'accord <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>La bobine du badge (L = 2,2 µH) est associée à un condensateur pour résonner à f<sub>p</sub> : <span class="fx">f<sub>p</sub> = 1 / (2π·√(L·C))</span>. Calculer C. Pourquoi faut-il accorder le badge ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">f<sub>p</sub> = 1 / (2π·√(L·C))</span> on tire <span class="fx">C = 1 / (4π² f<sub>p</sub>² L) = 1 / (4π² × (13,56 × 10<sup>6</sup>)² × 2,2 × 10<sup>−6</sup>) ≈ 62,6 pF</span>.<br>
+  <span class="b">0,5</span>À la résonance, la tension induite est maximale : le badge reçoit assez d'énergie à quelques centimètres du lecteur.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Portée <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>La portée est de quelques centimètres seulement. Est-ce un défaut ou un avantage pour un contrôle d'accès ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Un avantage : il faut approcher volontairement le badge ; on évite les ouvertures involontaires et il est difficile d'interroger un badge à distance à l'insu de son porteur.</p></div>
+</section>
+
+<h2>Partie B – Du lecteur vers le badge (ASK)</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Durée d'un bit <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée d'un bit, puis le nombre de périodes de porteuse par bit.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">T<sub>b</sub> = 1 / D = 1 / 106 000 ≈ 9,43 µs</span>.<br>
+  <span class="b">0,75</span><span class="fx">n = T<sub>b</sub> · f<sub>p</sub> = 9,43 × 10<sup>−6</sup> × 13,56 × 10<sup>6</sup> ≈ 128</span> périodes de porteuse par bit (en réalité, <span class="fx">f<sub>p</sub> / 128 = 105,9 kbit/s</span>).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Coupures <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Le lecteur code chaque bit par la position d'une coupure de 2,5 µs dans la durée du bit. Combien de périodes de porteuse dure une coupure ? Pourquoi le badge continue-t-il de fonctionner pendant les coupures ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">n = t · f<sub>p</sub> = 2,5 × 10<sup>−6</sup> × 13,56 × 10<sup>6</sup> ≈ 34</span> périodes.<br>
+  <span class="b">0,75</span>Le condensateur de filtrage de l'alimentation du badge stocke assez d'énergie pour tenir 2,5 µs ; les coupures sont courtes devant la durée d'un bit.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Spectre <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Une coupure brève de 2,5 µs produit un spectre large, d'environ 1 / 2,5 µs de part et d'autre de la porteuse. Calculer l'encombrement approximatif. Pourquoi est-il acceptable ici ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">Δf = 1 / t = 1 / 2,5 µs = 400 kHz</span> → bande d'environ <span class="fx">13,56 − 0,40 = 13,16</span> à <span class="fx">13,56 + 0,40 = 13,96 MHz</span> (≈ 800 kHz).<br>
+  <span class="b">0,5</span>La puissance émise est faible et la portée de quelques centimètres : le signal ne gêne pas d'autres utilisateurs ; la réglementation autorise ces émissions de part et d'autre de 13,56 MHz avec des niveaux limités.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Démodulation dans le badge <span class="niv">· expliquer</span><span class="pts">1,5 pts</span></h3>
+  <p>Expliquer pourquoi la démodulation ASK dans le badge peut se faire avec un circuit très simple.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Avec un taux de 100 %, il suffit de détecter la présence ou l'absence de porteuse : un détecteur d'enveloppe suivi d'un comparateur à seuil donne directement les coupures, ce qui consomme peu (le badge n'a presque pas d'énergie).</p></div>
+</section>
+
+<h2>Partie C – Du badge vers le lecteur (modulation de charge)</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Sous-porteuse <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de la sous-porteuse et la durée d'un bit de réponse. Quel est le débit de réponse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">f<sub>s</sub> = f<sub>p</sub> / 16 = 13,56 / 16 = 847,5 kHz</span>.<br>
+  <span class="b">0,75</span>Bit : <span class="fx">T<sub>b</sub> = 8 / f<sub>s</sub> = 8 / 847 500 ≈ 9,44 µs</span> → <span class="fx">D = 1 / T<sub>b</sub> ≈ 106 kbit/s</span>, comme dans l'autre sens.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Raies du spectre <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>La modulation de charge du badge module en amplitude la porteuse du lecteur par la sous-porteuse. Placer les raies principales du spectre vu par le lecteur. Pourquoi l'utilisation d'une sous-porteuse facilite-t-elle la réception ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Raies à <span class="fx">f<sub>p</sub> = 13,56 MHz</span> (porteuse très forte), <span class="fx">f<sub>p</sub> − f<sub>s</sub> = 13,56 − 0,8475 = 12,7125 MHz</span> et <span class="fx">f<sub>p</sub> + f<sub>s</sub> = 13,56 + 0,8475 = 14,4075 MHz</span> (très faibles).<br>
+  <span class="b">0,75</span>La réponse du badge est des milliers de fois plus faible que la porteuse du lecteur ; grâce à la sous-porteuse, elle est décalée en fréquence et le lecteur peut la séparer par filtrage.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Codage Manchester <span class="niv">· représenter</span><span class="pts">1,5 pts</span></h3>
+  <p>En codage Manchester, un 1 est représenté par la sous-porteuse pendant la première moitié du bit puis rien, un 0 par l'inverse. Représenter le signal de modulation de charge pour les bits 1 1 0. Quel est l'intérêt de ce codage ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Bit 1 : 4 périodes de sous-porteuse (moitié des 8) puis silence ; bit 1 : idem ; bit 0 : silence puis 4 périodes.<br>
+  <span class="b">0,5</span>Il y a une transition au milieu de chaque bit : le lecteur se synchronise sur ces transitions, même pour une longue suite de bits identiques.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Modulation PSK <span class="niv">· expliquer</span><span class="pts">1 pt</span></h3>
+  <p>Aux débits plus élevés (848 kbit/s), le badge module la phase de la sous-porteuse (BPSK) : 0° pour un 0, 180° pour un 1. Représenter l'allure de la sous-porteuse pour les bits 0 1 et expliquer comment le lecteur détecte le bit.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Sinusoïde d'amplitude et de fréquence constantes ; au passage de 0 à 1, elle s'inverse brutalement (saut de phase de 180°). Le lecteur compare la sous-porteuse reçue à une référence : en phase → 0, en opposition → 1 (multiplication puis filtrage passe-bas : résultat positif ou négatif).</p></div>
+</section>
+
+<h2>Partie D – Durée de l'échange</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Nombre de bits <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le nombre total de bits échangés pour une ouverture (sans tenir compte des bits de parité).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Somme des bits (1 octet = 8 bits) : <span class="fx">n = 7 + 16 + 9 × 8 + 7 × 8 + 4 × 8 × 8 + 16 × 8 = 7 + 16 + 72 + 56 + 256 + 128 = 535</span> bits.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Durée de l'échange <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée de transmission. Les temps de traitement du badge et du lecteur ajoutent 25 ms au total. L'exigence « porte déverrouillée moins de 0,2 s après la présentation du badge » est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">t = n / D = 535 / 106 000 ≈ 5,0 ms</span>.<br>
+  <span class="b">0,75</span><span class="fx">t<sub>total</sub> = 5 + 25 = 30 ms</span> ≪ 200 ms : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Sécurité <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Le lycée envisageait de n'utiliser que l'UID du badge (lu dès la réponse de 7 octets) pour décider de l'ouverture. Pourquoi l'authentification par clé est-elle préférable ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>L'UID n'est pas secret : il circule en clair et peut être copié dans un badge programmable. Avec l'authentification, le badge doit prouver qu'il connaît la clé sans la transmettre : un badge copié sans la clé est refusé. Cela ne coûte que quelques millisecondes.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Expliquer un transfert d'énergie sans contact</td><td>1,5</td></tr>
+    <tr><td>Q2</td><td>Dimensionner un circuit résonant</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Analyser une contrainte de fonctionnement</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Relier débit et durée</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Analyser un signal modulé</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Analyser l'encombrement spectral</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Expliquer une démodulation simple</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une fréquence de sous-porteuse</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Représenter un spectre</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Représenter un codage numérique</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Expliquer le principe d'une modulation de phase</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Dénombrer les bits d'un échange</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Vérifier une exigence de durée</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Conclure sur une solution technique</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Les chronogrammes et spectres sont évalués sur l'allure et les fréquences indiquées.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

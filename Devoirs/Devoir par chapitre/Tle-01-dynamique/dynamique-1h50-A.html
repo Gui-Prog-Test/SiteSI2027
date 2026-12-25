@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Téléski débrayable : dynamique de la remontée et dimensionnement du moteur</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique</div>
+  <h1>Téléski débrayable : dynamique de la remontée et dimensionnement du moteur</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une petite station de ski familiale remplace le moteur de son <strong>téléski</strong>. Un câble sans fin, tendu entre une poulie motrice en bas et une poulie de renvoi en haut, tracte les skieurs accrochés à des perches. On étudie la montée de la piste à pleine charge, puis le démarrage de l'installation.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Piste</td><td>longueur 600 m ; pente constante α = 20°</td></tr>
+    <tr><td>Skieurs</td><td>un skieur tous les 12 m de câble (montant) ; masse moyenne skieur + équipement 75 kg ; coefficient de frottement ski / neige 0,08</td></tr>
+    <tr><td>Câble</td><td>vitesse 2,5 m/s ; masse linéique 1,2 kg/m ; longueur totale 1 250 m</td></tr>
+    <tr><td>Perches</td><td>masse 12 kg chacune ; une perche tous les 12 m sur tout le câble</td></tr>
+    <tr><td>Poulies motrice et de renvoi</td><td>diamètre 2,5 m ; moment d'inertie 450 kg·m² chacune</td></tr>
+    <tr><td>Galets de ligne</td><td>effort de frottement total ramené sur le câble : 1 800 N</td></tr>
+    <tr><td>Réducteur</td><td>rapport 1/40 ; rendement 0,94</td></tr>
+    <tr><td>Moteur</td><td>moment d'inertie du rotor 1,8 kg·m²</td></tr>
+    <tr><td>Divers</td><td>g = 9,81 m/s² ; le câble est inextensible ; on néglige la flèche du câble</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Effort de traction en régime établi</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nombre de skieurs <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le nombre de skieurs simultanément sur la piste à pleine charge.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">n = L / e = 600 / 12 = 50</span> skieurs.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Bilan sur un skieur <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>On isole un skieur qui monte à vitesse constante. Faire le bilan des actions extérieures et établir l'expression de l'effort de traction F<sub>s</sub> transmis par la perche, supposé parallèle à la pente.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Actions : poids m·g, réaction normale de la neige N, frottement T = f·N opposé au mouvement, traction de la perche F<sub>s</sub>.<br>
+  <span class="b">1</span>Vitesse constante, projection perpendiculaire à la pente : <span class="fx">N = m · g · cos α</span> ; parallèle : <span class="fx">F<sub>s</sub> = m · g · sin α + f · m · g · cos α = m · g · (sin α + f · cos α)</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Valeur pour un skieur <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer F<sub>s</sub>, puis l'effort de traction total dû aux skieurs.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">F<sub>s</sub> = m · g · (sin α + f · cos α) = 75 × 9,81 × (0,342 + 0,08 × 0,940) ≈ 735,8 × 0,417 ≈ 307 N</span> ; total : <span class="fx">F<sub>sk</sub> = n · F<sub>s</sub> = 50 × 307 ≈ 15 350 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Câble et perches <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Pourquoi le poids du câble et des perches n'intervient-il pas dans l'effort de traction en régime établi (en dehors des frottements) ? Dans quel cas interviendrait-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le câble forme une boucle : le brin montant et le brin descendant ont la même masse et la même pente ; le poids du brin descendant compense celui du brin montant. Ces masses interviennent en revanche dans les phases d'<strong>accélération</strong> (inertie), et en cas de répartition dissymétrique (perches chargées d'un seul côté).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Couple et puissance sur la poulie <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'effort total que la poulie motrice doit exercer sur le câble (skieurs + galets), le couple sur la poulie et la puissance.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">F = F<sub>sk</sub> + F<sub>galets</sub> = 15 350 + 1 800 = 17 150 N</span>.<br>
+  <span class="b">0,5</span>Rayon de la poulie R = 1,25 m : <span class="fx">C<sub>p</sub> = F · R = 17 150 × 1,25 ≈ 21 440 N·m</span>.<br>
+  <span class="b">0,5</span><span class="fx">P = F · v = 17 150 × 2,5 ≈ 42,9 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Couple moteur en régime établi <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse de rotation de la poulie et du moteur (en tr/min), puis le couple moteur en régime établi.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">ω<sub>p</sub> = v / R = 2,5 / 1,25 = 2 rad/s</span> ; <span class="fx">ω<sub>m</sub> = 40 · ω<sub>p</sub> = 80 rad/s</span>, soit <span class="fx">N = 80 × 60 / (2π) ≈ 764 tr/min</span>.<br>
+  <span class="b">1</span>À travers le réducteur : <span class="fx">C<sub>m</sub> = C<sub>p</sub> / (40 · η) = 21 440 / (40 × 0,94) ≈ 570 N·m</span>.</p></div>
+</section>
+
+<h2>Partie B – Démarrage de l'installation</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Masse en translation <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la masse totale en translation : câble, perches (sur tout le câble) et skieurs.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Câble : <span class="fx">m<sub>c</sub> = λ · L = 1,2 × 1 250 = 1 500 kg</span>.<br>
+  <span class="b">0,5</span>Perches : <span class="fx">n<sub>p</sub> = 1 250 / 12 ≈ 104</span> perches, <span class="fx">m<sub>p</sub> = 104 × 12 ≈ 1 250 kg</span>.<br>
+  <span class="b">0,5</span>Skieurs : <span class="fx">m<sub>s</sub> = 50 × 75 = 3 750 kg</span> ; total <span class="fx">M = 1 500 + 1 250 + 3 750 ≈ 6 500 kg</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Énergie cinétique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie cinétique de l'ensemble à 2,5 m/s : éléments en translation, deux poulies, rotor du moteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Translation : <span class="fx">E<sub>t</sub> = ½ · M · v² = ½ × 6 500 × 2,5² ≈ 20 310 J</span>.<br>
+  <span class="b">0,5</span>Poulies : <span class="fx">E<sub>p</sub> = 2 × ½ · J<sub>p</sub> · ω<sub>p</sub>² = 2 × ½ × 450 × 2² = 1 800 J</span>.<br>
+  <span class="b">0,5</span>Rotor : <span class="fx">E<sub>m</sub> = ½ · J<sub>m</sub> · ω<sub>m</sub>² = ½ × 1,8 × 80² = 5 760 J</span> ; total <span class="fx">E<sub>c</sub> = 20 310 + 1 800 + 5 760 ≈ 27 870 J</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Inertie équivalente <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>En écrivant que l'énergie cinétique totale vaut <span class="fx">½·J<sub>éq</sub>·ω<sub>m</sub>²</span>, calculer l'inertie équivalente ramenée sur l'arbre moteur. Quel élément pèse le plus ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">E<sub>c</sub> = ½ · J<sub>éq</sub> · ω<sub>m</sub>²</span>, on tire <span class="fx">J<sub>éq</sub> = 2 · E<sub>c</sub> / ω<sub>m</sub>² = 2 × 27 870 / 80² ≈ 8,71 kg·m²</span>.<br>
+  <span class="b">0,5</span>Les masses en translation (<span class="fx">20 310 / 27 870 ≈ 73 %</span> de l'énergie) ; le rotor seul pèse déjà <span class="fx">5 760 / 27 870 ≈ 21 %</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Couple d'accélération <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>On veut atteindre 2,5 m/s en 8 s, à accélération constante. Calculer l'accélération angulaire du moteur, puis le couple moteur nécessaire pendant le démarrage à pleine charge (on considère que les pertes du réducteur ne portent que sur le couple de régime).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">ω̇<sub>m</sub> = ω<sub>m</sub> / t = 80 / 8 = 10 rad/s²</span>.<br>
+  <span class="b">1</span>PFD ramené sur l'arbre moteur : <span class="fx">C<sub>m</sub> − C<sub>régime</sub> = J<sub>éq</sub> · ω̇<sub>m</sub></span>, donc <span class="fx">C<sub>m</sub> = 570 + 8,71 × 10 ≈ 570 + 87 ≈ 657 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Démarrage trop brutal <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'accélération des skieurs. Un démarrage en 2 s serait-il acceptable pour leur confort et leur sécurité ? Justifier par un calcul de l'effort supplémentaire sur un skieur.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Démarrage en 8 s : <span class="fx">a = v / t = 2,5 / 8 ≈ 0,31 m/s²</span>.<br>
+  <span class="b">1</span>En 2 s : <span class="fx">a = 2,5 / 2 = 1,25 m/s²</span> → effort supplémentaire <span class="fx">ΔF = m · a = 75 × 1,25 ≈ 94 N</span> en plus des 307 N, appliqué brutalement par la perche : risque de chute. Le démarrage progressif (variateur) est indispensable.</p></div>
+</section>
+
+<h2>Partie C – Arrêt d'urgence et choix du moteur</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Arrêt sur pente <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>En cas de coupure de courant, sans frein, l'installation ralentit sous l'effet des skieurs qui « tirent » vers le bas et des frottements. Calculer la décélération du câble (masse équivalente : J<sub>éq</sub> ramenée au câble).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Masse équivalente : <span class="fx">M<sub>éq</sub> = 2 · E<sub>c</sub> / v² = 2 × 27 870 / 2,5² ≈ 8 920 kg</span> ; PFD : <span class="fx">a = −F / M<sub>éq</sub> = −17 150 / 8 920 ≈ −1,92 m/s²</span> : arrêt en <span class="fx">t = v / |a| = 2,5 / 1,92 ≈ 1,3 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Recul <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Que se passerait-il ensuite sans frein ? Quel dispositif est obligatoire ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le poids des skieurs ferait <strong>reculer</strong> le câble (effort 15 350 N vers le bas, supérieur aux frottements) : les skieurs redescendraient. Un frein de service et un dispositif anti-recul (cliquet ou frein de sécurité sur la poulie) sont obligatoires.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Choix du moteur <span class="niv">· choisir</span><span class="pts">1,5 pts</span></h3>
+  <p>Le constructeur propose des moteurs (à 764 tr/min via le variateur) de couple nominal 500, 650 et 800 N·m, tous capables de fournir 1,5 fois leur couple nominal pendant 30 s. Lequel choisir ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Couple permanent 570 N·m : le 500 N·m est exclu. Le 650 N·m convient en régime (570 ≤ 650) et au démarrage (657 ≤ <span class="fx">1,5 × 650 = 975 N·m</span> pendant 8 s). On choisit le moteur de <strong>650 N·m</strong> (le 800 N·m serait surdimensionné).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance mécanique du moteur en régime et conclure sur le dimensionnement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">P = C<sub>m</sub> · ω<sub>m</sub> = 570 × 80 ≈ 45,6 kW</span>. Moteur de 650 N·m (<span class="fx">650 × 80 ≈ 52 kW</span>) avec variateur pour un démarrage en 8 s, frein de service et anti-recul ; le couple de démarrage ne représente que <span class="fx">(657 − 570) / 570 ≈ 15 %</span> de plus que le couple de régime grâce à la rampe douce.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter des données géométriques</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Faire le bilan des actions mécaniques sur un solide en mouvement</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Effectuer une application numérique</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Analyser l'effet de masses en boucle</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer un couple et une puissance</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Ramener un couple à travers un réducteur</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Recenser les masses en mouvement</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une énergie cinétique d'un ensemble</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Établir une inertie équivalente</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Appliquer le théorème de l'énergie cinétique ou le PFD</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Analyser l'effet d'une accélération sur un passager</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Appliquer le PFD à une décélération</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Analyser un risque</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Choisir un moteur</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur un dimensionnement</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

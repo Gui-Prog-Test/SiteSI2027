@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Rail motorisé pour caméra</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Liaisons et schéma cinématique · Cinématique · Numérisation de l'information</div>
+  <h1>Rail motorisé pour caméra</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Les vidéastes utilisent un <strong>rail motorisé</strong> (« slider ») pour filmer avec des mouvements parfaitement réguliers. Un <strong>moteur pas à pas</strong> entraîne une courroie crantée qui tire un chariot sur le rail. Sur le chariot, un plateau tournant oriente la caméra pour garder le sujet au centre de l'image.</p>
+  <figure>
+    <svg viewBox="0 0 620 220" role="img" aria-label="Rail avec chariot, courroie crantée entre deux poulies, plateau tournant, rotule et caméra">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="60" y="150" width="500" height="14" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><path d="M90,164 L80,205 M530,164 L540,205" stroke="#1c2033" stroke-width="4"/>
+      <circle cx="75" cy="135" r="13" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><circle cx="545" cy="135" r="13" fill="#fdeee6" stroke="#c2410c" stroke-width="2"/><path d="M75,122 H545 M75,148 H545" stroke="#1c2033" stroke-width="1.6"/>
+      <rect x="250" y="112" width="110" height="36" rx="4" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="265" y="96" width="80" height="14" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/>
+      <circle cx="305" cy="86" r="8" fill="#fff" stroke="#1c2033" stroke-width="2"/><rect x="268" y="34" width="74" height="44" rx="5" fill="#1c2033"/><rect x="342" y="44" width="24" height="24" fill="#5b6275"/>
+      <line x1="370" y1="130" x2="430" y2="130" stroke="#c2410c" stroke-width="2.4" marker-end="url(#f)"/><text x="395" y="116" font-size="13" fill="#c2410c">v</text>
+      <g font-size="12"><text x="40" y="112">poulie motrice (4)</text><text x="180" y="138">chariot (2)</text><text x="258" y="107" text-anchor="end">plateau (3)</text><text x="318" y="92">rotule</text><text x="380" y="60">caméra (5)</text><text x="250" y="182">rail (1)</text></g>
+    </svg>
+    <figcaption>Figure 1 – Rail motorisé. La rotule est réglée puis serrée avant de filmer.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Course filmée</td><td>1,00 m ; vitesse V = 0,10 m/s ; accélération et freinage à 0,050 m/s²</td></tr>
+    <tr><td>Moteur pas à pas</td><td>200 pas par tour, commandé en 16 micropas</td></tr>
+    <tr><td>Poulie crantée</td><td>20 dents au pas de 2 mm</td></tr>
+    <tr><td>Codeur absolu du plateau</td><td>12 bits par tour</td></tr>
+    <tr><td>Bouton de réglage de vitesse</td><td>0 à 3,3 V ; CAN 10 bits, V<sub>réf</sub> = 3,3 V ; 0 à 150 mm/s, réglage linéaire</td></tr>
+    <tr><td>Vidéo</td><td>1 920 × 1 080 pixels, 24 bits par pixel, 25 images/s ; fichier compressé à 50 Mbit/s</td></tr>
+  </table>
+  <p>Les trois parties sont indépendantes.</p>
+</section>
+
+<h2>Partie A – Liaisons</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Liaisons du mécanisme <span class="niv">· identifier</span><span class="pts">2 pts</span></h3>
+  <p>Donner le nom, l'axe ou la direction et le nombre de degrés de liberté des liaisons : chariot/rail, plateau/chariot, poulie motrice/rail, caméra/plateau (rotule desserrée).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On imagine qu'on tient la première pièce fixe et on cherche les mouvements <strong>possibles</strong> de la seconde. On ne se fie pas au mouvement observé, mais à ce que le contact autorise.</div>
+  <p><span class="b">0,5</span>Chariot/rail : glissière horizontale, 1 degré (translation).<br>
+  <span class="b">0,5</span>Plateau/chariot : pivot d'axe vertical, 1 degré.<br>
+  <span class="b">0,5</span>Poulie/rail : pivot d'axe horizontal, perpendiculaire au rail, 1 degré.<br>
+  <span class="b">0,5</span>Caméra/plateau : rotule, 3 degrés (trois rotations).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Effet du serrage <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Une fois la rotule serrée, quelle est la liaison entre la caméra et le plateau ? Combien reste-t-il de classes d'équivalence pendant le tournage (courroie exclue) ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une liaison réglable change de nature selon la <strong>phase étudiée</strong> : réglage ou fonctionnement. Il faut préciser la phase avant de compter les classes.</div>
+  <p><span class="b">0,5</span>Liaison encastrement (complète) : 0 degré de liberté.<br>
+  <span class="b">0,5</span>Caméra et plateau forment une seule classe. Il reste 4 classes : rail, chariot, plateau + caméra, poulie motrice.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Réaliser la glissière <span class="niv">· proposer</span><span class="pts">1,5 pts</span></h3>
+  <p>Le chariot roule sur quatre galets, deux de chaque côté du rail. Pourquoi faut-il au moins deux galets <strong>espacés</strong> du même côté ? Pourquoi règle-t-on l'écartement des galets ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un seul point d'appui n'empêche qu'une translation. Pour <strong>supprimer une rotation</strong>, il faut deux appuis éloignés l'un de l'autre.</div>
+  <p><span class="b">0,75</span>Avec un seul galet par côté, le chariot pourrait pivoter autour de l'axe vertical : la liaison ne serait plus une glissière et l'image tremblerait.<br>
+  <span class="b">0,75</span>Trop de jeu fait vibrer la caméra ; trop de serrage crée du frottement et peut bloquer le chariot. On règle le jeu au minimum.</p></div>
+</section>
+
+<h2>Partie B – Mouvement du chariot</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Profil de vitesse <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la durée de la phase d'accélération, la distance parcourue pendant cette phase, puis la durée totale de la prise de vue. Tracer v(t) en indiquant les valeurs.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On traite chaque phase séparément : accélération constante, vitesse constante, freinage symétrique. L'<strong>aire</strong> sous la courbe doit donner la course totale : c'est la vérification finale.</div>
+  <p><span class="b">0,5</span><span class="fx">t<sub>a</sub> = V / a = 0,10 / 0,050 = 2,0 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">d<sub>1</sub> = ½ · a · t<sub>a</sub>² = 0,5 × 0,050 × 2,0² = 0,10 m</span>.<br>
+  <span class="b">0,5</span>Palier : <span class="fx">d<sub>2</sub> = 1,00 − 2 × 0,10 = 0,80 m</span>, donc <span class="fx">t<sub>2</sub> = 0,80 / 0,10 = 8,0 s</span>.<br>
+  <span class="b">0,5</span><span class="fx">T = 8,0 + 2 × 2,0 = 12 s</span>.<br>
+  <span class="b">0,5</span>Tracé : montée de 0 à 0,10 m/s en 2 s, palier jusqu'à 10 s, descente jusqu'à 12 s.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Distance par tour et résolution <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer le déplacement du chariot par tour de moteur, puis par micropas. Comparer à l'épaisseur d'un cheveu (0,07 mm).</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Une courroie crantée avance de <strong>dents × pas</strong> par tour de poulie. On divise ensuite par le nombre de micropas d'un tour.</div>
+  <p><span class="b">0,5</span>Par tour : <span class="fx">20 × 2 = 40 mm</span>.<br>
+  <span class="b">0,5</span>Micropas par tour : <span class="fx">200 × 16 = 3 200</span>.<br>
+  <span class="b">0,5</span>Par micropas : <span class="fx">40 / 3 200 = 0,0125 mm</span>.<br>
+  <span class="b">0,5</span>C'est plus de 5 fois moins que l'épaisseur d'un cheveu : le mouvement paraît parfaitement continu.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Fréquence des impulsions <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la fréquence de rotation du moteur à V = 0,10 m/s, puis la fréquence des impulsions de commande.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Nombre de tours par seconde = vitesse / distance par tour. Une impulsion fait avancer d'un micropas : on multiplie par le nombre de micropas par tour.</div>
+  <p><span class="b">0,75</span><span class="fx">N = 0,10 / 0,040 = 2,5 tr/s</span>, soit <span class="fx">2,5 × 60 = 150 tr/min</span>.<br>
+  <span class="b">0,75</span><span class="fx">f = 2,5 × 3 200 = 8 000 Hz</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Rotation du plateau <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Pendant les 12 s, le plateau tourne de 60° à vitesse constante. Calculer sa vitesse angulaire en rad/s. Quelle est la vitesse de l'extrémité de l'objectif, située à 15 cm de l'axe, par rapport au chariot ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On convertit l'angle en radians (× π / 180), on divise par la durée. Puis <span class="fx">v = R · ω</span> pour un point à la distance R de l'axe.</div>
+  <p><span class="b">0,5</span><span class="fx">θ = 60 × π / 180 ≈ 1,047 rad</span>.<br>
+  <span class="b">0,5</span><span class="fx">ω = θ / t = 1,047 / 12 ≈ 0,0873 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">v = 0,15 × 0,0873 ≈ 0,0131 m/s</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> Précisez toujours « par rapport à » : par rapport au sol, il faudrait ajouter la vitesse du chariot.</div></div>
+</section>
+
+<h2>Partie C – Numérisation</h2>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Résolution du codeur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la résolution angulaire du codeur, puis le nombre lu pour un angle de 35°.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> n bits donnent 2<sup>n</sup> positions par tour. Le nombre lu est la <strong>partie entière</strong> de l'angle divisé par la résolution.</div>
+  <p><span class="b">0,75</span><span class="fx">360 / 4 096 ≈ 0,0879°</span>.<br>
+  <span class="b">0,75</span><span class="fx">35 × 4 096 / 360 ≈ 398,2</span>, donc N = 398.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Codage du nombre <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire 398 en binaire sur 12 bits puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Décomposer en puissances de 2 décroissantes, puis regrouper par 4 bits à partir de la droite.</div>
+  <p><span class="b">1</span><span class="fx">398 = 256 + 128 + 8 + 4 + 2</span>, soit 0001 1000 1110.<br>
+  <span class="b">0,5</span>0001 = 1, 1000 = 8, 1110 = E : 0x18E.</p>
+  <div class="cons"><strong>Conseil.</strong> N'oubliez pas les zéros de gauche : l'énoncé demande 12 bits.</div></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Bouton de vitesse <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le bouton délivre 1,25 V. Calculer le nombre fourni par le CAN 10 bits (quantum V<sub>réf</sub> / 2<sup>n</sup>), puis la vitesse demandée.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Règle de trois en deux temps : la tension est à V<sub>réf</sub> ce que N est à 1 024, et ce que la vitesse est à 150 mm/s.</div>
+  <p><span class="b">1</span><span class="fx">N = 1,25 × 1 024 / 3,3 ≈ 387,9</span>, donc N = 387.<br>
+  <span class="b">1</span><span class="fx">v = 387 × 150 / 1 024 ≈ 56,7 mm/s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Débit et taille de la vidéo <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>a) Calculer le débit de la vidéo non compressée, en Gbit/s. b) Calculer le rapport de compression. c) Calculer la taille du fichier compressé pour 12 s, en Mo. d) Combien de temps faut-il pour l'envoyer à un ordinateur à 20 Mbit/s ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Débit = pixels par image × bits par pixel × images par seconde. On distingue bien les <strong>bits</strong> (débits, en bit/s) et les <strong>octets</strong> (tailles de fichiers) : 1 octet = 8 bits.</div>
+  <p><span class="b">1</span><span class="fx">1 920 × 1 080 × 24 × 25 = 1 244 160 000 bit/s</span>, soit 1,24 Gbit/s.<br>
+  <span class="b">0,5</span><span class="fx">1 244 / 50 ≈ 24,9</span> : le fichier est environ 25 fois plus petit.<br>
+  <span class="b">0,75</span><span class="fx">50 × 12 = 600 Mbit</span>, soit <span class="fx">600 / 8 = 75 Mo</span>.<br>
+  <span class="b">0,75</span><span class="fx">600 / 20 = 30 s</span>.</p>
+  <div class="cons"><strong>Conseil.</strong> L'erreur la plus fréquente est de diviser des Mo par des Mbit/s. Mettez les deux en bits avant de diviser.</div></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier des liaisons normalisées</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Analyser une liaison réglable</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Associer une solution technique à une liaison</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Étudier un profil trapézoïdal</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Relier rotation et translation</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Commander un moteur pas à pas</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Étudier un mouvement de rotation</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Exploiter un codeur absolu</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Coder un entier en binaire et en hexadécimal</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Convertir une tension en nombre puis en consigne</td><td>2</td></tr>
+    <tr><td>Q11</td><td>Calculer un débit et un taux de compression</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Le tracé de v(t) doit comporter les axes, les unités et les valeurs particulières.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

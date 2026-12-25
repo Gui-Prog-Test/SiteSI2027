@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Robot de palettisation : préhenseur à mâchoires et couple à l'épaule</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Statique du solide</div>
+  <h1>Robot de palettisation : préhenseur à mâchoires et couple à l'épaule</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Dans un entrepôt, un <strong>robot de palettisation</strong> saisit des cartons sur un convoyeur et les empile sur une palette. Le carton est serré entre deux <strong>mâchoires</strong> ; il tient uniquement par <strong>adhérence</strong>. Chaque mâchoire est un levier articulé en O sur le corps du préhenseur et <strong>tiré</strong> en B par un <strong>vérin pneumatique</strong> horizontal : en tirant le haut de la mâchoire vers l'extérieur, le vérin fait pivoter le bas de la mâchoire vers le carton. On vérifie que le carton ne glisse pas, on dimensionne le vérin, puis on vérifie le moteur de l'épaule du bras.</p>
+  <figure>
+    <svg viewBox="0 0 440 280" role="img" aria-label="Mâchoire droite : levier vertical articulé en O, vérin horizontal en B au-dessus de O, contact avec le carton en D sous O">
+      <defs><marker id="fm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="40" y="150" width="200" height="110" fill="#f3e3c3" stroke="#8a6a2a" stroke-width="2"/><text x="140" y="210" font-size="14" text-anchor="middle">carton</text>
+      <line x1="240" y1="70" x2="240" y2="230" stroke="#2f6fdf" stroke-width="10" stroke-linecap="round"/>
+      <rect x="300" y="58" width="110" height="24" fill="#e3e6ef" stroke="#1d7a3a" stroke-width="2"/><line x1="300" y1="70" x2="246" y2="70" stroke="#1d7a3a" stroke-width="6"/><text x="355" y="74" font-size="12" text-anchor="middle">vérin</text>
+      <circle cx="240" cy="110" r="6" fill="#fff" stroke="#1c2033" stroke-width="2"/><circle cx="240" cy="70" r="4" fill="#1c2033"/><circle cx="240" cy="230" r="4" fill="#1c2033"/>
+      <text x="254" y="114" font-size="14" font-weight="700">O</text><text x="254" y="62" font-size="14" font-weight="700">B</text><text x="254" y="236" font-size="14" font-weight="700">D</text>
+      <line x1="258" y1="90" x2="258" y2="130" stroke="#5b6275"/><text x="264" y="94" font-size="11" fill="#5b6275">40 mm</text>
+      <line x1="300" y1="110" x2="300" y2="230" stroke="#5b6275" stroke-dasharray="3 3"/><text x="306" y="176" font-size="11" fill="#5b6275">120 mm</text>
+      <line x1="40" y1="20" x2="90" y2="20" stroke="#1c2033" stroke-width="1.4" marker-end="url(#fm)"/><text x="94" y="24" font-size="12">x</text>
+      <line x1="40" y1="20" x2="40" y2="20" stroke="#1c2033"/><line x1="40" y1="60" x2="40" y2="16" stroke="#1c2033" stroke-width="1.4" marker-end="url(#fm)"/><text x="28" y="18" font-size="12">y</text>
+    </svg>
+    <figcaption>Figure 1 – Mâchoire droite (la mâchoire gauche est symétrique). B est 40 mm au-dessus de O, D est 120 mm au-dessous de O, sur la même verticale.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Carton</td><td>masse m = 12 kg ; coefficient d'adhérence mâchoire/carton f = 0,50 (carton sec) ou 0,30 (carton humide)</td></tr>
+    <tr><td>Sécurité</td><td>coefficient de sécurité 2 sur l'adhérence (accélérations du bras, chocs)</td></tr>
+    <tr><td>Vérins pneumatiques</td><td>pression d'alimentation 6 bar ; diamètres normalisés 25, 32, 40, 50 mm ; on néglige la section de la tige</td></tr>
+    <tr><td>Bras du robot (position la plus défavorable : horizontal)</td><td>préhenseur + carton à 1,20 m de l'axe de l'épaule ; masse du préhenseur 8 kg ; bras de masse 15 kg, centre de gravité à 0,60 m de l'axe</td></tr>
+    <tr><td>Motorisation de l'épaule</td><td>réducteur de rapport 1/100 et de rendement 0,80 ; couple maximal du moteur 5,0 N·m</td></tr>
+  </table>
+  <p>On prendra g = 9,81 N/kg. Le problème de la mâchoire est plan. Moment en O d'une force (F<sub>x</sub> ; F<sub>y</sub>) appliquée en M (x ; y) : <span class="fx">M<sub>O</sub> = x·F<sub>y</sub> − y·F<sub>x</sub></span>.</p>
+</section>
+
+<h2>Partie A – Tenir le carton par adhérence</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Actions sur le carton <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>On isole le carton, immobile entre les mâchoires. Faire le bilan des actions mécaniques extérieures.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Poids m·g (vertical, vers le bas) ; action de chaque mâchoire : une composante normale N (horizontale, vers le carton) et une composante tangentielle T (verticale, vers le haut, due à l'adhérence).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Condition de non-glissement <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire l'équilibre vertical du carton (les deux mâchoires sont symétriques), puis la condition de non-glissement de Coulomb. En déduire la relation entre N, f, m et g.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Équilibre vertical : <span class="fx">2T − m · g = 0</span>, soit <span class="fx">T = m · g / 2</span>.<br>
+  <span class="b">0,5</span>Coulomb : <span class="fx">T ≤ f · N</span> sur chaque mâchoire.<br>
+  <span class="b">0,5</span>D'où <span class="fx">m · g / 2 ≤ f · N</span>, soit <span class="fx">N ≥ m · g / (2 f)</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Effort de serrage minimal <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'effort de serrage minimal N<sub>min</sub> pour un carton sec.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N<sub>min</sub> = m · g / (2 f) = 12 × 9,81 / (2 × 0,50) ≈ 117,7 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Effort de serrage à prévoir <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>En tenant compte du coefficient de sécurité, calculer l'effort de serrage N à prévoir.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">N = s · N<sub>min</sub> = 2 × 117,7 ≈ 235 N</span>.</p></div>
+</section>
+
+<h2>Partie B – Étude de la mâchoire</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Actions sur la mâchoire <span class="niv">· identifier</span><span class="pts">1,5 pts</span></h3>
+  <p>On isole la mâchoire droite (poids négligé). Faire le bilan des actions mécaniques extérieures. Préciser la direction et le sens de l'action du carton sur la mâchoire en D (on rappelle le principe des actions réciproques).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Action du vérin en B : horizontale, vers l'extérieur (+x, le vérin tire), norme F inconnue.<br>
+  <span class="b">0,5</span>Action du carton en D : opposée à celle de la mâchoire sur le carton : composante normale +N (vers +x) et tangentielle −T (vers le bas).<br>
+  <span class="b">0,5</span>Action du corps du préhenseur en O (liaison pivot) : X<sub>O</sub>, Y<sub>O</sub> inconnues.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Effort du vérin <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec O pour origine, B (0 ; 0,040) et D (0 ; −0,120) en mètres, écrire l'équation des moments en O. Pourquoi la composante T n'intervient-elle pas ? Établir F en fonction de N, puis calculer F.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Avec <span class="fx">M<sub>O</sub> = x · F<sub>y</sub> − y · F<sub>x</sub></span> : <span class="fx">M<sub>O</sub>(vérin) = −y<sub>B</sub> · F = −0,040 · F</span> ; <span class="fx">M<sub>O</sub>(carton) = x<sub>D</sub> · (−T) − y<sub>D</sub> · N = 0,120 · N</span> ; équilibre : <span class="fx">0,120 · N − 0,040 · F = 0</span>.<br>
+  <span class="b">0,5</span>T est verticale et passe par la verticale de O (x<sub>D</sub> = 0) : son bras de levier est nul.<br>
+  <span class="b">0,5</span><span class="fx">F = |y<sub>D</sub>| · N / y<sub>B</sub> = (0,120 / 0,040) · N = 3 N = 3 × 235 ≈ 706 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Action de l'articulation <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer les composantes et la norme de l'action en O.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Sur x : <span class="fx">X<sub>O</sub> + F + N = 0</span> → <span class="fx">X<sub>O</sub> = −(F + N) = −(706 + 235) = −941 N</span>.<br>
+  <span class="b">0,5</span>Sur y : <span class="fx">Y<sub>O</sub> − T = 0</span> → <span class="fx">Y<sub>O</sub> = T = m · g / 2 = 12 × 9,81 / 2 ≈ 58,9 N</span>.<br>
+  <span class="b">0,5</span><span class="fx">‖O‖ = √(X<sub>O</sub>² + Y<sub>O</sub>²) = √(941² + 58,9²) ≈ 943 N</span> : l'articulation est très sollicitée, c'est le prix de l'effet de levier.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Torseur de l'action du carton <span class="niv">· modéliser</span><span class="pts">1 pt</span></h3>
+  <p>Écrire le torseur de l'action du carton sur la mâchoire au point D, puis au point O.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>En D : résultante <span class="fx">R = (N ; −T ; 0) = (235 ; −58,9 ; 0) N</span>, moment nul.<br>
+  <span class="b">0,5</span>En O : même résultante ; <span class="fx">M<sub>Oz</sub> = x<sub>D</sub> · R<sub>y</sub> − y<sub>D</sub> · R<sub>x</sub> = 0 − (−0,120) × 235 ≈ 28,2 N·m</span>.</p></div>
+</section>
+
+<h2>Partie C – Choix du vérin</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Diamètre du vérin <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la section minimale du piston, puis son diamètre minimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>De <span class="fx">F = p · S</span>, on tire <span class="fx">S = F / p = 706 / 6 × 10<sup>5</sup> ≈ 1,18 × 10<sup>−3</sup> m²</span>.<br>
+  <span class="b">0,75</span>De <span class="fx">S = π · D² / 4</span>, on tire <span class="fx">D = √(4 S / π) = √(4 × 1,18 × 10<sup>−3</sup> / π) ≈ 0,0387 m ≈ 38,7 mm</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Choix normalisé <span class="niv">· choisir</span><span class="pts">1,5 pts</span></h3>
+  <p>Choisir le diamètre normalisé et calculer l'effort de serrage N réellement obtenu, puis le coefficient de sécurité réel.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>On choisit <strong>40 mm</strong> (le diamètre immédiatement supérieur).<br>
+  <span class="b">0,5</span><span class="fx">F = p · π · (D/2)² = 6 × 10<sup>5</sup> × π × 0,020² ≈ 754 N</span> ; <span class="fx">N = F / 3 = 754 / 3 ≈ 251 N</span>.<br>
+  <span class="b">0,5</span>Coefficient de sécurité : <span class="fx">s = N / N<sub>min</sub> = 251 / 117,7 ≈ 2,1</span> ≥ 2.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Carton humide <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec un carton humide (f = 0,30), calculer le nouvel effort minimal et le coefficient de sécurité. Proposer une solution.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">N<sub>min</sub>' = m · g / (2 f') = 12 × 9,81 / (2 × 0,30) ≈ 196 N</span>.<br>
+  <span class="b">0,5</span>Coefficient de sécurité : <span class="fx">s' = N / N<sub>min</sub>' = 251 / 196 ≈ 1,28</span> &lt; 2 : risque de chute lors des mouvements rapides.<br>
+  <span class="b">0,5</span>Solutions : garnitures en caoutchouc (f plus grand), vérin de 50 mm, pression plus élevée, mouvements plus lents, ventouse complémentaire sous le carton.</p></div>
+</section>
+
+<h2>Partie D – Couple à l'épaule du robot</h2>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Couple de maintien <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le moment, par rapport à l'axe de l'épaule, des poids du bras, du préhenseur et du carton, bras horizontal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Somme des moments des poids : <span class="fx">C = g · (m<sub>bras</sub> · d<sub>bras</sub> + (m<sub>p</sub> + m) · d) = 9,81 × (15 × 0,60 + (8 + 12) × 1,20) = 9,81 × (9 + 24) ≈ 324 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Couple du moteur <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer le couple que doit fournir le moteur pour maintenir le bras immobile. Le moteur convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>À travers le réducteur : <span class="fx">C<sub>m</sub> = C · r / η = 324 × (1/100) / 0,80 = 324 / 80 ≈ 4,05 N·m</span>.<br>
+  <span class="b">0,5</span>4,05 N·m ≤ 5,0 N·m : le moteur convient (marge <span class="fx">(5,0 − 4,05) / 4,05 ≈ 23 %</span> pour les accélérations).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Masse maximale <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la masse maximale de carton que le moteur peut maintenir. Comparer à la masse maximale que le préhenseur peut tenir avec le coefficient de sécurité 2 (carton sec, vérin de 40 mm). Quelle est la limite du système ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Couple maximal à l'épaule : <span class="fx">C<sub>max</sub> = C<sub>m,max</sub> · 100 · η = 5,0 × 100 × 0,80 = 400 N·m</span>, donc <span class="fx">(8 + m) × 1,20 + 9 = C<sub>max</sub> / g = 400 / 9,81 ≈ 40,8</span> → <span class="fx">m = (40,8 − 9) / 1,20 − 8 ≈ 18,5 kg</span>.<br>
+  <span class="b">0,5</span>Préhenseur (coefficient 2) : <span class="fx">m ≤ 2 f · N / (2 g) = 2 × 0,50 × 251 / (2 × 9,81) ≈ 12,8 kg</span>.<br>
+  <span class="b">0,5</span>C'est le <strong>préhenseur</strong> qui limite la charge à environ 12,8 kg.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure : le robot convient-il pour des cartons de 12 kg ? À quelle condition ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Oui pour des cartons secs : vérins de 40 mm (coefficient 2,1) et moteur d'épaule suffisant (4,05 N·m sur 5). Les cartons humides réduisent la sécurité à 1,28 : il faut des garnitures adhérentes ou un effort de serrage plus grand.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Faire le bilan des actions mécaniques</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Appliquer le PFS et la loi de Coulomb</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer un effort minimal</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Appliquer un coefficient de sécurité</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Faire le bilan des actions mécaniques sur un levier</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Écrire et résoudre une équation de moments</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Résoudre les équations de la résultante</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Écrire et transporter un torseur</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Dimensionner un vérin à partir d'un effort</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Choisir un composant normalisé et vérifier</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Analyser l'influence d'un paramètre</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Calculer un moment de pesanteur</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Remonter un couple à travers un réducteur</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Déterminer une charge maximale</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Conclure sur la validité d'une solution</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> En Q6, toute convention de signe cohérente est acceptée ; l'essentiel est d'obtenir F = 3 N. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

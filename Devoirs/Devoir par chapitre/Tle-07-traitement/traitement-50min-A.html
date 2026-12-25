@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Balance connectée de cuisine : jauge de contrainte, amplification et liaison série</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Traitement et transmission de l'information</div>
+  <h1>Balance connectée de cuisine : jauge de contrainte, amplification et liaison série</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>balance connectée</strong> de cuisine pèse les ingrédients et envoie la masse à une application de recettes. Le plateau repose sur un <strong>capteur à jauges de contrainte</strong> monté en pont de Wheatstone. Le très faible signal du pont est amplifié, numérisé, filtré par un microcontrôleur, puis transmis en Bluetooth basse consommation via un module relié par liaison série (UART).</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Capteur</td><td>étendue 0 à 5 kg ; sensibilité 1 mV/V à pleine échelle ; pont alimenté sous 3,3 V</td></tr>
+    <tr><td>Amplificateur</td><td>gain G réglable : 64 ou 128</td></tr>
+    <tr><td>CAN</td><td>24 bits ; plage d'entrée 0 à 3,3 V (on considère qu'il n'utilise que les 20 bits de poids fort, les 4 derniers étant du bruit)</td></tr>
+    <tr><td>Exigence</td><td>résolution d'affichage 1 g</td></tr>
+    <tr><td>UART</td><td>9 600 bauds ; 8 bits de données, 1 bit de start, 1 bit de stop, pas de parité</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Tension du capteur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la tension de sortie du pont à pleine échelle (5 kg), puis pour 1 g. Pourquoi faut-il amplifier ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Pleine échelle : <span class="fx">U<sub>max</sub> = s · U<sub>alim</sub> = 1 mV/V × 3,3 V = 3,3 mV</span> ; pour 1 g (tension proportionnelle à la masse) : <span class="fx">u<sub>1g</sub> = U<sub>max</sub> / 5 000 = 3,3 / 5 000 = 0,66 µV</span>.<br>
+  <span class="b">1</span>Ces tensions sont minuscules devant la plage du CAN (3,3 V) et devant les parasites : il faut les amplifier avant la conversion.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Choix du gain <span class="niv">· choisir</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la tension amplifiée à pleine échelle pour G = 64 et G = 128. Lequel choisir si l'on veut utiliser au mieux la plage du CAN ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">U<sub>amp</sub> = G · U<sub>max</sub></span> : <span class="fx">3,3 × 64 = 211 mV</span> ; <span class="fx">3,3 × 128 = 422 mV</span>.<br>
+  <span class="b">1</span>Les deux restent bien en dessous de 3,3 V ; on choisit <strong>G = 128</strong>, qui utilise une plus grande partie de la plage (meilleure résolution).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Résolution <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le quantum du CAN sur 20 bits utiles, puis la masse correspondant à un quantum avec G = 128. L'exigence de résolution est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">q = V<sub>ref</sub> / 2<sup>n</sup> = 3,3 / 2<sup>20</sup> ≈ 3,15 µV</span>.<br>
+  <span class="b">1</span>1 g donne <span class="fx">G · u<sub>1g</sub> = 128 × 0,66 ≈ 84,5 µV</span> → un quantum correspond à <span class="fx">Δm = q / (G · u<sub>1g</sub>) = 3,15 / 84,5 ≈ 0,037 g</span>.<br>
+  <span class="b">0,5</span>0,037 g ≪ 1 g : respectée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Tare <span class="niv">· expliquer</span><span class="pts">2,5 pts</span></h3>
+  <p>Le plateau lui-même pèse 300 g et l'utilisateur pose un bol avant d'appuyer sur « Tare ». Expliquer ce que fait le programme lors de l'appui sur « Tare » et comment il calcule ensuite la masse affichée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Lors de l'appui, il mémorise la valeur numérique actuelle N<sub>tare</sub> (plateau + bol). Ensuite, il affiche <span class="fx">m = (N − N<sub>tare</sub>) × k</span>, k étant le coefficient d'étalonnage en grammes par unité : seule la masse ajoutée après la tare est affichée.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Filtrage <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Le CAN fournit 80 mesures par seconde. Le programme affiche la moyenne glissante des 16 dernières mesures. Quel est l'intérêt de ce filtrage ? Quel inconvénient pour l'utilisateur qui verse de la farine ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>La moyenne réduit le bruit (vibrations de la table, parasites électriques) : l'affichage est stable au gramme près.<br>
+  <span class="b">1</span>Elle introduit un retard : elle porte sur <span class="fx">n / f<sub>e</sub> = 16 / 80 = 0,2 s</span> ; quand on verse, l'affichage suit avec environ <span class="fx">0,2 / 2 = 0,1 s</span> de retard (on risque de dépasser la quantité voulue).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Trame UART <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>La masse est envoyée au module Bluetooth sous forme de texte, par exemple « 1234.5\n » (7 caractères ASCII, chacun sur un octet). Calculer le nombre de bits transmis et la durée de transmission.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Chaque octet : <span class="fx">start + données + stop = 1 + 8 + 1 = 10 bits</span> ; total <span class="fx">n = 7 × 10 = 70 bits</span>.<br>
+  <span class="b">1,5</span><span class="fx">t = n / D = 70 / 9 600 ≈ 7,3 ms</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Codage ASCII <span class="niv">· convertir</span><span class="pts">2,5 pts</span></h3>
+  <p>Le caractère « 5 » a pour code ASCII 53 (décimal). Écrire l'octet correspondant en hexadécimal et en binaire. Dessiner l'allure de la trame UART de ce caractère (bit de start à 0, bits de données du poids faible au poids fort, bit de stop à 1).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">53 = 3 × 16 + 5 = 0x35</span> ; <span class="fx">53 = 32 + 16 + 4 + 1 = 0011 0101</span>.<br>
+  <span class="b">1,5</span>Ligne au repos à 1 ; start 0 ; puis 1, 0, 1, 0, 1, 1, 0, 0 (poids faible d'abord) ; stop 1.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Choix du format <span class="niv">· comparer</span><span class="pts">2,5 pts</span></h3>
+  <p>On pourrait envoyer la masse en binaire, en dixièmes de gramme sur 2 octets (0 à 65 535). Comparer avec l'envoi en texte : durée, et risque de dépassement de capacité pour 5 kg.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Binaire : <span class="fx">2 × 10 = 20 bits</span> → <span class="fx">t = 20 / 9 600 ≈ 2,1 ms</span> (<span class="fx">7,3 / 2,1 ≈ 3,5</span> fois plus court). Et <span class="fx">5 000 g × 10 = 50 000</span> dixièmes de gramme ≤ 65 535 : pas de dépassement.<br>
+  <span class="b">1</span>Le texte est plus lent mais lisible directement et indépendant de l'ordre des octets ; le binaire est plus compact. Les deux conviennent ici, la durée étant négligeable.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Exploiter la caractéristique d'un capteur</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Choisir un gain d'amplification</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Vérifier une résolution de mesure</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Expliquer un traitement numérique</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Analyser un filtrage numérique</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Calculer la durée d'une trame série</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Coder un caractère</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Comparer deux codages de l'information</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les conversions doivent être exactes. Les résultats numériques sont acceptés à 3 % près.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

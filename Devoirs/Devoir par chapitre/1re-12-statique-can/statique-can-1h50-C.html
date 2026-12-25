@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Pèse-personne connecté : appuis, cellules de charge et numérisation</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Statique et numérisation (CAN)</div>
+  <h1>Pèse-personne connecté : appuis, cellules de charge et numérisation</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>pèse-personne connecté</strong> envoie la masse de l'utilisateur sur son téléphone. Le plateau en verre repose sur <strong>quatre pieds</strong>. Chaque pied contient une <strong>cellule de charge</strong> : une petite lame métallique encastrée qui fléchit sous l'effort, et sur laquelle est collée une jauge de déformation.</p>
+  <p>Les quatre cellules sont câblées ensemble : elles donnent une tension proportionnelle à la <strong>force totale</strong> sur le plateau. Cette tension est amplifiée, puis numérisée par le CAN d'un microcontrôleur.</p>
+  <p><strong>Problématique :</strong> la balance affiche-t-elle la bonne masse, à 100 g près, quelle que soit la position des pieds de l'utilisateur ?</p>
+
+  <figure>
+    <svg viewBox="0 0 560 250" role="img" aria-label="Vue de côté du plateau posé sur deux pieds A et B distants de 0,30 m, personne en appui à 0,12 m de A">
+      <defs>
+        <marker id="pc-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker>
+        <marker id="pc-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker>
+        <marker id="pc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker>
+      </defs>
+      <line x1="40" y1="190" x2="520" y2="190" stroke="#5b6275" stroke-width="1.5"/>
+      <g stroke="#5b6275" stroke-width="1">
+        <line x1="60" y1="190" x2="50" y2="200"/><line x1="100" y1="190" x2="90" y2="200"/><line x1="140" y1="190" x2="130" y2="200"/><line x1="180" y1="190" x2="170" y2="200"/><line x1="220" y1="190" x2="210" y2="200"/><line x1="260" y1="190" x2="250" y2="200"/><line x1="300" y1="190" x2="290" y2="200"/><line x1="340" y1="190" x2="330" y2="200"/><line x1="380" y1="190" x2="370" y2="200"/><line x1="420" y1="190" x2="410" y2="200"/><line x1="460" y1="190" x2="450" y2="200"/><line x1="500" y1="190" x2="490" y2="200"/>
+      </g>
+      <!-- plateau -->
+      <rect x="90" y="140" width="380" height="16" rx="4" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <text x="476" y="153" font-size="13" fill="#2f6fdf">plateau</text>
+      <!-- pieds -->
+      <rect x="120" y="156" width="30" height="34" fill="#e3e6ef" stroke="#1c2033"/>
+      <rect x="410" y="156" width="30" height="34" fill="#e3e6ef" stroke="#1c2033"/>
+      <text x="135" y="214" font-size="15" font-weight="700" text-anchor="middle">A</text>
+      <text x="425" y="214" font-size="15" font-weight="700" text-anchor="middle">B</text>
+      <!-- réactions -->
+      <line x1="135" y1="236" x2="135" y2="196" stroke="#1d7a3a" stroke-width="2.2" marker-end="url(#pc-v)"/><text x="100" y="236" font-size="13" fill="#1d7a3a">R<tspan dy="4" font-size="10">A</tspan></text>
+      <line x1="425" y1="236" x2="425" y2="196" stroke="#1d7a3a" stroke-width="2.2" marker-end="url(#pc-v)"/><text x="436" y="236" font-size="13" fill="#1d7a3a">R<tspan dy="4" font-size="10">B</tspan></text>
+      <!-- personne -->
+      <line x1="251" y1="40" x2="251" y2="136" stroke="#c2410c" stroke-width="2.4" marker-end="url(#pc-f)"/>
+      <text x="258" y="60" font-size="13" fill="#c2410c">P (poids de la personne)</text>
+      <circle cx="280" cy="148" r="3.5" fill="#1c2033"/><text x="286" y="134" font-size="12">milieu</text>
+      <!-- cotes -->
+      <line x1="135" y1="100" x2="251" y2="100" stroke="#5b6275" marker-end="url(#pc-a)"/><text x="160" y="94" font-size="12" fill="#5b6275">x = 0,12 m</text>
+      <line x1="135" y1="20" x2="425" y2="20" stroke="#5b6275" marker-end="url(#pc-a)"/><text x="250" y="14" font-size="12" fill="#5b6275">AB = 0,30 m</text>
+      <line x1="135" y1="20" x2="135" y2="140" stroke="#5b6275" stroke-dasharray="2 3"/><line x1="425" y1="20" x2="425" y2="140" stroke="#5b6275" stroke-dasharray="2 3"/>
+    </svg>
+    <figcaption>Figure 1 – Modèle plan du pèse-personne (vue de côté). A représente les deux pieds arrière, B les deux pieds avant. Le poids du plateau (15 N) s'applique au milieu.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 520 220" role="img" aria-label="Cellule de charge : lame encastrée en E dans le pied, effort F appliqué en K à 25 mm, jauge collée près de l'encastrement">
+      <defs>
+        <marker id="pc-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker>
+        <marker id="pc-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker>
+      </defs>
+      <!-- encastrement hachuré -->
+      <rect x="60" y="70" width="60" height="110" fill="#e3e6ef" stroke="#1c2033" stroke-width="1.5"/>
+      <g stroke="#5b6275"><line x1="60" y1="90" x2="80" y2="70"/><line x1="60" y1="120" x2="110" y2="70"/><line x1="60" y1="150" x2="120" y2="90"/><line x1="60" y1="180" x2="120" y2="120"/><line x1="90" y1="180" x2="120" y2="150"/></g>
+      <text x="90" y="200" font-size="12" text-anchor="middle" fill="#5b6275">pied (fixe)</text>
+      <!-- lame -->
+      <rect x="120" y="104" width="300" height="20" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/>
+      <text x="300" y="146" font-size="13" fill="#2f6fdf">lame</text>
+      <!-- jauge -->
+      <rect x="140" y="98" width="46" height="6" fill="#c2410c"/>
+      <text x="140" y="88" font-size="12" fill="#c2410c">jauge</text>
+      <!-- points -->
+      <circle cx="120" cy="114" r="4" fill="#1c2033"/><text x="104" y="62" font-size="15" font-weight="700">E</text>
+      <line x1="112" y1="66" x2="119" y2="108" stroke="#1c2033" stroke-width="1"/>
+      <circle cx="400" cy="104" r="4" fill="#1c2033"/><text x="408" y="96" font-size="15" font-weight="700">K</text>
+      <!-- effort -->
+      <line x1="400" y1="30" x2="400" y2="100" stroke="#c2410c" stroke-width="2.4" marker-end="url(#pc-g)"/>
+      <text x="392" y="40" font-size="13" fill="#c2410c" text-anchor="end">F (du plateau sur la lame)</text>
+      <!-- cote -->
+      <line x1="120" y1="166" x2="400" y2="166" stroke="#5b6275" marker-end="url(#pc-h)"/><text x="230" y="184" font-size="12" fill="#5b6275">EK = L = 25 mm</text>
+      <!-- repère -->
+      <line x1="450" y1="200" x2="500" y2="200" stroke="#1c2033" stroke-width="1.5" marker-end="url(#pc-h)"/><text x="502" y="205" font-size="13">x</text>
+      <line x1="450" y1="200" x2="450" y2="152" stroke="#1c2033" stroke-width="1.5" marker-end="url(#pc-h)"/><text x="440" y="148" font-size="13">y</text>
+    </svg>
+    <figcaption>Figure 2 – Cellule de charge d'un pied (échelle non respectée). La lame est encastrée en E dans le pied ; le plateau appuie verticalement en K.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 660 120" role="img" aria-label="Chaîne d'acquisition : quatre cellules, amplificateur de gain 500, CAN 12 bits, microcontrôleur, application">
+      <defs><marker id="pc-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect x="8" y="34" width="110" height="56" rx="8" fill="#dbe6fb" stroke="#2f6fdf"/><text x="63" y="58">4 cellules</text><text x="63" y="74">de charge</text>
+        <rect x="154" y="34" width="110" height="56" rx="8" fill="#dbe6fb" stroke="#2f6fdf"/><text x="209" y="58">amplificateur</text><text x="209" y="74">G = 500</text>
+        <rect x="300" y="34" width="90" height="56" rx="8" fill="#dbe6fb" stroke="#2f6fdf"/><text x="345" y="58">CAN</text><text x="345" y="74">12 bits</text>
+        <rect x="426" y="34" width="100" height="56" rx="8" fill="#dbe6fb" stroke="#2f6fdf"/><text x="476" y="58">micro-</text><text x="476" y="74">contrôleur</text>
+        <rect x="562" y="34" width="92" height="56" rx="8" fill="#e3e6ef" stroke="#1c2033"/><text x="608" y="58">application</text><text x="608" y="74">(Bluetooth)</text>
+        <line x1="118" y1="62" x2="152" y2="62" stroke="#1c2033" marker-end="url(#pc-c)"/><text x="135" y="26">u<tspan dy="3" font-size="9">c</tspan></text>
+        <line x1="264" y1="62" x2="298" y2="62" stroke="#1c2033" marker-end="url(#pc-c)"/><text x="281" y="26">U</text>
+        <line x1="390" y1="62" x2="424" y2="62" stroke="#1c2033" marker-end="url(#pc-c)"/><text x="407" y="26">N</text>
+        <line x1="526" y1="62" x2="560" y2="62" stroke="#1c2033" marker-end="url(#pc-c)"/><text x="543" y="26">m</text>
+      </g>
+    </svg>
+    <figcaption>Figure 3 – Chaîne d'acquisition de la masse.</figcaption>
+  </figure>
+
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Plateau (modèle plan, figure 1)</td><td>appuis ponctuels sans frottement en A (x = 0) et B (x = 0,30 m) ; poids 15 N au milieu (x = 0,15 m)</td></tr>
+    <tr><td>Utilisateur étudié</td><td>m = 80 kg ; son poids s'applique à x = 0,12 m ; g = 9,81 N/kg</td></tr>
+    <tr><td>Répartition</td><td>chaque appui A ou B représente deux pieds identiques, qui se partagent la réaction en parts égales</td></tr>
+    <tr><td>Cellule de charge</td><td>capacité maximale 100 kg (981 N) par cellule ; L = 25 mm</td></tr>
+    <tr><td>Ensemble des 4 cellules</td><td>u<sub>c</sub> = 3,3 mV quand la masse totale sur les pieds vaut 200 kg ; u<sub>c</sub> proportionnelle à cette masse</td></tr>
+    <tr><td>Amplificateur</td><td>gain G = 500 : U = 500 × u<sub>c</sub></td></tr>
+    <tr><td>CAN</td><td>12 bits ; plage 0 à V<sub>réf</sub> = 3,3 V ; N est la partie entière de U / q</td></tr>
+    <tr><td>Exigence</td><td>résolution de l'affichage inférieure ou égale à 100 g ; capacité 200 kg</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Répartition du poids sur les pieds</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Bilan des actions sur le plateau <span class="niv">· identifier</span><span class="pts">1 pt</span></h3>
+  <p>On isole le plateau, l'utilisateur étant immobile dessus. Faire le bilan des actions mécaniques extérieures. Pourquoi les actions en A et B sont-elles verticales ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Poids de l'utilisateur P (vertical, à x = 0,12 m) ; poids du plateau (15 N, au milieu) ; réactions R<sub>A</sub> et R<sub>B</sub> des pieds.<br>
+  <span class="b">0,5</span>Les appuis sont ponctuels et sans frottement : l'action est perpendiculaire au plan de contact horizontal, donc verticale.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Expressions des réactions <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire l'équation des moments en A, puis l'équation de la résultante sur y. En déduire les expressions littérales de R<sub>B</sub> et R<sub>A</sub> en fonction de P, du poids du plateau P<sub>p</sub>, de x et de AB.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Moments en A (bras de levier = abscisse du point d'application) : <span class="fx">AB·R<sub>B</sub> − x·P − (AB/2)·P<sub>p</sub> = 0</span>.<br>
+  <span class="b">0,5</span><span class="fx">R<sub>B</sub> = (x·P + (AB/2)·P<sub>p</sub>) / AB</span>.<br>
+  <span class="b">0,5</span>Résultante sur y : <span class="fx">R<sub>A</sub> + R<sub>B</sub> − P − P<sub>p</sub> = 0</span> → <span class="fx">R<sub>A</sub> = P + P<sub>p</sub> − R<sub>B</sub></span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Valeurs des réactions <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer P, R<sub>B</sub> et R<sub>A</sub>, puis l'effort supporté par une cellule située en A et par une cellule située en B.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">P = m · g = 80 × 9,81 = 784,8 N</span> ; <span class="fx">R<sub>B</sub> = (x·P + (AB/2)·P<sub>p</sub>) / AB = (0,12 × 784,8 + 0,15 × 15) / 0,30 ≈ 321,4 N</span> ; <span class="fx">R<sub>A</sub> = P + P<sub>p</sub> − R<sub>B</sub> = 799,8 − 321,4 = 478,4 N</span>.<br>
+  <span class="b">0,5</span>Deux cellules par appui : en A, <span class="fx">F<sub>A</sub> = R<sub>A</sub> / 2 = 478,4 / 2 ≈ 239,2 N</span> ; en B, <span class="fx">F<sub>B</sub> = R<sub>B</sub> / 2 = 321,4 / 2 ≈ 160,7 N</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Influence de la position <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Si l'utilisateur se penche en avant, comment évoluent R<sub>A</sub>, R<sub>B</sub> et R<sub>A</sub> + R<sub>B</sub> ? En déduire pourquoi il faut additionner les signaux des quatre cellules pour mesurer la masse.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>R<sub>A</sub> et R<sub>B</sub> changent avec x, mais <span class="fx">R<sub>A</sub> + R<sub>B</sub> = P + P<sub>p</sub></span> reste constant (équation de la résultante).<br>
+  <span class="b">0,5</span>Une seule cellule donnerait une mesure qui dépend de la position ; la somme des quatre cellules ne dépend que du poids total.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Cas le plus défavorable <span class="niv">· vérifier</span><span class="pts">1 pt</span></h3>
+  <p>Un utilisateur de 150 kg se tient tout au bord du plateau, au-dessus de A (x = 0). Calculer l'effort sur une cellule en A. Les cellules sont-elles bien dimensionnées ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avec x = 0 et <span class="fx">P = 150 × 9,81 = 1 471,5 N</span> : <span class="fx">R<sub>B</sub> = (0 · P + (AB/2)·P<sub>p</sub>) / AB = 0,15 × 15 / 0,30 = 7,5 N</span> ; <span class="fx">R<sub>A</sub> = P + P<sub>p</sub> − R<sub>B</sub> = 1 471,5 + 15 − 7,5 = 1 479 N</span> ; une cellule : <span class="fx">R<sub>A</sub> / 2 ≈ 740 N</span> ≤ 981 N : elles sont bien dimensionnées.</p></div>
+</section>
+
+<h2>Partie B – La cellule de charge</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Torseur de l'encastrement <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>On isole la lame (poids négligé). Le plateau exerce en K l'effort <span class="fx">(0 ; −F)</span>. Écrire l'équilibre de la lame et donner, au point E, le torseur de l'action du pied sur la lame (résultante et moment) en fonction de F et L.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Résultante : <span class="fx">R<sub>E</sub> + (0 ; −F) = 0</span> → <span class="fx">R<sub>E</sub> = (0 ; F)</span>.<br>
+  <span class="b">0,5</span>Moment en E de l'effort en K (L ; 0) : <span class="fx">M = x·F<sub>y</sub> − y·F<sub>x</sub> = L × (−F) − 0 = −F·L</span>.<br>
+  <span class="b">0,5</span>Somme des moments nulle, donc l'encastrement exerce <span class="fx">M<sub>E</sub> = +F·L</span>. Torseur en E : résultante <span class="fx">(0 ; F ; 0)</span>, moment <span class="fx">(0 ; 0 ; F·L)</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Moment dans l'encastrement <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le moment M<sub>E</sub> pour une cellule en A avec l'utilisateur de 80 kg, puis dans le cas le plus défavorable de la question 5.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">M<sub>E</sub> = F · L = 239,2 × 0,025 ≈ 5,98 N·m</span>.<br>
+  <span class="b">0,5</span>Cas défavorable : <span class="fx">M<sub>E</sub> = F · L = 740 × 0,025 ≈ 18,5 N·m</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Position de la jauge <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Le moment dans la lame vaut F·(L − d) à la distance d de E. Où est-il maximal ? Justifier que la jauge est collée près de l'encastrement.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Le moment <span class="fx">F·(L − d)</span> est maximal en E (d = 0, il vaut F·L) et nul en K (d = L). Près de l'encastrement, la lame fléchit le plus et se déforme le plus : la jauge donne le signal le plus grand, donc la mesure la plus précise.</p></div>
+</section>
+
+<h2>Partie C – Numérisation de la mesure</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Tensions pour l'utilisateur de 80 kg <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>La masse totale sur les pieds vaut 80 kg + la masse du plateau (15 N, soit 1,53 kg). Calculer u<sub>c</sub>, puis U.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Tension proportionnelle à la masse : <span class="fx">u<sub>c</sub> = 3,3 mV × m<sub>tot</sub> / 200 kg = 3,3 × 81,53 / 200 ≈ 1,345 mV</span>.<br>
+  <span class="b">0,5</span><span class="fx">U = G · u<sub>c</sub> = 500 × 1,345 mV ≈ 0,673 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Quantum du CAN <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le quantum q du CAN.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">q = V<sub>réf</sub> / 2<sup>n</sup> = 3,3 / 2<sup>12</sup> = 3,3 / 4 096 ≈ 0,806 mV</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Valeur numérique <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la valeur N fournie par le CAN. L'écrire en binaire sur 12 bits, puis en hexadécimal.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">N = partie entière de U / q = 0,673 / 0,000 806 ≈ 834</span>.<br>
+  <span class="b">0,5</span><span class="fx">834 = 512 + 256 + 64 + 2</span> → <span class="fx">0011 0100 0010</span>.<br>
+  <span class="b">0,5</span>En hexadécimal (groupes de 4 bits 0011 | 0100 | 0010) : <span class="fx">0x342</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Résolution de la balance <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>À combien de pas du CAN correspond une masse de 200 kg ? En déduire la masse correspondant à un pas. L'exigence de résolution est-elle respectée ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>200 kg : <span class="fx">U = G × 3,3 mV = 500 × 3,3 mV = 1,65 V</span> → <span class="fx">N<sub>200</sub> = U / q = 1,65 / 0,000 806 ≈ 2 048 pas</span>.<br>
+  <span class="b">0,5</span>Résolution : <span class="fx">r = 200 kg / N<sub>200</sub> = 200 / 2 048 ≈ 0,098 kg = 98 g</span> par pas.<br>
+  <span class="b">0,5</span>98 g ≤ 100 g : l'exigence est respectée, de justesse.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Choix du gain <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la résolution obtenue avec un gain de 250, puis avec un gain de 1 000. Quel est l'inconvénient du gain de 1 000 ? Quelle part de la plage du CAN le gain de 500 utilise-t-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>La résolution est inversement proportionnelle au gain : <span class="fx">r' = r × 500 / G'</span>. G = 250 : <span class="fx">r' = 98 × 500 / 250 ≈ 195 g</span> &gt; 100 g : exigence non respectée.<br>
+  <span class="b">0,5</span>G = 1 000 : <span class="fx">r' = 98 × 500 / 1 000 ≈ 49 g</span>, meilleure résolution, mais 200 kg donne <span class="fx">1 000 × 3,3 mV = 3,3 V</span> : le CAN sature dès la capacité maximale, sans aucune marge.<br>
+  <span class="b">0,5</span>G = 500 utilise <span class="fx">1,65 / 3,3 = 50 %</span> de la plage : compromis entre résolution et marge.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Tare et calcul de la masse <span class="niv">· modéliser</span><span class="pts">1,5 pts</span></h3>
+  <p>Au démarrage, plateau vide, le microcontrôleur mémorise la valeur N<sub>tare</sub> due au seul plateau (opération de « tare »). Calculer N<sub>tare</sub>. Établir l'expression de la masse m de l'utilisateur en fonction de N et N<sub>tare</sub>, puis vérifier avec N = 834.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">U<sub>tare</sub> = G × 3,3 mV × m<sub>plateau</sub> / 200 = 500 × 3,3 mV × 1,53 / 200 ≈ 12,6 mV</span> → <span class="fx">N<sub>tare</sub> = U<sub>tare</sub> / q = 12,6 / 0,806 ≈ 15</span>.<br>
+  <span class="b">0,5</span>Chaque pas vaut 200 / 2 048 kg : <span class="fx">m = (N − N<sub>tare</sub>) × 200 / 2 048</span>.<br>
+  <span class="b">0,5</span><span class="fx">m = (834 − 15) × 0,0977 ≈ 80,0 kg</span> ✓.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Programme de pesée <span class="niv">· programmer</span><span class="pts">2 pts</span></h3>
+  <p>Recopier et compléter le programme Python. Pour réduire l'effet des petits mouvements de l'utilisateur, la balance fait la moyenne de 10 mesures avant d'afficher la masse, arrondie à 0,1 kg. La fonction <code>lire_can()</code> renvoie N et <code>envoyer(m)</code> transmet la masse à l'application.</p>
+<pre>1  N_tare = lire_can()              # plateau vide
+2  while True:
+3      somme = 0
+4      for i in range(......):
+5          somme = ......
+6      N_moy = ......
+7      m = ......
+8      if m > 2:                    # quelqu'un est sur la balance
+9          envoyer(round(m, 1))</pre>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Ligne 4 : <span class="fx">range(10)</span>.<br>
+  <span class="b">0,5</span>Ligne 5 : <span class="fx">somme = somme + lire_can()</span>.<br>
+  <span class="b">0,5</span>Ligne 6 : <span class="fx">N_moy = somme / 10</span>.<br>
+  <span class="b">0,5</span>Ligne 7 : <span class="fx">m = (N_moy - N_tare) * 200 / 2048</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q16</span> Conclusion <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Répondre à la problématique en vous appuyant sur les trois parties.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>La somme des réactions ne dépend pas de la position de l'utilisateur : en additionnant les 4 cellules, la mesure ne dépend que du poids. Les cellules supportent le cas le plus défavorable (740 N ≤ 981 N). Avec un gain de 500 et un CAN 12 bits, la résolution est de 98 g ≤ 100 g ; la tare et la moyenne de 10 mesures donnent une masse juste et stable.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Faire le bilan des actions mécaniques extérieures</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Appliquer le principe fondamental de la statique</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Effectuer une application numérique</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Exploiter un résultat de statique</td><td>1</td></tr>
+    <tr><td>Q5</td><td>Vérifier une contrainte de dimensionnement</td><td>1</td></tr>
+    <tr><td>Q6</td><td>Écrire le torseur d'une liaison encastrement</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Effectuer une application numérique</td><td>1</td></tr>
+    <tr><td>Q8</td><td>Justifier un choix technologique</td><td>1</td></tr>
+    <tr><td>Q9</td><td>Exploiter la caractéristique d'un capteur</td><td>1</td></tr>
+    <tr><td>Q10</td><td>Calculer le quantum d'un CAN</td><td>1</td></tr>
+    <tr><td>Q11</td><td>Déterminer la valeur numérique issue d'un CAN et la coder</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Exprimer la résolution d'une mesure et la comparer à une exigence</td><td>1,5</td></tr>
+    <tr><td>Q13</td><td>Analyser l'influence d'un paramètre sur une chaîne d'acquisition</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Établir une relation de conversion</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Compléter un programme à partir d'un algorithme</td><td>2</td></tr>
+    <tr><td>Q16</td><td>Répondre à une problématique</td><td>1</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée n'est pénalisée qu'une fois. Les résultats sont acceptés à 2 % près ; N à ±1 près. Toute convention de signe cohérente est acceptée pour le torseur (Q6). En Q15, toute écriture équivalente du programme est acceptée.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

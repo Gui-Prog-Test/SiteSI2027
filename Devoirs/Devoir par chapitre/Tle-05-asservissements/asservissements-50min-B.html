@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Antenne satellite motorisée de camping-car : asservissement de position</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Asservissements</div>
+  <h1>Antenne satellite motorisée de camping-car : asservissement de position</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Une <strong>antenne parabolique automatique</strong> de camping-car se déplie et s'oriente seule vers le satellite. L'orientation en azimut est assurée par un moteur à courant continu, un réducteur et un <strong>potentiomètre</strong> qui mesure l'angle de l'antenne. On étudie l'asservissement de position en azimut.</p>
+  <h3>Modèle de l'asservissement (schéma-bloc)</h3>
+  <p>Consigne d'angle θ<sub>c</sub> (°) → adaptateur de gain K<sub>a</sub> → comparateur → écart ε (V) → correcteur proportionnel de gain K<sub>c</sub> → amplificateur → moteur + réducteur → angle θ (°). Retour : θ → potentiomètre de gain K<sub>p</sub> → tension de mesure u<sub>m</sub> (V).</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Potentiomètre</td><td>tension de 0 à 10 V pour un angle de 0 à 360° (linéaire)</td></tr>
+    <tr><td>Moteur + réducteur (en régime établi)</td><td>vitesse de l'antenne : 2,0 °/s par volt d'alimentation</td></tr>
+    <tr><td>Exigences</td><td>écart statique nul ; temps de réponse à 5 % ≤ 6 s pour une rotation de 90° ; pas de dépassement (l'antenne ne doit pas osciller, sinon la recherche du signal échoue)</td></tr>
+  </table>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Gain du capteur <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le gain K<sub>p</sub> du potentiomètre (en V/°). Quelle tension délivre-t-il pour un angle de 135° ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Capteur linéaire : <span class="fx">K<sub>p</sub> = U<sub>max</sub> / θ<sub>max</sub> = 10 / 360 ≈ 0,0278 V/°</span>.<br>
+  <span class="b">1</span><span class="fx">u<sub>m</sub> = K<sub>p</sub> · θ = 0,0278 × 135 = 3,75 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Adaptateur <span class="niv">· justifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Quelle doit être la valeur de K<sub>a</sub> ? Justifier : que doit valoir l'écart quand l'antenne est exactement à l'angle de consigne ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span>Quand <span class="fx">θ = θ<sub>c</sub></span>, l'écart doit être nul : <span class="fx">K<sub>a</sub> θ<sub>c</sub> − K<sub>p</sub> θ = 0</span> → <span class="fx">K<sub>a</sub> = K<sub>p</sub> ≈ 0,0278 V/°</span>. L'adaptateur traduit la consigne dans la même unité que la mesure.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Écart initial <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>L'antenne est à 30° ; la consigne passe à 120°. Calculer l'écart ε à l'instant initial.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2,5</span><span class="fx">ε = K<sub>a</sub> θ<sub>c</sub> − K<sub>p</sub> θ = K<sub>p</sub> (θ<sub>c</sub> − θ) = 0,0278 × (120 − 30) = 2,5 V</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Comportement du moteur <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Avec K<sub>c</sub> = 4 (amplificateur de gain 1), calculer la tension appliquée au moteur et la vitesse initiale de l'antenne. Que se passe-t-il quand l'antenne se rapproche de la consigne ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">U = K<sub>c</sub> · ε = 4 × 2,5 = 10 V</span> ; <span class="fx">ω = 2,0 · U = 2,0 × 10 = 20 °/s</span>.<br>
+  <span class="b">1</span>L'écart diminue, donc la tension et la vitesse diminuent : l'antenne ralentit en approchant de la consigne et s'arrête quand l'écart est nul.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Modèle du premier ordre <span class="niv">· modéliser</span><span class="pts">2,5 pts</span></h3>
+  <p>En négligeant l'inertie, montrer que <span class="fx">dθ/dt = K·(θ<sub>c</sub> − θ)</span> avec K = 2,0 × K<sub>c</sub> × K<sub>p</sub>. Calculer K et la constante de temps τ = 1/K.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">dθ/dt = 2,0 × U</span> avec <span class="fx">U = K<sub>c</sub> · ε = K<sub>c</sub> K<sub>p</sub> (θ<sub>c</sub> − θ)</span>, donc <span class="fx">dθ/dt = 2,0 × K<sub>c</sub> × K<sub>p</sub> (θ<sub>c</sub> − θ) = K (θ<sub>c</sub> − θ)</span>.<br>
+  <span class="b">1</span><span class="fx">K = 2,0 × K<sub>c</sub> × K<sub>p</sub> = 2,0 × 4 × 0,0278 ≈ 0,222 s<sup>−1</sup></span> ; <span class="fx">τ = 1 / K = 1 / 0,222 = 4,5 s</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Rapidité <span class="niv">· vérifier</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour un premier ordre, le temps de réponse à 5 % vaut 3τ. Calculer t<sub>5%</sub>. L'exigence est-elle respectée ? Quel gain K<sub>c</sub> minimal faudrait-il ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t<sub>5%</sub> = 3τ = 3 × 4,5 = 13,5 s</span> &gt; 6 s : non respectée.<br>
+  <span class="b">1,5</span>Il faut <span class="fx">3τ ≤ 6 s</span>, soit <span class="fx">τ ≤ 2 s</span> et <span class="fx">K = 1/τ ≥ 0,5</span> → <span class="fx">K<sub>c</sub> ≥ K / (2,0 × K<sub>p</sub>) = 0,5 / (2,0 × 0,0278) = 9</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Saturation <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Avec K<sub>c</sub> = 9, calculer la tension demandée au moteur au début d'une rotation de 90°. Le moteur ne peut recevoir plus de 12 V. Quelle conséquence sur la réponse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">U = K<sub>c</sub> · K<sub>p</sub> · Δθ = 9 × 0,0278 × 90 ≈ 22,5 V</span> &gt; 12 V.<br>
+  <span class="b">1,5</span>L'amplificateur <strong>sature</strong> : au début, l'antenne tourne à vitesse maximale constante (<span class="fx">2,0 × 12 = 24 °/s</span>) au lieu de suivre le modèle ; le temps de réponse réel est un peu plus long que prévu (le modèle linéaire n'est plus valable).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Précision et stabilité <span class="niv">· conclure</span><span class="pts">2,5 pts</span></h3>
+  <p>Ce modèle prévoit-il un écart statique ? un dépassement ? En réalité, l'inertie de l'antenne et le jeu du réducteur existent : que peut-il se passer avec un gain élevé ? Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>Le modèle du premier ordre prévoit un écart statique nul (le moteur intègre : il tourne tant que l'écart n'est pas nul) et pas de dépassement.<br>
+  <span class="b">1</span>Avec l'inertie, un gain élevé provoque un <strong>dépassement</strong> et des oscillations, accentués par le jeu. Il faut choisir un gain compromis et valider par un essai.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Déterminer le gain d'un capteur</td><td>2,5</td></tr>
+    <tr><td>Q2</td><td>Justifier le rôle d'un adaptateur de consigne</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Calculer un écart dans une boucle</td><td>2,5</td></tr>
+    <tr><td>Q4</td><td>Analyser le fonctionnement d'une boucle de position</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Établir l'équation d'un système bouclé</td><td>2,5</td></tr>
+    <tr><td>Q6</td><td>Vérifier une exigence de rapidité</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Analyser une limite physique d'un système</td><td>2,5</td></tr>
+    <tr><td>Q8</td><td>Conclure sur la précision et la stabilité</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les résultats sont acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=50*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

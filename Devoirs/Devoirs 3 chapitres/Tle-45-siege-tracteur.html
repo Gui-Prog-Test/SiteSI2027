@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Siège suspendu de tracteur</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Dynamique du solide · Modélisation multiphysique · Écarts de performances</div>
+  <h1>Siège suspendu de tracteur</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 1 h 30 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un agriculteur passe jusqu'à 8 heures par jour sur son tracteur. Les vibrations fatiguent son dos. Son siège est monté sur une <strong>suspension</strong> (ressort et amortisseur) qui doit filtrer les secousses du champ.</p>
+  <figure>
+    <svg viewBox="0 0 600 220" role="img" aria-label="Siège et conducteur de masse m, ressort k, amortisseur c et plancher qui vibre">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker></defs>
+      <rect x="170" y="50" width="170" height="44" rx="5" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><rect x="150" y="178" width="210" height="12" fill="#5b6275"/>
+      <path d="M210,94 V106 l-12,6 24,10 -24,10 24,10 -24,10 12,6 V178" fill="none" stroke="#1d7a3a" stroke-width="2.4"/><path d="M300,94 V130 M286,130 H314 M280,118 V152 H320 V118 M300,152 V178" fill="none" stroke="#1c2033" stroke-width="2.4"/>
+      <line x1="400" y1="94" x2="400" y2="46" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/><line x1="400" y1="190" x2="400" y2="142" stroke="#c2410c" stroke-width="2.6" marker-end="url(#f)"/>
+      <g font-size="13"><text x="255" y="77" text-anchor="middle">siège et conducteur : m</text><text x="182" y="140" text-anchor="end" fill="#1d7a3a">k</text><text x="330" y="140">c</text><text x="410" y="72" fill="#c2410c">x(t) : siège</text><text x="410" y="168" fill="#c2410c">y(t) : plancher</text><text x="255" y="208" text-anchor="middle" fill="#5b6275">plancher du tracteur</text></g>
+    </svg>
+    <figcaption>Figure 1 – Modèle de la suspension.</figcaption>
+  </figure>
+  <h3>Données</h3>
+  <table>
+    <tr><td>Masse suspendue</td><td>m = 90 kg (conducteur et siège) ; g = 9,81 m/s²</td></tr>
+    <tr><td>Suspension</td><td>k = 6 000 N/m ; c = 440 N·s/m</td></tr>
+    <tr><td>Plancher</td><td>vibration sinusoïdale à 4,0 Hz, accélération d'amplitude 3,0 m/s²</td></tr>
+    <tr><td>Transmissibilité (siège / plancher)</td><td>T<sub>r</sub> = √(1 + (2ξr)²) / √((1 − r²)² + (2ξr)²), avec r = f / f<sub>0</sub></td></tr>
+    <tr><td>Réglementation (8 h par jour)</td><td>accélération efficace : action de prévention au-dessus de 0,50 m/s² ; limite 1,15 m/s² ; valeur efficace = amplitude / √2</td></tr>
+  </table>
+  <p>Des résultats intermédiaires permettent de traiter les parties séparément.</p>
+</section>
+
+<h2>Partie A – Dynamique du siège</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Réglage selon le conducteur <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Calculer l'écrasement du ressort sous le poids. Pourquoi le siège a-t-il un bouton qui comprime le ressort à l'avance, selon la masse du conducteur ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> À l'équilibre, l'accélération est nulle : l'effort du ressort est égal au poids, <span class="fx">k·Δ = m·g</span>.</div>
+  <p><span class="b">1</span><span class="fx">Δ = 90 × 9,81 / 6 000 ≈ 0,147 m</span>, soit 15 cm.<br>
+  <span class="b">1</span>Cet écrasement utiliserait presque toute la course. En comprimant le ressort à l'avance, on ramène le siège au <strong>milieu</strong> : il peut monter et descendre sans taper.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Sans suspension <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Si le siège était fixé au plancher, quel effort variable le conducteur subirait-il ? Calculer l'amplitude du déplacement du plancher en mm. Commenter.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> PFD : <span class="fx">F = m·a</span>. Pour un mouvement sinusoïdal, <span class="fx">a = ω²·Y</span> avec ω = 2π·f, donc <strong>Y = a / ω²</strong>.</div>
+  <p><span class="b">0,75</span><span class="fx">F = 90 × 3,0 = 270 N</span>, soit 30 % du poids, 4 fois par seconde.<br>
+  <span class="b">0,5</span><span class="fx">ω = 2 × π × 4,0 ≈ 25,1 rad/s</span>.<br>
+  <span class="b">0,75</span><span class="fx">Y = 3,0 / 25,1² ≈ 0,00476 m</span>, soit 4,8 mm.<br>
+  <span class="b">0,5</span>Un mouvement presque invisible, mais une accélération importante : c'est l'accélération qui fatigue le corps, pas la distance.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Équation du mouvement <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>Isoler le siège et écrire le PFD autour de la position d'équilibre, avec x la position du siège et y celle du plancher.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Le ressort et l'amortisseur dépendent de la <strong>différence</strong> entre le siège et le plancher : x − y pour le ressort, et la différence des vitesses pour l'amortisseur. Le poids a déjà été compensé à l'équilibre : il disparaît.</div>
+  <p><span class="b">0,5</span>Force du ressort : −k·(x − y).<br>
+  <span class="b">0,5</span>Force de l'amortisseur : −c·(dx/dt − dy/dt).<br>
+  <span class="b">1</span>m·d²x/dt² + c·dx/dt + k·x = c·dy/dt + k·y.</p>
+  <div class="cons"><strong>Conseil.</strong> Vérifiez les signes par le bon sens : si le siège est trop haut (x > y), le ressort doit le tirer vers le bas, donc une force négative.</div></div>
+</section>
+
+<h2>Partie B – Modèle vibratoire</h2>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Fréquence propre et amortissement <span class="niv">· calculer</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la fréquence propre f<sub>0</sub> et le coefficient d'amortissement ξ. Le siège oscille-t-il après une bosse ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">ω<sub>0</sub> = √(k/m)</span>, <span class="fx">f<sub>0</sub> = ω<sub>0</sub>/(2π)</span> et <span class="fx">ξ = c / (2·√(k·m))</span>. Si ξ &lt; 1, le système oscille avant de s'arrêter.</div>
+  <p><span class="b">0,75</span><span class="fx">ω<sub>0</sub> = √(6 000 / 90) ≈ 8,16 rad/s</span>.<br>
+  <span class="b">0,5</span><span class="fx">f<sub>0</sub> = 8,16 / (2 × π) ≈ 1,30 Hz</span>.<br>
+  <span class="b">0,75</span><span class="fx">ξ = 440 / (2 × √(6 000 × 90)) ≈ 0,299</span>.<br>
+  <span class="b">0,5</span>Oui : ξ &lt; 1, il fait quelques oscillations de plus en plus petites.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Efficacité à 4 Hz <span class="niv">· calculer</span><span class="pts">3 pts</span></h3>
+  <p>Calculer r, puis la transmissibilité à 4,0 Hz. En déduire l'amplitude de l'accélération du siège et sa valeur efficace. Que dit la réglementation ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule d'abord les deux blocs qui reviennent : <span class="fx">2ξr</span> et <span class="fx">1 − r²</span>. Puis on remplace. T<sub>r</sub> &lt; 1 : le siège vibre moins que le plancher.</div>
+  <p><span class="b">0,5</span><span class="fx">r = 4,0 / 1,30 ≈ 3,08</span> ; <span class="fx">2 × 0,299 × 3,08 ≈ 1,84</span>.<br>
+  <span class="b">1</span><span class="fx">T<sub>r</sub> = √(1 + 1,84²) / √((1 − 3,08²)² + 1,84²) ≈ 0,241</span>.<br>
+  <span class="b">0,5</span><span class="fx">3,0 × 0,241 = 0,723 m/s²</span>.<br>
+  <span class="b">0,5</span><span class="fx">0,723 / √2 ≈ 0,511 m/s²</span>.<br>
+  <span class="b">0,5</span>Juste au-dessus de 0,50 : il faut des actions de prévention, mais la limite de 1,15 m/s² est respectée. Sans suspension : <span class="fx">3,0 / √2 ≈ 2,12 m/s²</span>, interdit.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Le mauvais cas <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la transmissibilité si le plancher vibre à 1,30 Hz. Conclure. Sur un modèle Simscape, quels composants utiliser, et quel paramètre faire varier pour réduire ce problème ? Quel serait l'inconvénient à 4 Hz ?</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> r = 1 : le terme (1 − r²) <strong>disparaît</strong>. Il ne reste que l'amortissement pour limiter le mouvement.</div>
+  <p><span class="b">0,75</span><span class="fx">2 × 0,299 × 1 = 0,598</span> ; <span class="fx">√(1 + 0,598²) / 0,598 ≈ 1,95</span>.<br>
+  <span class="b">0,5</span>Le siège vibre deux fois plus que le plancher : c'est la résonance.<br>
+  <span class="b">0,5</span>Masse, ressort, amortisseur, source de vitesse (plancher), capteur de mouvement, référence.<br>
+  <span class="b">0,75</span>On augmente c. Mais à 4 Hz, un amortisseur plus dur transmet davantage les vibrations : il faut un compromis, ou un amortisseur réglable.</p></div>
+</section>
+
+<h2>Partie C – Essai dans un champ</h2>
+<table class="c"><tr><th>Essai à 4,0 Hz</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Amplitude au siège (m/s²)</th><td>0,80</td><td>0,82</td><td>0,79</td><td>0,81</td><td>0,83</td></tr></table>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Le modèle est-il juste ? <span class="niv">· conclure</span><span class="pts">3 pts</span></h3>
+  <p>Calculer la moyenne, l'incertitude-type, l'écart relatif du modèle (0,723 m/s²) et z. Conclure sur le modèle.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">s = √(Σ écarts²/(n − 1))</span>, <span class="fx">u = s/√n</span>, écart relatif = (modèle − mesure)/mesure, <span class="fx">z = |écart|/u</span>.</div>
+  <p><span class="b">0,25</span><span class="fx">(0,80 + 0,82 + 0,79 + 0,81 + 0,83) / 5 = 0,81 m/s²</span>.<br>
+  <span class="b">1</span><span class="fx">s = √((0,01² + 0,01² + 0,02² + 0² + 0,02²) / 4) ≈ 0,0158</span> ; <span class="fx">u = 0,0158 / √5 ≈ 0,00707 m/s²</span>.<br>
+  <span class="b">0,75</span><span class="fx">(0,723 − 0,81) / 0,81 ≈ −0,107</span>, soit −11 %.<br>
+  <span class="b">0,5</span><span class="fx">z = 0,087 / 0,00707 ≈ 12,3</span>, bien supérieur à 2.<br>
+  <span class="b">0,5</span>L'écart est réel : le modèle est trop optimiste, il oublie un phénomène.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Cause et décision <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer la valeur efficace mesurée et la comparer à la réglementation. Quel phénomène du mécanisme peut expliquer l'écart ? Que risquait-on en se fiant seulement au modèle ? Proposer une solution pour l'agriculteur.</p>
+  <div class="rep"></div>
+  <div class="corr"><div class="mth"><strong>Méthode.</strong> Un écart n'est pas grave en soi : ce qui compte, c'est de savoir s'il <strong>change la décision</strong>.</div>
+  <p><span class="b">0,5</span><span class="fx">0,81 / √2 ≈ 0,573 m/s²</span>, supérieur à 0,50.<br>
+  <span class="b">0,75</span>Le frottement sec dans les articulations du siège : pour de petits mouvements, elles restent collées et le siège suit le plancher. Le modèle n'a que des frottements visqueux.<br>
+  <span class="b">0,5</span>Le modèle donnait 0,511, presque au seuil : on aurait pu croire le problème réglé.<br>
+  <span class="b">0,75</span>Graisser les articulations, choisir une suspension pneumatique, réduire la vitesse dans les champs ou la durée d'exposition.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Appliquer le PFD à l'équilibre</td><td>2</td></tr>
+    <tr><td>Q2</td><td>Exploiter un mouvement sinusoïdal</td><td>2,5</td></tr>
+    <tr><td>Q3</td><td>Établir une équation différentielle</td><td>2</td></tr>
+    <tr><td>Q4</td><td>Caractériser un système masse-ressort-amortisseur</td><td>2,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une transmissibilité</td><td>3</td></tr>
+    <tr><td>Q6</td><td>Analyser une résonance et exploiter un modèle Simscape</td><td>2,5</td></tr>
+    <tr><td>Q7</td><td>Comparer un modèle à des mesures</td><td>3</td></tr>
+    <tr><td>Q8</td><td>Interpréter un écart et décider</td><td>2,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Résultats acceptés à 3 % près. Une erreur reportée n'est pénalisée qu'une fois.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=90*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

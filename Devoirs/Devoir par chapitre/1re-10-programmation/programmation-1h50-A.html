@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Passage piéton intelligent : programme Arduino et machine à états</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Programmation et algorithmique</div>
+  <h1>Passage piéton intelligent : programme Arduino et machine à états</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Devant une école, un <strong>feu tricolore à bouton d'appel</strong> protège un passage piéton. Les voitures ont le vert en permanence ; quand un piéton appuie sur le bouton, le feu voiture passe à l'orange puis au rouge, et le feu piéton passe au vert. Un radar détecte en plus les véhicules trop rapides et allume un panneau « Ralentissez ». Le système est piloté par une carte <strong>Arduino</strong>.</p>
+  <h3>Cycle demandé</h3>
+  <table>
+    <tr><th>État</th><th>Feu voiture</th><th>Feu piéton</th><th>Durée / condition de sortie</th></tr>
+    <tr><td>0 – ATTENTE</td><td>vert</td><td>rouge</td><td>appui sur le bouton, et au moins 30 s depuis la dernière traversée</td></tr>
+    <tr><td>1 – ORANGE</td><td>orange</td><td>rouge</td><td>3 s</td></tr>
+    <tr><td>2 – SECURITE</td><td>rouge</td><td>rouge</td><td>2 s</td></tr>
+    <tr><td>3 – TRAVERSEE</td><td>rouge</td><td>vert</td><td>12 s</td></tr>
+    <tr><td>4 – FIN</td><td>rouge</td><td>vert clignotant (0,5 s allumé, 0,5 s éteint)</td><td>4 s, puis retour à ATTENTE</td></tr>
+  </table>
+  <h3>Câblage</h3>
+  <table>
+    <tr><th>Broche</th><th>Élément</th></tr>
+    <tr><td>2</td><td>bouton d'appel (entrée avec résistance de rappel interne : vaut LOW quand on appuie)</td></tr>
+    <tr><td>5, 6, 7</td><td>feu voiture vert, orange, rouge</td></tr>
+    <tr><td>8, 9</td><td>feu piéton rouge, vert</td></tr>
+    <tr><td>A0</td><td>radar : tension proportionnelle à la vitesse, 0 à 5 V pour 0 à 100 km/h (CAN 10 bits)</td></tr>
+    <tr><td>10</td><td>panneau « Ralentissez »</td></tr>
+  </table>
+  <h3>Programme (extrait)</h3>
+<pre>int etat = 0;
+unsigned long debut = 0;        // instant d'entrée dans l'état courant (ms)
+unsigned long derniere = 0;     // fin de la dernière traversée (ms)
+
+void setup() {
+  pinMode(2, INPUT_PULLUP);
+  for (int b = 5; b &lt;= 10; b++) pinMode(b, OUTPUT);
+}
+
+void feux(int vv, int vo, int vr, int pr, int pv) {
+  digitalWrite(5, vv); digitalWrite(6, vo); digitalWrite(7, vr);
+  digitalWrite(8, pr); digitalWrite(9, pv);
+}
+
+void loop() {
+  unsigned long t = millis();
+  switch (etat) {
+    case 0:
+      feux(HIGH, LOW, LOW, HIGH, LOW);
+      if (digitalRead(2) == LOW &amp;&amp; t - derniere &gt;= 30000) {
+        etat = 1; debut = t;
+      }
+      break;
+    case 1:
+      feux(LOW, HIGH, LOW, HIGH, LOW);
+      if (t - debut &gt;= 3000) { etat = 2; debut = t; }
+      break;
+    // ... états 2, 3 et 4 à compléter
+  }
+  // ... gestion du radar à compléter
+}</pre>
+</section>
+
+<h2>Partie A – Comprendre le programme</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Rôle de setup et loop <span class="niv">· expliquer</span><span class="pts">1 pt</span></h3>
+  <p>Expliquer le rôle des fonctions <code>setup()</code> et <code>loop()</code>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">setup()</span> est exécutée une seule fois à la mise sous tension (configuration des broches) ; <span class="fx">loop()</span> est ensuite exécutée en boucle, indéfiniment.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Boucle for de configuration <span class="niv">· analyser</span><span class="pts">1 pt</span></h3>
+  <p>Quelles broches la boucle <code>for</code> de <code>setup()</code> configure-t-elle en sortie ? Combien de tours fait-elle ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Les broches 5, 6, 7, 8, 9 et 10 ; la boucle fait 6 tours.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Bouton actif à l'état bas <span class="niv">· justifier</span><span class="pts">1 pt</span></h3>
+  <p>Pourquoi teste-t-on <code>digitalRead(2) == LOW</code> pour détecter un appui ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Avec <span class="fx">INPUT_PULLUP</span>, une résistance interne relie l'entrée au +5 V : elle vaut HIGH au repos. Le bouton relie l'entrée à la masse quand on appuie : elle passe à LOW.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Gestion du temps <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Que renvoie <code>millis()</code> ? Expliquer pourquoi le programme utilise <code>t - debut &gt;= 3000</code> plutôt qu'une instruction <code>delay(3000)</code>.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">millis()</span> renvoie le nombre de millisecondes écoulées depuis la mise sous tension.<br>
+  <span class="b">1</span><span class="fx">delay()</span> bloquerait le programme pendant 3 s : le radar ne serait plus surveillé. Avec <span class="fx">millis()</span>, la boucle continue de tourner très vite et toutes les tâches restent actives (temporisation non bloquante).</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Graphe d'états <span class="niv">· représenter</span><span class="pts">2 pts</span></h3>
+  <p>Tracer le diagramme d'états du feu (états, transitions et conditions).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">2</span>ATTENTE →[bouton appuyé ET 30 s écoulées]→ ORANGE →[après 3 s]→ SECURITE →[après 2 s]→ TRAVERSEE →[après 12 s]→ FIN →[après 4 s]→ ATTENTE. (Cinq états et cinq transitions correctement étiquetées.)</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Durée d'attente du piéton <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Un piéton appuie alors que la dernière traversée s'est terminée 10 s plus tôt. Combien de temps attend-il le feu vert ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">t<sub>att</sub> = (30 − 10) + t<sub>orange</sub> + t<sub>sécurité</sub> = 20 + 3 + 2 = 25 s</span>. (Si l'appui est bref, il doit d'ailleurs rester appuyé : voir Q11.)</p></div>
+</section>
+
+<h2>Partie B – Compléter le programme</h2>
+
+<section class="q">
+  <h3><span class="num">Q7</span> États 2 et 3 <span class="niv">· écrire</span><span class="pts">2 pts</span></h3>
+  <p>Écrire le code des cas 2 et 3.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">case 2: feux(LOW, LOW, HIGH, HIGH, LOW); if (t - debut &gt;= 2000) { etat = 3; debut = t; } break;</span><br>
+  <span class="b">1</span><span class="fx">case 3: feux(LOW, LOW, HIGH, LOW, HIGH); if (t - debut &gt;= 12000) { etat = 4; debut = t; } break;</span></p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Clignotement <span class="niv">· écrire</span><span class="pts">2 pts</span></h3>
+  <p>Dans l'état 4, le vert piéton clignote. On propose de calculer <code>(t - debut) / 500</code> (division entière) : expliquer comment ce calcul permet de savoir si le vert doit être allumé ou éteint, puis écrire le cas 4 (sans oublier la sortie vers l'état 0 et la mise à jour de <code>derniere</code>).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">(t − debut) / 500</span> augmente de 1 toutes les 0,5 s ; s'il est pair, on allume, s'il est impair, on éteint (reste de la division par 2 : <span class="fx">% 2</span>).<br>
+  <span class="b">1,5</span><span class="fx">case 4: int v = ((t - debut) / 500) % 2 == 0 ? HIGH : LOW; feux(LOW, LOW, HIGH, LOW, v); if (t - debut &gt;= 4000) { etat = 0; derniere = t; } break;</span> (une écriture avec <span class="fx">if … else</span> est acceptée).</p></div>
+</section>
+
+<h2>Partie C – Radar pédagogique</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Conversion de la mesure <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Établir la relation entre la valeur lue <code>n = analogRead(A0)</code> (0 à 1023) et la vitesse v en km/h. Quelle valeur n correspond à 30 km/h ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>Proportionnalité : <span class="fx">v / v<sub>max</sub> = n / n<sub>max</sub></span>, donc <span class="fx">v = n × v<sub>max</sub> / n<sub>max</sub> = n × 100 / 1 023</span>.<br>
+  <span class="b">0,75</span><span class="fx">n = v × n<sub>max</sub> / v<sub>max</sub> = 30 × 1 023 / 100 ≈ 307</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Gestion du panneau <span class="niv">· écrire</span><span class="pts">1,5 pts</span></h3>
+  <p>Écrire les lignes qui allument le panneau « Ralentissez » (broche 10) quand la vitesse dépasse 30 km/h et l'éteignent sinon. Où les placer dans <code>loop()</code> ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">int n = analogRead(A0); if (n &gt; 307) digitalWrite(10, HIGH); else digitalWrite(10, LOW);</span><br>
+  <span class="b">0,5</span>Après le <span class="fx">switch</span>, pour qu'elles s'exécutent à chaque tour de boucle, quel que soit l'état du feu.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Appui pendant l'attente <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec le programme actuel, un piéton qui appuie brièvement sur le bouton 10 s après la dernière traversée n'obtient jamais le vert s'il n'appuie pas de nouveau. Expliquer pourquoi et proposer une modification (variable <code>appel</code>).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span>La condition teste l'appui <strong>au même instant</strong> que la durée de 30 s : un appui bref avant les 30 s est oublié.<br>
+  <span class="b">0,75</span>Correction : dans l'état 0, mémoriser l'appui (<span class="fx">if (digitalRead(2) == LOW) appel = true;</span>) puis passer à l'état 1 si <span class="fx">appel &amp;&amp; t - derniere &gt;= 30000</span>, et remettre <span class="fx">appel = false</span> en changeant d'état. Allumer un voyant « Attendez » quand l'appel est mémorisé.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Rebonds <span class="niv">· expliquer</span><span class="pts">1 pt</span></h3>
+  <p>Un bouton mécanique produit des rebonds (plusieurs passages LOW/HIGH en quelques millisecondes) lors d'un appui. Est-ce gênant dans ce programme ? Justifier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Non : un seul appui suffit à mémoriser l'appel ; les rebonds produisent plusieurs fois la même action (<span class="fx">appel = true</span>) sans effet supplémentaire. Ce serait gênant si l'on comptait les appuis.</p></div>
+</section>
+
+<h2>Partie D – Équivalent MicroPython</h2>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Traduction en Python <span class="niv">· traduire</span><span class="pts">1,5 pts</span></h3>
+  <p>Traduire en MicroPython le cas 1 (la fonction <code>feux</code> existe aussi en Python, <code>ticks_ms()</code> remplace <code>millis()</code>).</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><code>elif etat == 1:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;feux(0, 1, 0, 1, 0)</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;if t - debut &gt;= 3000:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;etat = 2</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;debut = t</code><br>(Python n'a pas de <span class="fx">switch</span> classique : on utilise <span class="fx">if / elif</span>.)</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Débordement de millis <span class="niv">· analyser</span><span class="pts">1,5 pts</span></h3>
+  <p><code>millis()</code> est stocké sur un entier non signé de 32 bits. Au bout de combien de jours revient-il à 0 ? Pourquoi est-ce important pour un feu qui fonctionne en permanence ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,75</span><span class="fx">t<sub>max</sub> = 2<sup>32</sup> ms ≈ 4,29 × 10<sup>9</sup> ms = 4,29 × 10<sup>6</sup> s</span> ; en jours : <span class="fx">4,29 × 10<sup>6</sup> / (24 × 3 600) = 4,29 × 10<sup>6</sup> / 86 400 ≈ 49,7 jours</span>.<br>
+  <span class="b">0,75</span>Le système doit continuer à fonctionner après ce débordement. Le calcul <span class="fx">t − debut</span> en entiers non signés reste correct au passage par 0 ; un test du type <span class="fx">t &gt;= debut + 3000</span> serait faux et pourrait bloquer le feu.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Expliquer la structure d'un programme Arduino</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Analyser une boucle</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Interpréter une entrée logique</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Analyser une temporisation non bloquante</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Représenter une machine à états</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Calculer une durée à partir d'un cycle</td><td>1</td></tr>
+    <tr><td>Q7</td><td>Écrire une structure conditionnelle en C</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Utiliser des opérations arithmétiques dans un programme</td><td>2</td></tr>
+    <tr><td>Q9</td><td>Convertir une valeur numérique en grandeur physique</td><td>1,5</td></tr>
+    <tr><td>Q10</td><td>Écrire une structure conditionnelle</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Détecter une erreur de conception</td><td>1,5</td></tr>
+    <tr><td>Q12</td><td>Expliquer un phénomène de rebond</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Traduire un algorithme d'un langage à l'autre</td><td>1,5</td></tr>
+    <tr><td>Q14</td><td>Analyser une limite de représentation des nombres</td><td>1,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Les écritures équivalentes (if/else au lieu de l'opérateur ternaire, noms de variables différents) sont acceptées si la logique est correcte. On n'exige pas une syntaxe parfaite du C, mais les accolades et points-virgules doivent apparaître.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

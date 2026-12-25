@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bac SI 2027 – Entraînement 31 – Borne escamotable de centre-ville</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}
+.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+svg{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+figure svg.large{max-width:860px}
+.garde{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:26px 22px;text-align:center}
+.garde h1{color:var(--enc);font-size:1.7rem;margin:6px 0}.garde .sys{font-size:1.25rem;font-weight:700;margin:14px 0 6px}
+.garde table{max-width:460px;margin:14px auto}.garde .ident{text-align:left}
+.partie{background:var(--enc);color:#fff;border-radius:10px;padding:12px 20px;margin:34px 0 14px;font-size:1.35rem}
+.sp{flex:1}.sspartie{border-bottom:2px solid var(--enc);padding-bottom:4px;margin-top:32px}.obj{font-style:italic;color:var(--mu);margin:4px 0 10px}
+.txt{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:12px 22px;margin:14px 0}
+section.q{background:#eef0f6;border-color:#c9cede}.dr{font-size:.78rem;font-weight:700;color:#8a5a00;background:#fff6e0;border:1px solid #d99a00;border-radius:5px;padding:0 6px}
+.drp{background:var(--carte);border:2px dashed #d99a00;border-radius:12px;padding:12px 22px;margin:18px 0}.drp h2{margin-top:4px}
+.tb{overflow-x:auto}td{min-width:44px}.drp td{height:32px}
+@media(max-width:600px){figure{overflow-x:auto}figure svg.large{width:640px;max-width:none}.txt,section.q,section.bloc,.drp,.garde{padding:12px 13px}}
+@media print{.partie{background:#fff;color:#000;border:2px solid #000}.partie,.drp{break-before:page}@page{margin:14mm}main{padding:0 4px!important}.txt{border:0;padding:0;break-inside:auto}figure,table,pre{break-inside:avoid}section.q{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sspartie,h3{break-after:avoid}.garde{border:0}.bareme{break-before:page}body:not(.voir-corr) .bareme{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f6fdf"/></marker><marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker><marker id="fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker><marker id="fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b6275"/></marker><marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b7791f"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7c3aed"/></marker><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5b6275"/></marker></defs></svg>
+<main>
+<header class="garde">
+  <div class="chap">Baccalauréat général · Épreuve d'enseignement de spécialité</div>
+  <h1>Sciences de l'ingénieur</h1>
+  <div class="meta">Sujet d'entraînement n° 31 – Préparation de la session 2027 (sujet non officiel)</div>
+  <div class="sys">Borne escamotable de centre-ville</div>
+  <p>Durée de l'épreuve : <strong>3 heures 30</strong><br>Partie sciences de l'ingénieur : durée indicative de 2 h 30<br>Partie sciences physiques : durée indicative de 1 h</p>
+  <p class="meta">L'usage de la calculatrice avec mode examen actif est autorisé.<br>L'usage de la calculatrice sans mémoire, « type collège », est autorisé.</p>
+  <table><tr><td>Partie 1 – Sciences de l'ingénieur</td><td>20 points</td></tr><tr><td>Partie 2 – Sciences physiques</td><td>20 points</td></tr></table>
+  <p><strong>Le candidat traite les deux parties, sur des copies séparées.</strong><br>Le document réponse DR1 est à rendre avec la copie.</p>
+  <div class="ident"><label>Nom et prénom<input type="text" autocomplete="off"></label><label>Classe<input type="text" autocomplete="off"></label></div>
+</header>
+<div class="barre" role="toolbar" aria-label="Outils du sujet">
+  <span id="chrono" aria-live="off">3:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<h2 class="partie">Partie 1 – Sciences de l'ingénieur</h2>
+<div class="txt"><h3>Présentation du système</h3>
+<p>Une <strong>borne escamotable</strong> barre l'entrée d'une rue piétonne. Elle descend dans le sol quand un véhicule autorisé se présente. Une boucle magnétique placée sous la chaussée détecte les véhicules et empêche la borne de remonter sous une voiture.</p>
+<figure><svg viewBox="0 0 680 310" role="img" aria-label="Borne sortie du sol, caisson enterré, vérin, boucle magnétique, lecteur de badge et véhicule"><rect x="0" y="160" width="680" height="148" rx="3" fill="#e8dcc4" stroke="#a08655" stroke-width="2"/><polyline points="0,160 680,160" fill="none" stroke="#1c2033" stroke-width="5"/><rect x="300" y="164" width="100" height="136" rx="4.0" fill="#e3e6ef" stroke="#1c2033" stroke-width="2"/><rect x="324" y="72" width="52" height="150" rx="6.0" fill="#1c2033" stroke="#1c2033" stroke-width="2"/><rect x="324" y="84" width="52" height="10" rx="3" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="324" y="108" width="52" height="10" rx="3" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><polyline points="350,296 350,262" fill="none" stroke="#5b6275" stroke-width="12"/><polyline points="350,262 350,222" fill="none" stroke="#b7791f" stroke-width="6"/><path d="M40,136 L40,108 L70,104 L92,78 L160,78 L184,106 L214,112 L214,136 Z" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2" stroke-linejoin="round"/><circle cx="78" cy="142" r="16" fill="#1c2033" stroke="#1c2033" stroke-width="2"/><circle cx="176" cy="142" r="16" fill="#1c2033" stroke="#1c2033" stroke-width="2"/><polyline points="60,178 200,178" fill="none" stroke="#c2410c" stroke-width="5"/><rect x="466" y="70" width="34" height="40" rx="4.0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><polyline points="483,110 483,160" fill="none" stroke="#5b6275" stroke-width="6"/><rect x="454" y="214" width="122" height="40" rx="5.0" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><polyline points="400,280 515,280 515,254" fill="none" stroke="#1c2033" stroke-width="2"/><text x="388" y="90" text-anchor="start" font-size="13" fill="#1c2033">borne (acier)</text><text x="510" y="90" text-anchor="start" font-size="13" fill="#1c2033">lecteur de badge</text><text x="130" y="200" text-anchor="middle" font-size="13" fill="#1c2033">boucle magnétique</text><text x="366" y="284" text-anchor="start" font-size="13" fill="#1c2033">vérin</text><text x="292" y="236" text-anchor="end" font-size="13" fill="#1c2033">caisson</text><text x="515" y="238" text-anchor="middle" font-size="13" fill="#1c2033">groupe hydraulique</text><text x="130" y="64" text-anchor="middle" font-size="13" fill="#1c2033">véhicule</text><path d="M262,72L262,160" stroke="#5b6275" stroke-width="1.4" marker-start="url(#fd)" marker-end="url(#fd)"/><text x="269" y="120" text-anchor="start" font-size="12" fill="#5b6275">0,70 m</text></svg><figcaption>Figure 1 – borne et son installation</figcaption></figure>
+<figure><svg viewBox="0 0 900 297" role="img" aria-label="Diagramme partiel des exigences : Contrôler l&#x27;accès. 1.1 Résister : arrêter 2 t à 50 km/h ; 1.2 Être rapide : descente ≤ 3 s, montée ≤ 6 s ; 1.3 Ne pas blesser : ne pas monter sous un véhicule ; 1.4 Identifier : badge reconnu en moins de 0,5 s" class="large"><rect x="1" y="1" width="898" height="295" fill="#fff" stroke="#5b6275"/><path d="M1,20H150l10,-10V1" fill="none" stroke="#5b6275"/><text x="8" y="14" text-anchor="start" font-size="11" fill="#1c2033">req [exigences]</text><rect x="285" y="30" width="330" height="46" rx="0" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><text x="450" y="44" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»  Id = "1"</text><text x="450" y="64" text-anchor="middle" font-size="13" fill="#1c2033" font-weight="700">Contrôler l'accès</text><path d="M450.0,84V98 M115.5,98H784.5" stroke="#1c2033" stroke-width="1.5" fill="none"/><circle cx="450.0" cy="81" r="5" fill="#fff" stroke="#1c2033"/><path d="M445.0,81h10M450.0,76v10" stroke="#1c2033"/><path d="M115.5,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="10" y="112" width="211" height="72" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="115.5" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="115.5" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Résister</text><path d="M10,146h211" stroke="#1c2033"/><text x="16" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.1"</text><text x="16" y="176" text-anchor="start" font-size="11" fill="#1c2033">« arrêter 2 t à 50 km/h »</text><path d="M338.5,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="233" y="112" width="211" height="72" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="338.5" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="338.5" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Être rapide</text><path d="M233,146h211" stroke="#1c2033"/><text x="239" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.2"</text><text x="239" y="176" text-anchor="start" font-size="11" fill="#1c2033">« descente ≤ 3 s, montée ≤ 6 s »</text><path d="M338.5,184v14" stroke="#1c2033" stroke-width="1.5"/><rect x="233" y="198" width="211" height="72" rx="0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="338.5" y="211" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="338.5" y="226" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Secours</text><path d="M233,232h211" stroke="#1c2033"/><text x="239" y="247" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.2.1"</text><text x="239" y="262" text-anchor="start" font-size="11" fill="#1c2033">« descente en cas de panne »</text><path d="M561.5,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="456" y="112" width="211" height="87" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="561.5" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="561.5" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Ne pas blesser</text><path d="M456,146h211" stroke="#1c2033"/><text x="462" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.3"</text><text x="462" y="176" text-anchor="start" font-size="11" fill="#1c2033">« ne pas monter sous un véhicule</text><text x="462" y="191" text-anchor="start" font-size="11" fill="#1c2033">»</text><path d="M561.5,199v14" stroke="#1c2033" stroke-width="1.5"/><rect x="456" y="213" width="211" height="72" rx="0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="561.5" y="226" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="561.5" y="241" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Détecter</text><path d="M456,247h211" stroke="#1c2033"/><text x="462" y="262" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.3.1"</text><text x="462" y="277" text-anchor="start" font-size="11" fill="#1c2033">« moto comprise »</text><path d="M784.5,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="679" y="112" width="211" height="87" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="784.5" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="784.5" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Identifier</text><path d="M679,146h211" stroke="#1c2033"/><text x="685" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.4"</text><text x="685" y="176" text-anchor="start" font-size="11" fill="#1c2033">« badge reconnu en moins de 0,5 s</text><text x="685" y="191" text-anchor="start" font-size="11" fill="#1c2033">»</text></svg><figcaption>Figure 2 – diagramme partiel des exigences</figcaption></figure></div>
+<h2 class="sspartie">Sous-partie 1 – Résister à un choc</h2><p class="obj">Objectif : vérifier que la borne arrête un véhicule.</p>
+<div class="txt"><p>Un véhicule de 2 000 kg heurte la borne à 50 km/h. L'avant du véhicule s'écrase sur 0,60 m et la borne fléchit de 0,10 m.</p></div>
+<section class="q"><h3><span class="num">Question 1.1</span><span class="pts">2 pts</span></h3><p><strong>Calculer</strong> l'énergie cinétique du véhicule. <strong>En déduire</strong> la force moyenne pendant le choc, puis la décélération en nombre de « g ».</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Toute l'énergie est absorbée par le travail de la force sur 0,60 + 0,10 m.</div>
+<p><span class="b">0,75</span><span class="fx">E<sub>c</sub> = ½·m·v² = 0,5 × 2 000 × (50 / 3,6)² ≈ 193 000 J</span>.<br><span class="b">0,75</span><span class="fx">F = E<sub>c</sub> / d = 193 000 / 0,70 ≈ 276 000 N</span>.<br><span class="b">0,5</span><span class="fx">276 000 / 2 000 / 9,81 ≈ 14,1</span> g.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span><span class="pts">2 pts</span></h3><p>L'effort est appliqué à 0,45 m du sol. La borne est encastrée au niveau du sol. C'est un tube d'acier de diamètres 250 et 200 mm. <strong>Calculer</strong> le moment de flexion, le module de flexion W = π·(D⁴ − d⁴)/(32·D), puis la contrainte. L'acier plie définitivement au-delà de 355 MPa. <strong>Conclure</strong>.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">M<sub>f</sub> = F·h</span> et <span class="fx">σ = M<sub>f</sub> / W</span>, en N·mm et mm³.</div>
+<p><span class="b">0,5</span><span class="fx">M<sub>f</sub> = 276 000 × 450 ≈ 1,24 × 10<sup>8</sup> N·mm</span>.<br><span class="b">0,75</span><span class="fx">W = π × (250<sup>4</sup> − 200<sup>4</sup>) / (32 × 250) ≈ 906 000 mm³</span>.<br><span class="b">0,75</span><span class="fx">σ = 1,24 × 10<sup>8</sup> / 906 000 ≈ 137 MPa</span>, inférieur à 355 MPa : la borne arrête le véhicule sans se déformer définitivement.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span><span class="pts">1 pt</span></h3><p>Par combien l'énergie est-elle multipliée si le véhicule roule à 80 km/h ? La borne résisterait-elle, à distance d'écrasement égale ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> L'énergie dépend du carré de la vitesse.</div>
+<p><span class="b">0,5</span><span class="fx">(80 / 50)² = 2,56</span>.<br><span class="b">0,5</span><span class="fx">2,56 × 137 ≈ 351 MPa</span> : tout juste sous la limite, sans marge.</p></div></section>
+
+<h2 class="sspartie">Sous-partie 2 – Monter et descendre rapidement</h2><p class="obj">Objectif : vérifier le vérin, la pompe et la descente de secours.</p>
+<div class="txt"><p>La partie mobile a une masse de 180 kg et une course de 700 mm. Le vérin a un piston de 50 mm de diamètre. Les frottements valent 400 N. g = 9,81 m·s⁻².</p></div>
+<section class="q"><h3><span class="num">Question 1.4</span><span class="pts">1,5 pts</span></h3><p><strong>Calculer</strong> la force de montée à vitesse constante et la pression d'huile en bar.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Le vérin compense le poids et les frottements. <span class="fx">p = F / S</span>.</div>
+<p><span class="b">0,5</span><span class="fx">F = 180 × 9,81 + 400 ≈ 2 170 N</span>.<br><span class="b">0,5</span><span class="fx">S = π × 50² / 4 ≈ 1 963 mm²</span>.<br><span class="b">0,5</span><span class="fx">p = 2 170 / 1 963 ≈ 1,11 MPa</span>, soit 11,1 bar.</p></div></section>
+<div class="txt"><figure><svg viewBox="0 0 638 300" role="img" aria-label="Graphique : v (mm/s) en fonction de t (s)"><g stroke="#d9dce6" stroke-width="1"><path d="M62,26V256"/><path d="M108.67,26V256"/><path d="M155.33,26V256"/><path d="M202,26V256"/><path d="M248.67,26V256"/><path d="M295.33,26V256"/><path d="M342,26V256"/><path d="M388.67,26V256"/><path d="M435.33,26V256"/><path d="M482,26V256"/><path d="M528.67,26V256"/><path d="M575.33,26V256"/><path d="M622,26V256"/><path d="M62,256H622"/><path d="M62,233H622"/><path d="M62,210H622"/><path d="M62,187H622"/><path d="M62,164H622"/><path d="M62,141H622"/><path d="M62,118H622"/><path d="M62,95H622"/><path d="M62,72H622"/><path d="M62,49H622"/><path d="M62,26H622"/></g><path d="M62,26V256 M62,256H622" stroke="#1c2033" stroke-width="2" fill="none"/><text x="62" y="274" text-anchor="middle" font-size="12" fill="#1c2033">0</text><text x="108.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">0,5</text><text x="155.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">1</text><text x="202" y="274" text-anchor="middle" font-size="12" fill="#1c2033">1,5</text><text x="248.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">2</text><text x="295.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">2,5</text><text x="342" y="274" text-anchor="middle" font-size="12" fill="#1c2033">3</text><text x="388.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">3,5</text><text x="435.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">4</text><text x="482" y="274" text-anchor="middle" font-size="12" fill="#1c2033">4,5</text><text x="528.67" y="274" text-anchor="middle" font-size="12" fill="#1c2033">5</text><text x="575.33" y="274" text-anchor="middle" font-size="12" fill="#1c2033">5,5</text><text x="622" y="274" text-anchor="middle" font-size="12" fill="#1c2033">6</text><text x="55" y="260" text-anchor="end" font-size="12" fill="#1c2033">0</text><text x="55" y="237" text-anchor="end" font-size="12" fill="#1c2033">20</text><text x="55" y="214" text-anchor="end" font-size="12" fill="#1c2033">40</text><text x="55" y="191" text-anchor="end" font-size="12" fill="#1c2033">60</text><text x="55" y="168" text-anchor="end" font-size="12" fill="#1c2033">80</text><text x="55" y="145" text-anchor="end" font-size="12" fill="#1c2033">100</text><text x="55" y="122" text-anchor="end" font-size="12" fill="#1c2033">120</text><text x="55" y="99" text-anchor="end" font-size="12" fill="#1c2033">140</text><text x="55" y="76" text-anchor="end" font-size="12" fill="#1c2033">160</text><text x="55" y="53" text-anchor="end" font-size="12" fill="#1c2033">180</text><text x="55" y="30" text-anchor="end" font-size="12" fill="#1c2033">200</text><text x="622" y="292" text-anchor="end" font-size="13" fill="#1c2033">t (s)</text><text x="8" y="14" text-anchor="start" font-size="13" fill="#1c2033">v (mm/s)</text><path d="M62,256 L108.7,72 L458.7,72 L528.7,256 L622,256" fill="none" stroke="#1d7a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M62,288h26" stroke="#1d7a3a" stroke-width="3"/><text x="94" y="292" text-anchor="start" font-size="12" fill="#1c2033">montée</text></svg><figcaption>Figure 3 – vitesse de la borne pendant la montée</figcaption></figure></div>
+<section class="q"><h3><span class="num">Question 1.5</span><span class="pts">1,5 pts</span></h3><p>À partir de la figure&nbsp;3, <strong>calculer</strong> la course parcourue et <strong>vérifier</strong> l'exigence 1.2 pour la montée. Pourquoi ralentir à la fin ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Course = aire du trapèze.</div>
+<p><span class="b">1</span><span class="fx">160 × (5,0 + 3,75) / 2 = 700 mm</span> : la course complète est faite en 5,0 s, inférieur à 6 s : respectée.<br><span class="b">0,5</span>Pour éviter un choc en butée, bruyant et usant.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span><span class="pts">1,5 pts</span></h3><p><strong>Calculer</strong> le débit d'huile à vitesse maximale, en L/min, puis la puissance électrique du groupe (rendement 0,55).</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">Q = S·v</span> et <span class="fx">P = F·v / η</span>.</div>
+<p><span class="b">0,75</span><span class="fx">Q = 0,001963 × 0,160 × 60 000 ≈ 18,8 L/min</span>.<br><span class="b">0,75</span><span class="fx">P = 2 170 × 0,160 / 0,55 ≈ 631 W</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span><span class="pts">1,5 pts</span></h3><p>En cas de panne de courant, une électrovanne s'ouvre et la borne descend par son poids. <strong>Justifier</strong> le choix d'une électrovanne ouverte au repos. La vitesse de descente est limitée à 0,30 m/s : l'exigence 1.2 est-elle respectée ? Quel est l'inconvénient de ce choix pour la sécurité ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On se demande ce qui se passe quand le courant disparaît.</div>
+<p><span class="b">0,5</span>Sans courant, elle s'ouvre toute seule : les secours peuvent passer.<br><span class="b">0,5</span><span class="fx">0,70 / 0,30 ≈ 2,33 s</span>, inférieur à 3 s : respectée.<br><span class="b">0,5</span>Pendant une panne, la rue n'est plus protégée : il faut une batterie de secours.</p></div></section>
+
+<h2 class="sspartie">Sous-partie 3 – Détecter et reconnaître les véhicules</h2><p class="obj">Objectif : valider la boucle magnétique, le badge et la logique de commande.</p>
+<div class="txt"><p>La boucle est une bobine d'inductance L = 100 µH. Avec un condensateur C = 68 nF, elle forme un oscillateur de fréquence f = 1/(2π·√(L·C)). Un véhicule placé au-dessus diminue L.</p></div>
+<section class="q"><h3><span class="num">Question 1.8</span><span class="pts">2 pts</span></h3><p><strong>Calculer</strong> la fréquence sans véhicule, puis avec une voiture (L diminue de 4 %) et avec une moto (L diminue de 0,3 %).</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On convertit : 100 µH = 100·10<sup>−6</sup> H et 68 nF = 68·10<sup>−9</sup> F.</div>
+<p><span class="b">1</span><span class="fx">f = 1 / (2 × π × √(100 × 10<sup>−6</sup> × 68 × 10<sup>−9</sup>)) ≈ 61 030 Hz</span>.<br><span class="b">0,5</span>Voiture : <span class="fx">61 030 / √(0,96) ≈ 62 290 Hz</span>, soit + 1 260 Hz.<br><span class="b">0,5</span>Moto : <span class="fx">61 030 / √(0,997) ≈ 61 122 Hz</span>, soit + 92 Hz.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.9</span><span class="pts">1,5 pts</span></h3><p>Le microcontrôleur compte les périodes pendant 50 ms. Combien compte-t-il sans véhicule ? <strong>Calculer</strong> la variation du compteur pour une moto. L'exigence 1.3.1 est-elle respectée si le seuil est de 2 ? <strong>Proposer</strong> une amélioration.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Nombre de périodes = fréquence × durée.</div>
+<p><span class="b">0,5</span><span class="fx">61 030 × 0,050 ≈ 3 052</span>.<br><span class="b">0,5</span><span class="fx">92 × 0,050 = 4,6</span> : supérieur à 2, la moto est détectée.<br><span class="b">0,5</span>Compter plus longtemps (200 ms) pour augmenter l'écart, mais la détection devient plus lente.</p></div></section>
+<div class="txt"><p>Un badge transmet un code de 26 bits : 1 bit de parité paire (sur les 12 premiers bits), 8 bits de site, 16 bits de numéro, 1 bit de parité impaire (sur les 12 derniers bits).</p></div>
+<section class="q"><h3><span class="num">Question 1.10</span><span class="pts">1,5 pts</span></h3><p>Combien de badges différents un même site peut-il gérer ? Les 12 premiers bits sont 0010 1101 0001. <strong>Déterminer</strong> le bit de parité paire et le numéro de site en décimal.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Le site est écrit sur les 8 premiers bits. Parité paire : le nombre total de 1 doit être pair.</div>
+<p><span class="b">0,5</span><span class="fx">2<sup>16</sup> = 65 536</span> badges.<br><span class="b">0,5</span>Il y a cinq 1 : le bit de parité vaut 1.<br><span class="b">0,5</span>0010 1101 : <span class="fx">32 + 8 + 4 + 1 = 45</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span><span class=dr>DR1</span><span class="pts">2,5 pts</span></h3><p><strong>Compléter</strong> le programme du DR1. La borne descend si le badge est valide ou en cas d'urgence. Elle ne remonte que 3 s après le départ du véhicule, et redescend immédiatement si un véhicule revient pendant la montée.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> La présence d'un véhicule sur la boucle doit toujours interdire la montée.</div>
+<pre>if etat == "HAUTE":
+    if badge_valide or urgence:
+        descendre()
+        etat = "BASSE"
+elif etat == "BASSE":
+    if vehicule:
+        t_libre = t
+    elif t - t_libre &gt;= 3 and not urgence:
+        monter()
+        etat = "MONTEE"
+elif etat == "MONTEE":
+    if vehicule:
+        descendre()
+        etat = "BASSE"
+    elif en_haut:
+        etat = "HAUTE"</pre>
+<p><span class="b">0,5</span>Descente. <span class="b">1</span>Temporisation et urgence. <span class="b">1</span>Sécurité pendant la montée.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.12</span><span class="pts">1,5 pts</span></h3><p><strong>Conclure</strong> sur la protection de la rue et sur la sécurité des usagers. Que se passe-t-il pour un piéton ou un vélo en carbone placé sur la borne ? <strong>Proposer</strong> un capteur supplémentaire.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> La boucle ne détecte que les objets métalliques.</div>
+<p><span class="b">0,75</span>La borne arrête un véhicule de 2 t à 50 km/h, descend en 2,3 s et ne monte pas sous une voiture ou une moto.<br><span class="b">0,75</span>Un piéton ou un vélo en carbone n'est pas détecté : on ajoute un radar ou une cellule infrarouge, et un signal lumineux et sonore.</p></div></section>
+
+<section class="drp"><h2>Document réponse DR1</h2>
+<h3>Commande de la borne (t en secondes)</h3>
+<pre>if etat == "HAUTE":
+    if badge_valide ........ urgence:
+        descendre()
+        etat = "................"
+elif etat == "BASSE":
+    if vehicule:
+        t_libre = ........
+    elif ................ &gt;= ........ and ................ :
+        monter()
+        etat = "MONTEE"
+elif etat == "MONTEE":
+    if ................ :
+        ................
+        etat = "................"
+    elif en_haut:
+        etat = "................"</pre>
+</section>
+
+<h2 class="partie">Partie 2 – Sciences physiques</h2>
+
+<h2 class="sspartie">Exercice A – Freiner avant la borne</h2>
+<div class="txt"><p>Un conducteur roule à v<sub>0</sub> = 50 km/h. Il voit la borne se lever et réagit au bout de 1,0 s. Ses freins donnent ensuite une décélération de 7,5 m·s⁻². Route horizontale ; masse : 1 400 kg ; g = 9,81 m·s⁻².</p>
+<figure><svg viewBox="0 0 638 310" role="img" aria-label="Graphique : v (m/s) en fonction de t (s)"><g stroke="#d9dce6" stroke-width="1"><path d="M62,26V266"/><path d="M132,26V266"/><path d="M202,26V266"/><path d="M272,26V266"/><path d="M342,26V266"/><path d="M412,26V266"/><path d="M482,26V266"/><path d="M552,26V266"/><path d="M622,26V266"/><path d="M62,266H622"/><path d="M62,236H622"/><path d="M62,206H622"/><path d="M62,176H622"/><path d="M62,146H622"/><path d="M62,116H622"/><path d="M62,86H622"/><path d="M62,56H622"/><path d="M62,26H622"/></g><path d="M62,26V266 M62,266H622" stroke="#1c2033" stroke-width="2" fill="none"/><text x="62" y="284" text-anchor="middle" font-size="12" fill="#1c2033">0</text><text x="132" y="284" text-anchor="middle" font-size="12" fill="#1c2033">0,5</text><text x="202" y="284" text-anchor="middle" font-size="12" fill="#1c2033">1</text><text x="272" y="284" text-anchor="middle" font-size="12" fill="#1c2033">1,5</text><text x="342" y="284" text-anchor="middle" font-size="12" fill="#1c2033">2</text><text x="412" y="284" text-anchor="middle" font-size="12" fill="#1c2033">2,5</text><text x="482" y="284" text-anchor="middle" font-size="12" fill="#1c2033">3</text><text x="552" y="284" text-anchor="middle" font-size="12" fill="#1c2033">3,5</text><text x="622" y="284" text-anchor="middle" font-size="12" fill="#1c2033">4</text><text x="55" y="270" text-anchor="end" font-size="12" fill="#1c2033">0</text><text x="55" y="240" text-anchor="end" font-size="12" fill="#1c2033">2</text><text x="55" y="210" text-anchor="end" font-size="12" fill="#1c2033">4</text><text x="55" y="180" text-anchor="end" font-size="12" fill="#1c2033">6</text><text x="55" y="150" text-anchor="end" font-size="12" fill="#1c2033">8</text><text x="55" y="120" text-anchor="end" font-size="12" fill="#1c2033">10</text><text x="55" y="90" text-anchor="end" font-size="12" fill="#1c2033">12</text><text x="55" y="60" text-anchor="end" font-size="12" fill="#1c2033">14</text><text x="55" y="30" text-anchor="end" font-size="12" fill="#1c2033">16</text><text x="622" y="302" text-anchor="end" font-size="13" fill="#1c2033">t (s)</text><text x="8" y="14" text-anchor="start" font-size="13" fill="#1c2033">v (m/s)</text><path d="M62,57.5 L202,57.5 L461,266 L622,266" fill="none" stroke="#2f6fdf" stroke-width="2.6" stroke-linejoin="round"/><path d="M62,57.5 L202,57.5 L622,237.5" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5"/><path d="M62,298h26" stroke="#2f6fdf" stroke-width="3"/><text x="94" y="302" text-anchor="start" font-size="12" fill="#1c2033">route sèche</text><path d="M182.6,298h26" stroke="#c2410c" stroke-width="3" stroke-dasharray="8 5"/><text x="214.6" y="302" text-anchor="start" font-size="12" fill="#1c2033">route mouillée</text></svg><figcaption>Figure 1 – vitesse du véhicule à partir de l'apparition de la borne</figcaption></figure></div>
+<section class="q"><h3><span class="num">Q1</span><span class="pts">2,5 pts</span></h3><p><strong>Calculer</strong> la distance parcourue pendant le temps de réaction, la distance de freinage et la distance totale d'arrêt.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Mouvement uniforme, puis uniformément ralenti.</div>
+<p><span class="b">0,75</span><span class="fx">13,9 × 1,0 = 13,9 m</span>.<br><span class="b">1</span><span class="fx">13,9² / (2 × 7,5) ≈ 12,9 m</span>.<br><span class="b">0,75</span><span class="fx">13,9 + 12,9 = 26,8 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Q2</span><span class="pts">3 pts</span></h3><p>À partir de la figure&nbsp;1, <strong>déterminer</strong> la décélération sur route mouillée, puis la distance d'arrêt.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> La pente de la droite est l'accélération.</div>
+<p><span class="b">1,5</span><span class="fx">(13,9 − 1,9) / (4 − 1) = 4,0 m/s²</span>.<br><span class="b">1,5</span><span class="fx">13,9 + 13,9² / (2 × 4,0) ≈ 38,1 m</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Q3</span><span class="pts">3 pts</span></h3><p>La borne se lève quand le véhicule est à 30 m. Sur route mouillée, à quelle vitesse la heurte-t-il ? <strong>Calculer</strong> la part d'énergie cinétique qui reste.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule la distance disponible pour freiner, puis <span class="fx">v² = v<sub>0</sub>² − 2·a·d</span>.</div>
+<p><span class="b">1</span><span class="fx">30 − 13,9 = 16,1 m</span>.<br><span class="b">1</span><span class="fx">v = √(13,9² − 2 × 4,0 × 16,1) ≈ 8,03 m/s</span>, soit 29 km/h.<br><span class="b">1</span><span class="fx">(8,03 / 13,9)² ≈ 0,334</span> : un tiers.</p></div></section>
+
+<h2 class="sspartie exo">Exercice B – Le radar de contrôle de vitesse</h2>
+<div class="txt"><p>Un radar mesure la vitesse des véhicules dans la rue. Il émet une onde de fréquence f = 24,1 GHz. Pour un véhicule qui s'approche : Δf = 2·f·v·cos θ/c, où θ est l'angle entre le faisceau et la route. c = 3,00·10<sup>8</sup> m·s⁻¹.</p></div>
+<section class="q"><h3><span class="num">Q1</span><span class="pts">2,5 pts</span></h3><p>Le radar est placé au bord de la route, avec θ = 25°. Il mesure Δf = 1 820 Hz. <strong>Calculer</strong> la vitesse du véhicule en km/h. La limite est de 50 km/h.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On isole v avant de remplacer.</div>
+<p><span class="b">1</span><span class="fx">v = c·Δf / (2·f·cos θ)</span>.<br><span class="b">1</span><span class="fx">v = 3,00 × 10<sup>8</sup> × 1 820 / (2 × 24,1 × 10<sup>9</sup> × cos(25)) ≈ 12,5 m/s</span>.<br><span class="b">0,5</span>45 km/h : il respecte la limite.</p></div></section>
+
+<section class="q"><h3><span class="num">Q2</span><span class="pts">3 pts</span></h3><p>L'angle est connu à 1° près. <strong>Calculer</strong> la vitesse obtenue avec θ = 26° et l'écart en %. Pourquoi l'erreur est-elle si faible ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On refait le calcul en ne changeant que cos θ.</div>
+<p><span class="b">1</span><span class="fx">cos(25) / cos(26) ≈ 1,0084</span>.<br><span class="b">1</span>L'écart est de 0,8 % : environ 0,4 km/h.<br><span class="b">1</span>Le cosinus varie lentement pour un petit angle ; près de 90°, la même erreur serait énorme.</p></div></section>
+
+<section class="q"><h3><span class="num">Q3</span><span class="pts">3 pts</span></h3><p>L'incertitude-type sur Δf est de 15 Hz. <strong>Calculer</strong> l'incertitude-type sur v due à Δf, puis l'incertitude totale en km/h en tenant compte de l'angle (0,8 %).</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Les incertitudes relatives se composent avec les carrés.</div>
+<p><span class="b">1</span><span class="fx">15 / 1 820 ≈ 0,00824</span>.<br><span class="b">1</span><span class="fx">√(0,00824² + 0,0084²) ≈ 0,0118</span>.<br><span class="b">1</span><span class="fx">45 × 0,0118 ≈ 0,53 km/h</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Q4</span><span class="pts">3 pts</span></h3><p>Un autre véhicule est mesuré à 51,2 km/h, avec une incertitude-type de 0,60 km/h. Peut-on affirmer qu'il dépassait 50 km/h ? <strong>Justifier</strong> la marge retirée avant une amende.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule l'écart normalisé z.</div>
+<p><span class="b">1,5</span><span class="fx">z = (51,2 − 50) / 0,60 = 2,0</span> : le dépassement est probable, mais on est juste à la limite.<br><span class="b">1,5</span>On retire une marge (5 km/h) pour être certain de ne jamais sanctionner un conducteur à cause d'une erreur de mesure.</p></div></section>
+
+<section class="bloc bareme corr-seul"><h2>Barème</h2><p>Résultats acceptés à 3 % près, plus ou moins une demi-graduation pour les lectures de courbes. Une erreur reportée n'est pénalisée qu'une fois.</p><table><tr><th>Question</th><th>Points</th></tr><tr><td>Question 1.1</td><td>2</td></tr><tr><td>Question 1.2</td><td>2</td></tr><tr><td>Question 1.3</td><td>1</td></tr><tr><td>Question 1.4</td><td>1,5</td></tr><tr><td>Question 1.5</td><td>1,5</td></tr><tr><td>Question 1.6</td><td>1,5</td></tr><tr><td>Question 1.7</td><td>1,5</td></tr><tr><td>Question 1.8</td><td>2</td></tr><tr><td>Question 1.9</td><td>1,5</td></tr><tr><td>Question 1.10</td><td>1,5</td></tr><tr><td>Question 1.11</td><td>2,5</td></tr><tr><td>Question 1.12</td><td>1,5</td></tr><tr><td>A – Q1</td><td>2,5</td></tr><tr><td>A – Q2</td><td>3</td></tr><tr><td>A – Q3</td><td>3</td></tr><tr><td>B – Q1</td><td>2,5</td></tr><tr><td>B – Q2</td><td>3</td></tr><tr><td>B – Q3</td><td>3</td></tr><tr><td>B – Q4</td><td>3</td></tr></table></section>
+</main>
+<script>
+(function(){
+const DUREE=210*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=900)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

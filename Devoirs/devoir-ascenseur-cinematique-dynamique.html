@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Ascenseur : cinématique et dynamique</title>
+<style>
+  :root { --enc:#1f3a8a; --acc:#2f6fdf; --ok:#1d7a3a; --mu:#5b6275; --bg:#f5f6fa; --carte:#fff; --bord:#d9dce6; --corr:#eef7f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif; color:#1c2033; background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:24px 18px 60px; }
+  header.ent { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:18px 22px; }
+  header.ent h1 { margin:0 0 4px; font-size:1.55rem; color:var(--enc); }
+  .meta { color:var(--mu); font-size:.95rem; }
+  .ident { display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; }
+  .ident label { flex:1 1 220px; font-size:.9rem; color:var(--mu); }
+  .ident input { display:block; width:100%; margin-top:3px; padding:6px 8px; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+  .barre { position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:14px 0; padding:10px 12px; background:#1c2033; border-radius:10px; color:#fff; }
+  .barre button { font:inherit; font-size:.92rem; padding:6px 12px; border:0; border-radius:7px; background:#36406a; color:#fff; cursor:pointer; }
+  .barre button:hover { background:#4a5690; }
+  .barre button[aria-pressed="true"] { background:var(--ok); }
+  #chrono { font:700 1.15rem ui-monospace,Consolas,monospace; min-width:70px; text-align:center; padding:4px 10px; background:#0d1022; border-radius:7px; }
+  #chrono.fin { background:#b42318; }
+  .sp { flex:1; }
+  section.bloc, section.q { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:16px 22px; margin:14px 0; }
+  h2 { color:var(--enc); font-size:1.25rem; margin:26px 0 6px; }
+  section.bloc h2 { margin-top:0; }
+  section.q h3 { margin:0 0 8px; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .num { background:var(--enc); color:#fff; border-radius:6px; padding:1px 9px; font-size:.95rem; }
+  .pts { margin-left:auto; font-size:.85rem; font-weight:600; color:var(--enc); background:#e6ebfa; border-radius:20px; padding:2px 10px; white-space:nowrap; }
+  .niv { font-size:.78rem; color:var(--mu); font-weight:500; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--bord); padding:6px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef0f6; }
+  figure { margin:10px 0; text-align:center; }
+  figure svg { max-width:100%; height:auto; }
+  figcaption { font-size:.88rem; color:var(--mu); margin-top:4px; }
+  .fx { display:inline-block; font-family:"Cambria Math",Cambria,Georgia,serif; background:#f2f4fa; border-radius:6px; padding:1px 7px; }
+  .corr { display:none; margin-top:12px; padding:12px 16px; background:var(--corr); border-left:4px solid var(--ok); border-radius:8px; }
+  .corr::before { content:"Corrigé"; display:block; font-weight:700; color:var(--ok); margin-bottom:4px; }
+  .corr .b { display:inline-block; font-size:.8rem; font-weight:700; color:var(--ok); border:1px solid var(--ok); border-radius:5px; padding:0 5px; margin-right:6px; }
+  body.voir-corr .corr { display:block; }
+  .corr-seul { display:none; }
+  body.voir-corr .corr-seul { display:block; }
+  .rep { min-height:70px; border:1px dashed var(--bord); border-radius:8px; margin-top:8px; }
+  body.voir-corr .rep { display:none; }
+  @media print {
+    body { background:#fff; font-size:12pt; }
+    .barre { display:none; }
+    main { padding:0; max-width:none; }
+    section.q, section.bloc, header.ent { break-inside:avoid; border-color:#999; }
+    .rep { display:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <h1>Ascenseur d'immeuble : cinématique et dynamique</h1>
+  <div class="meta">Terminale – Spécialité Sciences de l'ingénieur · Durée : 50 minutes · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un immeuble de quatre étages est équipé d'un ascenseur à treuil. Un moteur électrique entraîne, par l'intermédiaire d'un réducteur, un tambour sur lequel s'enroule le câble qui soulève la cabine. Le constructeur veut vérifier que le profil de vitesse choisi respecte le cahier des charges, puis dimensionner la motorisation.</p>
+  <p>Lors d'une montée du rez-de-chaussée au 4<sup>e</sup> étage, la vitesse de la cabine suit un <strong>profil trapézoïdal</strong> en trois phases : accélération constante, vitesse constante, puis décélération constante jusqu'à l'arrêt.</p>
+  <figure>
+    <svg id="fig-asc" viewBox="0 0 760 300" role="img" aria-label="Chaîne de transmission de l'ascenseur et profil de vitesse"></svg>
+    <figcaption>Figure 1 – À gauche : chaîne de puissance du treuil. À droite : profil de vitesse de la cabine pendant la montée.</figcaption>
+  </figure>
+  <h2>Données</h2>
+  <table>
+    <tr><th>Grandeur</th><th>Valeur</th></tr>
+    <tr><td>Hauteur parcourue (4 étages de 3 m)</td><td>H = 12 m</td></tr>
+    <tr><td>Masse de la cabine chargée (cabine 600 kg + charge 400 kg)</td><td>m = 1 000 kg</td></tr>
+    <tr><td>Vitesse maximale de la cabine</td><td>V = 1,6 m/s</td></tr>
+    <tr><td>Accélération (phase 1) et décélération (phase 3), en valeur absolue</td><td>a = 0,8 m/s²</td></tr>
+    <tr><td>Rayon du tambour</td><td>R = 0,25 m</td></tr>
+    <tr><td>Rapport de réduction du réducteur</td><td>k = ω<sub>tambour</sub> / ω<sub>moteur</sub> = 1/20</td></tr>
+    <tr><td>Rendement du réducteur</td><td>η = 0,9</td></tr>
+    <tr><td>Intensité de la pesanteur</td><td>g = 9,81 m/s²</td></tr>
+    <tr><td>Moteur : vitesse nominale ; couple maximal</td><td>1 450 tr/min ; 160 N·m</td></tr>
+    <tr><td>Charge de rupture du câble</td><td>60 kN</td></tr>
+  </table>
+  <p><strong>Hypothèses</strong> : le câble est inextensible et sans masse ; on néglige les frottements dans les guides de la cabine et l'inertie des pièces en rotation.</p>
+  <h2>Extrait du cahier des charges</h2>
+  <table>
+    <tr><th>Exigence</th><th>Critère</th></tr>
+    <tr><td>Rapidité</td><td>durée d'une montée de 4 étages ≤ 10 s</td></tr>
+    <tr><td>Confort des passagers</td><td>accélération ≤ 1 m/s²</td></tr>
+    <tr><td>Sécurité du câble</td><td>coefficient de sécurité (charge de rupture / effort maximal) ≥ 5</td></tr>
+  </table>
+</section>
+
+<h2>Partie A – Cinématique de la cabine</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Nature des mouvements <span class="niv">· restituer</span><span class="pts">1 pt</span></h3>
+  <p>Le mouvement de la cabine est une translation rectiligne verticale. Nommer la nature du mouvement pendant chacune des trois phases de la figure 1 et donner le signe de l'accélération dans chaque phase (axe vertical orienté vers le haut).</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>Phase 1 : mouvement rectiligne <strong>uniformément accéléré</strong>, a = +0,8 m/s² (a &gt; 0).<br>
+    <span class="b">0,25</span>Phase 2 : mouvement rectiligne <strong>uniforme</strong>, a = 0.<br>
+    <span class="b">0,25</span>Phase 3 : mouvement rectiligne <strong>uniformément décéléré</strong> (ou ralenti), a = −0,8 m/s² (a &lt; 0).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Phase d'accélération <span class="niv">· appliquer</span><span class="pts">1,5 pt</span></h3>
+  <p>Calculer la durée t<sub>1</sub> de la phase 1, puis la distance d<sub>1</sub> parcourue par la cabine pendant cette phase.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>En mouvement uniformément accéléré depuis l'arrêt : v(t) = a·t, donc <span class="fx">t<sub>1</sub> = V / a = 1,6 / 0,8 = 2 s</span>.<br>
+    <span class="b">0,75</span><span class="fx">d<sub>1</sub> = ½·a·t<sub>1</sub>² = 0,5 × 0,8 × 2² = 1,6 m</span> (ou aire du triangle sous v(t) : ½ × 2 × 1,6 = 1,6 m).</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Durée du trajet <span class="niv">· appliquer, vérifier</span><span class="pts">1,5 pt</span></h3>
+  <p>La phase 3 est symétrique de la phase 1. En déduire la distance d<sub>2</sub> et la durée Δt<sub>2</sub> de la phase 2, puis la durée totale de la montée. Le cahier des charges (rapidité et confort) est-il respecté ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span>d<sub>3</sub> = d<sub>1</sub> = 1,6 m, donc <span class="fx">d<sub>2</sub> = H − d<sub>1</sub> − d<sub>3</sub> = 12 − 3,2 = 8,8 m</span>.<br>
+    <span class="b">0,5</span>À vitesse constante : <span class="fx">Δt<sub>2</sub> = d<sub>2</sub> / V = 8,8 / 1,6 = 5,5 s</span>. Durée totale : <span class="fx">T = 2 + 5,5 + 2 = 9,5 s</span>.<br>
+    <span class="b">0,5</span>9,5 s ≤ 10 s : exigence de rapidité <strong>respectée</strong>. a = 0,8 m/s² ≤ 1 m/s² : exigence de confort <strong>respectée</strong>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Équations horaires <span class="niv">· analyser</span><span class="pts">2 pts</span></h3>
+  <p>On prend l'origine des temps au départ de la cabine et l'origine des positions au rez-de-chaussée. Écrire les expressions de la vitesse v(t) et de la position x(t) de la cabine pour chacune des trois phases, en précisant l'intervalle de temps de chaque phase. Vérifier que la cabine s'arrête bien à x = 12 m.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <table>
+      <tr><th>Phase</th><th>Intervalle</th><th>v(t) en m/s</th><th>x(t) en m</th></tr>
+      <tr><td>1</td><td>0 ≤ t ≤ 2 s</td><td>v = 0,8·t</td><td>x = 0,4·t²</td></tr>
+      <tr><td>2</td><td>2 ≤ t ≤ 7,5 s</td><td>v = 1,6</td><td>x = 1,6 + 1,6·(t − 2)</td></tr>
+      <tr><td>3</td><td>7,5 ≤ t ≤ 9,5 s</td><td>v = 1,6 − 0,8·(t − 7,5)</td><td>x = 10,4 + 1,6·(t − 7,5) − 0,4·(t − 7,5)²</td></tr>
+    </table>
+    <p><span class="b">0,5</span>Intervalles corrects. <span class="b">1</span>Expressions de v et x (0,5 pour la phase 1, 0,25 pour chacune des autres). <span class="b">0,5</span>Vérification : à t = 9,5 s, x = 10,4 + 1,6 × 2 − 0,4 × 2² = 10,4 + 3,2 − 1,6 = <strong>12 m</strong> et v = 1,6 − 0,8 × 2 = 0.</p>
+    <figure><svg id="corr-xv" viewBox="0 0 700 260" role="img" aria-label="Courbes v(t) et x(t) de la cabine"></svg><figcaption>Vitesse (en bleu, échelle de gauche) et position (en vert, échelle de droite) de la cabine.</figcaption></figure>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Vitesses de rotation <span class="niv">· appliquer</span><span class="pts">2 pts</span></h3>
+  <p>Pendant la phase 2, calculer la vitesse angulaire ω<sub>t</sub> du tambour en rad/s, puis la vitesse de rotation du moteur en rad/s et en tr/min. Le moteur choisi convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>Le câble s'enroule sans glisser : V = R·ω<sub>t</sub>, donc <span class="fx">ω<sub>t</sub> = V / R = 1,6 / 0,25 = 6,4 rad/s</span>.<br>
+    <span class="b">0,75</span><span class="fx">ω<sub>m</sub> = ω<sub>t</sub> / k = 6,4 × 20 = 128 rad/s</span>, soit <span class="fx">N<sub>m</sub> = 128 × 60 / (2π) ≈ 1 222 tr/min</span>.<br>
+    <span class="b">0,5</span>1 222 tr/min &lt; 1 450 tr/min : la vitesse nominale du moteur est suffisante.</p>
+  </div>
+</section>
+
+<h2>Partie B – Dynamique et dimensionnement</h2>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Principe fondamental de la dynamique <span class="niv">· modéliser</span><span class="pts">2 pts</span></h3>
+  <p>On isole la cabine chargée. Faire le bilan des actions mécaniques extérieures qui s'exercent sur elle, puis appliquer le principe fondamental de la dynamique en projection sur l'axe vertical orienté vers le haut. En déduire l'expression littérale de la tension T du câble en fonction de m, g et de l'accélération a<sub>c</sub> de la cabine.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,75</span>Actions extérieures : le <strong>poids</strong> P = m·g, vertical vers le bas, appliqué au centre de gravité ; la <strong>tension du câble</strong> T, verticale vers le haut, au point d'attache (frottements négligés).<br>
+    <span class="b">0,75</span>PFD (théorème de la résultante dynamique) en projection sur l'axe vertical : <span class="fx">T − m·g = m·a<sub>c</sub></span>.<br>
+    <span class="b">0,5</span>D'où <span class="fx">T = m·(g + a<sub>c</sub>)</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Tension du câble et sécurité <span class="niv">· appliquer, conclure</span><span class="pts">2 pts</span></h3>
+  <p>Calculer la tension du câble dans chacune des trois phases. Identifier la phase la plus contraignante et vérifier l'exigence de sécurité du câble.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span><span class="fx">T<sub>1</sub> = 1 000 × (9,81 + 0,8) = 10 610 N</span> ; <span class="fx">T<sub>2</sub> = 1 000 × 9,81 = 9 810 N</span> ; <span class="fx">T<sub>3</sub> = 1 000 × (9,81 − 0,8) = 9 010 N</span>.<br>
+    <span class="b">0,5</span>La phase la plus contraignante est la <strong>phase 1</strong> (accélération vers le haut) : T<sub>max</sub> = 10 610 N.<br>
+    <span class="b">0,5</span>Coefficient de sécurité : <span class="fx">s = 60 000 / 10 610 ≈ 5,7 ≥ 5</span> : exigence <strong>respectée</strong>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Couple et puissance du moteur <span class="niv">· analyser</span><span class="pts">2,5 pts</span></h3>
+  <p>Pour la phase la plus contraignante, calculer le couple C<sub>t</sub> exercé par le câble sur le tambour, puis le couple C<sub>m</sub> que doit fournir le moteur en tenant compte du réducteur. Calculer la puissance mécanique maximale que doit fournir le moteur. Le moteur convient-il ?</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">0,5</span><span class="fx">C<sub>t</sub> = T<sub>1</sub>·R = 10 610 × 0,25 ≈ 2 653 N·m</span>.<br>
+    <span class="b">1</span>Le réducteur transmet la puissance avec un rendement η : C<sub>t</sub>·ω<sub>t</sub> = η·C<sub>m</sub>·ω<sub>m</sub>, donc <span class="fx">C<sub>m</sub> = k·C<sub>t</sub> / η = 2 653 / (20 × 0,9) ≈ 147 N·m</span>.<br>
+    <span class="b">0,5</span>La puissance est maximale à la fin de la phase 1 (effort maximal et vitesse maximale) : <span class="fx">P<sub>max</sub> = C<sub>m</sub>·ω<sub>m</sub> = 147,4 × 128 ≈ 18,9 kW</span> (ou T<sub>1</sub>·V / η = 10 610 × 1,6 / 0,9 ≈ 18,9 kW).<br>
+    <span class="b">0,5</span>147 N·m &lt; 160 N·m : le couple maximal du moteur est suffisant, avec une faible marge.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Bilan énergétique <span class="niv">· analyser, interpréter</span><span class="pts">2,5 pts</span></h3>
+  <p>Calculer le travail de la tension du câble pendant chacune des trois phases, puis le travail total. Comparer le résultat à la variation d'énergie potentielle de pesanteur de la cabine entre le rez-de-chaussée et le 4<sup>e</sup> étage, et interpréter. En déduire l'énergie mécanique fournie par le moteur pendant la montée.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span>La tension est constante dans chaque phase et colinéaire au déplacement : W = T·d.<br>
+    <span class="fx">W<sub>1</sub> = 10 610 × 1,6 = 16 976 J</span> ; <span class="fx">W<sub>2</sub> = 9 810 × 8,8 = 86 328 J</span> ; <span class="fx">W<sub>3</sub> = 9 010 × 1,6 = 14 416 J</span>.<br>
+    <span class="b">0,5</span><span class="fx">W<sub>total</sub> = 117 720 J ≈ 118 kJ</span>.<br>
+    <span class="b">0,5</span><span class="fx">ΔE<sub>p</sub> = m·g·H = 1 000 × 9,81 × 12 = 117 720 J</span> : les deux valeurs sont égales. L'énergie cinétique fournie pendant la phase 1 (½·m·V² = 1 280 J) est restituée pendant la phase 3 ; au total, le câble ne fournit que l'énergie potentielle gagnée par la cabine (théorème de l'énergie cinétique : ΔE<sub>c</sub> = 0 entre le départ et l'arrivée).<br>
+    <span class="b">0,5</span>Énergie fournie par le moteur : <span class="fx">W<sub>m</sub> = W<sub>total</sub> / η = 117 720 / 0,9 ≈ 131 kJ</span>.</p>
+  </div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Intérêt d'un contrepoids <span class="niv">· proposer, justifier</span><span class="pts">3 pts</span></h3>
+  <p>Pour réduire la motorisation, on ajoute un <strong>contrepoids</strong> de masse m<sub>c</sub> = 800 kg, relié à la cabine par un câble qui passe sur le tambour : quand la cabine monte, le contrepoids descend à la même vitesse. Le tambour doit alors fournir l'effort moteur F, différence entre les tensions des deux brins de câble.</p>
+  <p>En isolant l'ensemble {cabine + contrepoids + câble}, montrer que <span class="fx">F = (m − m<sub>c</sub>)·g + (m + m<sub>c</sub>)·a<sub>c</sub></span>. Calculer F et le couple moteur pendant la phase 1, puis la nouvelle puissance maximale. Conclure sur l'intérêt du contrepoids.</p>
+  <div class="rep"></div>
+  <div class="corr">
+    <p><span class="b">1</span>Les deux masses se déplacent à la même vitesse (en sens opposés) et ont la même accélération a<sub>c</sub> en valeur. Effort moteur dans le sens de la montée de la cabine : poids de la cabine (−m·g), poids du contrepoids qui « tire » dans le sens du mouvement (+m<sub>c</sub>·g). Théorème de l'énergie cinétique, ou PFD appliqué à chaque masse puis sommé : <span class="fx">F − m·g + m<sub>c</sub>·g = (m + m<sub>c</sub>)·a<sub>c</sub></span>, d'où la relation demandée.<br>
+    <span class="b">0,75</span>Phase 1 : <span class="fx">F = 200 × 9,81 + 1 800 × 0,8 = 1 962 + 1 440 = 3 402 N</span>.<br>
+    <span class="b">0,5</span><span class="fx">C<sub>m</sub> = F·R·k / η = 3 402 × 0,25 / (20 × 0,9) ≈ 47 N·m</span> ; <span class="fx">P<sub>max</sub> = F·V / η = 3 402 × 1,6 / 0,9 ≈ 6,0 kW</span>.<br>
+    <span class="b">0,75</span>Le couple et la puissance sont divisés par environ 3 : on peut choisir un moteur plus petit, moins cher, qui consomme moins. Le contrepoids équilibre le poids de la cabine et de la moitié de la charge ; le moteur ne fournit plus que l'énergie liée au déséquilibre et à l'accélération. En contrepartie, la masse à mettre en mouvement augmente (1 800 kg au lieu de 1 000 kg).</p>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Identifier la nature d'un mouvement</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Exploiter les lois du mouvement uniformément accéléré</td><td>1,5</td></tr>
+    <tr><td>Q3</td><td>Calculer une durée, vérifier un cahier des charges</td><td>1,5</td></tr>
+    <tr><td>Q4</td><td>Établir les équations horaires d'un profil trapézoïdal</td><td>2</td></tr>
+    <tr><td>Q5</td><td>Relier vitesse linéaire et vitesse angulaire, exploiter un rapport de réduction</td><td>2</td></tr>
+    <tr><td>Q6</td><td>Isoler un solide, faire un bilan d'actions, appliquer le PFD</td><td>2</td></tr>
+    <tr><td>Q7</td><td>Calculer un effort, vérifier un coefficient de sécurité</td><td>2</td></tr>
+    <tr><td>Q8</td><td>Calculer un couple et une puissance à travers un réducteur</td><td>2,5</td></tr>
+    <tr><td>Q9</td><td>Établir un bilan énergétique et l'interpréter</td><td>2,5</td></tr>
+    <tr><td>Q10</td><td>Modéliser un système à deux masses, justifier une solution technique</td><td>3</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul">
+    <p><strong>Consignes de correction.</strong> Un résultat numérique sans unité ou sans démarche perd la moitié des points de la ligne. Une erreur reportée d'une question à la suivante n'est pénalisée qu'une fois : on accepte les résultats cohérents avec la valeur trouvée précédemment. Les justifications par l'aire sous la courbe v(t) sont acceptées partout.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- outils SVG ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, attrs, txt) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (txt !== undefined) e.textContent = txt;
+  svg.appendChild(e);
+  return e;
+}
+function ligne(svg, x1, y1, x2, y2, c, w, d) { return el(svg, "line", { x1, y1, x2, y2, stroke: c || "#1c2033", "stroke-width": w || 2, "stroke-dasharray": d || "none" }); }
+function texte(svg, x, y, t, o = {}) { return el(svg, "text", { x, y, "font-size": o.s || 13, fill: o.c || "#1c2033", "text-anchor": o.a || "middle", "font-weight": o.b ? 700 : 400, "font-style": o.i ? "italic" : "normal" }, t); }
+function fleche(svg, x1, y1, x2, y2, c) {
+  ligne(svg, x1, y1, x2, y2, c, 1.6);
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 8;
+  el(svg, "polygon", { points: `${x2},${y2} ${x2 - L * Math.cos(a - 0.4)},${y2 - L * Math.sin(a - 0.4)} ${x2 - L * Math.cos(a + 0.4)},${y2 - L * Math.sin(a + 0.4)}`, fill: c || "#1c2033" });
+}
+
+/* ---------- figure 1 : treuil + profil de vitesse ---------- */
+(function () {
+  const s = document.getElementById("fig-asc");
+  const B = "#2f6fdf", O = "#e07b2a", G = "#1d7a3a", M = "#5b6275";
+  // moteur, réducteur, tambour
+  el(s, "rect", { x: 20, y: 40, width: 70, height: 46, rx: 6, fill: "#e6ebfa", stroke: B, "stroke-width": 2 });
+  texte(s, 55, 68, "Moteur", { b: 1, s: 12 });
+  ligne(s, 90, 63, 112, 63, M, 3);
+  el(s, "rect", { x: 112, y: 44, width: 64, height: 38, rx: 6, fill: "#fdeedd", stroke: O, "stroke-width": 2 });
+  texte(s, 144, 60, "Réducteur", { s: 11, b: 1 }); texte(s, 144, 75, "k = 1/20", { s: 11 });
+  ligne(s, 176, 63, 196, 63, M, 3);
+  el(s, "circle", { cx: 222, cy: 63, r: 26, fill: "#eef7f0", stroke: G, "stroke-width": 2 });
+  texte(s, 222, 67, "Tambour", { s: 10.5, b: 1 });
+  texte(s, 222, 24, "R = 0,25 m", { s: 11, c: G });
+  // câble + cabine
+  ligne(s, 248, 63, 248, 170, M, 2);
+  el(s, "rect", { x: 208, y: 170, width: 80, height: 92, rx: 6, fill: "#f4f5fa", stroke: "#1c2033", "stroke-width": 2 });
+  texte(s, 248, 212, "Cabine", { b: 1, s: 12 }); texte(s, 248, 230, "m = 1 000 kg", { s: 11 });
+  fleche(s, 300, 250, 300, 180, B); texte(s, 312, 214, "x", { a: "start", i: 1, c: B });
+  // profil v(t)
+  const X0 = 400, Y0 = 250, sx = 34, sy = 110;
+  const X = t => X0 + t * sx, Y = v => Y0 - v * sy;
+  fleche(s, X0, Y0, X(10.3), Y0); fleche(s, X0, Y0, X0, 40);
+  texte(s, X(10.3), Y0 + 18, "t (s)", { s: 12 }); texte(s, X0 - 6, 34, "v (m/s)", { s: 12, a: "end" });
+  el(s, "polyline", { points: `${X(0)},${Y(0)} ${X(2)},${Y(1.6)} ${X(7.5)},${Y(1.6)} ${X(9.5)},${Y(0)}`, fill: "none", stroke: B, "stroke-width": 3 });
+  ligne(s, X0, Y(1.6), X(2), Y(1.6), M, 1, "4 4");
+  texte(s, X0 - 6, Y(1.6) + 4, "1,6", { s: 12, a: "end" });
+  [[2, "t₁"], [7.5, "t₂"], [9.5, "t₃"]].forEach(([t, n]) => { ligne(s, X(t), Y0, X(t), Y(1.6), M, 1, "4 4"); texte(s, X(t), Y0 + 18, n, { s: 13, i: 1 }); });
+  texte(s, X(1), Y(0.6), "phase 1", { s: 12, c: O, b: 1 });
+  texte(s, X(4.75), Y(1.6) - 10, "phase 2", { s: 12, c: O, b: 1 });
+  texte(s, X(8.5), Y(0.6), "phase 3", { s: 12, c: O, b: 1 });
+  texte(s, X(5), 290, "Durées t₁, t₂ et t₃ à déterminer", { s: 11.5, c: M, i: 1 });
+})();
+
+/* ---------- corrigé Q4 : courbes v(t) et x(t) ---------- */
+(function () {
+  const s = document.getElementById("corr-xv");
+  const B = "#2f6fdf", G = "#1d7a3a", M = "#5b6275";
+  const X0 = 60, Y0 = 220, W = 580, Hh = 190, tmax = 10;
+  const X = t => X0 + t / tmax * W, Yv = v => Y0 - v / 2 * Hh, Yx = x => Y0 - x / 14 * Hh;
+  const v = t => t < 2 ? 0.8 * t : t < 7.5 ? 1.6 : t < 9.5 ? 1.6 - 0.8 * (t - 7.5) : 0;
+  const x = t => t < 2 ? 0.4 * t * t : t < 7.5 ? 1.6 + 1.6 * (t - 2) : t < 9.5 ? 10.4 + 1.6 * (t - 7.5) - 0.4 * (t - 7.5) ** 2 : 12;
+  for (let t = 0; t <= tmax; t++) { ligne(s, X(t), Y0, X(t), Y0 - Hh, "#e3e6ef", 1); texte(s, X(t), Y0 + 16, String(t), { s: 11, c: M }); }
+  for (let k = 0; k <= 4; k++) { const vv = k * 0.5; texte(s, X0 - 6, Yv(vv) + 4, vv.toString().replace(".", ","), { s: 11, c: B, a: "end" }); }
+  for (let k = 0; k <= 14; k += 2) texte(s, X0 + W + 6, Yx(k) + 4, String(k), { s: 11, c: G, a: "start" });
+  ligne(s, X0, Y0, X0 + W, Y0, "#1c2033", 1.5); ligne(s, X0, Y0, X0, Y0 - Hh, B, 1.5); ligne(s, X0 + W, Y0, X0 + W, Y0 - Hh, G, 1.5);
+  texte(s, X0 + W / 2, Y0 + 34, "t (s)", { s: 12 }); texte(s, X0, 18, "v (m/s)", { s: 12, c: B }); texte(s, X0 + W, 18, "x (m)", { s: 12, c: G });
+  let pv = "", px = "";
+  for (let t = 0; t <= tmax + 1e-9; t += 0.05) { pv += `${X(t)},${Yv(v(t))} `; px += `${X(t)},${Yx(x(t))} `; }
+  el(s, "polyline", { points: pv, fill: "none", stroke: B, "stroke-width": 2.5 });
+  el(s, "polyline", { points: px, fill: "none", stroke: G, "stroke-width": 2.5 });
+  ligne(s, X(9.5), Yx(12), X0 + W, Yx(12), G, 1, "4 4");
+})();
+
+/* ---------- chronomètre et corrigé ---------- */
+(function () {
+  const DUREE = 50 * 60;
+  let reste = DUREE, id = null;
+  const aff = document.getElementById("chrono"), bGo = document.getElementById("b-go");
+  const maj = () => { const m = Math.floor(reste / 60), s = reste % 60; aff.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; aff.classList.toggle("fin", reste <= 300); };
+  bGo.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; bGo.textContent = "Reprendre"; return; }
+    id = setInterval(() => { if (reste > 0) { reste--; maj(); } if (reste === 0) { clearInterval(id); id = null; bGo.textContent = "Terminé"; } }, 1000);
+    bGo.textContent = "Pause";
+  });
+  document.getElementById("b-raz").addEventListener("click", () => { clearInterval(id); id = null; reste = DUREE; bGo.textContent = "Démarrer"; maj(); });
+  const bC = document.getElementById("b-corr");
+  bC.addEventListener("click", () => {
+    const on = document.body.classList.toggle("voir-corr");
+    bC.setAttribute("aria-pressed", on); bC.textContent = on ? "Masquer le corrigé" : "Afficher le corrigé";
+  });
+  maj();
+})();
+</script>
+</body>
+</html>

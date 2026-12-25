@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir SI – Avion solaire : voler jour et nuit sans carburant</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}</style>
+</head>
+<body>
+<main>
+
+<header class="ent">
+  <div class="chap">Énergie, puissance, rendement</div>
+  <h1>Avion solaire : voler jour et nuit sans carburant</h1>
+  <div class="meta">Première – Spécialité Sciences de l'ingénieur · Durée : 1 h 50 · Calculatrice autorisée · Noté sur 20</div>
+  <div class="ident">
+    <label>Nom et prénom<input type="text" autocomplete="off"></label>
+    <label>Classe<input type="text" autocomplete="off"></label>
+    <label>Date<input type="text" autocomplete="off"></label>
+  </div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Outils du devoir">
+  <span id="chrono" aria-live="off">1:50:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<section class="bloc">
+  <h2>Mise en situation</h2>
+  <p>Un <strong>avion solaire</strong> monoplace doit voler plusieurs jours et plusieurs nuits d'affilée pour traverser un océan. Ses ailes sont couvertes de <strong>cellules photovoltaïques</strong> qui, le jour, alimentent quatre moteurs électriques et rechargent des <strong>batteries</strong>. Pour passer la nuit, le pilote applique une stratégie : il <strong>monte</strong> à haute altitude pendant la journée, puis, au coucher du soleil, il <strong>descend en vol plané</strong>, moteurs presque arrêtés, avant de terminer la nuit sur batteries à basse altitude.</p>
+  <h3>Données</h3>
+  <table>
+    <tr><th>Élément</th><th>Caractéristiques</th></tr>
+    <tr><td>Avion</td><td>masse totale m = 2 300 kg ; vitesse de croisière 70 km/h</td></tr>
+    <tr><td>Cellules solaires</td><td>surface 270 m² ; rendement 0,23 ; régulateurs MPPT de rendement 0,95</td></tr>
+    <tr><td>Ensoleillement</td><td>jour de 12 h ; éclairement moyen sur la journée 500 W/m²</td></tr>
+    <tr><td>Batteries</td><td>masse 633 kg ; énergie massique 260 W·h/kg ; profondeur de décharge autorisée 80 % ; rendement de charge 0,95</td></tr>
+    <tr><td>Chaîne de propulsion (batterie → hélices)</td><td>rendement 0,75 (contrôleurs, moteurs, réducteurs, hélices)</td></tr>
+    <tr><td>Vol en palier à vitesse constante</td><td>puissance mécanique nécessaire (fournie par les hélices) : 9 kW</td></tr>
+    <tr><td>Altitudes</td><td>basse altitude de nuit 1 500 m ; altitude maximale atteinte le jour 8 500 m ; la montée dure 8 h</td></tr>
+    <tr><td>Kérosène (comparaison)</td><td>énergie massique 12 000 W·h/kg ; rendement d'un moteur thermique d'avion ≈ 0,30</td></tr>
+  </table>
+  <p>On prendra g = 9,81 N/kg. On considère que, pendant le vol plané, l'énergie potentielle perdue remplace exactement la puissance mécanique de 9 kW nécessaire au vol.</p>
+</section>
+
+<h2>Partie A – Le problème de la nuit</h2>
+
+<section class="q">
+  <h3><span class="num">Q1</span> Puissance crête <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance électrique maximale des cellules sous un éclairement de 1 000 W/m².</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Puissance lumineuse × rendement : <span class="fx">P = S · E · η = 270 × 1 000 × 0,23 ≈ 62 100 W ≈ 62 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q2</span> Énergie des batteries <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer l'énergie stockée dans les batteries, puis l'énergie réellement utilisable.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Énergie = masse × énergie massique : <span class="fx">E = m<sub>bat</sub> · e = 633 × 260 ≈ 164 600 W·h ≈ 164,6 kW·h</span>.<br>
+  <span class="b">0,5</span>Utilisable : <span class="fx">E<sub>u</sub> = DoD · E = 0,80 × 164,6 ≈ 131,7 kW·h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q3</span> Puissance de vol <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la puissance électrique prélevée sur les batteries pour voler en palier.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>De <span class="fx">η = P<sub>u</sub> / P<sub>abs</sub></span>, on tire <span class="fx">P<sub>bat</sub> = P<sub>méca</sub> / η = 9 / 0,75 = 12 kW</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q4</span> Une nuit en palier <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie nécessaire pour voler 12 h de nuit en palier sur batteries. Les batteries suffisent-elles ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">E = P<sub>bat</sub> · t = 12 × 12 = 144 kW·h</span>.<br>
+  <span class="b">0,5</span>144 kW·h &gt; 131,7 kW·h : les batteries <strong>ne suffisent pas</strong> (il faudrait les décharger au-delà de 80 %, ou en embarquer davantage).</p></div>
+</section>
+
+<h2>Partie B – Stocker de l'énergie en altitude</h2>
+
+<section class="q">
+  <h3><span class="num">Q5</span> Énergie potentielle <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie potentielle gagnée par l'avion en montant de 1 500 m à 8 500 m, en joules puis en kW·h.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span><span class="fx">ΔE<sub>p</sub> = m · g · Δh = 2 300 × 9,81 × (8 500 − 1 500) ≈ 1,58 × 10<sup>8</sup> J</span>.<br>
+  <span class="b">0,5</span>Avec 1 kW·h = 3,6 × 10<sup>6</sup> J : <span class="fx">ΔE<sub>p</sub> = 1,58 × 10<sup>8</sup> / 3,6 × 10<sup>6</sup> ≈ 43,9 kW·h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q6</span> Durée du vol plané <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la durée du vol plané entre 8 500 m et 1 500 m.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span>L'énergie potentielle fournit les 9 kW du vol : <span class="fx">t = ΔE<sub>p</sub> / P<sub>méca</sub> = 43,9 / 9 ≈ 4,9 h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q7</span> Bilan de la nuit <span class="niv">· vérifier</span><span class="pts">1,5 pts</span></h3>
+  <p>Avec cette stratégie, calculer la durée de vol sur batteries pendant la nuit et l'énergie consommée. Conclure.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">t<sub>bat</sub> = t<sub>nuit</sub> − t<sub>plané</sub> = 12 − 4,9 = 7,1 h</span>.<br>
+  <span class="b">0,5</span><span class="fx">E = P<sub>bat</sub> · t<sub>bat</sub> = 12 × 7,1 ≈ 85,6 kW·h</span>.<br>
+  <span class="b">0,5</span>85,6 kW·h ≤ 131,7 kW·h : la nuit est possible, avec une marge d'environ <span class="fx">(131,7 − 85,6) / 131,7 ≈ 35 %</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q8</span> Puissance de montée <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer la vitesse verticale moyenne pendant la montée de 8 h, puis la puissance mécanique supplémentaire nécessaire pour monter, et la puissance électrique correspondante.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">v<sub>z</sub> = Δh / t = 7 000 / (8 × 3 600) ≈ 0,243 m/s</span>.<br>
+  <span class="b">0,5</span>Puissance du poids à vaincre : <span class="fx">P = m · g · v<sub>z</sub> = 2 300 × 9,81 × 0,243 ≈ 5,48 kW</span>.<br>
+  <span class="b">0,5</span><span class="fx">P<sub>élec</sub> = P / η = 5,48 / 0,75 ≈ 7,3 kW</span>.</p></div>
+</section>
+
+<h2>Partie C – Le bilan d'une journée</h2>
+
+<section class="q">
+  <h3><span class="num">Q9</span> Énergie nécessaire le jour <span class="niv">· calculer</span><span class="pts">2 pts</span></h3>
+  <p>Le jour, les cellules doivent fournir : l'énergie du vol en palier pendant 12 h, l'énergie supplémentaire de la montée et l'énergie pour recharger les batteries (rendement de charge 0,95). Calculer chacune, puis le total.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Vol : <span class="fx">E<sub>vol</sub> = P<sub>bat</sub> · t = 12 × 12 = 144 kW·h</span>.<br>
+  <span class="b">0,5</span>Montée : <span class="fx">E<sub>montée</sub> = P<sub>élec</sub> · t<sub>montée</sub> = 7,3 × 8 ≈ 58,5 kW·h</span>.<br>
+  <span class="b">0,5</span>Recharge : <span class="fx">E<sub>rech</sub> = E<sub>nuit</sub> / η<sub>ch</sub> = 85,6 / 0,95 ≈ 90,1 kW·h</span>.<br>
+  <span class="b">0,5</span>Total : <span class="fx">E<sub>tot</sub> = E<sub>vol</sub> + E<sub>montée</sub> + E<sub>rech</sub> = 144 + 58,5 + 90,1 ≈ 293 kW·h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q10</span> Production solaire <span class="niv">· calculer</span><span class="pts">1,5 pts</span></h3>
+  <p>Calculer l'énergie électrique fournie par les cellules et les régulateurs pendant une journée.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1,5</span><span class="fx">E = S · E<sub>moy</sub> · η<sub>cell</sub> · η<sub>MPPT</sub> · t = 270 × 0,500 × 0,23 × 0,95 × 12 ≈ 354 kW·h</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q11</span> Bilan <span class="niv">· conclure</span><span class="pts">1 pt</span></h3>
+  <p>Conclure : le vol perpétuel est-il possible ? Quelle est la marge et que se passe-t-il par temps nuageux ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>354 kW·h ≥ 293 kW·h : oui, avec une marge de <span class="fx">354 − 293 ≈ 61 kW·h</span> (<span class="fx">61 / 354 ≈ 17 %</span>). Par temps couvert, l'éclairement moyen baisse : si la production passe sous 293 kW·h, l'avion ne peut plus monter aussi haut ni recharger complètement ses batteries ; il faut alors réduire la vitesse ou contourner la zone nuageuse.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q12</span> Rendement global <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer le rendement global de la conversion « lumière reçue par les ailes → puissance des hélices » quand les cellules alimentent directement les moteurs.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Conversions en série : <span class="fx">η = η<sub>cell</sub> · η<sub>MPPT</sub> · η<sub>prop</sub> = 0,23 × 0,95 × 0,75 ≈ 0,164</span> : seuls 16 % de l'énergie lumineuse deviennent énergie de propulsion.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q13</span> Durée de la traversée <span class="niv">· calculer</span><span class="pts">1 pt</span></h3>
+  <p>Calculer la distance parcourue en 24 h, puis la durée de la traversée d'un océan de 8 900 km.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span><span class="fx">d = v · t = 70 × 24 = 1 680 km</span> par jour.<br>
+  <span class="b">0,5</span><span class="fx">t = D / d = 8 900 / 1 680 ≈ 5,3 jours</span>.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q14</span> Comparaison avec le kérosène <span class="niv">· comparer</span><span class="pts">1,5 pts</span></h3>
+  <p>Comparer l'énergie massique des batteries et du kérosène. En tenant compte des rendements (0,75 pour la chaîne électrique, 0,30 pour un moteur thermique), comparer l'énergie <em>utile</em> disponible par kilogramme. Pourquoi l'avion solaire n'a-t-il pas besoin d'emporter toute son énergie ?</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Énergie massique : <span class="fx">e<sub>kér</sub> / e<sub>bat</sub> = 12 000 / 260 ≈ 46</span> fois plus pour le kérosène.<br>
+  <span class="b">0,5</span>Énergie utile par kg = énergie massique × rendement : batteries <span class="fx">260 × 0,75 = 195 W·h</span> ; kérosène <span class="fx">12 000 × 0,30 = 3 600 W·h</span>, soit <span class="fx">3 600 / 195 ≈ 18</span> fois plus.<br>
+  <span class="b">0,5</span>L'avion solaire <strong>recharge</strong> ses batteries chaque jour : il n'emporte que l'énergie d'une nuit, alors qu'un avion à kérosène doit emporter l'énergie de tout le voyage.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q15</span> Chaîne d'énergie <span class="niv">· représenter</span><span class="pts">1 pt</span></h3>
+  <p>Représenter la chaîne d'énergie de l'avion (jour et nuit) en faisant apparaître les deux formes de stockage d'énergie utilisées.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">1</span>Rayonnement → cellules → électrique → MPPT → électrique → (moteurs → hélices → énergie mécanique) et (batteries : stockage <strong>chimique</strong>). L'énergie mécanique sert en partie à monter : stockage sous forme d'énergie <strong>potentielle</strong>, restituée en vol plané la nuit.</p></div>
+</section>
+
+<section class="q">
+  <h3><span class="num">Q16</span> Conclusion <span class="niv">· conclure</span><span class="pts">0,5 pt</span></h3>
+  <p>En une phrase, expliquer pourquoi monter en altitude le jour est une façon de « stocker » de l'énergie.</p>
+  <div class="rep"></div>
+  <div class="corr"><p><span class="b">0,5</span>Le surplus d'énergie solaire du jour est converti en énergie potentielle (altitude), restituée la nuit pendant le vol plané : c'est une « batterie gravitaire » sans masse supplémentaire.</p></div>
+</section>
+
+<section class="bloc">
+  <h2>Barème de notation</h2>
+  <table>
+    <tr><th>Question</th><th>Compétence évaluée</th><th>Points</th></tr>
+    <tr><td>Q1</td><td>Calculer une puissance crête</td><td>1</td></tr>
+    <tr><td>Q2</td><td>Calculer une énergie stockée</td><td>1</td></tr>
+    <tr><td>Q3</td><td>Utiliser un rendement global</td><td>1</td></tr>
+    <tr><td>Q4</td><td>Vérifier qu'un stockage suffit</td><td>1,5</td></tr>
+    <tr><td>Q5</td><td>Calculer une énergie potentielle</td><td>1,5</td></tr>
+    <tr><td>Q6</td><td>Relier énergie, puissance et durée</td><td>1,5</td></tr>
+    <tr><td>Q7</td><td>Vérifier une stratégie énergétique</td><td>1,5</td></tr>
+    <tr><td>Q8</td><td>Calculer une vitesse et une puissance de montée</td><td>1,5</td></tr>
+    <tr><td>Q9</td><td>Établir un bilan d'énergie</td><td>2</td></tr>
+    <tr><td>Q10</td><td>Calculer une énergie produite</td><td>1,5</td></tr>
+    <tr><td>Q11</td><td>Conclure sur un bilan d'énergie</td><td>1</td></tr>
+    <tr><td>Q12</td><td>Calculer un rendement global</td><td>1</td></tr>
+    <tr><td>Q13</td><td>Calculer une durée de déplacement</td><td>1</td></tr>
+    <tr><td>Q14</td><td>Comparer deux sources d'énergie</td><td>1,5</td></tr>
+    <tr><td>Q15</td><td>Représenter une chaîne d'énergie</td><td>1</td></tr>
+    <tr><td>Q16</td><td>Synthétiser une stratégie</td><td>0,5</td></tr>
+    <tr><th colspan="2">Total</th><th>20</th></tr>
+  </table>
+  <div class="corr-seul"><p><strong>Consignes de correction.</strong> Une erreur reportée d'une question à l'autre n'est pénalisée qu'une fois. En Q9, on accepte un total compris entre 290 et 295 kW·h selon les arrondis.</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+const DUREE=110*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=300)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>

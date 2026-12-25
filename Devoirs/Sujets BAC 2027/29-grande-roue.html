@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bac SI 2027 – Entraînement 29 – Grande roue panoramique</title>
+<style>
+:root{--enc:#1f3a8a;--acc:#2f6fdf;--ok:#1d7a3a;--mu:#5b6275;--bg:#f5f6fa;--carte:#fff;--bord:#d9dce6;--corr:#eef7f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#1c2033;background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header.ent{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:18px 22px}
+header.ent h1{margin:0 0 4px;font-size:1.55rem;color:var(--enc)}
+.chap{font-size:.85rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta{color:var(--mu);font-size:.95rem}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.ident label{flex:1 1 220px;font-size:.9rem;color:var(--mu)}
+.ident input{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bord);border-radius:6px;font:inherit}
+.barre{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;padding:10px 12px;background:#1c2033;border-radius:10px;color:#fff}
+.barre button{font:inherit;font-size:.92rem;padding:6px 12px;border:0;border-radius:7px;background:#36406a;color:#fff;cursor:pointer}
+.barre button:hover{background:#4a5690}
+.barre button[aria-pressed="true"]{background:var(--ok)}
+#chrono{font:700 1.15rem ui-monospace,Consolas,monospace;min-width:70px;text-align:center;padding:4px 10px;background:#0d1022;border-radius:7px}
+#chrono.fin{background:#b42318}
+.sp{flex:1}
+section.bloc,section.q{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:16px 22px;margin:14px 0}
+h2{color:var(--enc);font-size:1.25rem;margin:26px 0 6px}
+section.bloc h2{margin-top:0}
+section.bloc h3{color:var(--enc);font-size:1.05rem;margin:14px 0 4px}
+section.q h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.num{background:var(--enc);color:#fff;border-radius:6px;padding:1px 9px;font-size:.95rem}
+.pts{margin-left:auto;font-size:.85rem;font-weight:600;color:var(--enc);background:#e6ebfa;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.niv{font-size:.78rem;color:var(--mu);font-weight:500}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--bord);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef0f6}
+table.c td,table.c th{text-align:center}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:680px;height:auto}
+.duo{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.duo figure{flex:1 1 300px;margin:0}
+figcaption{font-size:.88rem;color:var(--mu);margin-top:4px}
+.fx{display:inline-block;font-family:"Cambria Math",Cambria,Georgia,serif;background:#f2f4fa;border-radius:6px;padding:1px 7px}
+pre{background:#1c2033;color:#e8ebff;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.doc{border-left:4px solid var(--acc);background:#f3f6fd;border-radius:8px;padding:10px 14px;margin:10px 0}
+.corr{display:none;margin-top:12px;padding:12px 16px;background:var(--corr);border-left:4px solid var(--ok);border-radius:8px}
+.corr::before{content:"Corrigé";display:block;font-weight:700;color:var(--ok);margin-bottom:4px}
+.corr .b{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:5px;padding:0 5px;margin-right:6px}
+body.voir-corr .corr{display:block}
+.corr-seul{display:none}
+body.voir-corr .corr-seul{display:block}
+.rep{min-height:70px;border:1px dashed var(--bord);border-radius:8px;margin-top:8px}
+body.voir-corr .rep{display:none}
+@media print{body{background:#fff;font-size:12pt}.barre{display:none}main{padding:0;max-width:none}section.q,section.bloc,header.ent{break-inside:avoid;border-color:#999}.rep{display:none}pre{background:#f2f2f2;color:#000}}
+.corr .mth,.corr .cons{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.corr .mth{background:#e6eefc;border-left:4px solid var(--acc)}
+.corr .cons{background:#fff6e0;border-left:4px solid #d99a00}
+.corr .mth>strong:first-child{color:var(--enc)}
+.corr .cons>strong:first-child{color:#8a5a00}
+.corr .fx{background:#fff}
+svg{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+figure svg.large{max-width:860px}
+.garde{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:26px 22px;text-align:center}
+.garde h1{color:var(--enc);font-size:1.7rem;margin:6px 0}.garde .sys{font-size:1.25rem;font-weight:700;margin:14px 0 6px}
+.garde table{max-width:460px;margin:14px auto}.garde .ident{text-align:left}
+.partie{background:var(--enc);color:#fff;border-radius:10px;padding:12px 20px;margin:34px 0 14px;font-size:1.35rem}
+.sp{flex:1}.sspartie{border-bottom:2px solid var(--enc);padding-bottom:4px;margin-top:32px}.obj{font-style:italic;color:var(--mu);margin:4px 0 10px}
+.txt{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:12px 22px;margin:14px 0}
+section.q{background:#eef0f6;border-color:#c9cede}.dr{font-size:.78rem;font-weight:700;color:#8a5a00;background:#fff6e0;border:1px solid #d99a00;border-radius:5px;padding:0 6px}
+.drp{background:var(--carte);border:2px dashed #d99a00;border-radius:12px;padding:12px 22px;margin:18px 0}.drp h2{margin-top:4px}
+.tb{overflow-x:auto}td{min-width:44px}.drp td{height:32px}
+@media(max-width:600px){figure{overflow-x:auto}figure svg.large{width:640px;max-width:none}.txt,section.q,section.bloc,.drp,.garde{padding:12px 13px}}
+@media print{.partie{background:#fff;color:#000;border:2px solid #000}.partie,.drp{break-before:page}@page{margin:14mm}main{padding:0 4px!important}.txt{border:0;padding:0;break-inside:auto}figure,table,pre{break-inside:avoid}section.q{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sspartie,h3{break-after:avoid}.garde{border:0}.bareme{break-before:page}body:not(.voir-corr) .bareme{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2f6fdf"/></marker><marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d7a3a"/></marker><marker id="fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1c2033"/></marker><marker id="fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b6275"/></marker><marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b7791f"/></marker><marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7c3aed"/></marker><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5b6275"/></marker></defs></svg>
+<main>
+<header class="garde">
+  <div class="chap">Baccalauréat général · Épreuve d'enseignement de spécialité</div>
+  <h1>Sciences de l'ingénieur</h1>
+  <div class="meta">Sujet d'entraînement n° 29 – Préparation de la session 2027 (sujet non officiel)</div>
+  <div class="sys">Grande roue panoramique</div>
+  <p>Durée de l'épreuve : <strong>3 heures 30</strong><br>Partie sciences de l'ingénieur : durée indicative de 2 h 30<br>Partie sciences physiques : durée indicative de 1 h</p>
+  <p class="meta">L'usage de la calculatrice avec mode examen actif est autorisé.<br>L'usage de la calculatrice sans mémoire, « type collège », est autorisé.</p>
+  <table><tr><td>Partie 1 – Sciences de l'ingénieur</td><td>20 points</td></tr><tr><td>Partie 2 – Sciences physiques</td><td>20 points</td></tr></table>
+  <p><strong>Le candidat traite les deux parties, sur des copies séparées.</strong><br>Le document réponse DR1 est à rendre avec la copie.</p>
+  <div class="ident"><label>Nom et prénom<input type="text" autocomplete="off"></label><label>Classe<input type="text" autocomplete="off"></label></div>
+</header>
+<div class="barre" role="toolbar" aria-label="Outils du sujet">
+  <span id="chrono" aria-live="off">3:30:00</span>
+  <button type="button" id="b-go">Démarrer</button>
+  <button type="button" id="b-raz">Réinitialiser</button>
+  <span class="sp"></span>
+  <button type="button" id="b-corr" aria-pressed="false">Afficher le corrigé</button>
+  <button type="button" onclick="window.print()">Imprimer</button>
+</div>
+<h2 class="partie">Partie 1 – Sciences de l'ingénieur</h2>
+<div class="txt"><h3>Présentation du système</h3>
+<p>Une ville installe une <strong>grande roue</strong> de 50 m de diamètre au bord de l'eau. Quatre moteurs entraînent la jante par des pneus. Un codeur mesure la position de chaque cabine pour l'embarquement. Des milliers de LED éclairent les rayons la nuit.</p>
+<figure><svg viewBox="0 0 620 350" role="img" aria-label="Grande roue avec jante, rayons, cabines, pieds et moteurs"><polyline points="60,336 560,336" fill="none" stroke="#1c2033" stroke-width="3"/><polyline points="310,170 220,330" fill="none" stroke="#5b6275" stroke-width="9"/><polyline points="310,170 400,330" fill="none" stroke="#5b6275" stroke-width="9"/><circle cx="310" cy="170" r="130" fill="#fff" stroke="#1c2033" stroke-width="2"/><polyline points="310,40 310,300" fill="none" stroke="#2f6fdf" stroke-width="2"/><polyline points="180,170 440,170" fill="none" stroke="#2f6fdf" stroke-width="2"/><polyline points="218,78 402,262" fill="none" stroke="#2f6fdf" stroke-width="2"/><polyline points="402,78 218,262" fill="none" stroke="#2f6fdf" stroke-width="2"/><circle cx="310" cy="170" r="10" fill="#1c2033" stroke="#1c2033" stroke-width="2"/><rect x="298" y="28" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="390" y="66" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="428" y="160" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="390" y="252" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="298" y="290" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="206" y="252" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="168" y="160" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="206" y="66" width="24" height="20" rx="6.0" fill="#fde8dd" stroke="#c2410c" stroke-width="2"/><rect x="262" y="306" width="26" height="20" rx="4.0" fill="#fff6e0" stroke="#d99a00" stroke-width="2"/><rect x="332" y="306" width="26" height="20" rx="4.0" fill="#fff6e0" stroke="#d99a00" stroke-width="2"/><path d="M150,120 Q160,80 190,52 l-12,2 m12,-2 l-2,12" fill="#fde8dd" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/><text x="330" y="166" text-anchor="start" font-size="13" fill="#1c2033">moyeu</text><text x="460" y="174" text-anchor="start" font-size="13" fill="#1c2033">cabine (36)</text><text x="402" y="300" text-anchor="start" font-size="13" fill="#1c2033">pieds</text><text x="420" y="326" text-anchor="start" font-size="13" fill="#1c2033">moteurs à pneus (4)</text><text x="140" y="90" text-anchor="end" font-size="13" fill="#1c2033">rotation</text><path d="M556,40L556,300" stroke="#5b6275" stroke-width="1.4" marker-start="url(#fd)" marker-end="url(#fd)"/><text x="563" y="174" text-anchor="start" font-size="12" fill="#5b6275">50 m</text></svg><figcaption>Figure 1 – constitution de la grande roue</figcaption></figure>
+<figure><svg viewBox="0 0 900 312" role="img" aria-label="Diagramme partiel des exigences : Offrir une vue panoramique. 1.1 Tourner doucement : 0,25 m/s au bord ; 1.2 Accueillir : 600 personnes par heure ; 1.3 S&#x27;arrêter : en moins de 1 m au bord ; 1.4 Se positionner : cabine à 20 mm près au quai ; 1.5 Éclairer : 25 images par seconde" class="large"><rect x="1" y="1" width="898" height="310" fill="#fff" stroke="#5b6275"/><path d="M1,20H150l10,-10V1" fill="none" stroke="#5b6275"/><text x="8" y="14" text-anchor="start" font-size="11" fill="#1c2033">req [exigences]</text><rect x="285" y="30" width="330" height="46" rx="0" fill="#dbe6fb" stroke="#2f6fdf" stroke-width="2"/><text x="450" y="44" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»  Id = "1"</text><text x="450" y="64" text-anchor="middle" font-size="13" fill="#1c2033" font-weight="700">Offrir une vue panoramique</text><path d="M450.0,84V98 M93.2,98H806.8" stroke="#1c2033" stroke-width="1.5" fill="none"/><circle cx="450.0" cy="81" r="5" fill="#fff" stroke="#1c2033"/><path d="M445.0,81h10M450.0,76v10" stroke="#1c2033"/><path d="M93.2,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="10" y="112" width="166.4" height="72" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="93.2" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="93.2" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Tourner doucement</text><path d="M10,146h166.4" stroke="#1c2033"/><text x="16" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.1"</text><text x="16" y="176" text-anchor="start" font-size="11" fill="#1c2033">« 0,25 m/s au bord »</text><path d="M93.2,184v14" stroke="#1c2033" stroke-width="1.5"/><rect x="10" y="198" width="166.4" height="87" rx="0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="93.2" y="211" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="93.2" y="226" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Confort</text><path d="M10,232h166.4" stroke="#1c2033"/><text x="16" y="247" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.1.1"</text><text x="16" y="262" text-anchor="start" font-size="11" fill="#1c2033">« accélération &lt; 0,05 m/s²</text><text x="16" y="277" text-anchor="start" font-size="11" fill="#1c2033">»</text><path d="M271.6,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="188.4" y="112" width="166.4" height="87" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="271.6" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="271.6" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Accueillir</text><path d="M188.4,146h166.4" stroke="#1c2033"/><text x="194.4" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.2"</text><text x="194.4" y="176" text-anchor="start" font-size="11" fill="#1c2033">« 600 personnes par heure</text><text x="194.4" y="191" text-anchor="start" font-size="11" fill="#1c2033">»</text><path d="M450,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="366.8" y="112" width="166.4" height="87" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="450" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="450" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">S'arrêter</text><path d="M366.8,146h166.4" stroke="#1c2033"/><text x="372.8" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.3"</text><text x="372.8" y="176" text-anchor="start" font-size="11" fill="#1c2033">« en moins de 1 m au bord</text><text x="372.8" y="191" text-anchor="start" font-size="11" fill="#1c2033">»</text><path d="M450,199v14" stroke="#1c2033" stroke-width="1.5"/><rect x="366.8" y="213" width="166.4" height="87" rx="0" fill="#e9f3ec" stroke="#1d7a3a" stroke-width="2"/><text x="450" y="226" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="450" y="241" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Balourd</text><path d="M366.8,247h166.4" stroke="#1c2033"/><text x="372.8" y="262" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.3.1"</text><text x="372.8" y="277" text-anchor="start" font-size="11" fill="#1c2033">« supporter 6 cabines</text><text x="372.8" y="292" text-anchor="start" font-size="11" fill="#1c2033">pleines d'un côté »</text><path d="M628.4,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="545.2" y="112" width="166.4" height="87" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="628.4" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="628.4" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Se positionner</text><path d="M545.2,146h166.4" stroke="#1c2033"/><text x="551.2" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.4"</text><text x="551.2" y="176" text-anchor="start" font-size="11" fill="#1c2033">« cabine à 20 mm près au</text><text x="551.2" y="191" text-anchor="start" font-size="11" fill="#1c2033">quai »</text><path d="M806.8,98V112" stroke="#1c2033" stroke-width="1.5"/><rect x="723.6" y="112" width="166.4" height="72" rx="0" fill="#fff" stroke="#1c2033" stroke-width="2"/><text x="806.8" y="125" text-anchor="middle" font-size="10" fill="#5b6275">«requirement»</text><text x="806.8" y="140" text-anchor="middle" font-size="12" fill="#1c2033" font-weight="700">Éclairer</text><path d="M723.6,146h166.4" stroke="#1c2033"/><text x="729.6" y="161" text-anchor="start" font-size="11" fill="#1c2033">Id = "1.5"</text><text x="729.6" y="176" text-anchor="start" font-size="11" fill="#1c2033">« 25 images par seconde »</text></svg><figcaption>Figure 2 – diagramme partiel des exigences</figcaption></figure></div>
+<h2 class="sspartie">Sous-partie 1 – Tourner lentement et confortablement</h2><p class="obj">Objectif : vérifier le mouvement et le débit de visiteurs.</p>
+
+<section class="q"><h3><span class="num">Question 1.1</span><span class="pts">1,5 pts</span></h3><p>Le bord de la roue (R = 25 m) se déplace à 0,25 m/s. <strong>Calculer</strong> la vitesse angulaire, puis la durée d'un tour en minutes.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">ω = v / R</span> et <span class="fx">T = 2π / ω</span>.</div>
+<p><span class="b">0,75</span><span class="fx">ω = 0,25 / 25 = 0,010 rad/s</span>.<br><span class="b">0,75</span><span class="fx">T = 2 × π / 0,010 ≈ 628 s</span>, soit 10,5 min.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.2</span><span class="pts">1,5 pts</span></h3><p>Chaque cabine contient 6 personnes et chaque visiteur fait deux tours. <strong>Calculer</strong> le nombre maximal de visiteurs par heure. L'exigence 1.2 est-elle respectée ? Que doit-on faire pour les personnes en fauteuil roulant ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> La roue pleine contient 36 × 6 visiteurs, remplacés tous les deux tours.</div>
+<p><span class="b">1</span><span class="fx">36 × 6 × 3 600 / (2 × 628) ≈ 619</span> visiteurs par heure : respectée.<br><span class="b">0,5</span>Arrêter la roue le temps de monter : le débit baisse un peu.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.3</span><span class="pts">1,5 pts</span></h3><p>La roue démarre en 10 s. <strong>Calculer</strong> l'accélération tangentielle au bord, puis l'accélération normale à vitesse établie. <strong>Conclure</strong> sur l'exigence 1.1.1.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">a<sub>t</sub> = v / t</span> et <span class="fx">a<sub>n</sub> = v² / R</span>.</div>
+<p><span class="b">0,5</span><span class="fx">a<sub>t</sub> = 0,25 / 10 = 0,025 m/s²</span>.<br><span class="b">0,5</span><span class="fx">a<sub>n</sub> = 0,25² / 25 = 0,0025 m/s²</span>.<br><span class="b">0,5</span>Les deux sont inférieures à 0,05 m/s² : respectée, les passagers ne sentent rien.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.4</span><span class="pts">1 pt</span></h3><p>Une cabine reste toujours verticale. Quel est son mouvement par rapport au sol : rotation ou translation circulaire ? <strong>Justifier</strong>. Quelle liaison la relie à la jante ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On regarde si la cabine change d'orientation.</div>
+<p><span class="b">0,5</span>Translation circulaire : elle garde toujours la même orientation et tous ses points décrivent des cercles de même rayon.<br><span class="b">0,5</span>Une liaison pivot d'axe horizontal.</p></div></section>
+
+<h2 class="sspartie">Sous-partie 2 – Entraîner la roue, même mal équilibrée</h2><p class="obj">Objectif : dimensionner la motorisation et vérifier l'arrêt.</p>
+<div class="txt"><p>Le cas le plus défavorable est un <strong>balourd</strong> : 6 cabines voisines pleines (480 kg de passagers chacune) sur le côté qui monte, les autres vides. On suppose que ces masses sont à R = 25 m, à mi-hauteur. Le couple de frottement vaut 60 kN·m. g = 9,81 m·s⁻².</p></div>
+<section class="q"><h3><span class="num">Question 1.5</span><span class="pts">1,5 pts</span></h3><p><strong>Calculer</strong> le couple créé par le balourd, puis le couple total. <strong>En déduire</strong> l'effort à appliquer sur la jante. Quand la roue est pleine et équilibrée, que devient cet effort ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> À mi-hauteur, le bras de levier est égal au rayon.</div>
+<p><span class="b">0,5</span><span class="fx">C<sub>b</sub> = 6 × 480 × 9,81 × 25 ≈ 706 000 N·m</span>.<br><span class="b">0,5</span><span class="fx">F = (706 000 + 60 000) / 25 ≈ 30 600 N</span>.<br><span class="b">0,5</span>Il ne reste que les frottements : <span class="fx">60 000 / 25 = 2 400 N</span>, treize fois moins.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.6</span><span class="pts">1,5 pts</span></h3><p>Les 4 pneus sont pressés contre la jante avec une force de 14 kN chacun. Le coefficient d'adhérence est de 0,70. Les pneus patinent-ils ? <strong>Calculer</strong> le coefficient de sécurité.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Effort transmissible = 4 × μ × force de pressage.</div>
+<p><span class="b">1</span><span class="fx">4 × 0,70 × 14 000 = 39 200 N</span>.<br><span class="b">0,5</span><span class="fx">39 200 / 30 600 ≈ 1,28</span> : ils ne patinent pas.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.7</span><span class="pts">2 pts</span></h3><p><strong>Calculer</strong> la puissance nécessaire avec balourd. Chaque pneu (diamètre 0,60 m) est relié à un moteur asynchrone de 1 450 tr/min par un réducteur de rendement 0,80. <strong>Calculer</strong> la puissance de chaque moteur et le rapport de réduction.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">P = F·v</span> ; vitesse du pneu : <span class="fx">ω = v / r</span>.</div>
+<p><span class="b">0,5</span><span class="fx">P = 30 600 × 0,25 = 7 650 W</span>.<br><span class="b">0,5</span><span class="fx">7 650 / (4 × 0,80) ≈ 2 390 W</span> par moteur.<br><span class="b">1</span><span class="fx">N<sub>p</sub> = 0,25 / 0,30 × 60 / (2 × π) ≈ 7,96 tr/min</span> ; <span class="fx">7,96 / 1 450 ≈ 0,00549</span>, soit 1/182.</p></div></section>
+<div class="txt"><figure><svg viewBox="0 0 638 320" role="img" aria-label="Graphique : v (m/s) en fonction de t (s)"><g stroke="#d9dce6" stroke-width="1"><path d="M62,26V276"/><path d="M132,26V276"/><path d="M202,26V276"/><path d="M272,26V276"/><path d="M342,26V276"/><path d="M412,26V276"/><path d="M482,26V276"/><path d="M552,26V276"/><path d="M622,26V276"/><path d="M62,276H622"/><path d="M62,240.29H622"/><path d="M62,204.57H622"/><path d="M62,168.86H622"/><path d="M62,133.14H622"/><path d="M62,97.429H622"/><path d="M62,61.714H622"/><path d="M62,26H622"/></g><path d="M62,26V276 M62,276H622" stroke="#1c2033" stroke-width="2" fill="none"/><text x="62" y="294" text-anchor="middle" font-size="12" fill="#1c2033">0</text><text x="132" y="294" text-anchor="middle" font-size="12" fill="#1c2033">1</text><text x="202" y="294" text-anchor="middle" font-size="12" fill="#1c2033">2</text><text x="272" y="294" text-anchor="middle" font-size="12" fill="#1c2033">3</text><text x="342" y="294" text-anchor="middle" font-size="12" fill="#1c2033">4</text><text x="412" y="294" text-anchor="middle" font-size="12" fill="#1c2033">5</text><text x="482" y="294" text-anchor="middle" font-size="12" fill="#1c2033">6</text><text x="552" y="294" text-anchor="middle" font-size="12" fill="#1c2033">7</text><text x="622" y="294" text-anchor="middle" font-size="12" fill="#1c2033">8</text><text x="55" y="280" text-anchor="end" font-size="12" fill="#1c2033">0</text><text x="55" y="244.29" text-anchor="end" font-size="12" fill="#1c2033">0,05</text><text x="55" y="208.57" text-anchor="end" font-size="12" fill="#1c2033">0,1</text><text x="55" y="172.86" text-anchor="end" font-size="12" fill="#1c2033">0,15</text><text x="55" y="137.14" text-anchor="end" font-size="12" fill="#1c2033">0,2</text><text x="55" y="101.43" text-anchor="end" font-size="12" fill="#1c2033">0,25</text><text x="55" y="65.714" text-anchor="end" font-size="12" fill="#1c2033">0,3</text><text x="55" y="30" text-anchor="end" font-size="12" fill="#1c2033">0,35</text><text x="622" y="312" text-anchor="end" font-size="13" fill="#1c2033">t (s)</text><text x="8" y="14" text-anchor="start" font-size="13" fill="#1c2033">v (m/s)</text><path d="M62,97.43 L132,97.43 L342,276 L622,276" fill="none" stroke="#1d7a3a" stroke-width="2.6" stroke-linejoin="round"/><path d="M62,97.43 L132,61.71 L482,276 L622,276" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="8 5"/><path d="M62,308h26" stroke="#1d7a3a" stroke-width="3"/><text x="94" y="312" text-anchor="start" font-size="12" fill="#1c2033">roue équilibrée</text><path d="M209.0,308h26" stroke="#c2410c" stroke-width="3" stroke-dasharray="8 5"/><text x="241" y="312" text-anchor="start" font-size="12" fill="#1c2033">balourd du côté qui descend</text></svg><figcaption>Figure 3 – vitesse au bord pendant un arrêt d'urgence, dans deux cas</figcaption></figure></div>
+<section class="q"><h3><span class="num">Question 1.8</span><span class="pts">1,5 pts</span></h3><p>L'arrêt est demandé à t = 0. À partir de la figure&nbsp;3, <strong>calculer</strong> la distance d'arrêt au bord dans les deux cas. L'exigence 1.3 est-elle respectée ? <strong>Expliquer</strong> l'augmentation de vitesse pendant la première seconde avec balourd.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Distance = aire sous la courbe de vitesse. Le frein met 1 s à agir.</div>
+<p><span class="b">0,5</span>Équilibrée : <span class="fx">0,25 × 1 + 0,25 × 3 / 2 = 0,625 m</span>.<br><span class="b">0,5</span>Balourd : <span class="fx">(0,25 + 0,30) / 2 × 1 + 0,30 × 5 / 2 = 1,025 m</span> : la limite de 1 m est dépassée de 2,5 cm.<br><span class="b">0,5</span>Le poids des cabines pleines entraîne la roue tant que le frein n'agit pas. Il faut un frein plus rapide, ou mieux répartir les visiteurs.</p></div></section>
+
+<h2 class="sspartie">Sous-partie 3 – Positionner les cabines et éclairer la roue</h2><p class="obj">Objectif : valider le codeur, l'embarquement équilibré et la commande des LED.</p>
+
+<section class="q"><h3><span class="num">Question 1.9</span><span class="pts">1,5 pts</span></h3><p>Un codeur est monté sur l'axe d'un galet de 200 mm de diamètre, qui roule sur la jante. Il donne 1 024 impulsions par tour. <strong>Calculer</strong> la distance parcourue au bord pour une impulsion. L'exigence 1.4 est-elle respectée ? Pourquoi faut-il un capteur « tour zéro » ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Un tour de galet correspond à π·d.</div>
+<p><span class="b">0,5</span><span class="fx">π × 200 / 1 024 ≈ 0,614 mm</span>.<br><span class="b">0,5</span>Bien inférieur à 20 mm : respectée.<br><span class="b">0,5</span>Le galet glisse un peu : l'erreur s'accumule. Le capteur remet le compteur à zéro à chaque tour.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.10</span><span class="pts">1 pt</span></h3><p>Combien d'impulsions séparent deux cabines voisines ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On calcule la longueur d'arc entre deux cabines.</div>
+<p><span class="b">0,5</span><span class="fx">2 × π × 25 / 36 ≈ 4,36 m</span>.<br><span class="b">0,5</span><span class="fx">4 360 / 0,614 ≈ 7 101</span> impulsions.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.11</span><span class=dr>DR1</span><span class="pts">2 pts</span></h3><p>Pour éviter le balourd, le programme remplit les cabines dans un ordre qui alterne les côtés opposés. Il surveille aussi le balourd : pour chaque cabine i, de masse m[i], il ajoute m[i]·cos(i·10°). <strong>Compléter</strong> la fonction du DR1. À quoi correspond l'angle de 10° ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On additionne les moments de toutes les cabines par rapport au centre ; deux cabines opposées se compensent, car cos(a + 180°) = −cos a.</div>
+<pre>def balourd(m):
+    somme = 0
+    for i in range(36):
+        angle = radians(10 * i)
+        somme = somme + m[i] * cos(angle)
+    couple = somme * 9.81 * 25
+    if abs(couple) &gt; 700000:
+        alerter()
+    return couple</pre>
+<p><span class="b">1</span>Boucle et somme. <span class="b">0,5</span>Couple et test.<br><span class="b">0,5</span>360°/36 cabines = 10° entre deux cabines.</p></div></section>
+<div class="txt"><p>L'éclairage comporte 72 projecteurs. Chacun utilise 4 canaux d'un octet (rouge, vert, bleu, blanc). Ils sont commandés par le bus DMX à 250 kbit/s. Un octet est transmis avec 1 bit de start et 2 bits de stop. La trame commence par une pause de 150 µs et un octet de départ.</p></div>
+<section class="q"><h3><span class="num">Question 1.12</span><span class="pts">1,5 pts</span></h3><p><strong>Calculer</strong> le nombre de canaux, la durée d'une trame et le nombre d'images par seconde. L'exigence 1.5 est-elle respectée ? Un bus DMX est limité à 512 canaux : combien de projecteurs au maximum ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> 11 bits par octet ; ne pas oublier l'octet de départ.</div>
+<p><span class="b">0,25</span><span class="fx">72 × 4 = 288</span> canaux.<br><span class="b">0,5</span><span class="fx">289 × 11 / 250 000 + 0,00015 ≈ 0,0129 s</span>.<br><span class="b">0,5</span><span class="fx">1 / 0,0129 ≈ 77,5</span> images par seconde, supérieur à 25 : respectée.<br><span class="b">0,25</span><span class="fx">512 / 4 = 128</span> projecteurs.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.13</span><span class="pts">1 pt</span></h3><p>Un projecteur reçoit les octets 0xFF, 0x80, 0x00 et 0x00. <strong>Déterminer</strong> le pourcentage de rouge et de vert, puis la couleur obtenue. Combien de couleurs différentes sont possibles avec rouge, vert et bleu ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> 0xFF = 255, soit 100 %.</div>
+<p><span class="b">0,5</span>Rouge 100 %, vert <span class="fx">128 / 255 ≈ 0,50</span>, soit 50 % : orange.<br><span class="b">0,5</span><span class="fx">256<sup>3</sup> = 16 777 216</span> couleurs.</p></div></section>
+
+<section class="q"><h3><span class="num">Question 1.14</span><span class="pts">1 pt</span></h3><p><strong>Conclure</strong> sur le respect du cahier des charges. <strong>Proposer</strong> une consigne simple au personnel pour réduire à la fois la consommation d'énergie et la distance d'arrêt.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On relie le balourd aux deux problèmes.</div>
+<p><span class="b">0,5</span>Débit (619 par heure), confort, position et éclairage : respectés. L'arrêt d'urgence dépasse un peu 1 m avec le balourd maximal.<br><span class="b">0,5</span>Remplir les cabines en alternant les côtés opposés : sans balourd, l'effort est divisé par 13 et la roue s'arrête en 0,63 m.</p></div></section>
+
+<section class="drp"><h2>Document réponse DR1</h2>
+<h3>Surveillance du balourd (m : liste des 36 masses, en kg)</h3>
+<pre>def balourd(m):
+    somme = ........
+    for i in range( ........ ):
+        angle = radians( ........ * i )
+        somme = somme + ................ * cos(angle)
+    couple = somme * 9.81 * ........
+    if abs(couple) ................ :
+        alerter()
+    return ................</pre>
+</section>
+
+<h2 class="partie">Partie 2 – Sciences physiques</h2>
+
+<h2 class="sspartie">Exercice A – Un visiteur sur la grande roue</h2>
+<div class="txt"><p>Un visiteur de masse m = 70 kg est assis dans une cabine. La roue tourne à vitesse constante v = 0,25 m·s⁻¹ ; R = 25 m ; g = 9,81 m·s⁻².</p></div>
+<section class="q"><h3><span class="num">Q1</span><span class="pts">3 pts</span></h3><p>En utilisant le repère de Frenet, <strong>exprimer</strong> l'action verticale N du siège quand le visiteur est au point le plus haut, puis au point le plus bas.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> L'accélération est dirigée vers le centre : vers le bas au sommet, vers le haut en bas.</div>
+<p><span class="b">1,5</span>Au sommet : m·g − N = m·v²/R, donc N = m·(g − v²/R).<br><span class="b">1,5</span>En bas : N − m·g = m·v²/R, donc N = m·(g + v²/R).</p></div></section>
+
+<section class="q"><h3><span class="num">Q2</span><span class="pts">2,5 pts</span></h3><p><strong>Calculer</strong> ces deux valeurs et leur écart. Le visiteur sent-il une différence ?</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On garde plusieurs chiffres, car les valeurs sont très proches.</div>
+<p><span class="b">1,5</span><span class="fx">70 × (9,81 − 0,0025) ≈ 686,5 N</span> et <span class="fx">70 × (9,81 + 0,0025) ≈ 686,9 N</span>.<br><span class="b">1</span>Écart de 0,35 N : non, c'est le poids d'une petite clé.</p></div></section>
+
+<section class="q"><h3><span class="num">Q3</span><span class="pts">3 pts</span></h3><p>Un manège à sensations a le même rayon. <strong>Calculer</strong> la vitesse pour laquelle le visiteur ne serait plus en contact avec son siège au sommet, puis la durée d'un tour. <strong>Conclure</strong>.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Perte de contact : N = 0.</div>
+<p><span class="b">1,5</span><span class="fx">v = √(g·R) = √(9,81 × 25) ≈ 15,7 m/s</span>, soit 56 km/h.<br><span class="b">1</span><span class="fx">T = 2 × π × 25 / 15,7 ≈ 10,0 s</span>.<br><span class="b">0,5</span>La grande roue tourne 60 fois moins vite : aucun risque.</p></div></section>
+
+<h2 class="sspartie exo">Exercice B – Le son des haut-parleurs et de la sirène</h2>
+<div class="txt"><p>Une annonce est diffusée au centre de la roue. Une cabine au sommet se trouve à 25 m du haut-parleur. Puissance sonore : 0,50 W, rayonnée dans toutes les directions. I<sub>0</sub> = 1,0·10<sup>−12</sup> W·m⁻² ; c = 340 m·s⁻¹.</p></div>
+<section class="q"><h3><span class="num">Q1</span><span class="pts">2,5 pts</span></h3><p><strong>Calculer</strong> l'intensité puis le niveau sonore dans la cabine, fenêtres ouvertes.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> <span class="fx">I = P / (4·π·d²)</span> puis <span class="fx">L = 10·log(I / I<sub>0</sub>)</span>.</div>
+<p><span class="b">1,25</span><span class="fx">I = 0,50 / (4 × π × 25²) ≈ 6,37 × 10<sup>−5</sup> W/m²</span>.<br><span class="b">1,25</span><span class="fx">L = 10 × log(6,37 × 10<sup>−5</sup> / 10<sup>−12</sup>) ≈ 78,0 dB</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Q2</span><span class="pts">3 pts</span></h3><p>Une ambulance passe au pied de la roue à 20 m·s⁻¹. Sa sirène émet à 440 Hz. <strong>Calculer</strong> la fréquence perçue quand elle s'approche, puis quand elle s'éloigne : f' = f·c/(c ∓ v).</p><div class="corr"><div class="mth"><strong>Méthode.</strong> La fréquence perçue est plus élevée à l'approche.</div>
+<p><span class="b">1,5</span>Approche : <span class="fx">440 × 340 / (340 − 20) ≈ 467,5 Hz</span>.<br><span class="b">1,5</span>Éloignement : <span class="fx">440 × 340 / (340 + 20) ≈ 415,6 Hz</span>.</p></div></section>
+
+<section class="q"><h3><span class="num">Q3</span><span class="pts">3 pts</span></h3><p>Un visiteur enregistre une autre sirène : 520 Hz à l'approche et 450 Hz à l'éloignement. <strong>Déterminer</strong> la vitesse du véhicule.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> On fait le rapport des deux fréquences : f<sub>1</sub>/f<sub>2</sub> = (c + v)/(c − v), ce qui élimine f.</div>
+<p><span class="b">1,5</span>v = c·(f<sub>1</sub> − f<sub>2</sub>)/(f<sub>1</sub> + f<sub>2</sub>).<br><span class="b">1,5</span><span class="fx">v = 340 × (520 − 450) / (520 + 450) ≈ 24,5 m/s</span>, soit 88 km/h.</p></div></section>
+
+<section class="q"><h3><span class="num">Q4</span><span class="pts">3 pts</span></h3><p>Au sommet de la roue, l'ambulance passe exactement à la verticale du visiteur, au pied de la roue. Au moment où elle est à la verticale, y a-t-il un décalage Doppler ? <strong>Expliquer</strong>.</p><div class="corr"><div class="mth"><strong>Méthode.</strong> Seule compte la vitesse dirigée vers l'observateur.</div>
+<p><span class="b">1,5</span>À la verticale, l'ambulance ne s'approche ni ne s'éloigne : sa vitesse est perpendiculaire à la direction du visiteur.<br><span class="b">1,5</span>Le décalage est nul pour l'onde émise à cet instant ; on passe progressivement de l'aigu au grave.</p></div></section>
+
+<section class="bloc bareme corr-seul"><h2>Barème</h2><p>Résultats acceptés à 3 % près, plus ou moins une demi-graduation pour les lectures de courbes. Une erreur reportée n'est pénalisée qu'une fois.</p><table><tr><th>Question</th><th>Points</th></tr><tr><td>Question 1.1</td><td>1,5</td></tr><tr><td>Question 1.2</td><td>1,5</td></tr><tr><td>Question 1.3</td><td>1,5</td></tr><tr><td>Question 1.4</td><td>1</td></tr><tr><td>Question 1.5</td><td>1,5</td></tr><tr><td>Question 1.6</td><td>1,5</td></tr><tr><td>Question 1.7</td><td>2</td></tr><tr><td>Question 1.8</td><td>1,5</td></tr><tr><td>Question 1.9</td><td>1,5</td></tr><tr><td>Question 1.10</td><td>1</td></tr><tr><td>Question 1.11</td><td>2</td></tr><tr><td>Question 1.12</td><td>1,5</td></tr><tr><td>Question 1.13</td><td>1</td></tr><tr><td>Question 1.14</td><td>1</td></tr><tr><td>A – Q1</td><td>3</td></tr><tr><td>A – Q2</td><td>2,5</td></tr><tr><td>A – Q3</td><td>3</td></tr><tr><td>B – Q1</td><td>2,5</td></tr><tr><td>B – Q2</td><td>3</td></tr><tr><td>B – Q3</td><td>3</td></tr><tr><td>B – Q4</td><td>3</td></tr></table></section>
+</main>
+<script>
+(function(){
+const DUREE=210*60;let reste=DUREE,id=null;
+const aff=document.getElementById("chrono"),bGo=document.getElementById("b-go");
+const maj=()=>{const h=Math.floor(reste/3600),m=Math.floor(reste%3600/60),s=reste%60,p=n=>String(n).padStart(2,"0");aff.textContent=(h?h+":":"")+p(m)+":"+p(s);aff.classList.toggle("fin",reste<=900)};
+bGo.addEventListener("click",()=>{if(id){clearInterval(id);id=null;bGo.textContent="Reprendre";return}
+id=setInterval(()=>{if(reste>0){reste--;maj()}if(reste===0){clearInterval(id);id=null;bGo.textContent="Terminé"}},1000);bGo.textContent="Pause"});
+document.getElementById("b-raz").addEventListener("click",()=>{clearInterval(id);id=null;reste=DUREE;bGo.textContent="Démarrer";maj()});
+const bC=document.getElementById("b-corr");
+bC.addEventListener("click",()=>{const on=document.body.classList.toggle("voir-corr");bC.setAttribute("aria-pressed",on);bC.textContent=on?"Masquer le corrigé":"Afficher le corrigé"});
+maj();
+})();</script>
+</body>
+</html>
